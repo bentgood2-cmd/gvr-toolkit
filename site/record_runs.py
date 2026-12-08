@@ -1,13 +1,26 @@
 """Record real GVR runs on QuixBugs (MIT, James Koppel) with Claude's candidates as the
-generator. Every verdict below is computed by gvr 0.2.0; nothing is hand-entered.
-Usage: python -I record_runs.py <QuixBugs dir> <out.json>"""
+generator. Every verdict is computed by gvr; nothing is hand-entered.
+
+Usage, from the repository root (after `pip install ./gvr-toolkit`):
+    python -I site/record_runs.py                      # bundled programs -> site/runs.json
+    python -I site/record_runs.py <QuixBugs clone> <out.json>
+"""
 import ast, datetime, json, random, sys, time
-sys.path.insert(0, "/home/claude/vpvnp")            # corpus.py: AST mutation engine + timeouts
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "gvr-toolkit" / "experiments" / "vpvnp"))   # corpus.py: mutation engine + timeouts
 from corpus import sites, apply, call_limited
 from gvr import ReferenceVerifier, gate, triage, clopper_pearson, __version__
 
-QB, OUT = sys.argv[1], sys.argv[2]
-CANDS = json.load(open("/home/claude/webby/ai_candidates.json"))
+QB = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "gvr-live" / "quixbugs"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "runs.json"
+# a full QuixBugs clone uses python_programs/ correct_python_programs/ json_testcases/;
+# the six programs bundled in gvr-live use buggy/ correct/ tests/
+LAYOUT = (("python_programs", "correct_python_programs", "json_testcases") if (QB / "python_programs").is_dir()
+          else ("buggy", "correct", "tests"))
+CANDS = json.load(open(HERE / "ai_candidates.json"))
 
 def r(seed=2026): return random.Random(seed)
 GEN = {   # input generators honouring each program's stated precondition
@@ -34,14 +47,14 @@ def runner(name):
     return run
 
 def tests_of(name):
-    rows = [json.loads(l) for l in open(f"{QB}/json_testcases/{name}.json") if l.strip()]
+    rows = [json.loads(l) for l in open(QB / LAYOUT[2] / f"{name}.json") if l.strip()]
     return [(tuple(a), out) for a, out in rows]
 
 runs = []
 for name, c in CANDS.items():
     if name.startswith("_"): continue
-    bug_src, _ = load_fn(f"{QB}/python_programs/{name}.py", name)
-    _, ref_fn = load_fn(f"{QB}/correct_python_programs/{name}.py", name)
+    bug_src, _ = load_fn(str(QB / LAYOUT[0] / f"{name}.py"), name)
+    _, ref_fn = load_fn(str(QB / LAYOUT[1] / f"{name}.py"), name)
     lines = bug_src.splitlines()
     hits = [i for i, l in enumerate(lines) if l == c["bug_line"]]
     if len(hits) != 1:                     # whole-line match only; ambiguous -> pick the LAST exact match and say so
