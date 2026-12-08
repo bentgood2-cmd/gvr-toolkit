@@ -97,6 +97,18 @@ the change and reproducing it).
 
 ## Status
 
-The patch is complete and mergeable. Opening the PR is blocked only by this session's
-GitHub access (the repo attach was denied by the environment); once access is enabled
-the branch can be pushed and a PR opened against #616, or the patch submitted manually.
+Submitted 2026-12-08 as branch `set-partitions-distinct` on
+`bentgood2-cmd/more-itertools`, for a pull request against #616.
+
+Re-checking it against upstream HEAD before submitting found two problems the earlier
+"complete and mergeable" verdict had missed. The project's formatter rejected it, and the
+project's 100 % coverage rule exposed nine untested lines. Writing the missing test
+showed the unhashable-element fallback crashed with the very `TypeError` it existed to
+handle. The fallback now compares by equality only, new tests cover `k`, `min_size`,
+`max_size` and unhashable input, and the full upstream gate passes: ruff, stubtest, 944
+unit tests, 100 % coverage, the Sphinx build with warnings as errors, and the package
+build. Direct enumeration measured 946× faster than generate-and-filter on `[0]*10`,
+and 13,683× faster on `[0]*11`.
+
+The `exactly_n` patch was not submitted: it no longer applies to upstream, and its best
+version only matched upstream's speed.

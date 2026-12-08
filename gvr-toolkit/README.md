@@ -133,8 +133,8 @@ are never read. A hosted demo built on this lives in `../gvr-live/` (see its `DE
 This project never claims a result the oracle didn't produce. The fuzzing of a mature
 library returned *no bugs*, reported as-is. A benchmark that said 5/5 was corrected to
 the true 3/5 when verified properly. An un-assertable speedup was left a measurement,
-not a guarantee. The discipline caught its own author's verifier mistakes fourteen times
-(FINDINGS §1): three in the 0.2.0 study and three while building the live demo. When a pre-registered claim failed
+not a guarantee. The discipline caught its own author's verifier mistakes fifteen times
+(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, and one in a patch re-checked before submission. When a pre-registered claim failed
 (signed relations vs tallies) it was reported as refuted and replaced, not quietly
 dropped. See [docs/FINDINGS.md](docs/FINDINGS.md).
 

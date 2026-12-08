@@ -1,23 +1,42 @@
+From ba0584d97d44f9723a5a8323b2de7b6c4a91619d Mon Sep 17 00:00:00 2001
+From: Brett Goodwin <bentgood2-cmd@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 14:53:17 +0000
+Subject: [PATCH] Add opt-in distinct= to set_partitions (#616)
+
+With distinct=True, set_partitions yields each partition of a multiset
+once by value. Hashable elements are enumerated directly as partitions of
+the element-count vector (no generate-and-filter); unhashable elements
+fall back to equality-based filtering. distinct=False (the default) is
+unchanged, and inputs without repeated values give identical output.
+---
+ more_itertools/more.py  | 105 ++++++++++++++++++++++++++++++++++++----
+ more_itertools/more.pyi |   1 +
+ tests/test_more.py      |  68 ++++++++++++++++++++++++++
+ 3 files changed, 164 insertions(+), 10 deletions(-)
+
 diff --git a/more_itertools/more.py b/more_itertools/more.py
-index a4545e5..2996804 100755
+index 2c20d25..6ed5e68 100755
 --- a/more_itertools/more.py
 +++ b/more_itertools/more.py
-@@ -3541,7 +3541,7 @@ def partitions(iterable):
+@@ -3557,7 +3557,9 @@ def partitions(iterable):
          yield [sequence[i:j] for i, j in zip((0,) + i, i + (n,))]
  
  
 -def set_partitions(iterable, k=None, min_size=None, max_size=None):
-+def set_partitions(iterable, k=None, min_size=None, max_size=None, distinct=False):
++def set_partitions(
++    iterable, k=None, min_size=None, max_size=None, distinct=False
++):
      """
      Yield the set partitions of *iterable* into *k* parts. Set partitions are
      not order-preserving.
-@@ -3584,6 +3584,15 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
+@@ -3600,6 +3602,16 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
      >>> list(set_partitions([]))
      []
  
 +    Partitions are generated positionally, so an *iterable* with repeated
 +    elements yields value-duplicate partitions. Pass *distinct* as ``True`` to
-+    yield each partition once by value (requires hashable elements):
++    yield each partition once by value. Hashable elements are enumerated
++    directly; unhashable elements work too, but by slower filtering:
 +
 +    >>> list(set_partitions([1, 1, 2]))
 +    [[[1, 1, 2]], [[1], [1, 2]], [[1, 1], [2]], [[1], [1, 2]], [[1], [1], [2]]]
@@ -27,7 +46,7 @@ index a4545e5..2996804 100755
      """
      L = list(iterable)
      n = len(L)
-@@ -3614,17 +3623,75 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
+@@ -3630,17 +3642,90 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
                  for i in range(len(p)):
                      yield p[:i] + [[e] + p[i]] + p[i + 1 :]
  
@@ -61,14 +80,29 @@ index a4545e5..2996804 100755
 +    try:
 +        counts = Counter(L)
 +    except TypeError:
-+        # unhashable elements: fall back to generate-and-filter deduplication
-+        seen = set()
++        # Unhashable elements: fall back to generate-and-filter deduplication,
++        # comparing partitions as multisets of multisets using only ==.
++        def same_multiset(a, b, eq):
++            rest = list(b)
++            for x in a:
++                for i, y in enumerate(rest):
++                    if eq(x, y):
++                        del rest[i]
++                        break
++                else:
++                    return False
++            return not rest
++
++        def same_value(a, b):
++            return a == b
++
++        def same_block(a, b):
++            return same_multiset(a, b, same_value)
++
++        seen = []
 +        for z in raw:
-+            key = frozenset(
-+                Counter(frozenset(Counter(p).items()) for p in z).items()
-+            )
-+            if key not in seen:
-+                seen.add(key)
++            if not any(same_multiset(z, s, same_block) for s in seen):
++                seen.append([list(block) for block in z])
 +                yield z
 +        return
 +
@@ -79,7 +113,7 @@ index a4545e5..2996804 100755
 +        return
 +
 +    # Duplicates present. Generate the distinct partitions of the multiset
-+    # directly, instead of generating all set(permutations)-style partitions and
++    # directly, instead of generating every positional partition and
 +    # discarding duplicates. A partition is a multiset of block count-vectors
 +    # summing to the element counts; emitting blocks in non-increasing
 +    # lexicographic order yields each distinct partition exactly once.
@@ -113,7 +147,7 @@ index a4545e5..2996804 100755
  
  class time_limited:
 diff --git a/more_itertools/more.pyi b/more_itertools/more.pyi
-index ca5cf57..8ddfed9 100644
+index 91340d9..708ed8e 100644
 --- a/more_itertools/more.pyi
 +++ b/more_itertools/more.pyi
 @@ -708,6 +708,7 @@ def set_partitions(
@@ -125,10 +159,10 @@ index ca5cf57..8ddfed9 100644
  
  class time_limited(Generic[_T_co], Iterator[_T_co]):
 diff --git a/tests/test_more.py b/tests/test_more.py
-index b0e4599..1e7ce21 100644
+index e52bf3e..66a1574 100644
 --- a/tests/test_more.py
 +++ b/tests/test_more.py
-@@ -4436,6 +4436,31 @@ class SetPartitionsTests(TestCase):
+@@ -4456,6 +4456,74 @@ class SetPartitionsTests(TestCase):
          for p in mi.set_partitions(a):
              self.assertFalse(self._normalize_partition(p).has_duplicates())
  
@@ -145,18 +179,64 @@ index b0e4599..1e7ce21 100644
 +            list(mi.set_partitions([1, 1, 2], distinct=True)),
 +            [[[1, 1, 2]], [[1, 1], [2]], [[1, 2], [1]], [[1], [1], [2]]],
 +        )
++
 +        # distinct output equals the value-dedupe of the full output (complete,
 +        # no duplicates)
 +        def canon(part):
 +            return frozenset(
 +                Counter(frozenset(Counter(p).items()) for p in part).items()
 +            )
++
 +        for data in ([1, 1, 2], [0, 0, 0, 1], [1, 1, 2, 2]):
 +            full = list(mi.set_partitions(data))
 +            dist = list(mi.set_partitions(data, distinct=True))
-+            self.assertEqual({canon(p) for p in dist}, {canon(p) for p in full})
++            self.assertEqual(
++                {canon(p) for p in dist}, {canon(p) for p in full}
++            )
 +            self.assertEqual(len(dist), len({canon(p) for p in dist}))
++
++    def test_distinct_with_k_and_sizes(self):
++        # k, min_size and max_size filter distinct output the same way they
++        # filter the full output
++        def canon(part):
++            return frozenset(
++                Counter(frozenset(Counter(p).items()) for p in part).items()
++            )
++
++        for data in ([1, 1, 2], [0, 0, 0, 1], [1, 1, 2, 2]):
++            for kwargs in (
++                *({'k': k} for k in range(1, len(data) + 1)),
++                {'min_size': 2},
++                {'max_size': 1},
++                {'k': 2, 'min_size': 1, 'max_size': 2},
++            ):
++                with self.subTest(data=data, kwargs=kwargs):
++                    full = list(mi.set_partitions(data, **kwargs))
++                    dist = list(
++                        mi.set_partitions(data, distinct=True, **kwargs)
++                    )
++                    self.assertEqual(
++                        {canon(p) for p in dist}, {canon(p) for p in full}
++                    )
++                    self.assertEqual(len(dist), len({canon(p) for p in dist}))
++
++    def test_distinct_unhashable(self):
++        # unhashable elements fall back to filtering, with the same result
++        def canon(part):
++            return tuple(
++                sorted(tuple(sorted(map(tuple, block))) for block in part)
++            )
++
++        data = [[1], [1], [2]]
++        full = list(mi.set_partitions(data))
++        dist = list(mi.set_partitions(data, distinct=True))
++        self.assertEqual({canon(p) for p in dist}, {canon(p) for p in full})
++        self.assertEqual(len(dist), len({canon(p) for p in dist}))
++        self.assertEqual(len(dist), 4)
 +
      def test_found_all(self):
          """small example, hand-checked"""
          expected = [
+-- 
+2.43.0
+

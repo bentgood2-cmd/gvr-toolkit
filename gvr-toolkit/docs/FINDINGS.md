@@ -25,6 +25,7 @@ getting caught:
 | Replay recording harness | patched the AI's fix onto the first substring match (`return []` inside the `n == 1` branch) | a correct AI fix recorded as failing |
 | Replay triage | judged equivalence on one input distribution only | real gaps labelled harmless |
 | Live sandbox v1 | ran a batch of mutants in one child; one runaway mutant crashed it | the whole batch counted as killed |
+| `#616` patch, months later | the unhashable fallback still hashed its elements; no test ever ran it | "complete and mergeable" while crashing on its own fallback path |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found all of the
