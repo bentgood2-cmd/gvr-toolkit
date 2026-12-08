@@ -70,6 +70,22 @@ xs = range(5)   # QUICKSTART family x + c with c in [-10, 10] cannot reach x + 1
 print(certify_affine([[1] for _ in xs], list(xs), [x + 12 for x in xs], box=10).status)  # IMPOSSIBLE
 ```
 
+### Cost-ordered cascades (0.4.0)
+
+`CascadeVerifier` runs checks in order and stops at the first rejection; each `Stage` carries
+its cost and its source of truth, and the cascade warns when fewer than two sources are present
+(checks sharing a source miss the same errors). `ratio_order` is the classical rule (cost over
+rejection probability, optimal for independent checks); `empirical_order` fits the order to
+observed catches, which matters because real checks are strongly correlated.
+Evidence: `experiments/fused_oracle/` (studies 1 to 4 and `optimize.py`).
+
+```python
+from gvr import CascadeVerifier, Stage
+oracle = CascadeVerifier([Stage(units, "units", source="dimensions"),
+                          Stage(examples, "examples", source="reference"),
+                          Stage(data, "data", source="measurement")])
+```
+
 ## The four domains (the experiment)
 
 As the oracle weakens, the tiers drop out in a fixed order and the loop's job changes:
@@ -133,8 +149,8 @@ are never read. A hosted demo built on this lives in `../gvr-live/` (see its `DE
 This project never claims a result the oracle didn't produce. The fuzzing of a mature
 library returned *no bugs*, reported as-is. A benchmark that said 5/5 was corrected to
 the true 3/5 when verified properly. An un-assertable speedup was left a measurement,
-not a guarantee. The discipline caught its own author's verifier mistakes seventeen times
-(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and two in the fused-oracle studies. When a pre-registered claim failed
+not a guarantee. The discipline caught its own author's verifier mistakes twenty times
+(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and five in the fused-oracle studies. When a pre-registered claim failed
 (signed relations vs tallies) it was reported as refuted and replaced, not quietly
 dropped. See [docs/FINDINGS.md](docs/FINDINGS.md).
 

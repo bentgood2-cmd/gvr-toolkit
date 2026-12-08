@@ -1,0 +1,778 @@
+{
+ "costs_s": {
+  "units": 0.00034665127777897296,
+  "examples": 0.0002521320872994967,
+  "typical": 0.017201768444445566,
+  "random": 0.017483865456356506,
+  "symbolic": 0.00845109253967686,
+  "limits": 0.002477068925003323,
+  "symbolic_real": 0.00845109253967686,
+  "consensus": 0.013112899092267379,
+  "self": 0.0002521320872994967,
+  "data": 0.0017821368500108292
+ },
+ "datasets": {
+  "study 1: random edits": {
+   "checks": [
+    "units",
+    "examples",
+    "random",
+    "self",
+    "data"
+   ],
+   "single": {
+    "units": 0.6698113207547169,
+    "examples": 1.0,
+    "random": 1.0,
+    "self": 0.0,
+    "data": 0.6509433962264151
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 212,
+    "wrong": 212,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.0201169177587453
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 212,
+    "wrong": 212,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "minimal_no_false_alarms": {
+    "detect": 1.0,
+    "caught": 212,
+    "wrong": 212,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "best_order": [
+    "examples"
+   ],
+   "expected_cost_wrong": 0.00025213208729949626,
+   "expected_cost_wrong_all_checks": 0.00025213208729949626,
+   "pareto": [
+    {
+     "detect": 1.0,
+     "caught": 212,
+     "wrong": 212,
+     "false_alarms": 0,
+     "right": 0,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    }
+   ]
+  },
+  "study 2 S1: approximations": {
+   "checks": [
+    "units",
+    "examples",
+    "typical",
+    "random"
+   ],
+   "single": {
+    "units": 0.0,
+    "examples": 0.11764705882352941,
+    "typical": 0.11764705882352941,
+    "random": 1.0
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 34,
+    "wrong": 34,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.035284417265880545
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 34,
+    "wrong": 34,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.017483865456356506,
+    "subset": [
+     "random"
+    ]
+   },
+   "minimal_no_false_alarms": {
+    "detect": 1.0,
+    "caught": 34,
+    "wrong": 34,
+    "false_alarms": 0,
+    "right": 0,
+    "cost_right": 0.017483865456356506,
+    "subset": [
+     "random"
+    ]
+   },
+   "best_order": [
+    "random"
+   ],
+   "expected_cost_wrong": 0.0174838654563565,
+   "expected_cost_wrong_all_checks": 0.01567907219584936,
+   "pareto": [
+    {
+     "detect": 0.11764705882352941,
+     "caught": 4,
+     "wrong": 34,
+     "false_alarms": 0,
+     "right": 0,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    },
+    {
+     "detect": 0.14705882352941177,
+     "caught": 5,
+     "wrong": 34,
+     "false_alarms": 0,
+     "right": 0,
+     "cost_right": 0.017453900531745063,
+     "subset": [
+      "examples",
+      "typical"
+     ]
+    },
+    {
+     "detect": 1.0,
+     "caught": 34,
+     "wrong": 34,
+     "false_alarms": 0,
+     "right": 0,
+     "cost_right": 0.017483865456356506,
+     "subset": [
+      "random"
+     ]
+    }
+   ]
+  },
+  "study 2 S2: hidden assumptions": {
+   "checks": [
+    "examples",
+    "typical",
+    "random",
+    "symbolic",
+    "symbolic_real"
+   ],
+   "single": {
+    "examples": 0.23076923076923078,
+    "typical": 0.23076923076923078,
+    "random": 0.7692307692307693,
+    "symbolic": 0.23076923076923078,
+    "symbolic_real": 1.0
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 13,
+    "wrong": 13,
+    "false_alarms": 8,
+    "right": 12,
+    "cost_right": 0.051839951067455294
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 13,
+    "wrong": 13,
+    "false_alarms": 8,
+    "right": 12,
+    "cost_right": 0.00845109253967686,
+    "subset": [
+     "symbolic_real"
+    ]
+   },
+   "minimal_no_false_alarms": null,
+   "best_order": [
+    "symbolic_real"
+   ],
+   "expected_cost_wrong": 0.008451092539676863,
+   "expected_cost_wrong_all_checks": 0.006752972502435544,
+   "pareto": [
+    {
+     "detect": 0.23076923076923078,
+     "caught": 3,
+     "wrong": 13,
+     "false_alarms": 0,
+     "right": 12,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    },
+    {
+     "detect": 1.0,
+     "caught": 13,
+     "wrong": 13,
+     "false_alarms": 8,
+     "right": 12,
+     "cost_right": 0.00845109253967686,
+     "subset": [
+      "symbolic_real"
+     ]
+    },
+    {
+     "detect": 0.7692307692307693,
+     "caught": 10,
+     "wrong": 13,
+     "false_alarms": 0,
+     "right": 12,
+     "cost_right": 0.017483865456356506,
+     "subset": [
+      "random"
+     ]
+    }
+   ]
+  },
+  "study 2 S3: idealised models": {
+   "checks": [
+    "units",
+    "examples",
+    "typical",
+    "data"
+   ],
+   "single": {
+    "units": 0.0,
+    "examples": 0.0,
+    "typical": 0.0,
+    "data": 1.0
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 26,
+    "wrong": 26,
+    "false_alarms": 2,
+    "right": 14,
+    "cost_right": 0.019582688659534865
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 26,
+    "wrong": 26,
+    "false_alarms": 2,
+    "right": 14,
+    "cost_right": 0.0017821368500108292,
+    "subset": [
+     "data"
+    ]
+   },
+   "minimal_no_false_alarms": null,
+   "best_order": [
+    "data"
+   ],
+   "expected_cost_wrong": 0.0017821368500108292,
+   "expected_cost_wrong_all_checks": 0.0017821368500108292,
+   "pareto": [
+    {
+     "detect": 0.0,
+     "caught": 0,
+     "wrong": 26,
+     "false_alarms": 0,
+     "right": 14,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    },
+    {
+     "detect": 1.0,
+     "caught": 26,
+     "wrong": 26,
+     "false_alarms": 2,
+     "right": 14,
+     "cost_right": 0.0017821368500108292,
+     "subset": [
+      "data"
+     ]
+    }
+   ]
+  },
+  "study 3: model answers": {
+   "checks": [
+    "units",
+    "limits",
+    "consensus",
+    "examples",
+    "typical",
+    "random",
+    "symbolic"
+   ],
+   "single": {
+    "units": 0.0,
+    "limits": 0.0,
+    "consensus": 1.0,
+    "examples": 1.0,
+    "typical": 1.0,
+    "random": 1.0,
+    "symbolic": 1.0
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 2,
+    "wrong": 2,
+    "false_alarms": 9,
+    "right": 250,
+    "cost_right": 0.059325477822828106
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 2,
+    "wrong": 2,
+    "false_alarms": 0,
+    "right": 250,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "minimal_no_false_alarms": {
+    "detect": 1.0,
+    "caught": 2,
+    "wrong": 2,
+    "false_alarms": 0,
+    "right": 250,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "best_order": [
+    "examples"
+   ],
+   "expected_cost_wrong": 0.0002521320872994967,
+   "expected_cost_wrong_all_checks": 0.0002521320872994967,
+   "pareto": [
+    {
+     "detect": 1.0,
+     "caught": 2,
+     "wrong": 2,
+     "false_alarms": 0,
+     "right": 250,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    }
+   ]
+  },
+  "study 4: model answers, non-standard": {
+   "checks": [
+    "units",
+    "limits",
+    "consensus",
+    "examples",
+    "typical",
+    "random",
+    "symbolic"
+   ],
+   "single": {
+    "units": 0.3333333333333333,
+    "limits": 0.0,
+    "consensus": 1.0,
+    "examples": 1.0,
+    "typical": 1.0,
+    "random": 1.0,
+    "symbolic": 1.0
+   },
+   "all_checks": {
+    "detect": 1.0,
+    "caught": 3,
+    "wrong": 3,
+    "false_alarms": 18,
+    "right": 261,
+    "cost_right": 0.059325477822828106
+   },
+   "max_detect": 1.0,
+   "minimal": {
+    "detect": 1.0,
+    "caught": 3,
+    "wrong": 3,
+    "false_alarms": 0,
+    "right": 261,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "minimal_no_false_alarms": {
+    "detect": 1.0,
+    "caught": 3,
+    "wrong": 3,
+    "false_alarms": 0,
+    "right": 261,
+    "cost_right": 0.0002521320872994967,
+    "subset": [
+     "examples"
+    ]
+   },
+   "best_order": [
+    "examples"
+   ],
+   "expected_cost_wrong": 0.0002521320872994967,
+   "expected_cost_wrong_all_checks": 0.0002521320872994967,
+   "pareto": [
+    {
+     "detect": 1.0,
+     "caught": 3,
+     "wrong": 3,
+     "false_alarms": 0,
+     "right": 261,
+     "cost_right": 0.0002521320872994967,
+     "subset": [
+      "examples"
+     ]
+    }
+   ]
+  }
+ },
+ "cross_class": {
+  "false-alarm cap 0%": {
+   "any check": {
+    "portfolio": [
+     "random"
+    ],
+    "mean_detect": 0.794871795,
+    "cost_right_s": 0.017483865456356506,
+    "best_order": [
+     "random"
+    ],
+    "expected_cost_wrong_s": 0.017483865456356627,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.7692307692307693,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 0.0,
+      "false_alarms": "0/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "reference-free only": {
+    "portfolio": [
+     "units"
+    ],
+    "mean_detect": 0.167190776,
+    "cost_right_s": 0.00034665127777897296,
+    "best_order": [
+     "units"
+    ],
+    "expected_cost_wrong_s": 0.0003466512777789709,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 0.6698113207547169,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 0.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.0,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 0.0,
+      "false_alarms": "0/14"
+     },
+     "study 3: model answers": {
+      "detect": 0.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 0.3333333333333333,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "all checks": {
+    "cost_right_s": 0.0698108392998153
+   }
+  },
+  "false-alarm cap 5%": {
+   "any check": {
+    "portfolio": [
+     "random"
+    ],
+    "mean_detect": 0.794871795,
+    "cost_right_s": 0.017483865456356506,
+    "best_order": [
+     "random"
+    ],
+    "expected_cost_wrong_s": 0.017483865456356627,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.7692307692307693,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 0.0,
+      "false_alarms": "0/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "reference-free only": {
+    "portfolio": [
+     "units"
+    ],
+    "mean_detect": 0.167190776,
+    "cost_right_s": 0.00034665127777897296,
+    "best_order": [
+     "units"
+    ],
+    "expected_cost_wrong_s": 0.0003466512777789709,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 0.6698113207547169,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 0.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.0,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 0.0,
+      "false_alarms": "0/14"
+     },
+     "study 3: model answers": {
+      "detect": 0.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 0.3333333333333333,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "all checks": {
+    "cost_right_s": 0.0698108392998153
+   }
+  },
+  "false-alarm cap 15%": {
+   "any check": {
+    "portfolio": [
+     "data",
+     "random"
+    ],
+    "mean_detect": 0.961538462,
+    "cost_right_s": 0.019266002306367335,
+    "best_order": [
+     "data",
+     "random"
+    ],
+    "expected_cost_wrong_s": 0.00937857494484161,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.7692307692307693,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 1.0,
+      "false_alarms": "2/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "reference-free only": {
+    "portfolio": [
+     "consensus",
+     "data",
+     "units"
+    ],
+    "mean_detect": 0.654874214,
+    "cost_right_s": 0.015241687220057181,
+    "best_order": [
+     "units",
+     "data",
+     "consensus"
+    ],
+    "expected_cost_wrong_s": 0.004234325267576362,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 0.9292452830188679,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 0.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.0,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 1.0,
+      "false_alarms": "2/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "4/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "15/261"
+     }
+    }
+   },
+   "all checks": {
+    "cost_right_s": 0.0698108392998153
+   }
+  },
+  "false-alarm cap 100%": {
+   "any check": {
+    "portfolio": [
+     "data",
+     "random",
+     "symbolic_real"
+    ],
+    "mean_detect": 1.0,
+    "cost_right_s": 0.027717094846044198,
+    "best_order": [
+     "data",
+     "random",
+     "symbolic_real"
+    ],
+    "expected_cost_wrong_s": 0.009466000040079647,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 1.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 1.0,
+      "false_alarms": "8/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 1.0,
+      "false_alarms": "2/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "0/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "0/261"
+     }
+    }
+   },
+   "reference-free only": {
+    "portfolio": [
+     "consensus",
+     "data",
+     "units"
+    ],
+    "mean_detect": 0.654874214,
+    "cost_right_s": 0.015241687220057181,
+    "best_order": [
+     "units",
+     "data",
+     "consensus"
+    ],
+    "expected_cost_wrong_s": 0.004234325267576362,
+    "per_class": {
+     "study 1: random edits": {
+      "detect": 0.9292452830188679,
+      "false_alarms": "0/0"
+     },
+     "study 2 S1: approximations": {
+      "detect": 0.0,
+      "false_alarms": "0/0"
+     },
+     "study 2 S2: hidden assumptions": {
+      "detect": 0.0,
+      "false_alarms": "0/12"
+     },
+     "study 2 S3: idealised models": {
+      "detect": 1.0,
+      "false_alarms": "2/14"
+     },
+     "study 3: model answers": {
+      "detect": 1.0,
+      "false_alarms": "4/250"
+     },
+     "study 4: model answers, non-standard": {
+      "detect": 1.0,
+      "false_alarms": "15/261"
+     }
+    }
+   },
+   "all checks": {
+    "cost_right_s": 0.0698108392998153
+   }
+  }
+ }
+}

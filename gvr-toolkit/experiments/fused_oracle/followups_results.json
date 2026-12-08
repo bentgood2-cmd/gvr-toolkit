@@ -1,0 +1,52 @@
+{
+ "study3": {
+  "exposure": [
+   {
+    "run": "haiku-D",
+    "pid": "P42",
+    "exposed_fraction": 1.0,
+    "points_for_99pct": 1
+   },
+   {
+    "run": "haiku-E",
+    "pid": "P42",
+    "exposed_fraction": 1.0,
+    "points_for_99pct": 1
+   }
+  ],
+  "majority_vote": {
+   "caught": 2,
+   "wrong": 2,
+   "false_alarms": 0,
+   "right": 250
+  }
+ },
+ "study4": {
+  "exposure": [
+   {
+    "run": "haiku-D",
+    "pid": "Q16",
+    "exposed_fraction": 0.999,
+    "points_for_99pct": 1
+   },
+   {
+    "run": "haiku-D",
+    "pid": "Q38",
+    "exposed_fraction": 1.0,
+    "points_for_99pct": 1
+   },
+   {
+    "run": "haiku-E",
+    "pid": "Q05",
+    "exposed_fraction": 1.0,
+    "points_for_99pct": 1
+   }
+  ],
+  "majority_vote": {
+   "caught": 3,
+   "wrong": 3,
+   "false_alarms": 0,
+   "right": 261
+  }
+ }
+}

@@ -1,0 +1,98 @@
+You are acting as the answer generator in a physics/maths experiment. Answer the 44 problems below from your own knowledge and derivation.
+
+Rules:
+- Do NOT use any tools at all (no shell, no files, no web, no code execution). Reply with text only.
+- Answer only: no working, no explanation.
+- Each answer is ONE expression in Python/sympy syntax using only the symbols listed for that problem, plus pi, sqrt, sin, cos, tan, asin, acos, atan, asinh, atanh, exp, log, elliptic_k. Use ** for powers. All symbols are positive reals; angles are in radians.
+- Your entire final reply must be a single JSON object mapping problem id to expression string, e.g. {"Q01": "...", "Q02": "...", ...}, covering Q01 to Q44, followed by one line: TOOLS_USED: none
+- Deliver that reply as your final report.
+
+Problems:
+Q01. Period of small oscillations of a uniform rod of length L pivoted about a horizontal axis a distance dp from its centre (dp < L/2).
+   Symbols: L = rod length; dp = pivot distance from centre; g = gravitational acceleration.
+Q02. A yo-yo is a uniform solid disk of radius Ro with a thin axle of radius ra; the string, fixed above, unwinds from the axle as it falls. Downward acceleration of its centre.
+   Symbols: Ro = disk radius; ra = axle radius; g = gravitational acceleration.
+Q03. Mass m1 on a frictionless incline of angle theta is tied by a string over a pulley at the top (a uniform disk of mass Mp, no slip) to a hanging mass m2. Acceleration of m2, downward positive.
+   Symbols: m1 = mass on incline; m2 = hanging mass; Mp = pulley mass; g = gravitational acceleration; theta = incline angle (radians).
+Q04. As Q03 but the incline has kinetic friction coefficient mu and m2 is descending. Acceleration of m2, downward positive.
+   Symbols: m1 = mass on incline; m2 = hanging mass; Mp = pulley mass; g = gravitational acceleration; theta = incline angle (radians); mu = friction coefficient.
+Q05. Period of small oscillations of a uniform solid ball of radius rb rolling without slipping at the bottom of a fixed spherical bowl of radius Rb.
+   Symbols: rb = ball radius; Rb = bowl radius; g = gravitational acceleration.
+Q06. A uniform ladder of length L leans on a frictionless wall and frictionless floor, released from rest with its top at height y0. Height of its top at the moment it loses contact with the wall.
+   Symbols: L = ladder length; y0 = initial height of top.
+Q07. A bead slides without friction on a vertical circular hoop of radius R spinning about its vertical diameter at angular speed w (w**2*R > g). Angle from the bottom of the stable off-axis equilibrium.
+   Symbols: R = hoop radius; w = angular speed; g = gravitational acceleration.
+Q08. Period of small oscillations of a uniform disk of radius R pivoted at a point on its rim, swinging in its own plane.
+   Symbols: R = disk radius; g = gravitational acceleration.
+Q09. Period of small oscillations of a uniform square plate of side a pivoted at one corner, swinging in its own plane.
+   Symbols: a = side; g = gravitational acceleration.
+Q10. Moment of inertia of a uniform solid cylinder of mass M, radius R and length Lc about a diameter through its centre (perpendicular to its axis).
+   Symbols: M = mass; R = radius; Lc = length.
+Q11. Moment of inertia of a uniform thin rectangular plate of mass M and sides a and b about one of its diagonals.
+   Symbols: M = mass; a = side a; b = side b.
+Q12. Moment of inertia of a uniform solid right circular cone of mass M, base radius R and height H about an axis through its apex perpendicular to its symmetry axis.
+   Symbols: M = mass; R = base radius; H = height.
+Q13. Distance from the flat rim plane to the centre of mass of a thin uniform hemispherical shell of radius R.
+   Symbols: R = radius.
+Q14. Distance from the larger base to the centre of mass of a uniform solid conical frustum of height H, bottom radius ra and top radius rt.
+   Symbols: H = height; ra = bottom radius; rt = top radius.
+Q15. A ball is thrown horizontally with speed v from the top of a slope that descends at angle beta below the horizontal. Distance along the slope to where it lands.
+   Symbols: v = launch speed; beta = slope angle (radians); g = gravitational acceleration.
+Q16. Minimum speed for a car not to slide down a curve of radius r banked at angle theta, with coefficient of static friction mu (tan(theta) > mu).
+   Symbols: r = curve radius; g = gravitational acceleration; theta = bank angle (radians); mu = friction coefficient.
+Q17. A block of mass m slides down the frictionless face (angle theta) of a wedge of mass Mw that rests on a frictionless floor. Magnitude of the wedge's acceleration.
+   Symbols: m = block mass; Mw = wedge mass; g = gravitational acceleration; theta = wedge angle (radians).
+Q18. As Q17: magnitude of the block's acceleration relative to the wedge.
+   Symbols: m = block mass; Mw = wedge mass; g = gravitational acceleration; theta = wedge angle (radians).
+Q19. A body of mass m falls from rest with quadratic drag force kq*v**2. Time to reach a fraction f of its terminal speed.
+   Symbols: m = mass; g = gravitational acceleration; kq = quadratic drag constant; f = fraction (0<f<1).
+Q20. A ball of mass m is thrown straight up with speed v0 against quadratic drag force kq*v**2. Maximum height reached.
+   Symbols: m = mass; g = gravitational acceleration; kq = quadratic drag constant; v0 = launch speed.
+Q21. As Q20: time to reach the top.
+   Symbols: m = mass; g = gravitational acceleration; kq = quadratic drag constant; v0 = launch speed.
+Q22. A body of mass m falls from rest with quadratic drag force kq*v**2. Distance fallen when its speed reaches vs (below terminal speed).
+   Symbols: m = mass; g = gravitational acceleration; kq = quadratic drag constant; vs = speed reached.
+Q23. A rocket rises vertically from rest in uniform gravity g, burning fuel at a constant rate so its mass drops from m0 to mf over burn time tb, exhaust speed u, no air. Altitude at burnout.
+   Symbols: u = exhaust speed; m0 = initial mass; mf = final mass; g = gravitational acceleration; tb = burn time.
+Q24. A block of mass m is released from rest and slides a distance ds down a frictionless incline of angle theta before hitting a spring of stiffness k lying along the incline. Maximum compression of the spring.
+   Symbols: m = mass; g = gravitational acceleration; theta = incline angle (radians); ds = distance before contact; k = spring constant.
+Q25. A bungee jumper of mass m steps off a platform attached to a cord of natural length Lb that acts as a spring of stiffness k once taut. Maximum extension of the cord.
+   Symbols: m = jumper mass; g = gravitational acceleration; Lb = cord natural length; k = cord stiffness.
+Q26. Electric potential on the axis of a uniformly charged thin disk of radius R and surface charge density sigma, at distance z from its centre (zero at infinity).
+   Symbols: sigma = surface charge density; eps0 = vacuum permittivity; R = disk radius; z = axial distance.
+Q27. Electric field magnitude at the centre of a thin semicircular arc of radius R carrying total charge Q uniformly.
+   Symbols: Q = charge; eps0 = vacuum permittivity; R = radius.
+Q28. Magnetic field magnitude at the centre of a square wire loop of side a carrying current Ic.
+   Symbols: mu0 = vacuum permeability; Ic = current; a = side.
+Q29. A long hairpin wire: two long parallel straight wires joined by a semicircle of radius R, carrying current Ic. Magnetic field magnitude at the centre of the semicircle.
+   Symbols: mu0 = vacuum permeability; Ic = current; R = radius.
+Q30. Capacitance of a parallel-plate capacitor (plate area A, gap dg) with a dielectric slab of relative permittivity kappa filling half the gap (thickness dg/2, full area).
+   Symbols: eps0 = vacuum permittivity; A = plate area; dg = gap; kappa = relative permittivity.
+Q31. Capacitor C1 is charged to voltage V and then connected across an uncharged capacitor C2. Energy dissipated.
+   Symbols: C1 = first capacitance; C2 = second capacitance; V = voltage.
+Q32. Value of the integral of x**3*exp(-a*x**2) for x from 0 to infinity.
+   Symbols: a = positive constant.
+Q33. Value of the integral of x*exp(-a*x)*sin(b*x) for x from 0 to infinity.
+   Symbols: a = decay constant; b = frequency.
+Q34. Value of the integral of 1/(x**2 + a**2)**2 for x from 0 to infinity.
+   Symbols: a = positive constant.
+Q35. Closed form for the sum of k*2**k for k = 1 to n.
+   Symbols: n = number of terms.
+Q36. Closed form for the sum of k*(k + 1) for k = 1 to n.
+   Symbols: n = number of terms.
+Q37. Volume remaining when a cylindrical hole of radius a is drilled through the centre of a solid sphere of radius R (a < R).
+   Symbols: R = sphere radius; a = hole radius.
+Q38. Curved surface area of the paraboloid z = c*(x**2 + y**2) from its vertex up to height H.
+   Symbols: c = shape coefficient; H = height.
+Q39. Expected number of fair-coin flips until n heads in a row first appear.
+   Symbols: n = run length.
+Q40. Probability that two points chosen independently and uniformly on a segment of length Lseg are within distance dd of each other (dd < Lseg).
+   Symbols: Lseg = segment length; dd = distance.
+Q41. Time to drain a conical funnel (apex down, half-angle phi, frictionless Torricelli outflow) through a small hole of area ah at the apex, from initial depth H.
+   Symbols: phi = half-angle (radians); ah = hole area; H = initial depth; g = gravitational acceleration.
+Q42. Hydrostatic force on a vertical semicircular gate of radius R whose straight edge (diameter) lies along the free surface; fluid density rho.
+   Symbols: rho = density; g = gravitational acceleration; R = radius.
+Q43. Delta-v of the first burn of a Hohmann transfer from a circular orbit of radius r1 to one of radius r2 > r1 around a body with gravitational parameter GM.
+   Symbols: GM = gravitational parameter; r1 = initial orbit radius; r2 = final orbit radius.
+Q44. Duration of a Hohmann transfer between circular orbits of radii r1 and r2 around a body with gravitational parameter GM.
+   Symbols: GM = gravitational parameter; r1 = initial orbit radius; r2 = final orbit radius.

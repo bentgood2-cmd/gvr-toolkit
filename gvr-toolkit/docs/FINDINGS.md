@@ -28,6 +28,9 @@ getting caught:
 | `#616` patch, months later | the unhashable fallback still hashed its elements; no test ever ran it | "complete and mergeable" while crashing on its own fallback path |
 | Fused-oracle study 2, units check | a crash on an unhandled function (Abs) was counted as a catch | units credited with four errors it never detected |
 | Fused-oracle study 1, comparison | tolerance became absolute for values below 1 | 0.5 % meant "anything under 0.005" for accelerations near 1e-6 |
+| Fused-oracle study 3, units check | a pre-collection fix (combining logarithms) also folded coefficients into exponents | 20 correct answers rejected, e.g. `u*log(m0/mf)` read as `log((m0/mf)**u)` |
+| Fused-oracle study 3, reference check | sympy returned the negative root of two force balances; the comparison flagged them | two correct references reported as failing |
+| Fused-oracle study 4, reference check | the simulated landing event fired at launch | a correct slope range "verified" against a distance of zero |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found all of the

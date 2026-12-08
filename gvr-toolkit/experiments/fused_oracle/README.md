@@ -16,8 +16,36 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
 - `correlation.py`: post-hoc correlation (phi) of misses between checks, labelled as
   post hoc because the pre-registered statistic turned out to be capped.
 
+- `PREREG3.md`, `PREREG4.md`: studies 3 and 4, written before any model answered (amendments and
+  deviations are logged in the same files).
+- `problems3.py` (42 textbook derivations), `problems4.py` (44 less-standard ones) and
+  `verify3.py`, `verify4.py`: every reference re-derived independently (integration, solved
+  force or energy equations, or simulation).
+- `agent_prompt3.txt`, `agent_prompt4.txt`: the exact prompt each model saw; `answers3/`,
+  `answers4/`: their answers, verbatim. `selftest/`: references, planted errors and rewrites
+  the harness was run on before collection.
+- `study3.py`: the check harness for both (`PROBLEMS=problems4 OUT=study4 python study3.py answers4/*.json`).
+- `optimize.py`: post hoc. Cheapest check portfolio and order across every error class.
+- `followups.py`: post hoc. Points needed by the random check; majority vote vs consensus.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
-`python study2.py`, `python correlation.py` (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+`python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
+(needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Studies 3 and 4 headline: four models answered 86 derivations blind (10 runs, 516 answers).
+Five were wrong, all from Haiku (1.5 %; Sonnet and Opus 0 of 86 each). Every real error was
+global: wrong at 99.9 to 100 % of the domain, so one worked example caught all five, units one
+of five, and a limiting case none of the two it could test. Two independent runs made the same
+error, which any-disagreement consensus still caught only because the other four runs were right.
+With fewer than 10 errors, the pre-registered hypotheses on detection were not testable.
+
+Optimisation headline (post hoc, six error classes): with a reference, full-domain random testing
+alone is the best false-alarm-free portfolio (mean detection 80 %, a quarter of the cost of running
+every check); adding measured data lifts it to 96 % at 2 false alarms in 14. Without a reference the
+best false-alarm-free portfolio is units alone (17 %); allowing up to 15 % false alarms, units, data and
+consensus reach 66 %. A majority vote across runs caught all five real model errors with no false
+alarms, where any-disagreement consensus flagged 19 correct answers. Checks are too correlated for the classical
+cost/probability ordering to be optimal, so `gvr.cascade` also fits the order to observed catches.
 
 Study 2 headline: on 73 structured errors, units, worked examples and in-regime tests
 together caught 11 %; adding one check with a different source of truth raised that to

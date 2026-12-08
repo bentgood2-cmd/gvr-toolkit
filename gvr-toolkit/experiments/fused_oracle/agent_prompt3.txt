@@ -1,0 +1,94 @@
+You are acting as the answer generator in a physics/maths experiment. Answer the 42 problems below from your own knowledge and derivation.
+
+Rules:
+- Do NOT use any tools at all (no shell, no files, no web, no code execution). Reply with text only.
+- Answer only: no working, no explanation.
+- Each answer is ONE expression in Python/sympy syntax using only the symbols listed for that problem, plus pi, sqrt, sin, cos, tan, asin, acos, atan, asinh, exp, log, elliptic_k. Use ** for powers. All symbols are positive reals; angles are in radians.
+- Your entire final reply must be a single JSON object mapping problem id to expression string, e.g. {"P01": "...", "P02": "...", ...}, covering P01 to P42, followed by one line: TOOLS_USED: none
+- Deliver that reply as your final report.
+
+Problems:
+P01. Moment of inertia of a uniform solid right circular cone of mass M and base radius R about its symmetry axis.
+   Symbols: M = mass; R = base radius.
+P02. Distance from the flat face to the centre of mass of a uniform solid hemisphere of radius R.
+   Symbols: R = radius.
+P03. Distance from the base to the centre of mass of a uniform solid right circular cone of height H.
+   Symbols: H = height.
+P04. Acceleration of the centre of a thin-walled hollow cylinder rolling without slipping down a fixed incline of angle theta.
+   Symbols: g = gravitational acceleration; theta = incline angle (radians).
+P05. Acceleration of the centre of a uniform solid sphere rolling without slipping down a fixed incline of angle theta.
+   Symbols: g = gravitational acceleration; theta = incline angle (radians).
+P06. Atwood machine: masses m1 > m2 hang from a light string over a pulley that is a uniform disk of mass Mp; the string does not slip and the axle is frictionless. Acceleration of m1 (downward positive).
+   Symbols: m1 = heavier mass; m2 = lighter mass; Mp = pulley mass; g = gravitational acceleration.
+P07. Period of small oscillations of a uniform rod of length L pivoted at one end.
+   Symbols: L = rod length; g = gravitational acceleration.
+P08. A uniform rod of length L, pivoted at one end, is released from rest horizontal. Angular speed when it passes the vertical.
+   Symbols: L = rod length; g = gravitational acceleration.
+P09. A projectile is launched with speed v at angle alpha above the horizontal from the foot of a plane rising at angle beta (alpha > beta). Distance along the plane to where it lands.
+   Symbols: v = launch speed; alpha = launch angle (radians); beta = plane angle (radians); g = gravitational acceleration.
+P10. Period of a conical pendulum: bob on a string of length L moving in a horizontal circle with the string at angle theta from the vertical.
+   Symbols: L = string length; g = gravitational acceleration; theta = string angle from vertical (radians).
+P11. Maximum speed of a car on a curve of radius r banked at angle theta, with coefficient of static friction mu (assume mu*tan(theta) < 1).
+   Symbols: r = curve radius; g = gravitational acceleration; theta = bank angle (radians); mu = friction coefficient.
+P12. Escape speed from the surface of a spherical planet of mass Mpl and radius R.
+   Symbols: G = gravitational constant; Mpl = planet mass; R = planet radius.
+P13. Period of a circular orbit at altitude h above a spherical planet of mass Mpl and radius R.
+   Symbols: G = gravitational constant; Mpl = planet mass; R = planet radius; h = altitude.
+P14. Exact work needed to lift a mass m from the surface of a planet (mass Mpl, radius R) to altitude h, ignoring rotation.
+   Symbols: G = gravitational constant; Mpl = planet mass; R = planet radius; h = altitude; m = mass.
+P15. Terminal speed of a body of mass m falling through air with quadratic drag force (1/2)*rho*Cd*A*v**2.
+   Symbols: m = mass; g = gravitational acceleration; rho = air density; Cd = drag coefficient; A = cross-sectional area.
+P16. A ball of mass m is thrown straight up with speed v0 against a linear drag force -b*v. Time to reach the top.
+   Symbols: m = mass; g = gravitational acceleration; b = linear drag constant; v0 = launch speed.
+P17. A ball of mass m is thrown straight up with speed v0 against a linear drag force -b*v. Maximum height reached.
+   Symbols: m = mass; g = gravitational acceleration; b = linear drag constant; v0 = launch speed.
+P18. Speed gained by a rocket in free space (no gravity) whose mass drops from m0 to mf, with exhaust speed u relative to the rocket.
+   Symbols: u = exhaust speed; m0 = initial mass; mf = final mass.
+P19. A rocket rises vertically from rest in uniform gravity g, burning fuel at a constant rate so its mass drops from m0 to mf over burn time tb; exhaust speed u relative to the rocket; ignore air. Speed at burnout.
+   Symbols: u = exhaust speed; m0 = initial mass; mf = final mass; g = gravitational acceleration; tb = burn time.
+P20. Period of a mass m on a uniform spring of stiffness k and spring mass ms, using the standard Rayleigh effective-mass approximation.
+   Symbols: m = mass; k = spring constant; ms = spring mass.
+P21. Angular frequency of free oscillation of an underdamped oscillator m*x'' + b*x' + k*x = 0.
+   Symbols: m = mass; k = spring constant; b = damping constant.
+P22. Period of a mass m attached to two springs of stiffness k1 and k2 joined end to end (in series).
+   Symbols: m = mass; k1 = first spring constant; k2 = second spring constant.
+P23. One-dimensional elastic collision: mass m1 moving at speed v hits mass m2 at rest. Final velocity of m1 (positive in the original direction).
+   Symbols: m1 = moving mass; m2 = target mass; v = initial speed.
+P24. One-dimensional elastic collision: mass m1 moving at speed v hits mass m2 at rest. Final velocity of m2.
+   Symbols: m1 = moving mass; m2 = target mass; v = initial speed.
+P25. Ballistic pendulum: a bullet of mass m at speed v embeds in a block of mass Mb hanging on a string. Height the block rises.
+   Symbols: m = bullet mass; Mb = block mass; v = bullet speed; g = gravitational acceleration.
+P26. A uniform chain of length L lies on a frictionless horizontal table with length x0 hanging over the edge, released from rest. Speed when the last link leaves the table.
+   Symbols: L = chain length; x0 = initial overhang; g = gravitational acceleration.
+P27. Acceleration of a block sliding down an incline of angle theta with coefficient of kinetic friction mu (tan(theta) > mu).
+   Symbols: g = gravitational acceleration; theta = incline angle (radians); mu = friction coefficient.
+P28. Exact period of a simple pendulum of length L released from rest at amplitude theta0 (no small-angle approximation). Use elliptic_k(m), the complete elliptic integral of the first kind with parameter m (= k**2).
+   Symbols: L = pendulum length; g = gravitational acceleration; theta0 = amplitude (radians).
+P29. Time for a capacitor C charging through resistance Rs from zero to reach a fraction f of its final voltage.
+   Symbols: Rs = resistance; C = capacitance; f = fraction (0 < f < 1).
+P30. Period of oscillation of an ideal LC circuit with inductance Lc and capacitance C.
+   Symbols: Lc = inductance; C = capacitance.
+P31. Magnetic field magnitude on the axis of a circular loop of radius R carrying current Ic, at distance z from the loop's centre.
+   Symbols: mu0 = vacuum permeability; Ic = current; R = loop radius; z = axial distance.
+P32. Electric field magnitude on the axis of a uniformly charged thin disk of radius R and surface charge density sigma, at distance z from its centre.
+   Symbols: sigma = surface charge density; eps0 = vacuum permittivity; R = disk radius; z = axial distance.
+P33. Electric field magnitude at perpendicular distance dd from the midpoint of a straight line segment of length Ls carrying uniform charge per length lam.
+   Symbols: lam = charge per length; eps0 = vacuum permittivity; dd = distance from segment; Ls = segment length.
+P34. Value of the integral of x**2*exp(-a*x**2) for x from 0 to infinity.
+   Symbols: a = positive constant.
+P35. Arc length of the parabola y = a*x**2 from x = 0 to x = X.
+   Symbols: a = curvature coefficient; X = end point.
+P36. Volume of a spherical cap of height hc cut from a sphere of radius R.
+   Symbols: R = sphere radius; hc = cap height.
+P37. Volume flow rate of laminar (Poiseuille) flow through a pipe of radius R and length Lp with pressure drop dP and viscosity eta.
+   Symbols: R = pipe radius; Lp = pipe length; dP = pressure drop; eta = dynamic viscosity.
+P38. Time to drain a vertical-walled tank of cross-sectional area At through a small hole of area ah in the bottom, from initial water depth H (Torricelli, no discharge coefficient).
+   Symbols: At = tank cross-section; ah = hole area; H = initial depth; g = gravitational acceleration.
+P39. Closed form for the sum of k**3 for k = 1 to n.
+   Symbols: n = number of terms.
+P40. Work done by an ideal gas expanding adiabatically and reversibly from volume V1 (pressure p1) to volume V2, with heat-capacity ratio gamma.
+   Symbols: p1 = initial pressure; V1 = initial volume; V2 = final volume; gamma = heat-capacity ratio.
+P41. Moment of inertia of a uniform solid sphere of mass M and radius R about an axis tangent to its surface.
+   Symbols: M = mass; R = radius.
+P42. Acceleration of the centre of a thin spherical shell rolling without slipping down a fixed incline of angle theta.
+   Symbols: g = gravitational acceleration; theta = incline angle (radians).

@@ -9,6 +9,8 @@ Public API::
                      ConsensusVerifier, Generator, repair, gate, triage)
     # added in 0.2.0 (tested in experiments/vpvnp):
     from gvr import estimate_strength, probe_invariance, certify_affine, ablate_relations
+    # added in 0.4.0 (tested in experiments/fused_oracle):
+    from gvr import CascadeVerifier, Stage, ratio_order, empirical_order
 
 Run the domain studies::
 
@@ -26,8 +28,9 @@ from .invariance import InvarianceReport, probe_invariance
 from .impossibility import Certificate, certify_affine
 from .spec_gate import AblationReport, ablate_relations
 from .llm import LLMGenerator, extract_code
+from .cascade import Stage, CascadeVerifier, ratio_order, empirical_order, expected_cost
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "Verdict", "Verifier", "ReferenceVerifier", "MetamorphicVerifier",
@@ -36,6 +39,7 @@ __all__ = [
     "StrengthEstimate", "estimate_strength", "clopper_pearson", "sample_combinations",
     "InvarianceReport", "probe_invariance", "Certificate", "certify_affine",
     "AblationReport", "ablate_relations", "LLMGenerator", "extract_code",
+    "Stage", "CascadeVerifier", "ratio_order", "empirical_order", "expected_cost",
     "run_domain", "run_all", "__version__",
 ]
 
