@@ -63,3 +63,7 @@ Check cost and cascade optimisation across studies 1 to 3; correlation (phi) bet
 - The second Haiku run finished twice without returning its answers (no report delivered; it used no tools).
   It was not prompted a third time, so that no answer could be changed after the fact. A fresh Haiku run with
   identical instructions replaced it. The failure is reported as a delivery failure of one run in five.
+
+## Erratum (added after analysis)
+The checks section says 21 problems have a limiting case; the problem file has 20. The check itself was
+fixed in `problems3.py` before collection; only this count in the text was wrong.
