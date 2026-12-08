@@ -107,9 +107,24 @@ def _extreme(p: Param, target: str, eps: float) -> float:
     raise ValueError(f"unknown target {target!r}; use '0' or 'inf'")
 
 
+def _converging(candidate: Fn, exp_fn: Fn, base: Point, lim: Limit, p: Param, d1: float, confirm_eps: float,
+                tol: float, shrink: float, constraint: Optional[Callable[[Point], bool]]) -> bool:
+    """True if, at the more extreme value, the deviation is within tol or has shrunk to <= shrink * d1."""
+    pt = dict(base)
+    pt[lim.param] = _extreme(p, lim.target, confirm_eps)
+    if constraint is not None and not constraint(pt):
+        return False
+    e, a = _call(exp_fn, pt), _call(candidate, pt)
+    if e is None or a is None or e == 0:
+        return False
+    d2 = abs(a / e - 1)
+    return d2 <= tol or d2 <= shrink * d1
+
+
 def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: Sequence[Param],
                  limits: Optional[Sequence[Limit]] = None, constraint: Optional[Callable[[Point], bool]] = None,
-                 draws: int = 5, tol: float = 1e-3, eps: float = 1e-7, seed: int = 0) -> LimitReport:
+                 draws: int = 5, tol: float = 1e-3, eps: float = 1e-7, seed: int = 0,
+                 confirm_eps: Optional[float] = None, shrink: float = 0.5) -> LimitReport:
     """Check ``candidate`` in each limit (default: :func:`mechanical_limits`).
 
     For each limit, ``draws`` points are drawn with the other parameters in their typical ranges and the
@@ -126,6 +141,12 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
     (a logarithm, a square root, a small fractional power): at ``eps`` the neglected terms may still
     exceed ``tol``. In Study 8 every false alarm from a correct leading behaviour came from such a
     limit; check those limits by hand, or pass a smaller ``eps``.
+
+    ``confirm_eps`` (off by default) re-checks each failing point at a second, more extreme value and
+    lets it pass if the deviation there is within ``tol`` or has fallen to at most ``shrink`` times its
+    first value, as it does when a right leading behaviour converges slowly. It cannot tell a slowly
+    converging right answer from a wrong one whose deviation happens to shrink; Study 9 measures that
+    trade-off before you rely on it.
     """
     by_name = {p.name: p for p in params}
     limits = list(limits) if limits is not None else mechanical_limits(params)
@@ -163,7 +184,10 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
                 if b is None or abs(a) > tol * abs(b):
                     failed_at = pt
             elif abs(a / e - 1) > tol:
-                failed_at = pt
+                if not (confirm_eps is not None and
+                        _converging(candidate, exp_fn, base, lim, p, abs(a / e - 1), confirm_eps, tol, shrink,
+                                    constraint)):
+                    failed_at = pt
         if failed_at is not None:
             rep.failed.append(lim.label)
             if rep.counterexample is None:

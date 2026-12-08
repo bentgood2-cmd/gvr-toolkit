@@ -82,3 +82,13 @@ def test_verifier_in_a_cascade():
     assert not v.ok and 'M1->0' in v.detail
     partial = LimitVerifier({'M2->0': lambda p: math.sqrt(3 * p['g'] / p['L1'])}, P).check(rewritten)
     assert partial.ok and 'unchecked' in partial.detail
+
+
+def test_confirm_eps_passes_slow_right_answers_and_keeps_constant_errors():
+    P1 = [Param('x', (0.01, 0.1)), Param('y', (1, 2))]
+    lead = lambda p: p['y'] * p['x']                                  # known leading behaviour as x -> 0
+    full = lambda p: p['y'] * p['x'] * (1 + 3 * (p['x'] / 0.05) ** 0.3)  # right answer, slow correction
+    assert not check_limits(full, {'x->0': lead}, P1).ok               # single check: false alarm
+    assert check_limits(full, {'x->0': lead}, P1, confirm_eps=1e-12).ok
+    wrong = lambda p: 1.2 * full(p)
+    assert not check_limits(wrong, {'x->0': lead}, P1, confirm_eps=1e-12).ok
