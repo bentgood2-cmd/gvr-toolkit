@@ -121,6 +121,11 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
 
     ``expected`` is a reference callable, or a mapping from limit label (``"M2->0"``) to the known answer
     of that reduced problem, evaluated at the same point (its leading behaviour in that limit).
+
+    A known answer that is right only to leading order can fail where the limit converges slowly
+    (a logarithm, a square root, a small fractional power): at ``eps`` the neglected terms may still
+    exceed ``tol``. In Study 8 every false alarm from a correct leading behaviour came from such a
+    limit; check those limits by hand, or pass a smaller ``eps``.
     """
     by_name = {p.name: p for p in params}
     limits = list(limits) if limits is not None else mechanical_limits(params)

@@ -1,0 +1,384 @@
+{
+ "opus": {
+  "items": 374,
+  "status": {
+   "correct": 371,
+   "wrong": 3,
+   "unknown": 0,
+   "unparseable": 0,
+   "missing": 0,
+   "skipped": 0
+  },
+  "accuracy": {
+   "k": 371,
+   "n": 374,
+   "rate": 0.9919786096256684,
+   "ci": [
+    0.9767382298354543,
+    0.9983427318003818
+   ]
+  },
+  "full_answers": 158,
+  "mutants": {
+   "k": 341,
+   "n": 350,
+   "rate": 0.9742857142857143,
+   "ci": [
+    0.951749064226188,
+    0.988175851816251
+   ]
+  },
+  "mutants_by_correct": {
+   "k": 341,
+   "n": 350,
+   "rate": 0.9742857142857143,
+   "ci": [
+    0.951749064226188,
+    0.988175851816251
+   ]
+  },
+  "false_alarms": {
+   "k": 18,
+   "n": 725,
+   "rate": 0.02482758620689655,
+   "ci": [
+    0.014779269303047496,
+    0.03895526935970875
+   ]
+  },
+  "false_alarm_list": [
+   {
+    "key": "S3:P19",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-C"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-E"
+   },
+   {
+    "key": "S3:P19",
+    "run": "opus"
+   },
+   {
+    "key": "S3:P19",
+    "run": "sonnet"
+   },
+   {
+    "key": "S3:P40",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S3:P40",
+    "run": "haiku-C"
+   },
+   {
+    "key": "S3:P40",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S3:P40",
+    "run": "haiku-E"
+   },
+   {
+    "key": "S3:P40",
+    "run": "opus"
+   },
+   {
+    "key": "S3:P40",
+    "run": "sonnet"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-B"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-E"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "opus"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "sonnet"
+   }
+  ],
+  "real": [
+   {
+    "key": "S3:P42",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S3:P42",
+    "run": "haiku-E",
+    "flagged": true
+   },
+   {
+    "key": "S4:Q05",
+    "run": "haiku-E",
+    "flagged": true
+   },
+   {
+    "key": "S4:Q16",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S4:Q38",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S6:B23",
+    "run": "haiku-A",
+    "flagged": true
+   },
+   {
+    "key": "S6:B24",
+    "run": "haiku-A",
+    "flagged": true
+   }
+  ]
+ },
+ "haiku": {
+  "items": 374,
+  "status": {
+   "correct": 370,
+   "wrong": 4,
+   "unknown": 0,
+   "unparseable": 0,
+   "missing": 0,
+   "skipped": 0
+  },
+  "accuracy": {
+   "k": 370,
+   "n": 374,
+   "rate": 0.9893048128342246,
+   "ci": [
+    0.9728438517617899,
+    0.997078446931612
+   ]
+  },
+  "full_answers": 158,
+  "mutants": {
+   "k": 341,
+   "n": 350,
+   "rate": 0.9742857142857143,
+   "ci": [
+    0.951749064226188,
+    0.988175851816251
+   ]
+  },
+  "mutants_by_correct": {
+   "k": 339,
+   "n": 350,
+   "rate": 0.9685714285714285,
+   "ci": [
+    0.9444624023935324,
+    0.9842086304879994
+   ]
+  },
+  "false_alarms": {
+   "k": 17,
+   "n": 725,
+   "rate": 0.023448275862068966,
+   "ci": [
+    0.013717438278799827,
+    0.03727816792604066
+   ]
+  },
+  "false_alarm_list": [
+   {
+    "key": "S3:P19",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-C"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S3:P19",
+    "run": "haiku-E"
+   },
+   {
+    "key": "S3:P19",
+    "run": "opus"
+   },
+   {
+    "key": "S3:P19",
+    "run": "sonnet"
+   },
+   {
+    "key": "S4:Q05",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S4:Q05",
+    "run": "haiku-B"
+   },
+   {
+    "key": "S4:Q05",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S4:Q05",
+    "run": "opus"
+   },
+   {
+    "key": "S4:Q05",
+    "run": "sonnet"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-A"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-B"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-D"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "haiku-E"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "opus"
+   },
+   {
+    "key": "S4:Q21",
+    "run": "sonnet"
+   }
+  ],
+  "real": [
+   {
+    "key": "S3:P42",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S3:P42",
+    "run": "haiku-E",
+    "flagged": true
+   },
+   {
+    "key": "S4:Q05",
+    "run": "haiku-E",
+    "flagged": false
+   },
+   {
+    "key": "S4:Q16",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S4:Q38",
+    "run": "haiku-D",
+    "flagged": true
+   },
+   {
+    "key": "S6:B23",
+    "run": "haiku-A",
+    "flagged": true
+   },
+   {
+    "key": "S6:B24",
+    "run": "haiku-A",
+    "flagged": true
+   }
+  ]
+ },
+ "H": {
+  "H1": {
+   "k": 341,
+   "n": 350,
+   "rate": 0.9742857142857143,
+   "ci": [
+    0.951749064226188,
+    0.988175851816251
+   ],
+   "thr": ">=0.80",
+   "verdict": "supported"
+  },
+  "H2": {
+   "k": 18,
+   "n": 725,
+   "rate": 0.02482758620689655,
+   "ci": [
+    0.014779269303047496,
+    0.03895526935970875
+   ],
+   "thr": "<=0.05",
+   "verdict": "supported"
+  },
+  "H3": {
+   "opus_only": 106,
+   "S1_only": 0,
+   "p": 1.232595164407831e-32,
+   "diff": 0.3745583038869258,
+   "ci": [
+    0.3188405797101449,
+    0.43205574912891986
+   ],
+   "n": 283,
+   "opus": 279,
+   "S1": 173,
+   "verdict": "supported"
+  },
+  "H4": {
+   "k": 371,
+   "n": 374,
+   "rate": 0.9919786096256684,
+   "ci": [
+    0.9767382298354543,
+    0.9983427318003818
+   ],
+   "thr": ">=0.90",
+   "verdict": "supported"
+  },
+  "H5": {
+   "haiku_wrong": 4,
+   "haiku_answered": 374,
+   "opus_wrong": 3,
+   "opus_answered": 374,
+   "p": 0.49999999999999994,
+   "verdict": "not supported"
+  },
+  "H6": {
+   "k": 17,
+   "n": 725,
+   "rate": 0.023448275862068966,
+   "ci": [
+    0.013717438278799827,
+    0.03727816792604066
+   ],
+   "thr": ">0.05",
+   "verdict": "not supported"
+  }
+ }
+}

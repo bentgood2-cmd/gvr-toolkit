@@ -34,6 +34,7 @@ getting caught:
 | Fused-oracle study 5, relation check | a relation sampler drew points outside the stated domain | correct code "failed" an identity where it was never required to hold |
 | Fused-oracle study 5, references | high-precision references computed in worker threads shared one global precision setting | a correct function failed intermittently against a reference computed at the wrong precision |
 | Fused-oracle study 5, achievability proof | the sampled ground truth never comes within 1e-7 of the zero of log(sinh x) at asinh(1) | the "careful" implementation that proved the spec achievable fails the stated spec there; a model run found it |
+| Fused-oracle study 8, answer grading | a checker's reduced answer was graded on different random points from those used to flag candidates | a slowly converging limit graded "correct" while every correct answer it checked was flagged |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found all of the

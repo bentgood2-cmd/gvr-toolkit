@@ -209,8 +209,8 @@ td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);min-width:6.5em;color:var(--mute)}}
 </style>
 <section class="band" id="ledger"><div class="wrap">
-  <h2>Twenty-three times the checker was wrong, and caught</h2>
-  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and eight in the fused-oracle studies. All but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed.</p>
+  <h2>Twenty-four times the checker was wrong, and caught</h2>
+  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and nine in the fused-oracle studies. All but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed.</p>
   <div class="tbl"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>The verifier's mistake</th><th>What it would have reported</th></tr></thead><tbody id="ltbody"></tbody></table></div>
 </div></section>
 
@@ -269,7 +269,8 @@ const LEDGER = [
  ["Oracle study 4, references","a simulated landing fired at launch","a correct range checked against zero"],
  ["Oracle study 5, relations","an identity tested outside the stated domain","correct code failed where nothing was required"],
  ["Oracle study 5, references","threads shared one global precision setting","a correct function failed intermittently"],
- ["Oracle study 5, ground truth","random points never reached a zero inside the domain","the 'careful' proof of the spec failed there; a model found it"]];
+ ["Oracle study 5, ground truth","random points never reached a zero inside the domain","the 'careful' proof of the spec failed there; a model found it"],
+ ["Oracle study 8, grading","answers graded on different random points from those used to flag","a slow limit graded correct while flagging every correct answer"]];
 
 // ---------- hero: candidate field (exact, same maths as experiments/vpvnp/c3_signed.py)
 const V = [

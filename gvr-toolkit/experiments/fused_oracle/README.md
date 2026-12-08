@@ -49,9 +49,23 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
   every parameter to zero, and every parameter to zero and infinity, by the same procedure. Reads the
   studies' row files for the model answers (false alarms, real errors). `python study7.py`.
 
+- `PREREG8.md`, `make_prompts8.py`, `prompts8/`, `checkers8/`, `study8.py`: study 8, the same limits without a
+  reference. Blind checkers (Opus and Haiku) gave the leading behaviour of every problem as each parameter goes to
+  zero; `study8.py` scores the study 7 errors and the correct answers against those (`GVR_PATH=../.. python
+  study8.py`, using `gvr.limits`). `posthoc8.py`: post hoc, a two-step convergence rule and detection without
+  checker answers that restate the full answer.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
 `python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
 (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Study 8 headline: with no reference, a blind Opus checker's answers for every parameter going to zero caught
+341 of 350 planted dropped terms (97 %) and all 7 real errors, flagging 18 of 725 correct answers (2.5 %). Every
+false alarm came from a correct leading behaviour that converges too slowly for one numerical check at 1e-7
+(a logarithm, a square root, a fractional power), not from a wrong reduced answer. Haiku was nearly as good
+(97 %, 17 false alarms); its one wrong reduced answer was the same misconception a Haiku generator had made, so
+it passed that real error. 42 % of checker answers restated the full answer; without those, 87 % (post hoc).
+Four of six hypotheses supported (H5, H6 not). One scoring bug found and fixed before the write-up (ledger 24).
 
 Study 7 headline: on 350 planted dropped terms, limits chosen by hand caught 61 % (of 283 in the problems
 that have them), fewer than the same number of limits drawn at random (76 %); every parameter to zero caught
