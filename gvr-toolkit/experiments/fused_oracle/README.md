@@ -28,9 +28,25 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
 - `optimize.py`: post hoc. Cheapest check portfolio and order across every error class.
 - `followups.py`: post hoc. Points needed by the random check; majority vote vs consensus.
 
+- `PREREG5.md`, `PREREG5B.md`, `problems5.py`: study 5, 29 numerical functions (25 with a trap such as
+  cancellation, overflow or a near-degenerate case inside the stated domain, 4 controls); 5b gives the
+  same functions as definitions only. `verify5.py` checks every reference at 60 against 150 digits;
+  `selftest5/` holds the careful and naive implementations the harness was proven on before collection.
+- `study5.py` runs candidate code only in a separate interpreter (`sandbox5.py`); `runs5/`, `runs5b/`
+  hold each model's module verbatim. `posthoc5_zero.py`: the interior zero of log(sinh x) that a model,
+  not the design, found.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
 `python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
 (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Study 5 headline: with the dangerous regimes named in the prompt, six model runs wrote 174 functions and
+none was wrong; every model used the standard numerical remedies. With definitions only (5b), 1 of 116
+was wrong: a great-circle distance correct on ordinary inputs and wrong on 8.7 % of the domain (nearly
+coincident points), which worked examples, typical tests, a symmetry relation and sanity checks all
+passed and only full-domain tests, edge points and a majority vote caught. Opus, and Sonnet unprompted
+in 5b, handled a zero of log(sinh x) inside the domain that the design itself had missed; the
+"careful" reference implementation fails there.
 
 Studies 3 and 4 headline: four models answered 86 derivations blind (10 runs, 516 answers).
 Five were wrong, all from Haiku (1.5 %; Sonnet and Opus 0 of 86 each). Every real error was

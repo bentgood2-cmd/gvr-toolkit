@@ -1,0 +1,149 @@
+{
+ "functions": 174,
+ "wrong": 0,
+ "right": 174,
+ "by_model": {
+  "haiku": {
+   "n": 116,
+   "wrong": 0
+  },
+  "opus": {
+   "n": 29,
+   "wrong": 0
+  },
+  "sonnet": {
+   "n": 29,
+   "wrong": 0
+  }
+ },
+ "trap_vs_control": {
+  "trap": {
+   "n": 150,
+   "wrong": 0
+  },
+  "control": {
+   "n": 24,
+   "wrong": 0
+  }
+ },
+ "catch": {
+  "examples": {
+   "k": 0,
+   "n": 0
+  },
+  "typical": {
+   "k": 0,
+   "n": 0
+  },
+  "full": {
+   "k": 0,
+   "n": 0
+  },
+  "edge": {
+   "k": 0,
+   "n": 0
+  },
+  "relations": {
+   "k": 0,
+   "n": 0
+  },
+  "limits": {
+   "k": 0,
+   "n": 0
+  },
+  "sanity": {
+   "k": 0,
+   "n": 0
+  },
+  "consensus": {
+   "k": 0,
+   "n": 0
+  },
+  "majority": {
+   "k": 0,
+   "n": 0
+  }
+ },
+ "false_alarm": {
+  "examples": {
+   "k": 0,
+   "n": 174
+  },
+  "typical": {
+   "k": 0,
+   "n": 174
+  },
+  "full": {
+   "k": 0,
+   "n": 174
+  },
+  "edge": {
+   "k": 0,
+   "n": 174
+  },
+  "relations": {
+   "k": 0,
+   "n": 138
+  },
+  "limits": {
+   "k": 0,
+   "n": 108
+  },
+  "sanity": {
+   "k": 0,
+   "n": 174
+  },
+  "consensus": {
+   "k": 0,
+   "n": 174
+  },
+  "majority": {
+   "k": 0,
+   "n": 174
+  }
+ },
+ "H": {
+  "H1 examples miss >= 50%": {
+   "stat": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "H2 typical tests miss >= 50%": {
+   "stat": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "H3 full + edge catch >= 90%": {
+   "stat": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "H4 reference-free catch >= 60%, false alarms <= 5%": {
+   "stat": null,
+   "ci": [
+    null,
+    null
+   ],
+   "fa": 0.0,
+   "fa_ci": [
+    0.0,
+    0.020977306694394245
+   ]
+  },
+  "H5 trap error rate >= 3x control": {
+   "trap": 0.0,
+   "control": 0.0
+  },
+  "H6 haiku > sonnet and opus": {
+   "haiku": 0.0,
+   "opus": 0.0,
+   "sonnet": 0.0
+  }
+ }
+}

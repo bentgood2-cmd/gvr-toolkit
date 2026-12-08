@@ -31,6 +31,9 @@ getting caught:
 | Fused-oracle study 3, units check | a pre-collection fix (combining logarithms) also folded coefficients into exponents | 20 correct answers rejected, e.g. `u*log(m0/mf)` read as `log((m0/mf)**u)` |
 | Fused-oracle study 3, reference check | sympy returned the negative root of two force balances; the comparison flagged them | two correct references reported as failing |
 | Fused-oracle study 4, reference check | the simulated landing event fired at launch | a correct slope range "verified" against a distance of zero |
+| Fused-oracle study 5, relation check | a relation sampler drew points outside the stated domain | correct code "failed" an identity where it was never required to hold |
+| Fused-oracle study 5, references | high-precision references computed in worker threads shared one global precision setting | a correct function failed intermittently against a reference computed at the wrong precision |
+| Fused-oracle study 5, achievability proof | the sampled ground truth never comes within 1e-7 of the zero of log(sinh x) at asinh(1) | the "careful" implementation that proved the spec achievable fails the stated spec there; a model run found it |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found all of the

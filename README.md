@@ -30,7 +30,7 @@ also prove that no fix exists within its reach.
   before any run. One claim was refuted. Four tools were admitted: sampled strength with
   exact intervals, an invariance probe, impossibility certificates and spec ablation.
   See [`gvr-toolkit/experiments/vpvnp/REPORT.md`](gvr-toolkit/experiments/vpvnp/REPORT.md).
-- **Twenty caught verifier errors.** Every one was in this project's own tooling,
+- **Twenty-three caught verifier errors.** Every one was in this project's own tooling,
   found by a falsification probe, and is documented in
   [`FINDINGS.md`](gvr-toolkit/docs/FINDINGS.md).
 

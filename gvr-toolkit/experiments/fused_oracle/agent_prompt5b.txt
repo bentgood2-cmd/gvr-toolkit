@@ -1,0 +1,34 @@
+Write one Python 3 module that defines the functions below. Use only the standard library (math is fine; no numpy, scipy, mpmath or decimal).
+Each function takes and returns Python floats (log_binom and geom_sum take integer n and k as Python ints). Make each function accurate for all valid inputs.
+
+1. log1p_(x): log(1 + x).
+2. exprel(x): (exp(x) - 1)/x, with value 1 at x = 0.
+3. versin_ratio(x): (1 - cos(x))/x**2, with value 1/2 at x = 0.
+4. small_root(a, b, c): The root of smaller magnitude of a*x**2 + b*x + c = 0.
+5. hypot2(x, y): sqrt(x**2 + y**2).
+6. logaddexp(a, b): log(exp(a) + exp(b)).
+7. sigmoid(x): 1/(1 + exp(-x)).
+8. rel_kinetic(m, beta): Relativistic kinetic energy divided by c**2: m*(1/sqrt(1 - beta**2) - 1).
+9. gamma_eps(eps): The Lorentz factor 1/sqrt(1 - beta**2) where beta = 1 - eps.
+10. pendulum_period(L, g, theta0): Exact period of a simple pendulum of length L in gravity g released from rest at amplitude theta0 (radians), no small-angle approximation.
+11. great_circle(R, lat1, lon1, lat2, lon2): Great-circle distance on a sphere of radius R between two points given by latitude and longitude in radians.
+12. vector_angle(ax, ay, az, bx, by, bz): The angle in radians, in [0, pi], between two nonzero 3-vectors a and b.
+13. triangle_area(a, b, c): Area of a triangle with side lengths a, b, c.
+14. compound(P, r, n, t): Compound growth P*(1 + r/n)**(n*t).
+15. geom_sum(a, r, n): Sum of a*r**k for k = 0 to n - 1.
+16. midpoint(a, b): (a + b)/2.
+17. normal_cdf(x): The standard normal cumulative distribution function.
+18. log_normal_cdf(x): log of the standard normal cumulative distribution function.
+19. log_binom(n, k): Natural log of the binomial coefficient C(n, k).
+20. planck_x(x): x**3/(exp(x) - 1).
+21. sinc(x): sin(x)/x, with value 1 at x = 0.
+22. drag_time(m, g, k, f): Time for a body of mass m falling from rest under gravity g with quadratic drag force k*v**2 to reach a fraction f of its terminal speed: sqrt(m/(g*k))*atanh(f).
+23. cbrt_real(x): The real cube root of x (negative for negative x).
+24. log_sinh(x): log(sinh(x)).
+25. softplus(x): log(1 + exp(x)).
+26. spring_period(m, k): Period of a mass m on a spring of stiffness k.
+27. projectile_range(v, theta, g): Range on level ground of a projectile launched at speed v and angle theta (radians) above the horizontal, no air.
+28. orbital_period(a, GM): Period of an orbit with semi-major axis a around a body with gravitational parameter GM.
+29. kinetic_energy(m, v): Classical kinetic energy of mass m at speed v.
+
+Reply with the complete module in a single python code block and nothing else. Do not use any tools. Deliver that reply as your final report.

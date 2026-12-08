@@ -1,0 +1,50 @@
+{
+ "runs5/haiku-A.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5/haiku-B.py": {
+  "worst_rel_err": 1.8897592919108654,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5/haiku-C.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5/haiku-D.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5/opus-A.py": {
+  "worst_rel_err": 1.863326116064123e-16,
+  "fails_within": null
+ },
+ "runs5/sonnet-A.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5b/haiku-A.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5b/haiku-B.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "runs5b/opus-A.py": {
+  "worst_rel_err": 4.50853331445772e-16,
+  "fails_within": null
+ },
+ "runs5b/sonnet-A.py": {
+  "worst_rel_err": 3.4529266066298996e-16,
+  "fails_within": null
+ },
+ "selftest5/careful.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ },
+ "selftest5/naive.py": {
+  "worst_rel_err": 1.0,
+  "fails_within": 1.0000000050247593e-08
+ }
+}
