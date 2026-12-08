@@ -80,3 +80,16 @@ both caught and fixed before the recording. Added `LLMGenerator` and an `observe
 hook to `repair`, then built `gvr-live/`: a hosted demo that streams live model repairs
 through sandboxed verification, gating and triage. Its first sandbox batched mutants in one
 process, so one runaway mutant marked a whole batch as killed; it now isolates every source.
+
+## Phase 12 — Fused oracles (0.4.0 to 0.5.1)
+Asked when stacking checks from different sources of truth actually helps, and answered it in ten
+pre-registered studies (`experiments/fused_oracle/`, paper in `papers/`). Random errors need one
+independent check; structured errors defeat every check that shares their assumption (cheap checks 11 %,
+one independent source 96 %). Real model errors were rare and mostly global. One that slipped through, a
+dropped term, led to the finding that limits chosen by hand remove the part a problem adds (61 % against
+98 % for every parameter to zero), which held without a reference when a model supplied the reduced
+answers. Shipped `gvr.cascade` (0.4.0) and `gvr.limits` (0.5.0). An independent audit agent then found nine
+errors the author's own checks had missed, four of them in `gvr.limits`: all fixed in 0.5.1 with regression
+tests, corrected numbers reported in place, no verdict changed. Added Hypothesis property tests (each of six
+planted bugs fails them) and a sensitivity analysis that showed one claim, Study 8's false-alarm rate, holds
+only at the pre-registered setting.

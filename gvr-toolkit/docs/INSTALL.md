@@ -18,14 +18,14 @@ Optional extras:
 
 ```bash
 python -m pip install ".[viz]"   # matplotlib + markdown: charts and doc rendering
-python -m pip install ".[dev]"   # pytest for the test suite
+python -m pip install ".[dev]"   # pytest and hypothesis for the test suite
 ```
 
 ## Editable / development install
 
 ```bash
 python -m pip install -e ".[dev]"
-pytest -q                          # runs tests/test_smoke.py
+pytest -q                          # runs the 40 tests in tests/
 ```
 
 ## Building a distribution

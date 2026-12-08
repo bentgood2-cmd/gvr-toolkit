@@ -15,10 +15,10 @@ also prove that no fix exists within its reach.
 
 | Folder | What it is |
 |---|---|
-| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.3.0): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, and `LLMGenerator`. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/). |
+| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.5.1): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/); the fused-oracle studies in [`gvr-toolkit/experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/). |
 | [`gvr-live/`](gvr-live/) | Hosted demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. See [`DEPLOY.md`](gvr-live/DEPLOY.md). |
 | [`site/`](site/) | The interactive explainer site (published with GitHub Pages) and the recorded AI repair runs behind its replays. Rerun the recording with `python -I site/record_runs.py`. |
-| [`papers/`](papers/) | *One Quotient, Two Maps* (the oracle-gradient paper) and *Direct Enumeration of the Distinct Partitions of a Multiset*, with sources and PDFs. |
+| [`papers/`](papers/) | *Fused Oracles: Cross-Checking Code, Mathematics and Physics* ([Markdown](papers/fused-oracle-paper.md), [PDF](papers/fused-oracle-paper.pdf)), *One Quotient, Two Maps* (the oracle-gradient paper) and *Direct Enumeration of the Distinct Partitions of a Multiset*, with sources and PDFs. |
 | [`report/`](report/) | The full project report (PDF) and its build scripts. |
 
 ## Results in brief
@@ -30,15 +30,22 @@ also prove that no fix exists within its reach.
   before any run. One claim was refuted. Four tools were admitted: sampled strength with
   exact intervals, an invariance probe, impossibility certificates and spec ablation.
   See [`gvr-toolkit/experiments/vpvnp/REPORT.md`](gvr-toolkit/experiments/vpvnp/REPORT.md).
-- **Thirty-three caught verifier errors.** Every one was in this project's own tooling.
-  All but one were found by a falsification probe (the last was spotted in a model's code); all are documented in
+- **Fused oracles, ten pre-registered studies.** Checks catch errors only when they draw on different
+  sources of truth: on structured errors, cheap checks caught 11 % and one independent check lifted that to
+  96 %. Real model errors were rare (8 in 1,022 answers and functions). Limits chosen by hand caught 61 % of
+  planted dropped terms; taking every parameter to zero caught 98 %, even with a model rather than a reference
+  supplying the reduced answers. See [`experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/) and
+  the [paper](papers/fused-oracle-paper.md).
+- **Thirty-three caught verifier errors.** Every one was in this project's own tooling. Most were found by a
+  falsification probe and one was spotted in a model's code; the last nine were found by an independent audit
+  agent that saw the code but none of the reasoning. All are documented in
   [`FINDINGS.md`](gvr-toolkit/docs/FINDINGS.md).
 
 ## Quick start
 
 ```bash
-pip install ./gvr-toolkit
-python -m pytest -q gvr-toolkit/tests          # 12 tests
+pip install "./gvr-toolkit[dev]"               # dev adds pytest and hypothesis
+python -m pytest -q gvr-toolkit/tests          # 40 tests
 gvr-demo all                                   # the four domain studies
 ```
 

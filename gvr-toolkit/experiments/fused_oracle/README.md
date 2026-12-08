@@ -1,137 +1,101 @@
-# Fused oracle: cross-checking code, mathematics and physics
+# Fused oracles: cross-checking code, mathematics and physics
 
-Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics and Physics*.
+A fused oracle judges a claim with several checks, each drawing its truth from a different source: computer
+algebra, random evaluation, dimensional analysis, an independent implementation, limiting cases, and
+simulation or measurement. This folder holds the ten pre-registered studies behind the paper
+*Fused Oracles: Cross-Checking Code, Mathematics and Physics*
+([Markdown](../../../papers/fused-oracle-paper.md), [PDF](../../../papers/fused-oracle-paper.pdf)), with every
+problem, prompt, model answer, script and result needed to reproduce them.
 
-- `PREDICTIONS.md`: the five predictions, written before the study ran.
-- `fused_oracle.py`: the prototype. Seven hand-built claims (five planted errors) through
-  symbolic, numeric, units, code and simulation checks.
-- `mutation_study.py`: every single-edit mutant of 20 mechanics formulas (212 errors),
-  judged by checks grouped by their source of truth. Writes `study_results.json` and
-  `study_rows.json` (one row per mutant).
+**The thesis:** fusing checks raises confidence only when they fail independently, so the design rule is about
+sources, not counts. Checks that share a source of truth miss the same errors.
 
-- `PREREG2.md`: study 2's six hypotheses, written before it ran.
-- `study2.py`: 99 systematically generated structured claims in three classes
-  (approximations stated as exact, identities true only under hidden assumptions,
-  idealised models against richer behaviour). Writes `study2_results.json`.
-- `correlation.py`: post-hoc correlation (phi) of misses between checks, labelled as
-  post hoc because the pre-registered statistic turned out to be capped.
+## Results at a glance
 
-- `PREREG3.md`, `PREREG4.md`: studies 3 and 4, written before any model answered (amendments and
-  deviations are logged in the same files).
-- `problems3.py` (42 textbook derivations), `problems4.py` (44 less-standard ones) and
-  `verify3.py`, `verify4.py`: every reference re-derived independently (integration, solved
-  force or energy equations, or simulation).
-- `agent_prompt3.txt`, `agent_prompt4.txt`: the exact prompt each model saw; `answers3/`,
-  `answers4/`: their answers, verbatim. `selftest/`: references, planted errors and rewrites
-  the harness was run on before collection.
-- `study3.py`: the check harness for both (`PROBLEMS=problems4 OUT=study4 python study3.py answers4/*.json`).
-- `optimize.py`: post hoc. Cheapest check portfolio and order across every error class.
-- `followups.py`: post hoc. Points needed by the random check; majority vote vs consensus.
+| Study | Question | Data | Headline |
+|---|---|---|---|
+| 1 | Which checks catch random errors? | 212 single-edit errors in 20 mechanics formulas | Two worked examples caught all 212; units caught 67 %; fusing added nothing. Three of five predictions failed. |
+| 2 | Which catch structured errors? | 73 structured errors in three generated classes | Units, examples and in-regime tests together caught 11 %; one check with a different source raised that to 96 %. Checks sharing a source missed almost the same errors (phi 0.72 to 1.00). |
+| 3, 4 | What errors do real models make? | 86 verified derivations, 4 models, 516 blind answers | 5 wrong, all from Haiku, all wrong across the whole domain; one worked example caught every one. |
+| Optimisation | Cheapest check portfolio (post hoc) | Six error classes | With a reference, full-domain random testing alone is the best false-alarm-free choice (80 % mean detection, a quarter of the cost). Majority vote beat any-disagreement consensus (0 against 19 false alarms). |
+| 5, 5b | Numerical code with traps | 29 functions with cancellation, overflow, near-degenerate cases | 0 wrong in 174 with the regimes stated; 1 in 116 from definitions only, right on ordinary inputs and wrong on 8.7 % of the domain, caught only by full-domain tests, edge points and majority vote. |
+| 6 | Problems no one has seen | 36 generated composite-body problems, 216 answers | 2 wrong (0.9 %), no more than on textbook problems. Both dropped a term that vanished in every limit the study had chosen, so the limit check passed them. |
+| 7 | Which limits catch a dropped term? | 370 planted term omissions in 122 verified references | Hand-chosen limits caught 61 % (184 of 300), fewer than the same number drawn at random (75 %); every parameter to zero caught 98 % (294 of 300), with no false alarm on 725 correct answers. Units caught none. |
+| 8 | The same, without a reference | Blind checker models supply 374 reduced answers | Opus's answers caught 361 of 370 (97.6 %) and all 7 real errors; 18 of 725 correct answers flagged, every one from a correct but slowly converging limit. |
+| 9 | Does a second extreme fix slow convergence? | 3,000 fresh synthetic formulas | For power laws, false alarms fell from 331 to 9 in 1,000, at the cost of 4.5 % of constant-factor errors. No help for logarithms, whose known answer must include its constant. |
+| Robustness | Do 7 to 9 survive scrutiny? | Independent audit, sensitivity runs, property tests | The audit found nine bugs (all fixed; no verdict changed). Conclusions hold across every setting except Study 8's false-alarm rate, which ranges from 6 to 42 of 725 with the extreme value. |
 
-- `PREREG5.md`, `PREREG5B.md`, `problems5.py`: study 5, 29 numerical functions (25 with a trap such as
-  cancellation, overflow or a near-degenerate case inside the stated domain, 4 controls); 5b gives the
-  same functions as definitions only. `verify5.py` checks every reference at 60 against 150 digits;
-  `selftest5/` holds the careful and naive implementations the harness was proven on before collection.
-- `study5.py` runs candidate code only in a separate interpreter (`sandbox5.py`); `runs5/`, `runs5b/`
-  hold each model's module verbatim. `posthoc5_zero.py`: the interior zero of log(sinh x) that a model,
-  not the design, found.
+Across all ten studies: 60 pre-registered predictions and hypotheses, 26 supported, 14 not, and 20 untestable
+because the models made too few errors. Eighteen errors in the studies' own checking code were caught and
+corrected, none changing a verdict; nine of them were found by an independent audit after the first write-up
+(ledger rows 16 to 33 in [`docs/FINDINGS.md`](../../docs/FINDINGS.md)).
 
-- `PREREG6.md`, `problems6.py`: study 6, 36 generated problems (12 composite rigid bodies, three
-  questions each) whose answers cannot be recalled. `verify6.py` checks every reference against
-  numerical integration of the mass distribution and simulation of the pendulum. `selftest6/` holds
-  the references and planted errors the harness was run on before collection; `answers6/` the answers
-  verbatim; `analysis6.py` scores the pre-registered hypotheses
-  (`PROBLEMS=problems6 OUT=study6 python study3.py answers6/*.json && python analysis6.py`). The
-  updated `study3.py` (majority vote, example fallback) reproduces studies 3 and 4 row for row.
+## What it means for an oracle
 
-- `PREREG7.md`, `study7.py`: study 7, which limits catch a dropped term. Plants every one-term omission in the
-  122 verified references of studies 3, 4 and 6 (370 non-equivalent errors) and scores hand-chosen limits,
-  every parameter to zero, and every parameter to zero and infinity, by the same procedure. Reads the
-  studies' row files for the model answers (false alarms, real errors). `python study7.py`.
+1. **Draw each check from a different source.** Several checks from one source count as one.
+2. **Test the whole domain, away from round numbers.** Round example values are degenerate points, and
+   regime errors live where ordinary inputs never go.
+3. **Take every parameter to zero; do not pick limits by hand.** A chosen limit removes the part a problem adds,
+   which is where its errors are. The known answers can come from a model as well as from a reference.
+4. **Watch convergence.** A right leading behaviour can fail a numerical limit check if it converges slowly;
+   a logarithmic limit needs its constant term.
+5. **Without a reference, vote by majority**, never flag any disagreement.
+6. **Distrust the checker as much as the answer**, and have someone without your assumptions audit it.
 
-- `PREREG8.md`, `make_prompts8.py`, `prompts8/`, `checkers8/`, `study8.py`: study 8, the same limits without a
-  reference. Blind checkers (Opus and Haiku) gave the leading behaviour of every problem as each parameter goes to
-  zero; `study8.py` scores the study 7 errors and the correct answers against those (`GVR_PATH=../.. python
-  study8.py`, using `gvr.limits`). `posthoc8.py`: post hoc, a two-step convergence rule and detection without
-  checker answers that restate the full answer.
+## In the toolkit
 
-- `sensitivity78.py`: post hoc, studies 7 and 8 re-run with each arbitrary setting varied (extreme 1e-5 to
-  1e-9, tolerance 1e-2 to 1e-4, 3 to 10 draws, five seeds).
-- `PREREG9.md`, `study9.py`: study 9, the second-extreme convergence rule (`confirm_eps` in `gvr.limits`) on
-  3,000 fresh synthetic formulas with slow, fast and logarithmic corrections.
+- [`gvr.cascade`](../../gvr/cascade.py) (0.4.0): cost-ordered check cascades that record each check's source of
+  truth, warn when fewer than two sources are present, and fit their order to observed catches.
+- [`gvr.limits`](../../gvr/limits.py) (0.5.1): mechanical limit checks. Every parameter to zero by default; known
+  answers from a reference or from the reduced problems; unknown limits reported as unchecked, never passed;
+  optional second-extreme confirmation (off by default, with its measured trade-off documented).
+  `validate_gvr_limits.py` reproduces Study 7 through the released module.
 
-Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
-`python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
-(needs `sympy`, `scipy`, `numpy`, `mpmath`).
+## Corrections
 
-Study 9 headline: re-checking a failing limit at a second extreme cut false alarms on slowly converging
-power laws from 331 to 9 in 1,000, at the cost of 4.5 % of constant-factor errors (some 23 % off); it changed
-nothing on fast corrections and did not help logarithms, where the single check flagged every correct answer.
-Five of six hypotheses supported (H6, the cost of at least 5 %, came in at 4.5 %). `confirm_eps` stays off.
+Every correction is logged in the study's pre-registration file and in the ledger. The independent audit of
+Studies 7 and 8 changed these reported numbers: 350 planted errors became 370 (a term had been dropped from every
+copy of a repeated sum); units' 2 % became 0 % (an error that collapsed to 0 had counted as a catch); hand-chosen
+limits' 173 of 283 became 184 of 300 (two limits on a constraint boundary had never been evaluated); and the
+post-hoc convergence rule's cost of 13 catches became 0. Four further bugs were fixed in `gvr.limits` 0.5.1.
 
-Robustness (post hoc): across every varied setting, study 7's hand-chosen limits caught 61 % and every parameter
-to zero 96-99 %, with no false alarm; study 8's detection stayed at 95-98 % with all real errors caught, but its
-false alarms ranged from 6 to 42 of 725 with the extreme value, so its H2 holds only at the pre-registered one.
+## Reproduce
 
-Study 8 headline: with no reference, a blind Opus checker's answers for every parameter going to zero caught
-361 of 370 planted dropped terms (97.6 %) and all 7 real errors, flagging 18 of 725 correct answers (2.5 %). Every
-Opus false alarm came from a correct leading behaviour that converges too slowly for one numerical check at 1e-7
-(a logarithm, a square root, a fractional power), not from a wrong reduced answer. Haiku was nearly as good
-(361 of 370, 17 false alarms); its one misconception (the rolling ball's period, two items) was the same one a
-Haiku generator had made, so it passed that real error, and it caused 5 of Haiku's false alarms. 42 % of checker
-answers restated the full answer; without those, 321 of 370 (87 %, post hoc). 16 flags come from planted errors
-undefined at the extreme, which any answer would flag. Four of six hypotheses supported (H5, H6 not). The
-false-alarm rate depends on the extreme value (6 to 42 of 725 across the robustness runs).
+Run from this folder (needs `sympy`, `scipy`, `numpy`, `mpmath`; Studies 8 and 9 and the validation also need
+the toolkit, found through `GVR_PATH=../..`):
 
-Study 7 headline: on 300 planted dropped terms in the problems with hand-chosen limits, those limits caught 184
-(61 %), fewer than the same number of limits drawn at random (75 %, same 300); every parameter to zero caught 294
-(98 %). Over all 370 errors, zeros caught 361 (97.6 %) and adding infinities 362, with no false alarm on 725
-correct answers. Units caught none: a dropped term has the sum's dimensions. All seven real model errors from
-studies 3, 4 and 6 passed the hand-chosen limits or had none; every parameter to zero caught all seven. Five of
-six hypotheses supported; infinite limits added only 0.3 points (H6).
+```bash
+python fused_oracle.py                                   # prototype
+python mutation_study.py                                 # study 1
+python study2.py && python correlation.py                # study 2
+python verify3.py && python study3.py answers3/*.json    # study 3
+PROBLEMS=problems4 OUT=study4 python study3.py answers4/*.json                          # study 4
+python optimize.py && python followups.py               # optimisation (post hoc)
+python verify5.py && python study5.py study5 runs5/*.py && python study5.py study5b runs5b/*.py   # studies 5, 5b
+python verify6.py && PROBLEMS=problems6 OUT=study6 python study3.py answers6/*.json && python analysis6.py
+python study7.py                                         # study 7
+GVR_PATH=../.. python study8.py && GVR_PATH=../.. python posthoc8.py                    # study 8
+GVR_PATH=../.. python study9.py                         # study 9
+GVR_PATH=../.. PYTHONPATH=. python sensitivity78.py     # robustness
+PYTHONPATH=. python validate_gvr_limits.py               # gvr.limits against study 7
+```
 
-Corrections: an independent audit after the first write-up found three defects in study 7 and one in the study 8
-post-hoc rule that changed reported numbers (350 errors became 370, units 2 % became 0 %, hand-chosen limits 173 of
-283 became 184 of 300, the convergence rule's cost 13 became 0) and four in `gvr.limits` (fixed in 0.5.1). No
-verdict changed. See the corrections in PREREG7.md and PREREG8.md and ledger rows 25 to 33 in docs/FINDINGS.md.
+Re-running Studies 7, 8 and 9 from the committed files reproduces their results files exactly.
 
-Study 6 headline: on generated problems that could not be recalled, the error rate was no higher than
-on textbook ones: 2 of 216 answers wrong (0.9 %; Studies 3 to 5 had 6 of 806, Fisher p = 0.68), both
-from one Haiku run, which dropped the L-shape's sideways offset from its centre of mass. Units and
-limits passed both: the two pre-registered limits (second rod's mass or length to zero) are exactly the
-ones in which the dropped term vanishes. Examples, full-domain tests and majority vote caught both, with
-no false alarms on 214 correct answers. H1 not supported, H2 to H5 untested, H6 supported only on its
-point estimate (one-sided Fisher p = 0.64).
+## Files
 
-Study 5 headline: with the dangerous regimes named in the prompt, six model runs wrote 174 functions and
-none was wrong; every model used the standard numerical remedies. With definitions only (5b), 1 of 116
-was wrong: a great-circle distance correct on ordinary inputs and wrong on 8.7 % of the domain (nearly
-coincident points), which worked examples, typical tests, a symmetry relation and sanity checks all
-passed and only full-domain tests, edge points and a majority vote caught. Opus, and Sonnet unprompted
-in 5b, handled a zero of log(sinh x) inside the domain that the design itself had missed; the
-"careful" reference implementation fails there.
+| Study | Pre-registration | Problems and references | Model input and output | Scoring and analysis |
+|---|---|---|---|---|
+| 1 | `PREDICTIONS.md` | in `mutation_study.py` | (none: planted errors) | `fused_oracle.py`, `mutation_study.py` |
+| 2 | `PREREG2.md` | in `study2.py` | (none) | `study2.py`, `correlation.py` (post hoc) |
+| 3, 4 | `PREREG3.md`, `PREREG4.md` | `problems3.py`, `problems4.py`, `verify3.py`, `verify4.py` | `agent_prompt3.txt`, `agent_prompt4.txt`, `answers3/`, `answers4/` | `study3.py` (shared harness), `selftest/` |
+| Optimisation | (post hoc) | | | `optimize.py`, `followups.py` |
+| 5, 5b | `PREREG5.md`, `PREREG5B.md` | `problems5.py`, `verify5.py` | `agent_prompt5.txt`, `agent_prompt5b.txt`, `runs5/`, `runs5b/` | `study5.py`, `sandbox5.py`, `selftest5/`, `posthoc5_zero.py` |
+| 6 | `PREREG6.md` | `problems6.py`, `verify6.py` | `agent_prompt6.txt`, `answers6/` | `study3.py`, `analysis6.py`, `selftest6/` |
+| 7 | `PREREG7.md` | references of studies 3, 4, 6 | (none: planted errors) | `study7.py` |
+| 8 | `PREREG8.md` | `study8_items.json`, `make_prompts8.py` | `prompts8/`, `checkers8/` | `study8.py`, `posthoc8.py` (post hoc) |
+| 9 | `PREREG9.md` | generated in `study9.py` (seed 9) | (none) | `study9.py` |
+| Robustness | (post hoc) | | | `sensitivity78.py`, `validate_gvr_limits.py`, `../../tests/test_limits_properties.py` |
 
-Studies 3 and 4 headline: four models answered 86 derivations blind (10 runs, 516 answers).
-Five were wrong, all from Haiku (1.5 %; Sonnet and Opus 0 of 86 each). Every real error was
-global: wrong at 99.9 to 100 % of the domain, so one worked example caught all five, units one
-of five, and a limiting case none of the two it could test. Two independent runs made the same
-error, which any-disagreement consensus still caught only because the other four runs were right.
-With fewer than 10 errors, the pre-registered hypotheses on detection were not testable.
-
-Optimisation headline (post hoc, six error classes): with a reference, full-domain random testing
-alone is the best false-alarm-free portfolio (mean detection 80 %, a quarter of the cost of running
-every check); adding measured data lifts it to 96 % at 2 false alarms in 14. Without a reference the
-best false-alarm-free portfolio is units alone (17 %); allowing up to 15 % false alarms, units, data and
-consensus reach 66 %. A majority vote across runs caught all five real model errors with no false
-alarms, where any-disagreement consensus flagged 19 correct answers. Checks are too correlated for the classical
-cost/probability ordering to be optimal, so `gvr.cascade` also fits the order to observed catches.
-
-Study 2 headline: on 73 structured errors, units, worked examples and in-regime tests
-together caught 11 %; adding one check with a different source of truth raised that to
-96 %. Checks sharing a source missed almost the same errors (phi 0.72 to 1.00).
-
-Study 1 headline: units caught 67 %; two worked examples per formula caught 100 %, as did
-simulation on the 138 errors it could test; fusing added nothing against random edits.
-Three of five predictions failed. Fusion's value shows on structured errors (true only on
-part of the domain, implementation errors, shared misconceptions), demonstrated by the
-prototype's hand-built cases.
+Each scoring script writes `*_results.json` (summary and hypothesis verdicts) and, where there are rows,
+`*_rows.json` (one row per answer, error or item).

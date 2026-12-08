@@ -136,6 +136,59 @@ without the method behave exactly as before.
 
 ---
 
+## Added in 0.4.0 (evidence: `experiments/fused_oracle/`, `optimize.py`)
+
+### `Stage(verifier, name, cost=None, source="")`
+One check in a cascade: its verifier, a label, its expected cost (`None` = measure it) and the
+source its truth comes from (units, reference, data, ...). Tracks `runs`, `rejects` and `seconds`;
+`measured_cost` and `reject_rate` are derived from them.
+
+### `CascadeVerifier(stages, min_sources=2)`
+Runs stages in order and stops at the first rejection. A crashing stage rejects and says so. The
+verdict warns when fewer than `min_sources` distinct sources are present, because checks sharing a
+source miss the same errors. `reorder(catches=None)` re-orders the stages: by the ratio rule on
+observed reject rates, or, given `catches` (per wrong candidate, the names of the stages that reject
+it), by the empirically cheapest order.
+
+### `ratio_order(costs, reject_rates)`, `empirical_order(costs, catches, exhaustive_max=8)`, `expected_cost(order, costs, catches)`
+The classical cost-over-rejection-probability order (optimal only for independent checks), the order
+fitted to observed catches (exhaustive up to `exhaustive_max` stages, greedy beyond), and the expected
+cost of an order.
+
+---
+
+## Added in 0.5.0, fixed in 0.5.1 (evidence: `experiments/fused_oracle/`, studies 7 to 9)
+
+### `Param(name, typical, full=None, dimensionless=False)` and `Limit(param, target)`
+A problem parameter with the range the others are drawn from (`typical`) and the widest meaningful
+range (`full`, whose top sets the infinite extreme). `Limit.label` is `"M2->0"` or `"L->inf"`.
+
+### `mechanical_limits(params, infinities=False) -> [Limit]`
+Every parameter to zero, and with `infinities` every dimensional parameter to infinity. Study 7: hand-
+chosen limits caught 61 % of planted dropped terms, every parameter to zero 98 %.
+
+### `check_limits(candidate, expected, params, limits=None, constraint=None, draws=5, tol=1e-3, eps=1e-7, seed=0, confirm_eps=None, shrink=0.5) -> LimitReport`
+Takes each limit's parameter to its extreme (`eps` times the bottom of its typical range, or the top of
+its full range over `eps`) at `draws` points drawn from the typical ranges, and fails the candidate where
+its ratio to the expected value differs from 1 by more than `tol`. `expected` is a reference callable or a
+mapping from limit label to the known answer of each reduced problem; a label not being checked raises
+`ValueError`. Values keep their own type (mpmath stays mpmath), and complex or non-finite values count as
+undefined. `confirm_eps` (off by default; must lie between 0 and `eps`) re-checks a failing point at a
+more extreme value and passes it if the deviation has fallen to `shrink` times its first value: Study 9
+found it removes most false alarms from slowly converging power laws at the cost of about 4.5 % of
+constant-factor errors, and does not help logarithms, whose known answer must include its constant.
+
+### `LimitReport(ok, passed, failed, unchecked, skipped, counterexample)`
+`ok` is true when no checked limit failed, which includes the case where nothing could be checked, so
+read `passed` too. Unchecked (no known answer) and skipped (ruled out by the constraint, or the expected
+value undefined) limits never count as passes.
+
+### `LimitVerifier(expected, params, **kwargs)`
+`check_limits` as a `Verifier`, for use alone or as a cascade stage. Rejects a candidate when no limit
+could be checked.
+
+---
+
 ## Design invariants
 
 1. A crash during verification is a **failed verification**, never an exception that

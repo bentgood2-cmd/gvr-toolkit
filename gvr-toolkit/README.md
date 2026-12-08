@@ -128,6 +128,8 @@ gvr/            the installable package
   impossibility.py  exact "no candidate can pass" certificates          (0.2.0)
   spec_gate.py  relation ablation: which parts of a spec do work        (0.2.0)
   llm.py        LLMGenerator: a language model in the generator slot     (0.3.0)
+  cascade.py    cost-ordered check cascades with sources of truth         (0.4.0)
+  limits.py     mechanical limit checks: every parameter to zero          (0.5.1)
   domains/      code_repair, physics, epidemiology, ethics  (each exposes run())
   cli.py        gvr-demo entry point
 docs/           conceptual + software documentation (see below)
@@ -135,7 +137,8 @@ experiments/    all raw research artifacts (machine-code nets, 13-language
                 repair, QuixBugs, the difficulty rungs, the more-itertools
                 contribution patches, charts, the compiled PDF sources)
   vpvnp/        the 0.2.0 study: PREREG.md, REPORT.md, scripts, raw results
-tests/          smoke tests + tests for the 0.2.0 instruments
+  fused_oracle/ the ten fused-oracle studies: pre-registrations, data, scoring code
+tests/          smoke tests, instrument tests, cascade and limits tests, property tests
 examples/       run_all.py
 ```
 

@@ -130,3 +130,19 @@ clone; `git diff` there regenerates them.
 | `recorded_runs.json` | The 8 Dec 2026 recording (Claude as generator), served when live runs are unavailable. |
 | `Dockerfile`, `DEPLOY.md` | Container build and hosting guide. |
 | `tests/test_live.py` | End-to-end, sandbox isolation, no-secrets, recorded-mode and rate-limit tests. |
+
+## Phase 12 — Fused oracles (`experiments/fused_oracle/`, `gvr/cascade.py`, `gvr/limits.py`)
+
+| File | What it is |
+|------|------------|
+| `gvr/cascade.py` | Cost-ordered check cascades (0.4.0): each stage's source of truth, a warning when fewer than two sources are present, ratio and empirical ordering. |
+| `gvr/limits.py` | Mechanical limit checks (0.5.0, fixed in 0.5.1): every parameter to zero, known answers from a reference or from the reduced problems, optional second-extreme confirmation. |
+| `tests/test_limits.py`, `tests/test_limits_properties.py` | Unit and regression tests, and ten Hypothesis properties of `check_limits`. |
+| `experiments/fused_oracle/README.md` | The ten studies at a glance, what they mean for an oracle, corrections, how to reproduce, and a file guide. |
+| `experiments/fused_oracle/PREREG*.md`, `PREDICTIONS.md` | The pre-registrations, each written before its data, with amendments, deviations and post-audit corrections logged in place. |
+| `experiments/fused_oracle/study*.py`, `mutation_study.py`, `fused_oracle.py` | The prototype and the scoring code of every study; `study3.py` is the harness shared by studies 3, 4 and 6. |
+| `experiments/fused_oracle/problems*.py`, `verify*.py` | Problem sets and independent re-derivations of every reference. |
+| `experiments/fused_oracle/answers*/`, `runs5*/`, `checkers8/`, `prompts8/`, `agent_prompt*.txt` | The exact prompts and the model outputs, verbatim. |
+| `experiments/fused_oracle/optimize.py`, `followups.py`, `correlation.py`, `posthoc*.py`, `sensitivity78.py` | Post-hoc analyses, labelled as such. |
+| `experiments/fused_oracle/validate_gvr_limits.py` | Reproduces study 7 through the released `gvr.limits`. |
+| `../papers/fused-oracle-paper.md`, `.pdf`, `fused-oracle-figs/` | The paper (outside the package). |
