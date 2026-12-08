@@ -33,7 +33,7 @@ from .llm import LLMGenerator, extract_code
 from .cascade import Stage, CascadeVerifier, ratio_order, empirical_order, expected_cost
 from .limits import Param, Limit, LimitReport, mechanical_limits, check_limits, LimitVerifier
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 __all__ = [
     "Verdict", "Verifier", "ReferenceVerifier", "MetamorphicVerifier",

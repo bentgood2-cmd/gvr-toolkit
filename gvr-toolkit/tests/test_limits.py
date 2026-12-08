@@ -92,3 +92,34 @@ def test_confirm_eps_passes_slow_right_answers_and_keeps_constant_errors():
     assert check_limits(full, {'x->0': lead}, P1, confirm_eps=1e-12).ok
     wrong = lambda p: 1.2 * full(p)
     assert not check_limits(wrong, {'x->0': lead}, P1, confirm_eps=1e-12).ok
+
+
+# Regression tests for the independent audit's findings (see docs/FINDINGS.md).
+def test_audit_mpmath_underflow_no_longer_passes_a_wrong_answer():
+    import mpmath as mp
+    P2 = [Param('T', (0.5, 2)), Param('A', (1, 2))]
+    ref2 = lambda p: p['A'] * mp.exp(-1 / mp.mpf(p['T']))
+    wrong = lambda p: 3 * p['A'] * mp.exp(-1 / mp.mpf(p['T']))
+    assert not check_limits(wrong, ref2, P2).ok
+
+
+def test_audit_numpy_complex_is_undefined():
+    import numpy as np
+    P2 = [Param('y', (1, 2)), Param('z', (1, 2))]
+    assert not check_limits(lambda p: np.complex128(p['y'] + 5j), lambda p: p['y'], P2).ok
+
+
+def test_audit_nothing_checked_is_not_a_pass():
+    import pytest
+    P2 = [Param('x', (1, 2))]
+    with pytest.raises(ValueError):
+        check_limits(lambda p: 1e9, {'x->inf': lambda p: 1.0}, P2)          # label not being checked
+    v = LimitVerifier({}, P2).check(lambda p: 1e9)
+    assert not v.ok and 'no limit could be checked' in v.detail
+
+
+def test_audit_confirm_eps_must_be_more_extreme():
+    import pytest
+    P2 = [Param('x', (0.01, 0.1)), Param('y', (1, 2))]
+    with pytest.raises(ValueError):
+        check_limits(lambda p: p['y'], lambda p: p['y'], P2, confirm_eps=1e-2)

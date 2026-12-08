@@ -2,9 +2,9 @@
 
 Varies one setting at a time around the defaults (eps 1e-7, tolerance 1e-3, 5 draws, seed 0):
 eps in {1e-5, 1e-9}, tolerance in {1e-2, 1e-4}, draws in {3, 10}, seed offset in {1, 2, 3, 4}.
-Study 7: stated limits (S1) and every parameter to zero (S2) with the reference; detection on the 283 planted
-errors of problems with stated limits, on all 350, and false alarms on the 725 correct answers.
-Study 8: Opus's reduced answers (no reference); detection on 350 and false alarms on 725.
+Study 7: stated limits (S1) and every parameter to zero (S2) with the reference; detection on the planted errors
+of problems with stated limits, on all of them, and false alarms on the correct answers.
+Study 8: Opus's reduced answers (no reference); detection on the planted errors, false alarms on correct answers.
 Writes sensitivity78_results.json.
 """
 import json
@@ -68,8 +68,11 @@ def study7(cfg, probs, D7):
         S = strat[r['key']]
         fa['S1'] += any(not S7.limit_passes(fa_fn, pts) for _, pts in S['S1'])
         fa['S2'] += any(not S7.limit_passes(fa_fn, pts) for _, pts in S['S2'])
-    return dict(stated_subset=dict(S1=caught['S1'], S2=caught['S2'], n=283),
-                all=dict(S1=caught['S1_all'], S2=caught['S2_all'], n=350), false_alarms=dict(**fa, n=725))
+    n_stated = sum(r['has_stated'] for r in D7['mutants'])
+    n_correct = sum(not r['wrong'] for r in D7['candidates'])
+    return dict(stated_subset=dict(S1=caught['S1'], S2=caught['S2'], n=n_stated),
+                all=dict(S1=caught['S1_all'], S2=caught['S2_all'], n=len(D7['mutants'])),
+                false_alarms=dict(**fa, n=n_correct))
 
 
 def study8(cfg, probs, D7, known):
@@ -87,7 +90,9 @@ def study8(cfg, probs, D7, known):
                                   probs[r['key']]['names'])) for r in D7['candidates'] if not r['wrong'])
     real = sum(flag(r['key'], H.lam(probs[r['key']]['parse'](r['answer'], probs[r['key']]['syms']),
                                     probs[r['key']]['names'])) for r in D7['candidates'] if r['wrong'])
-    return dict(mutants=mut, n=350, false_alarms=fa, n_correct=725, real=real, n_real=7)
+    return dict(mutants=mut, n=len(D7['mutants']), false_alarms=fa,
+                n_correct=sum(not r['wrong'] for r in D7['candidates']), real=real,
+                n_real=sum(r['wrong'] for r in D7['candidates']))
 
 
 def main():
@@ -105,9 +110,10 @@ def main():
         cfg = dict(DEFAULT, **ch)
         out[name] = dict(study7=study7(cfg, probs, D7), study8_opus=study8(cfg, probs, D7, known))
         s7, s8 = out[name]['study7'], out[name]['study8_opus']
-        print(f"{name:12s} S7 stated {s7['stated_subset']['S1']}/283 zeros {s7['stated_subset']['S2']}/283 "
-              f"zeros-all {s7['all']['S2']}/350 FA S1 {s7['false_alarms']['S1']} S2 {s7['false_alarms']['S2']} | "
-              f"S8 opus {s8['mutants']}/350 FA {s8['false_alarms']} real {s8['real']}/7", flush=True)
+        ns, na = s7['stated_subset']['n'], s7['all']['n']
+        print(f"{name:12s} S7 stated {s7['stated_subset']['S1']}/{ns} zeros {s7['stated_subset']['S2']}/{ns} "
+              f"zeros-all {s7['all']['S2']}/{na} FA S1 {s7['false_alarms']['S1']} S2 {s7['false_alarms']['S2']} | "
+              f"S8 opus {s8['mutants']}/{s8['n']} FA {s8['false_alarms']} real {s8['real']}/{s8['n_real']}", flush=True)
     json.dump(out, open('sensitivity78_results.json', 'w'), indent=1)
 
 

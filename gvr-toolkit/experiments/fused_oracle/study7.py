@@ -58,14 +58,20 @@ def ground_truth(pr):
 
 # ---------- errors: term omission ----------
 def term_omissions(expr):
+    """One mutant per term of each sum, dropping it from that one occurrence only (audit fix: xreplace
+    dropped it from every identical copy of the sum)."""
     seen = {}
-    for node in sp.preorder_traversal(expr):
+
+    def rec(node, rebuild):
         if isinstance(node, sp.Add):
             for i in range(len(node.args)):
-                rest = node.args[:i] + node.args[i + 1:]
-                m = expr.xreplace({node: sp.Add(*rest)})
+                m = rebuild(sp.Add(*(node.args[:i] + node.args[i + 1:])))
                 if m != expr:
                     seen.setdefault(sp.srepr(m), (m, str(node.args[i])))
+        for j, a in enumerate(node.args):
+            rec(a, lambda new, j=j, node=node, rebuild=rebuild:
+                rebuild(node.func(*(node.args[:j] + (new,) + node.args[j + 1:]))))
+    rec(expr, lambda new: new)
     return list(seen.values())
 
 
@@ -111,6 +117,13 @@ def build_limit(pr, fr, par, target, seed):
             v[par] = extreme_value(pr, par, target, v)
         except Exception:
             continue
+        if not ok_cons(pr, v) and target not in (0, 'oo'):
+            # a stated target on a strict constraint boundary is approached from inside (audit fix)
+            x0 = v[par]
+            for f in (1 - 1e-7, 1 + 1e-7):
+                v[par] = x0 * f
+                if ok_cons(pr, v):
+                    break
         if not ok_cons(pr, v):
             continue
         r = fr(v)
@@ -155,6 +168,8 @@ def strategies(pr, fr):
 
 def units_catch(pr, expr):
     D = {s: pr['syms'][s][1] for s in pr['names']}
+    if expr == 0:
+        return False, 'identically zero: no dimension to compare (audit fix)'
     try:
         return H.dims(H.merge_logs(expr), D) != H.dims(pr['ref'], D), ''
     except H.DimError as e:

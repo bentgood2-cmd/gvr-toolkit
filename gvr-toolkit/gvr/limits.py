@@ -2,10 +2,10 @@
 
 A limit check takes one parameter of a problem to an extreme and compares the candidate with the known
 answer of the simpler problem that is left. Study 7 (experiments/fused_oracle) found that limits chosen
-by hand tend to remove the part a problem adds, which is where its errors are: on 350 planted dropped
-terms, hand-chosen limits caught 61 %, fewer than the same number of limits drawn at random (76 %), while
-taking every parameter to zero caught 97 % with no false alarm on 725 correct answers. This module makes
-the mechanical choice the default.
+by hand tend to remove the part a problem adds, which is where its errors are: on 300 planted dropped
+terms in problems that have hand-chosen limits, those limits caught 61 %, fewer than the same number of
+limits drawn at random (75 %), while taking every parameter to zero caught 98 %, with no false alarm on 725
+correct answers. This module makes the mechanical choice the default.
 
 Candidates and expected values are plain callables taking a ``{name: value}`` point, so no computer
 algebra is needed. The expected value is either a reference (one callable for every limit) or a mapping
@@ -64,8 +64,11 @@ class Limit:
 class LimitReport:
     """Outcome of :func:`check_limits`.
 
-    ``ok`` is true when no checked limit failed. ``unchecked`` lists limits with no known answer and
-    ``skipped`` those the constraint or an undefined expected value ruled out; neither counts as a pass.
+    ``ok`` is true when no checked limit failed, which includes the case where nothing could be checked:
+    look at ``passed`` too (:class:`LimitVerifier` rejects a candidate when ``passed`` is empty).
+    ``unchecked`` lists limits with no known answer and ``skipped`` those the constraint or an undefined
+    expected value ruled out; neither counts as a pass. A candidate computed in plain floats can still
+    underflow to 0 inside itself; compute with mpmath where values may leave the float range.
     """
     ok: bool
     passed: List[str] = field(default_factory=list)
@@ -78,7 +81,7 @@ class LimitReport:
 def mechanical_limits(params: Sequence[Param], infinities: bool = False) -> List[Limit]:
     """Every parameter to zero, and with ``infinities`` every dimensional parameter to infinity.
 
-    Study 7: zeros alone caught 97 % of planted dropped terms; infinities added 0.3 points at almost
+    Study 7: zeros alone caught 97.6 % of planted dropped terms; infinities added 0.3 points at almost
     twice the number of limits, so they are off by default.
     """
     out = [Limit(p.name, "0") for p in params]
@@ -87,16 +90,27 @@ def mechanical_limits(params: Sequence[Param], infinities: bool = False) -> List
     return out
 
 
-def _call(f: Fn, point: Point) -> Optional[float]:
+def _call(f: Fn, point: Point) -> Optional[Any]:
+    """The value of f at point, or None if it is undefined: an exception, NaN, infinite, or complex with a
+    nonzero imaginary part (numpy complex included). The value keeps its own type, so an mpmath result too
+    small or large for a float is not rounded to 0 or infinity (audit fixes)."""
     try:
         v = f(dict(point))
     except (ArithmeticError, ValueError, TypeError):
         return None
-    try:
-        v = float(v)
-    except (TypeError, ValueError):
+    if v is None or isinstance(v, bool):
         return None
-    return v if math.isfinite(v) else None
+    try:
+        if hasattr(v, "imag"):
+            if v.imag != 0:
+                return None
+            v = v.real
+        if v != v or abs(v) == float("inf"):
+            return None
+        float(v)  # must be a real number
+    except (ArithmeticError, ValueError, TypeError):
+        return None
+    return v
 
 
 def _extreme(p: Param, target: str, eps: float) -> float:
@@ -151,8 +165,14 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
     not help logarithms: there the single check flagged every correct answer, so a logarithmic limit
     needs its known answer to include the constant term (``L*(log(h/x) + c)``), not just the leading one.
     """
+    if confirm_eps is not None and not 0 < confirm_eps < eps:
+        raise ValueError(f"confirm_eps must be more extreme than eps: 0 < confirm_eps < {eps}")
     by_name = {p.name: p for p in params}
     limits = list(limits) if limits is not None else mechanical_limits(params)
+    if not callable(expected):
+        unknown = set(expected) - {lim.label for lim in limits}
+        if unknown:
+            raise ValueError(f"known answers for limits not being checked: {sorted(unknown)}")
     rep = LimitReport(ok=True)
     for j, lim in enumerate(limits):
         if callable(expected):
@@ -222,6 +242,8 @@ class LimitVerifier(Verifier):
         if r.skipped:
             notes.append(f"skipped: {', '.join(r.skipped)}")
         tail = ("; " + "; ".join(notes)) if notes else ""
+        if r.ok and not r.passed:
+            return Verdict(False, f"no limit could be checked{tail}")
         if r.ok:
             return Verdict(True, f"passed {len(r.passed)} limit(s){tail}")
         return Verdict(False, f"failed limit(s) {', '.join(r.failed)}{tail}", r.counterexample)

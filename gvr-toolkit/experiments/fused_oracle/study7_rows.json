@@ -519,8 +519,8 @@
    "mutant": "0",
    "dropped": "b*v0/(g*m)",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": true,
    "S1": true,
    "S2": true,
@@ -1272,8 +1272,8 @@
    "mutant": "0",
    "dropped": "-f",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": false,
    "S1": false,
    "S2": true,
@@ -1438,8 +1438,8 @@
    "mutant": "0",
    "dropped": "R**2",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": true,
    "S1": true,
    "S2": true,
@@ -1689,14 +1689,16 @@
    "units": false,
    "units_note": "",
    "has_stated": true,
-   "S1": false,
+   "S1": true,
    "S2": false,
    "S3": false,
-   "S1_n": 0,
+   "S1_n": 1,
    "S3_n": 2,
-   "rand_k": null,
+   "rand_k": 0.0,
    "caught_by": {
-    "S1": [],
+    "S1": [
+     "hc->2*R"
+    ],
     "S2": [],
     "S3": []
    }
@@ -1710,14 +1712,16 @@
    "units": false,
    "units_note": "",
    "has_stated": true,
-   "S1": false,
+   "S1": true,
    "S2": true,
    "S3": true,
-   "S1_n": 0,
+   "S1_n": 1,
    "S3_n": 2,
-   "rand_k": null,
+   "rand_k": 1.0,
    "caught_by": {
-    "S1": [],
+    "S1": [
+     "hc->2*R"
+    ],
     "S2": [
      "hc->0"
     ],
@@ -1776,7 +1780,7 @@
   {
    "key": "S3:P40",
    "study": "S3",
-   "mutant": "V1*p1*(1 - (V1/V2)**gamma)/gamma",
+   "mutant": "V1*p1*(1 - (V1/V2)**(gamma - 1))/gamma",
    "dropped": "-1",
    "undefined_somewhere": false,
    "units": false,
@@ -1809,7 +1813,7 @@
   {
    "key": "S3:P40",
    "study": "S3",
-   "mutant": "-V1*p1*(1 - V2/V1)",
+   "mutant": "-V1*p1*(1 - (V1/V2)**(gamma - 1))",
    "dropped": "gamma",
    "undefined_somewhere": false,
    "units": false,
@@ -1901,6 +1905,67 @@
    }
   },
   {
+   "key": "S3:P40",
+   "study": "S3",
+   "mutant": "V1*p1*(1 - (V1/V2)**gamma)/(gamma - 1)",
+   "dropped": "-1",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 5,
+   "rand_k": 0.6,
+   "caught_by": {
+    "S1": [
+     "gamma->1"
+    ],
+    "S2": [
+     "p1->0",
+     "gamma->0"
+    ],
+    "S3": [
+     "p1->0",
+     "p1->oo",
+     "gamma->0"
+    ]
+   }
+  },
+  {
+   "key": "S3:P40",
+   "study": "S3",
+   "mutant": "V1*p1*(1 - V2/V1)/(gamma - 1)",
+   "dropped": "gamma",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 5,
+   "rand_k": 0.8,
+   "caught_by": {
+    "S1": [
+     "gamma->1"
+    ],
+    "S2": [
+     "p1->0",
+     "V1->0"
+    ],
+    "S3": [
+     "p1->0",
+     "p1->oo",
+     "V1->0",
+     "V2->oo"
+    ]
+   }
+  },
+  {
    "key": "S4:Q01",
    "study": "S4",
    "mutant": "sqrt(3)*pi*L/(3*sqrt(dp)*sqrt(g))",
@@ -1909,14 +1974,16 @@
    "units": false,
    "units_note": "",
    "has_stated": true,
-   "S1": false,
+   "S1": true,
    "S2": true,
    "S3": true,
-   "S1_n": 0,
+   "S1_n": 1,
    "S3_n": 4,
-   "rand_k": null,
+   "rand_k": 0.5,
    "caught_by": {
-    "S1": [],
+    "S1": [
+     "dp->L/2"
+    ],
     "S2": [
      "g->0"
     ],
@@ -1935,14 +2002,16 @@
    "units": false,
    "units_note": "",
    "has_stated": true,
-   "S1": false,
+   "S1": true,
    "S2": true,
    "S3": true,
-   "S1_n": 0,
+   "S1_n": 1,
    "S3_n": 4,
-   "rand_k": null,
+   "rand_k": 1.0,
    "caught_by": {
-    "S1": [],
+    "S1": [
+     "dp->L/2"
+    ],
     "S2": [
      "dp->0",
      "g->0"
@@ -3142,8 +3211,8 @@
    "mutant": "0",
    "dropped": "kq*v0**2/(g*m)",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": true,
    "S1": true,
    "S2": true,
@@ -3210,8 +3279,8 @@
    "mutant": "0",
    "dropped": "-kq*vs**2/(g*m)",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": true,
    "S1": true,
    "S2": true,
@@ -3753,8 +3822,8 @@
    "mutant": "0",
    "dropped": "R**2",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": true,
    "S1": true,
    "S2": true,
@@ -4440,8 +4509,8 @@
    "mutant": "0",
    "dropped": "4*H*c",
    "undefined_somewhere": false,
-   "units": true,
-   "units_note": "",
+   "units": false,
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": false,
    "S1": false,
    "S2": true,
@@ -4545,7 +4614,7 @@
    "dropped": "n",
    "undefined_somewhere": false,
    "units": false,
-   "units_note": "",
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": false,
    "S1": false,
    "S2": true,
@@ -4648,7 +4717,7 @@
    "dropped": "-dd/Lseg",
    "undefined_somewhere": false,
    "units": false,
-   "units_note": "",
+   "units_note": "identically zero: no dimension to compare (audit fix)",
    "has_stated": false,
    "S1": false,
    "S2": true,
@@ -5461,7 +5530,7 @@
   {
    "key": "S6:B05",
    "study": "S6",
-   "mutant": "pi*sqrt(6*L**2*M + 72*M*p**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(-2*M*p + 2*m*(L - p))))",
+   "mutant": "pi*sqrt(6*L**2*M + 72*M*p**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) + 2*m*(L - p))))",
    "dropped": "L",
    "undefined_somewhere": false,
    "units": false,
@@ -5495,7 +5564,7 @@
   {
    "key": "S6:B05",
    "study": "S6",
-   "mutant": "pi*sqrt(24*L**2*M + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(L*M + 2*m*(L - p))))",
+   "mutant": "pi*sqrt(24*L**2*M + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) + 2*m*(L - p))))",
    "dropped": "-2*p",
    "undefined_somewhere": false,
    "units": false,
@@ -5524,7 +5593,7 @@
   {
    "key": "S6:B05",
    "study": "S6",
-   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*p**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) - 2*m*p)))",
+   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*p**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) + 2*m*(L - p))))",
    "dropped": "L",
    "undefined_somewhere": false,
    "units": false,
@@ -5558,7 +5627,7 @@
   {
    "key": "S6:B05",
    "study": "S6",
-   "mutant": "pi*sqrt(6*L**2*M + 72*L**2*m + 18*M*(L - 2*p)**2)/(3*sqrt(g)*Abs(sqrt(2*L*m + M*(L - 2*p))))",
+   "mutant": "pi*sqrt(6*L**2*M + 72*L**2*m + 18*M*(L - 2*p)**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) + 2*m*(L - p))))",
    "dropped": "-p",
    "undefined_somewhere": false,
    "units": false,
@@ -5646,6 +5715,132 @@
      "M->0",
      "L->oo",
      "p->0",
+     "m->oo",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B05",
+   "study": "S6",
+   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(-2*M*p + 2*m*(L - p))))",
+   "dropped": "L",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.75,
+   "caught_by": {
+    "S1": [
+     "p->0"
+    ],
+    "S2": [
+     "p->0",
+     "m->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->oo",
+     "L->oo",
+     "p->0",
+     "m->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B05",
+   "study": "S6",
+   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(L*M + 2*m*(L - p))))",
+   "dropped": "-2*p",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.5,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "m->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->oo",
+     "m->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B05",
+   "study": "S6",
+   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(M*(L - 2*p) - 2*m*p)))",
+   "dropped": "L",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.75,
+   "caught_by": {
+    "S1": [
+     "p->0"
+    ],
+    "S2": [
+     "M->0",
+     "p->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "L->oo",
+     "p->0",
+     "m->oo",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B05",
+   "study": "S6",
+   "mutant": "pi*sqrt(6*L**2*M + 18*M*(L - 2*p)**2 + 72*m*(L - p)**2)/(3*sqrt(g)*Abs(sqrt(2*L*m + M*(L - 2*p))))",
+   "dropped": "-p",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.5,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
      "m->oo",
      "g->0",
      "g->oo"
@@ -5757,7 +5952,7 @@
   {
    "key": "S6:B06",
    "study": "S6",
-   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(2*M*p - 2*m*(L - p)))/sqrt(L**2*M + 12*M*p**2 + 12*m*(L - p)**2)",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) + 2*m*(L - p)))/sqrt(L**2*M + 12*M*p**2 + 12*m*(L - p)**2)",
    "dropped": "L",
    "undefined_somewhere": false,
    "units": false,
@@ -5791,7 +5986,7 @@
   {
    "key": "S6:B06",
    "study": "S6",
-   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(L*M + 2*m*(L - p)))/sqrt(4*L**2*M + 12*m*(L - p)**2)",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) + 2*m*(L - p)))/sqrt(4*L**2*M + 12*m*(L - p)**2)",
    "dropped": "-2*p",
    "undefined_somewhere": false,
    "units": false,
@@ -5820,7 +6015,7 @@
   {
    "key": "S6:B06",
    "study": "S6",
-   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) - 2*m*p))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*p**2)",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) + 2*m*(L - p)))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*p**2)",
    "dropped": "L",
    "undefined_somewhere": false,
    "units": false,
@@ -5854,7 +6049,7 @@
   {
    "key": "S6:B06",
    "study": "S6",
-   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(2*L*m + M*(L - 2*p)))/sqrt(L**2*M + 12*L**2*m + 3*M*(L - 2*p)**2)",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) + 2*m*(L - p)))/sqrt(L**2*M + 12*L**2*m + 3*M*(L - 2*p)**2)",
    "dropped": "-p",
    "undefined_somewhere": false,
    "units": false,
@@ -5942,6 +6137,132 @@
      "M->0",
      "L->oo",
      "p->0",
+     "m->oo",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B06",
+   "study": "S6",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(2*M*p - 2*m*(L - p)))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*(L - p)**2)",
+   "dropped": "L",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.75,
+   "caught_by": {
+    "S1": [
+     "p->0"
+    ],
+    "S2": [
+     "p->0",
+     "m->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->oo",
+     "L->oo",
+     "p->0",
+     "m->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B06",
+   "study": "S6",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(L*M + 2*m*(L - p)))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*(L - p)**2)",
+   "dropped": "-2*p",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.5,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "m->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->oo",
+     "m->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B06",
+   "study": "S6",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(M*(L - 2*p) - 2*m*p))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*(L - p)**2)",
+   "dropped": "L",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.75,
+   "caught_by": {
+    "S1": [
+     "p->0"
+    ],
+    "S2": [
+     "M->0",
+     "p->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "L->oo",
+     "p->0",
+     "m->oo",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B06",
+   "study": "S6",
+   "mutant": "2*sqrt(3)*sqrt(g)*sqrt(Abs(2*L*m + M*(L - 2*p)))/sqrt(L**2*M + 3*M*(L - 2*p)**2 + 12*m*(L - p)**2)",
+   "dropped": "-p",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 8,
+   "rand_k": 0.5,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
      "m->oo",
      "g->0",
      "g->oo"
@@ -7582,7 +7903,7 @@
   {
    "key": "S6:B17",
    "study": "S6",
-   "mutant": "sqrt(2)*pi*sqrt(-R**4 + 2*dd**2*r**2 + r**4)/(sqrt(dd)*sqrt(g)*r)",
+   "mutant": "sqrt(2)*pi*sqrt(-R**4 + 2*dd**2*r**2 + r**4)*sqrt(Abs(R**2 - r**2))/(sqrt(dd)*sqrt(g)*r**2)",
    "dropped": "R**2",
    "undefined_somewhere": true,
    "units": false,
@@ -7605,6 +7926,35 @@
      "M->0",
      "M->oo",
      "r->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B17",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*sqrt(R**4 - 2*dd**2*r**2 - r**4)*sqrt(Abs(R**2 - r**2))/(R*sqrt(dd)*sqrt(g)*r)",
+   "dropped": "-r**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": false,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 0,
+   "S3_n": 5,
+   "rand_k": null,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
      "g->0",
      "g->oo"
     ]
@@ -7692,6 +8042,66 @@
      "M->0",
      "M->oo",
      "g->0"
+    ]
+   }
+  },
+  {
+   "key": "S6:B17",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*sqrt((R**4 - 2*dd**2*r**2 - r**4)/(R**2 - r**2))/(sqrt(dd)*sqrt(g))",
+   "dropped": "R**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": false,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 0,
+   "S3_n": 5,
+   "rand_k": null,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "r->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "r->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B17",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*R*sqrt((R**4 - 2*dd**2*r**2 - r**4)/(R**2 - r**2))/(sqrt(dd)*sqrt(g)*r)",
+   "dropped": "-r**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": false,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 0,
+   "S3_n": 5,
+   "rand_k": null,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "g->0",
+     "g->oo"
     ]
    }
   },
@@ -8104,7 +8514,7 @@
   {
    "key": "S6:B20",
    "study": "S6",
-   "mutant": "sqrt(2)*pi*sqrt(-(3*R**4 - r**4 - 2*r**2*(R + dd)**2)/Abs(R**3 - r**2*(R + dd)))/sqrt(g)",
+   "mutant": "sqrt(2)*pi*sqrt(-(3*R**4 - r**4 - 2*r**2*(R + dd)**2)/Abs((R**3 - r**2*(R + dd))/(R**2 - r**2)))/(sqrt(g)*r)",
    "dropped": "R**2",
    "undefined_somewhere": true,
    "units": false,
@@ -8131,6 +8541,104 @@
      "M->oo",
      "R->oo",
      "r->0",
+     "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B20",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - r**4 - 2*r**2*(R + dd)**2)/Abs((R**3 - r**2*(R + dd))/(R**2 - r**2)))/(R*sqrt(g))",
+   "dropped": "-r**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.7142857142857143,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "dd->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B20",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*r*sqrt((3*R**4 - r**4 - 2*r**2*(R + dd)**2)/((R**2 - r**2)*Abs(R**3 - r**2*(R + dd))))/sqrt(g)",
+   "dropped": "R**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": true,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 1.0,
+   "caught_by": {
+    "S1": [
+     "r->0"
+    ],
+    "S2": [
+     "M->0",
+     "r->0",
+     "dd->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "R->oo",
+     "r->0",
+     "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B20",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*R*sqrt((3*R**4 - r**4 - 2*r**2*(R + dd)**2)/((R**2 - r**2)*Abs(R**3 - r**2*(R + dd))))/sqrt(g)",
+   "dropped": "-r**2",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.7142857142857143,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "dd->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
      "dd->0",
      "g->0",
      "g->oo"
@@ -8207,7 +8715,7 @@
   {
    "key": "S6:B20",
    "study": "S6",
-   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - 2*dd**2*r**2 - r**4)/((R**2 - r**2)*Abs((R**3 - dd*r**2)/(R**2 - r**2))))/sqrt(g)",
+   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - r**4 - 2*r**2*(R + dd)**2)/((R**2 - r**2)*Abs((R**3 - dd*r**2)/(R**2 - r**2))))/sqrt(g)",
    "dropped": "R",
    "undefined_somewhere": false,
    "units": false,
@@ -8238,7 +8746,7 @@
   {
    "key": "S6:B20",
    "study": "S6",
-   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - 2*R**2*r**2 - r**4)/((R**2 - r**2)*Abs((R**3 - R*r**2)/(R**2 - r**2))))/sqrt(g)",
+   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - r**4 - 2*r**2*(R + dd)**2)/((R**2 - r**2)*Abs((R**3 - R*r**2)/(R**2 - r**2))))/sqrt(g)",
    "dropped": "dd",
    "undefined_somewhere": false,
    "units": false,
@@ -8249,7 +8757,7 @@
    "S3": true,
    "S1_n": 1,
    "S3_n": 7,
-   "rand_k": 0.4285714285714286,
+   "rand_k": 0.5714285714285714,
    "caught_by": {
     "S1": [],
     "S2": [
@@ -8259,7 +8767,8 @@
     "S3": [
      "M->0",
      "M->oo",
-     "g->0"
+     "g->0",
+     "g->oo"
     ]
    }
   },
@@ -8346,6 +8855,66 @@
      "M->0",
      "M->oo",
      "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B20",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - 2*dd**2*r**2 - r**4)/((R**2 - r**2)*Abs((R**3 - r**2*(R + dd))/(R**2 - r**2))))/sqrt(g)",
+   "dropped": "R",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.7142857142857143,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "dd->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B20",
+   "study": "S6",
+   "mutant": "sqrt(2)*pi*sqrt((3*R**4 - 2*R**2*r**2 - r**4)/((R**2 - r**2)*Abs((R**3 - r**2*(R + dd))/(R**2 - r**2))))/sqrt(g)",
+   "dropped": "dd",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.5714285714285714,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
      "g->0",
      "g->oo"
     ]
@@ -8442,7 +9011,7 @@
   {
    "key": "S6:B21",
    "study": "S6",
-   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + 2*dd**2*r**2 + r**4))*sqrt(Abs((R**3 - dd*r**2)/(R**2 - r**2)))",
+   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + 2*dd**2*r**2 + r**4))*sqrt(Abs((R**3 - r**2*(R + dd))/(R**2 - r**2)))",
    "dropped": "R",
    "undefined_somewhere": false,
    "units": false,
@@ -8473,7 +9042,7 @@
   {
    "key": "S6:B21",
    "study": "S6",
-   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + 2*R**2*r**2 + r**4))*sqrt(Abs((R**3 - R*r**2)/(R**2 - r**2)))",
+   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + 2*R**2*r**2 + r**4))*sqrt(Abs((R**3 - r**2*(R + dd))/(R**2 - r**2)))",
    "dropped": "dd",
    "undefined_somewhere": false,
    "units": false,
@@ -8484,7 +9053,7 @@
    "S3": true,
    "S1_n": 1,
    "S3_n": 7,
-   "rand_k": 0.4285714285714286,
+   "rand_k": 0.5714285714285714,
    "caught_by": {
     "S1": [],
     "S2": [
@@ -8494,7 +9063,8 @@
     "S3": [
      "M->0",
      "M->oo",
-     "g->0"
+     "g->0",
+     "g->oo"
     ]
    }
   },
@@ -8694,6 +9264,66 @@
      "M->0",
      "M->oo",
      "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B21",
+   "study": "S6",
+   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + r**4 + 2*r**2*(R + dd)**2))*sqrt(Abs((R**3 - dd*r**2)/(R**2 - r**2)))",
+   "dropped": "R",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.7142857142857143,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "dd->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
+     "dd->0",
+     "g->0",
+     "g->oo"
+    ]
+   }
+  },
+  {
+   "key": "S6:B21",
+   "study": "S6",
+   "mutant": "2*sqrt(g)*sqrt((-R**2 + r**2)/(-3*R**4 + r**4 + 2*r**2*(R + dd)**2))*sqrt(Abs((R**3 - R*r**2)/(R**2 - r**2)))",
+   "dropped": "dd",
+   "undefined_somewhere": false,
+   "units": false,
+   "units_note": "",
+   "has_stated": true,
+   "S1": false,
+   "S2": true,
+   "S3": true,
+   "S1_n": 1,
+   "S3_n": 7,
+   "rand_k": 0.5714285714285714,
+   "caught_by": {
+    "S1": [],
+    "S2": [
+     "M->0",
+     "g->0"
+    ],
+    "S3": [
+     "M->0",
+     "M->oo",
      "g->0",
      "g->oo"
     ]
@@ -22915,7 +23545,7 @@
    "S1_stated": 1
   },
   "S3:P36": {
-   "S1": 0,
+   "S1": 1,
    "S2": 1,
    "S3": 2,
    "S1_stated": 1
@@ -22957,7 +23587,7 @@
    "S1_stated": 0
   },
   "S4:Q01": {
-   "S1": 0,
+   "S1": 1,
    "S2": 2,
    "S3": 4,
    "S1_stated": 1

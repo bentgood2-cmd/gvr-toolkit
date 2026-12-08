@@ -44,3 +44,11 @@ checker returned the full answer rather than a reduced one (post hoc, descriptiv
 ## Limitations stated in advance
 One run per checker. The checker is a model, not a person; a person might know fewer or more reduced
 answers. Planted errors are of one type.
+
+
+## Corrections after an independent audit (2026-12-08, after the first write-up)
+Study 8 scores Study 7's planted errors, so Study 7's corrections carry over: 370 errors, not 350 (Opus's
+answers: 361 of 370 caught, 97.6 %; H3: 296 against 184 of 300). The post-hoc convergence rule in
+`posthoc8.py` passed answers undefined at the first extreme; fixed, its cost on Study 8 data is 0 catches,
+not 13. No verdict changed. The auditor also noted that 16 flags come from planted errors undefined at the
+extreme, which any checker answer would flag, and that Haiku's one misconception covers two items.

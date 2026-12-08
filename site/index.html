@@ -209,8 +209,8 @@ td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);min-width:6.5em;color:var(--mute)}}
 </style>
 <section class="band" id="ledger"><div class="wrap">
-  <h2>Twenty-four times the checker was wrong, and caught</h2>
-  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and nine in the fused-oracle studies. All but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed.</p>
+  <h2>Thirty-three times the checker was wrong, and caught</h2>
+  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and nine in the fused-oracle studies. Of those, all but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed. Nine more were found afterwards by an independent audit agent that saw the code and the pre-registrations but none of the reasoning.</p>
   <div class="tbl"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>The verifier's mistake</th><th>What it would have reported</th></tr></thead><tbody id="ltbody"></tbody></table></div>
 </div></section>
 
@@ -270,7 +270,16 @@ const LEDGER = [
  ["Oracle study 5, relations","an identity tested outside the stated domain","correct code failed where nothing was required"],
  ["Oracle study 5, references","threads shared one global precision setting","a correct function failed intermittently"],
  ["Oracle study 5, ground truth","random points never reached a zero inside the domain","the 'careful' proof of the spec failed there; a model found it"],
- ["Oracle study 8, grading","answers graded on different random points from those used to flag","a slow limit graded correct while flagging every correct answer"]];
+ ["Oracle study 8, grading","answers graded on different random points from those used to flag","a slow limit graded correct while flagging every correct answer"],
+ ["Audit: study 7 units","an error that collapsed to 0 compared as dimensionless","units credited with catches it never made"],
+ ["Audit: study 7 limits","hand-chosen limits on a constraint boundary never evaluated","hand-chosen limits under-credited"],
+ ["Audit: study 7 errors","a term dropped from every copy of a repeated sum","16 planted errors of the wrong type"],
+ ["Audit: study 8 post hoc","an undefined answer passed the convergence rule","the rule's cost overstated"],
+ ["Audit: gvr.limits","float underflow took the 'exactly zero' branch","a wrong answer passed"],
+ ["Audit: gvr.limits","numpy complex values cast to real","a complex answer passed"],
+ ["Audit: gvr.limits","passed when nothing was checked","a mistyped label made any answer pass"],
+ ["Audit: gvr.limits","confirmation extreme not checked","a wrong answer passed"],
+ ["Audit: harness","an absolute imaginary-part threshold","none observed; kept for reproducibility"]];
 
 // ---------- hero: candidate field (exact, same maths as experiments/vpvnp/c3_signed.py)
 const V = [

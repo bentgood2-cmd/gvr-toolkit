@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gvr-toolkit"
-version = "0.5.0"
+version = "0.5.1"
 description = "Generate -> Verify -> Repair: a tiered-verifier framework for trustworthy automated improvement, demonstrated across code, physics, epidemiology, and ethics."
 readme = "README.md"
 requires-python = ">=3.9"

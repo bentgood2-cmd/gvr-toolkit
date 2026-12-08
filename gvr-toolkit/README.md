@@ -92,9 +92,9 @@ oracle = CascadeVerifier([Stage(units, "units", source="dimensions"),
 infinity) and compares the candidate with the known answer of the simpler problem left. Give it a
 reference, or a mapping from limit label to the reduced problems' answers you know; limits with no
 known answer are reported as unchecked, never passed. `LimitVerifier` makes it a cascade stage.
-Study 7 is the reason for the default: limits chosen by hand caught 61 % of planted dropped terms,
-fewer than the same number drawn at random, while every parameter to zero caught 97 % with no false
-alarm on 725 correct answers. `experiments/fused_oracle/validate_gvr_limits.py` reproduces that
+Study 7 is the reason for the default: on 300 planted dropped terms in problems with hand-chosen
+limits, those limits caught 61 %, fewer than the same number drawn at random (75 %), while every
+parameter to zero caught 98 %, with no false alarm on 725 correct answers. `experiments/fused_oracle/validate_gvr_limits.py` reproduces that
 with this module.
 
 ```python
@@ -167,8 +167,8 @@ are never read. A hosted demo built on this lives in `../gvr-live/` (see its `DE
 This project never claims a result the oracle didn't produce. The fuzzing of a mature
 library returned *no bugs*, reported as-is. A benchmark that said 5/5 was corrected to
 the true 3/5 when verified properly. An un-assertable speedup was left a measurement,
-not a guarantee. The discipline caught its own author's verifier mistakes twenty-four times
-(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and nine in the fused-oracle studies. When a pre-registered claim failed
+not a guarantee. The discipline caught its own author's verifier mistakes thirty-three times
+(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and nine in the fused-oracle studies, plus nine more found by an independent audit of studies 7 and 8 and `gvr.limits`. When a pre-registered claim failed
 (signed relations vs tallies) it was reported as refuted and replaced, not quietly
 dropped. See [docs/FINDINGS.md](docs/FINDINGS.md).
 

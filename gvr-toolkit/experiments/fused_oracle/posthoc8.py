@@ -61,7 +61,7 @@ def fails(dev, rule):
             continue
         if rule == 'single':
             return True
-        if d2 is None or not (d2 <= TOL or d2 <= 0.5 * d1):
+        if d1 == math.inf or d2 is None or not (d2 <= TOL or d2 <= 0.5 * d1):  # undefined fails (audit fix)
             return True
     return False
 

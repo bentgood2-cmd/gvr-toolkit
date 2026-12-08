@@ -56,3 +56,17 @@ evaluates per problem (its cost); catch rates by study.
 S2 and S3 assume the answer of every reduced problem is known, a stronger assumption than S1's few chosen
 limits. Term omission is one error type; it was chosen because it is the type Study 6 found, not because it is
 the most common.
+
+
+## Corrections after an independent audit (2026-12-08, after the first write-up)
+An independent agent audited the code against this file. Three defects changed the reported numbers and were
+fixed; the corrected numbers are the ones reported, and no verdict changed.
+- Dropping a term used a whole-tree replacement, which dropped it from every identical copy of a repeated sum
+  (16 of the 350 first-run errors). Each error now drops one term from one occurrence: 370 errors, not 350.
+- Two stated limits whose targets lie exactly on a strict constraint boundary failed the constraint at every draw
+  and were skipped, contrary to "every strategy uses the procedure the stated limits already use". They are now
+  approached from inside (factor 1 - 1e-7). Hand-chosen limits: 173 of 283 became 184 of 300.
+- Units counted a planted error that collapsed to the constant 0 as a catch. It is now undecidable, not a catch:
+  units 7 of 350 (2 %) became 0 of 370.
+Also noted: infinite stated limits use the full range times 1e7 as stated above, where studies 3 to 6 used the
+typical range; this affects 5 limits and was left as specified here.

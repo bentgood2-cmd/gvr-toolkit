@@ -45,7 +45,7 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
   updated `study3.py` (majority vote, example fallback) reproduces studies 3 and 4 row for row.
 
 - `PREREG7.md`, `study7.py`: study 7, which limits catch a dropped term. Plants every one-term omission in the
-  122 verified references of studies 3, 4 and 6 (350 non-equivalent errors) and scores hand-chosen limits,
+  122 verified references of studies 3, 4 and 6 (370 non-equivalent errors) and scores hand-chosen limits,
   every parameter to zero, and every parameter to zero and infinity, by the same procedure. Reads the
   studies' row files for the model answers (false alarms, real errors). `python study7.py`.
 
@@ -74,18 +74,26 @@ to zero 96-99 %, with no false alarm; study 8's detection stayed at 95-98 % with
 false alarms ranged from 6 to 42 of 725 with the extreme value, so its H2 holds only at the pre-registered one.
 
 Study 8 headline: with no reference, a blind Opus checker's answers for every parameter going to zero caught
-341 of 350 planted dropped terms (97 %) and all 7 real errors, flagging 18 of 725 correct answers (2.5 %). Every
-false alarm came from a correct leading behaviour that converges too slowly for one numerical check at 1e-7
+361 of 370 planted dropped terms (97.6 %) and all 7 real errors, flagging 18 of 725 correct answers (2.5 %). Every
+Opus false alarm came from a correct leading behaviour that converges too slowly for one numerical check at 1e-7
 (a logarithm, a square root, a fractional power), not from a wrong reduced answer. Haiku was nearly as good
-(97 %, 17 false alarms); its one wrong reduced answer was the same misconception a Haiku generator had made, so
-it passed that real error. 42 % of checker answers restated the full answer; without those, 87 % (post hoc).
-Four of six hypotheses supported (H5, H6 not). One scoring bug found and fixed before the write-up (ledger 24).
+(361 of 370, 17 false alarms); its one misconception (the rolling ball's period, two items) was the same one a
+Haiku generator had made, so it passed that real error, and it caused 5 of Haiku's false alarms. 42 % of checker
+answers restated the full answer; without those, 321 of 370 (87 %, post hoc). 16 flags come from planted errors
+undefined at the extreme, which any answer would flag. Four of six hypotheses supported (H5, H6 not). The
+false-alarm rate depends on the extreme value (6 to 42 of 725 across the robustness runs).
 
-Study 7 headline: on 350 planted dropped terms, limits chosen by hand caught 61 % (of 283 in the problems
-that have them), fewer than the same number of limits drawn at random (76 %); every parameter to zero caught
-97 % and adding infinities 98 %, with no false alarm on 725 correct model answers. Units caught 2 %. All
-seven real model errors from studies 3, 4 and 6 passed the hand-chosen limits or had none; every parameter
-to zero caught all seven. Five of six hypotheses supported; infinite limits added only 0.3 points (H6).
+Study 7 headline: on 300 planted dropped terms in the problems with hand-chosen limits, those limits caught 184
+(61 %), fewer than the same number of limits drawn at random (75 %, same 300); every parameter to zero caught 294
+(98 %). Over all 370 errors, zeros caught 361 (97.6 %) and adding infinities 362, with no false alarm on 725
+correct answers. Units caught none: a dropped term has the sum's dimensions. All seven real model errors from
+studies 3, 4 and 6 passed the hand-chosen limits or had none; every parameter to zero caught all seven. Five of
+six hypotheses supported; infinite limits added only 0.3 points (H6).
+
+Corrections: an independent audit after the first write-up found three defects in study 7 and one in the study 8
+post-hoc rule that changed reported numbers (350 errors became 370, units 2 % became 0 %, hand-chosen limits 173 of
+283 became 184 of 300, the convergence rule's cost 13 became 0) and four in `gvr.limits` (fixed in 0.5.1). No
+verdict changed. See the corrections in PREREG7.md and PREREG8.md and ledger rows 25 to 33 in docs/FINDINGS.md.
 
 Study 6 headline: on generated problems that could not be recalled, the error rate was no higher than
 on textbook ones: 2 of 216 answers wrong (0.9 %; Studies 3 to 5 had 6 of 806, Fisher p = 0.68), both

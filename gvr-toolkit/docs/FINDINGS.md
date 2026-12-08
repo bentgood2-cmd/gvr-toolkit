@@ -35,10 +35,21 @@ getting caught:
 | Fused-oracle study 5, references | high-precision references computed in worker threads shared one global precision setting | a correct function failed intermittently against a reference computed at the wrong precision |
 | Fused-oracle study 5, achievability proof | the sampled ground truth never comes within 1e-7 of the zero of log(sinh x) at asinh(1) | the "careful" implementation that proved the spec achievable fails the stated spec there; a model run found it |
 | Fused-oracle study 8, answer grading | a checker's reduced answer was graded on different random points from those used to flag candidates | a slowly converging limit graded "correct" while every correct answer it checked was flagged |
+| Fused-oracle study 7, units check (audit) | a planted error that collapsed to the constant 0 was compared as dimensionless | units credited with 7 catches (2 %); it made none |
+| Fused-oracle study 7, stated limits (audit) | a hand-chosen limit on a strict constraint boundary failed the constraint at every draw | two stated limits never evaluated; hand-chosen limits under-credited |
+| Fused-oracle study 7, error generator (audit) | dropping a term from a sum also dropped it from every identical copy of that sum | 16 planted errors were not the pre-registered one-term omission |
+| Fused-oracle study 8, post-hoc rule (audit) | an answer undefined at the first extreme passed the convergence rule (inf <= inf) | the rule's cost reported as 13 catches; it was 0 |
+| gvr.limits 0.5.0 (audit) | expected values converted to float underflowed to 0 and took the "exactly zero" branch | a wrong mpmath answer passed when both values underflowed |
+| gvr.limits 0.5.0 (audit) | numpy complex results were cast to real with only a warning | a complex answer passed |
+| gvr.limits 0.5.0 (audit) | the verifier passed when no limit was checked, and unknown limit labels were ignored | a mistyped label made any answer pass |
+| gvr.limits 0.5.0 (audit) | confirm_eps was not required to be more extreme than eps | a less extreme "confirmation" passed a wrong answer |
+| Fused-oracle harness, evaluation (audit) | the imaginary-part threshold is absolute, so values with imaginary parts under 1e-12 count as real | none observed (results identical with a relative threshold); left as is so studies 3 to 6 reproduce |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
-move was to doubt the verifier, not celebrate or panic.** That reflex found all of the
-above.
+move was to doubt the verifier, not celebrate or panic.** That reflex found most of the
+above. The nine rows marked "audit" were not found by it: an independent agent, given the
+code and the pre-registrations but none of the reasoning, found them after the studies were
+written up. Self-review is not enough; an outside audit belongs in the method.
 
 ## 2. Trust bottoms out — there is no free oracle
 
