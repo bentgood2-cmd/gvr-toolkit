@@ -11,6 +11,8 @@ Public API::
     from gvr import estimate_strength, probe_invariance, certify_affine, ablate_relations
     # added in 0.4.0 (tested in experiments/fused_oracle):
     from gvr import CascadeVerifier, Stage, ratio_order, empirical_order
+    # added in 0.5.0 (tested in experiments/fused_oracle, Study 7):
+    from gvr import Param, Limit, mechanical_limits, check_limits, LimitVerifier
 
 Run the domain studies::
 
@@ -29,8 +31,9 @@ from .impossibility import Certificate, certify_affine
 from .spec_gate import AblationReport, ablate_relations
 from .llm import LLMGenerator, extract_code
 from .cascade import Stage, CascadeVerifier, ratio_order, empirical_order, expected_cost
+from .limits import Param, Limit, LimitReport, mechanical_limits, check_limits, LimitVerifier
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "Verdict", "Verifier", "ReferenceVerifier", "MetamorphicVerifier",
@@ -40,6 +43,7 @@ __all__ = [
     "InvarianceReport", "probe_invariance", "Certificate", "certify_affine",
     "AblationReport", "ablate_relations", "LLMGenerator", "extract_code",
     "Stage", "CascadeVerifier", "ratio_order", "empirical_order", "expected_cost",
+    "Param", "Limit", "LimitReport", "mechanical_limits", "check_limits", "LimitVerifier",
     "run_domain", "run_all", "__version__",
 ]
 

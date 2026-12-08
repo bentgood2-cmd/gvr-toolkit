@@ -1,0 +1,195 @@
+"""Mechanical limit checks.
+
+A limit check takes one parameter of a problem to an extreme and compares the candidate with the known
+answer of the simpler problem that is left. Study 7 (experiments/fused_oracle) found that limits chosen
+by hand tend to remove the part a problem adds, which is where its errors are: on 350 planted dropped
+terms, hand-chosen limits caught 61 %, fewer than the same number of limits drawn at random (76 %), while
+taking every parameter to zero caught 97 % with no false alarm on 725 correct answers. This module makes
+the mechanical choice the default.
+
+Candidates and expected values are plain callables taking a ``{name: value}`` point, so no computer
+algebra is needed. The expected value is either a reference (one callable for every limit) or a mapping
+from limit label to the known answer of each reduced problem; a limit with no known answer is reported as
+unchecked, never passed.
+
+    >>> from gvr import Param, check_limits
+    >>> P = [Param('L', (0.2, 2)), Param('g', (9.7, 9.9))]
+    >>> rod = lambda p: (3 * p['g'] / p['L']) ** 0.5
+    >>> check_limits(rod, rod, P).ok
+    True
+"""
+from __future__ import annotations
+
+import math
+import random
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+
+from .core import Verdict, Verifier
+
+__all__ = ["Param", "Limit", "LimitReport", "mechanical_limits", "check_limits", "LimitVerifier"]
+
+Point = Dict[str, float]
+Fn = Callable[[Point], float]
+
+
+@dataclass(frozen=True)
+class Param:
+    """A problem parameter.
+
+    Attributes:
+        name: the name used in points.
+        typical: range the other parameters are drawn from while one is at its extreme.
+        full: the widest meaningful range; its upper end sets the infinite extreme (default: typical).
+        dimensionless: angles, ratios, coefficients. They get no infinite limit, which is rarely physical.
+    """
+    name: str
+    typical: Tuple[float, float]
+    full: Optional[Tuple[float, float]] = None
+    dimensionless: bool = False
+
+
+@dataclass(frozen=True)
+class Limit:
+    """One parameter taken to ``"0"`` or ``"inf"``."""
+    param: str
+    target: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.param}->{self.target}"
+
+
+@dataclass
+class LimitReport:
+    """Outcome of :func:`check_limits`.
+
+    ``ok`` is true when no checked limit failed. ``unchecked`` lists limits with no known answer and
+    ``skipped`` those the constraint or an undefined expected value ruled out; neither counts as a pass.
+    """
+    ok: bool
+    passed: List[str] = field(default_factory=list)
+    failed: List[str] = field(default_factory=list)
+    unchecked: List[str] = field(default_factory=list)
+    skipped: List[str] = field(default_factory=list)
+    counterexample: Optional[Dict[str, Any]] = None
+
+
+def mechanical_limits(params: Sequence[Param], infinities: bool = False) -> List[Limit]:
+    """Every parameter to zero, and with ``infinities`` every dimensional parameter to infinity.
+
+    Study 7: zeros alone caught 97 % of planted dropped terms; infinities added 0.3 points at almost
+    twice the number of limits, so they are off by default.
+    """
+    out = [Limit(p.name, "0") for p in params]
+    if infinities:
+        out += [Limit(p.name, "inf") for p in params if not p.dimensionless]
+    return out
+
+
+def _call(f: Fn, point: Point) -> Optional[float]:
+    try:
+        v = f(dict(point))
+    except (ArithmeticError, ValueError, TypeError):
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def _extreme(p: Param, target: str, eps: float) -> float:
+    if target == "0":
+        return (p.typical[0] or 1.0) * eps
+    if target == "inf":
+        return (p.full or p.typical)[1] / eps
+    raise ValueError(f"unknown target {target!r}; use '0' or 'inf'")
+
+
+def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: Sequence[Param],
+                 limits: Optional[Sequence[Limit]] = None, constraint: Optional[Callable[[Point], bool]] = None,
+                 draws: int = 5, tol: float = 1e-3, eps: float = 1e-7, seed: int = 0) -> LimitReport:
+    """Check ``candidate`` in each limit (default: :func:`mechanical_limits`).
+
+    For each limit, ``draws`` points are drawn with the other parameters in their typical ranges and the
+    limit's parameter at ``eps`` times the bottom of its typical range (zero) or the top of its full range
+    over ``eps`` (infinity). Points that break ``constraint`` or where the expected value is undefined are
+    not used; a limit with no usable point is skipped. The candidate fails a limit if it is undefined at a
+    point or its ratio to the expected value differs from 1 by more than ``tol``; where the expected value
+    is exactly zero, the candidate must be below ``tol`` times its own size at the point's typical base.
+
+    ``expected`` is a reference callable, or a mapping from limit label (``"M2->0"``) to the known answer
+    of that reduced problem, evaluated at the same point (its leading behaviour in that limit).
+    """
+    by_name = {p.name: p for p in params}
+    limits = list(limits) if limits is not None else mechanical_limits(params)
+    rep = LimitReport(ok=True)
+    for j, lim in enumerate(limits):
+        if callable(expected):
+            exp_fn: Optional[Fn] = expected
+        else:
+            exp_fn = expected.get(lim.label)
+        if exp_fn is None:
+            rep.unchecked.append(lim.label)
+            continue
+        p = by_name[lim.param]
+        rng = random.Random(seed * 1000 + j)
+        used, failed_at = 0, None
+        for _ in range(100 * draws):
+            if used == draws or failed_at is not None:
+                break
+            base = {q.name: rng.uniform(*q.typical) for q in params}
+            if constraint is not None and not constraint(base):
+                continue
+            pt = dict(base)
+            pt[lim.param] = _extreme(p, lim.target, eps)
+            if constraint is not None and not constraint(pt):
+                continue
+            e = _call(exp_fn, pt)
+            if e is None:
+                continue
+            used += 1
+            a = _call(candidate, pt)
+            if a is None:
+                failed_at = pt
+            elif e == 0:
+                b = _call(candidate, base)
+                if b is None or abs(a) > tol * abs(b):
+                    failed_at = pt
+            elif abs(a / e - 1) > tol:
+                failed_at = pt
+        if failed_at is not None:
+            rep.failed.append(lim.label)
+            if rep.counterexample is None:
+                rep.counterexample = {"limit": lim.label, "point": failed_at}
+        elif used == 0:
+            rep.skipped.append(lim.label)
+        else:
+            rep.passed.append(lim.label)
+    rep.ok = not rep.failed
+    return rep
+
+
+class LimitVerifier(Verifier):
+    """A :class:`~gvr.core.Verifier` running :func:`check_limits`, for use alone or as a cascade stage.
+
+    Its source of truth is the known answers of the reduced problems (or the reference that supplies
+    them), so give it a source other than "reference" in a cascade only when it does not use one.
+    """
+    tier = "limits"
+
+    def __init__(self, expected: Union[Fn, Mapping[str, Fn]], params: Sequence[Param], **kwargs: Any):
+        self.expected, self.params, self.kwargs = expected, list(params), kwargs
+
+    def check(self, candidate: Any) -> Verdict:
+        r = check_limits(candidate, self.expected, self.params, **self.kwargs)
+        notes = []
+        if r.unchecked:
+            notes.append(f"unchecked (no known answer): {', '.join(r.unchecked)}")
+        if r.skipped:
+            notes.append(f"skipped: {', '.join(r.skipped)}")
+        tail = ("; " + "; ".join(notes)) if notes else ""
+        if r.ok:
+            return Verdict(True, f"passed {len(r.passed)} limit(s){tail}")
+        return Verdict(False, f"failed limit(s) {', '.join(r.failed)}{tail}", r.counterexample)

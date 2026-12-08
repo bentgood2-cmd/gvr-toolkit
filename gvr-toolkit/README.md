@@ -86,6 +86,24 @@ oracle = CascadeVerifier([Stage(units, "units", source="dimensions"),
                           Stage(data, "data", source="measurement")])
 ```
 
+### Mechanical limit checks (0.5.0)
+
+`check_limits` takes each parameter to zero (and, optionally, each dimensional parameter to
+infinity) and compares the candidate with the known answer of the simpler problem left. Give it a
+reference, or a mapping from limit label to the reduced problems' answers you know; limits with no
+known answer are reported as unchecked, never passed. `LimitVerifier` makes it a cascade stage.
+Study 7 is the reason for the default: limits chosen by hand caught 61 % of planted dropped terms,
+fewer than the same number drawn at random, while every parameter to zero caught 97 % with no false
+alarm on 725 correct answers. `experiments/fused_oracle/validate_gvr_limits.py` reproduces that
+with this module.
+
+```python
+from gvr import Param, check_limits
+P = [Param("M1", (0.5, 5)), Param("L1", (0.2, 2)), Param("M2", (0.5, 5)), Param("L2", (0.2, 2))]
+known = {"M2->0": rod_alone, "M1->0": arm_with_bent_rod}   # answers you can derive
+report = check_limits(candidate, known, P)  # report.failed, report.unchecked
+```
+
 ## The four domains (the experiment)
 
 As the oracle weakens, the tiers drop out in a fixed order and the loop's job changes:
