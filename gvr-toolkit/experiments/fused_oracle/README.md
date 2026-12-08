@@ -55,9 +55,23 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
   study8.py`, using `gvr.limits`). `posthoc8.py`: post hoc, a two-step convergence rule and detection without
   checker answers that restate the full answer.
 
+- `sensitivity78.py`: post hoc, studies 7 and 8 re-run with each arbitrary setting varied (extreme 1e-5 to
+  1e-9, tolerance 1e-2 to 1e-4, 3 to 10 draws, five seeds).
+- `PREREG9.md`, `study9.py`: study 9, the second-extreme convergence rule (`confirm_eps` in `gvr.limits`) on
+  3,000 fresh synthetic formulas with slow, fast and logarithmic corrections.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
 `python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
 (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Study 9 headline: re-checking a failing limit at a second extreme cut false alarms on slowly converging
+power laws from 331 to 9 in 1,000, at the cost of 4.5 % of constant-factor errors (some 23 % off); it changed
+nothing on fast corrections and did not help logarithms, where the single check flagged every correct answer.
+Five of six hypotheses supported (H6, the cost of at least 5 %, came in at 4.5 %). `confirm_eps` stays off.
+
+Robustness (post hoc): across every varied setting, study 7's hand-chosen limits caught 61 % and every parameter
+to zero 96-99 %, with no false alarm; study 8's detection stayed at 95-98 % with all real errors caught, but its
+false alarms ranged from 6 to 42 of 725 with the extreme value, so its H2 holds only at the pre-registered one.
 
 Study 8 headline: with no reference, a blind Opus checker's answers for every parameter going to zero caught
 341 of 350 planted dropped terms (97 %) and all 7 real errors, flagging 18 of 725 correct answers (2.5 %). Every

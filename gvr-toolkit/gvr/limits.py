@@ -145,8 +145,11 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
     ``confirm_eps`` (off by default) re-checks each failing point at a second, more extreme value and
     lets it pass if the deviation there is within ``tol`` or has fallen to at most ``shrink`` times its
     first value, as it does when a right leading behaviour converges slowly. It cannot tell a slowly
-    converging right answer from a wrong one whose deviation happens to shrink; Study 9 measures that
-    trade-off before you rely on it.
+    converging right answer from a wrong one whose deviation happens to shrink. Study 9 (1,000 random
+    formulas per family): with power-law corrections it cut false alarms from 331 to 9 but let through
+    4.5 % of constant-factor errors (some off by 23 %); with fast corrections it changed nothing. It does
+    not help logarithms: there the single check flagged every correct answer, so a logarithmic limit
+    needs its known answer to include the constant term (``L*(log(h/x) + c)``), not just the leading one.
     """
     by_name = {p.name: p for p in params}
     limits = list(limits) if limits is not None else mechanical_limits(params)
