@@ -44,9 +44,20 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
   (`PROBLEMS=problems6 OUT=study6 python study3.py answers6/*.json && python analysis6.py`). The
   updated `study3.py` (majority vote, example fallback) reproduces studies 3 and 4 row for row.
 
+- `PREREG7.md`, `study7.py`: study 7, which limits catch a dropped term. Plants every one-term omission in the
+  122 verified references of studies 3, 4 and 6 (350 non-equivalent errors) and scores hand-chosen limits,
+  every parameter to zero, and every parameter to zero and infinity, by the same procedure. Reads the
+  studies' row files for the model answers (false alarms, real errors). `python study7.py`.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
 `python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
 (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Study 7 headline: on 350 planted dropped terms, limits chosen by hand caught 61 % (of 283 in the problems
+that have them), fewer than the same number of limits drawn at random (76 %); every parameter to zero caught
+97 % and adding infinities 98 %, with no false alarm on 725 correct model answers. Units caught 2 %. All
+seven real model errors from studies 3, 4 and 6 passed the hand-chosen limits or had none; every parameter
+to zero caught all seven. Five of six hypotheses supported; infinite limits added only 0.3 points (H6).
 
 Study 6 headline: on generated problems that could not be recalled, the error rate was no higher than
 on textbook ones: 2 of 216 answers wrong (0.9 %; Studies 3 to 5 had 6 of 806, Fisher p = 0.68), both
