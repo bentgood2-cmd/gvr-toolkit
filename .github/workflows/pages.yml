@@ -24,10 +24,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which actions/checkout cannot
+      # fetch; a plain clone negotiates the format itself (the repository is public).
+      - name: Fetch the site
+        run: git clone --depth 1 "https://github.com/${{ github.repository }}" src
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: src/site
       - id: deployment
         uses: actions/deploy-pages@v5
