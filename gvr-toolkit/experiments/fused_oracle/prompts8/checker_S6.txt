@@ -1,0 +1,158 @@
+You are a physics checker working WITHOUT the answers. Below are problems, each followed by one or more
+parameters. For each item (problem id and parameter), give the leading behaviour of the problem's answer as
+that parameter tends to zero with all other symbols held fixed: an expression f in the problem's symbols such
+that answer / f tends to 1. Prefer the simplest form, usually the answer of the simpler problem left when that
+parameter vanishes. If the answer itself tends to zero or infinity, f may contain the parameter. If you cannot
+determine it, write UNKNOWN.
+
+Rules:
+- Use no tools other than the single Read of this file. Do not run code.
+- Expressions in Python/sympy syntax (** for powers; pi, sqrt, sin, cos, tan, asin, acos, atan, asinh, exp,
+  log allowed), using only the problem's listed symbols. All symbols are positive reals; angles in radians.
+- Your final message must be ONLY a JSON object mapping "<id>|<parameter>" to the expression string or
+  "UNKNOWN", covering every item below, e.g. {"P01|M": "...", "P01|R": "UNKNOWN"}.
+
+
+B01. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A small bead of mass m is fixed to the rod at distance a from the pivot. Moment of inertia of the body about the pivot axis.
+   Symbols: M = rod mass; L = rod length; m = bead mass; a = bead distance from pivot.
+   Parameters to take to zero: M, m, a
+
+B02. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A small bead of mass m is fixed to the rod at distance a from the pivot. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = rod mass; L = rod length; m = bead mass; a = bead distance from pivot; g = gravitational acceleration.
+   Parameters to take to zero: M, m, a, g
+
+B03. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A small bead of mass m is fixed to the rod at distance a from the pivot. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = rod mass; L = rod length; m = bead mass; a = bead distance from pivot; g = gravitational acceleration.
+   Parameters to take to zero: M, m, a, g
+
+B04. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted at a point a distance p from one end (p < L/2). A small mass m is fixed at the end farther from the pivot. Moment of inertia of the body about the pivot axis.
+   Symbols: M = rod mass; L = rod length; p = pivot distance from the near end; m = end mass.
+   Parameters to take to zero: M, p, m
+
+B05. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted at a point a distance p from one end (p < L/2). A small mass m is fixed at the end farther from the pivot. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = rod mass; L = rod length; p = pivot distance from the near end; m = end mass; g = gravitational acceleration.
+   Parameters to take to zero: M, p, m, g
+
+B06. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted at a point a distance p from one end (p < L/2). A small mass m is fixed at the end farther from the pivot. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = rod mass; L = rod length; p = pivot distance from the near end; m = end mass; g = gravitational acceleration.
+   Parameters to take to zero: M, p, m, g
+
+B07. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. Moment of inertia of the body about the pivot axis.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius.
+   Parameters to take to zero: M, L, Md, R
+
+B08. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Md, R, g
+
+B09. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Md, R, g
+
+B10. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A thin ring of mass Mr and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. Moment of inertia of the body about the pivot axis.
+   Symbols: M = rod mass; L = rod length; Mr = ring mass; R = ring radius.
+   Parameters to take to zero: M, L, Mr, R
+
+B11. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A thin ring of mass Mr and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = rod mass; L = rod length; Mr = ring mass; R = ring radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Mr, R, g
+
+B12. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A thin ring of mass Mr and radius R is rigidly welded, in the plane of swing, with its centre at the rod's far end. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = rod mass; L = rod length; Mr = ring mass; R = ring radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Mr, R, g
+
+B13. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is mounted at the rod's far end on a frictionless axle through its centre, so the disk can turn freely relative to the rod; it starts without spin. Moment of inertia of the body about the pivot axis.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius.
+   Parameters to take to zero: M, L, Md, R
+
+B14. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is mounted at the rod's far end on a frictionless axle through its centre, so the disk can turn freely relative to the rod; it starts without spin. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Md, R, g
+
+B15. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform rod of mass M and length L is pivoted about one end. A uniform disk of mass Md and radius R is mounted at the rod's far end on a frictionless axle through its centre, so the disk can turn freely relative to the rod; it starts without spin. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = rod mass; L = rod length; Md = disk mass; R = disk radius; g = gravitational acceleration.
+   Parameters to take to zero: M, L, Md, R, g
+
+B16. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted about the centre of the original disk. Moment of inertia of the body about the pivot axis.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset.
+   Parameters to take to zero: M, r
+
+B17. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted about the centre of the original disk. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset; g = gravitational acceleration.
+   Parameters to take to zero: M, r, g
+
+B18. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted about the centre of the original disk. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset; g = gravitational acceleration.
+   Parameters to take to zero: M, r, g
+
+B19. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted at the point on its rim diametrically opposite the hole (on the line through both centres, on the far side from the hole). Moment of inertia of the body about the pivot axis.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset.
+   Parameters to take to zero: M, r, dd
+
+B20. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted at the point on its rim diametrically opposite the hole (on the line through both centres, on the far side from the hole). Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset; g = gravitational acceleration.
+   Parameters to take to zero: M, r, dd, g
+
+B21. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform disk of radius R has a circular hole of radius r cut out, centred a distance dd from the disk's centre; the remaining body has mass M. It is pivoted at the point on its rim diametrically opposite the hole (on the line through both centres, on the far side from the hole). The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = mass of the remaining body; R = disk radius; r = hole radius; dd = hole centre offset; g = gravitational acceleration.
+   Parameters to take to zero: M, r, dd, g
+
+B22. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods are welded at a right angle to form an L. Rod 1 (mass M1, length L1) is pivoted at its free end; rod 2 (mass M2, length L2) is attached by one end to the other end of rod 1. Moment of inertia of the body about the pivot axis.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length.
+   Parameters to take to zero: M1, L1, M2, L2
+
+B23. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods are welded at a right angle to form an L. Rod 1 (mass M1, length L1) is pivoted at its free end; rod 2 (mass M2, length L2) is attached by one end to the other end of rod 1. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length; g = gravitational acceleration.
+   Parameters to take to zero: M1, L1, M2, L2, g
+
+B24. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods are welded at a right angle to form an L. Rod 1 (mass M1, length L1) is pivoted at its free end; rod 2 (mass M2, length L2) is attached by one end to the other end of rod 1. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length; g = gravitational acceleration.
+   Parameters to take to zero: M1, L1, M2, L2, g
+
+B25. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods form a T. Rod 1 (mass M1, length L1) is pivoted at one end; rod 2 (mass M2, length L2) is welded by its midpoint to the other end of rod 1, perpendicular to it. Moment of inertia of the body about the pivot axis.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length.
+   Parameters to take to zero: M1, L1, M2, L2
+
+B26. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods form a T. Rod 1 (mass M1, length L1) is pivoted at one end; rod 2 (mass M2, length L2) is welded by its midpoint to the other end of rod 1, perpendicular to it. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length; g = gravitational acceleration.
+   Parameters to take to zero: M1, L1, M2, L2, g
+
+B27. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. Two uniform rods form a T. Rod 1 (mass M1, length L1) is pivoted at one end; rod 2 (mass M2, length L2) is welded by its midpoint to the other end of rod 1, perpendicular to it. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M1 = rod 1 mass; L1 = rod 1 length; M2 = rod 2 mass; L2 = rod 2 length; g = gravitational acceleration.
+   Parameters to take to zero: M1, L1, M2, L2, g
+
+B28. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform square plate of mass M and side s is pivoted at one corner. A small mass m is fixed at the diagonally opposite corner. Moment of inertia of the body about the pivot axis.
+   Symbols: M = plate mass; s = side; m = corner mass.
+   Parameters to take to zero: M, s, m
+
+B29. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform square plate of mass M and side s is pivoted at one corner. A small mass m is fixed at the diagonally opposite corner. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = plate mass; s = side; m = corner mass; g = gravitational acceleration.
+   Parameters to take to zero: M, s, m, g
+
+B30. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform square plate of mass M and side s is pivoted at one corner. A small mass m is fixed at the diagonally opposite corner. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = plate mass; s = side; m = corner mass; g = gravitational acceleration.
+   Parameters to take to zero: M, s, m, g
+
+B31. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform half-disk (semicircular plate) of mass M and radius R is pivoted at the midpoint of its straight edge. A small mass m is fixed at the midpoint of its curved edge. Moment of inertia of the body about the pivot axis.
+   Symbols: M = half-disk mass; R = radius; m = point mass.
+   Parameters to take to zero: M, R, m
+
+B32. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform half-disk (semicircular plate) of mass M and radius R is pivoted at the midpoint of its straight edge. A small mass m is fixed at the midpoint of its curved edge. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = half-disk mass; R = radius; m = point mass; g = gravitational acceleration.
+   Parameters to take to zero: M, R, m, g
+
+B33. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform half-disk (semicircular plate) of mass M and radius R is pivoted at the midpoint of its straight edge. A small mass m is fixed at the midpoint of its curved edge. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = half-disk mass; R = radius; m = point mass; g = gravitational acceleration.
+   Parameters to take to zero: M, R, m, g
+
+B34. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform flat annulus (washer) of mass M, inner radius r and outer radius R is pivoted at a point on its outer edge. Moment of inertia of the body about the pivot axis.
+   Symbols: M = mass; R = outer radius; r = inner radius.
+   Parameters to take to zero: M, r
+
+B35. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform flat annulus (washer) of mass M, inner radius r and outer radius R is pivoted at a point on its outer edge. Period of small oscillations about the stable equilibrium, in gravity g.
+   Symbols: M = mass; R = outer radius; r = inner radius; g = gravitational acceleration.
+   Parameters to take to zero: M, r, g
+
+B36. The body swings in a vertical plane about a fixed horizontal frictionless pivot axis perpendicular to that plane. A uniform flat annulus (washer) of mass M, inner radius r and outer radius R is pivoted at a point on its outer edge. The body is released from rest with its centre of mass level with the pivot, in gravity g. Maximum angular speed it reaches.
+   Symbols: M = mass; R = outer radius; r = inner radius; g = gravitational acceleration.
+   Parameters to take to zero: M, r, g
