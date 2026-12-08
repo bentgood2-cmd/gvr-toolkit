@@ -44,12 +44,17 @@ getting caught:
 | gvr.limits 0.5.0 (audit) | the verifier passed when no limit was checked, and unknown limit labels were ignored | a mistyped label made any answer pass |
 | gvr.limits 0.5.0 (audit) | confirm_eps was not required to be more extreme than eps | a less extreme "confirmation" passed a wrong answer |
 | Fused-oracle harness, evaluation (audit) | the imaginary-part threshold is absolute, so values with imaginary parts under 1e-12 count as real | none observed (results identical with a relative threshold); left as is so studies 3 to 6 reproduce |
+| gvr.limits 0.5.1, confirm_eps (second audit) | a ratio that overflowed to inf made the shrink test inf <= inf | a wrong answer passed under confirmation (the fix made in posthoc8 never reached the library) |
+| gvr.limits 0.5.1, confirm_eps (second audit) | shrink was not validated | with shrink >= 1 a deviation that did not shrink at all passed |
+| gvr.limits 0.5.1, confirm_eps (second audit) | points whose expected value is exactly 0 were never re-checked | the library's rule differed from the published post-hoc rule |
+| Fused-oracle study 9, analysis (second audit) | pre-registered intervals for H1, H5 and H6 were not computed | H3's and H6's intervals both include their thresholds, which the write-up did not say |
+| gvr.limits tests (second audit) | the suite could not see a limit never taken, a 10x looser tolerance, a wrong infinite extreme, an untested zero branch, an ignored seed, or half the confirm rule | such bugs would have shipped; 14 planted bugs now each fail the suite |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found most of the
-above. The nine rows marked "audit" were not found by it: an independent agent, given the
-code and the pre-registrations but none of the reasoning, found them after the studies were
-written up. Self-review is not enough; an outside audit belongs in the method.
+above. The fourteen rows marked "audit" were not found by it: independent agents, given the code
+and the pre-registrations but none of the reasoning, found them after the studies were
+written up (nine in a first audit, five in a second that covered study 9 and the tests). Self-review is not enough; an outside audit belongs in the method.
 
 ## 2. Trust bottoms out — there is no free oracle
 

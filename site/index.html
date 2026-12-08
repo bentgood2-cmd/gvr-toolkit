@@ -209,8 +209,8 @@ td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);min-width:6.5em;color:var(--mute)}}
 </style>
 <section class="band" id="ledger"><div class="wrap">
-  <h2>Thirty-three times the checker was wrong, and caught</h2>
-  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and nine in the fused-oracle studies. Of those, all but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed. Nine more were found afterwards by an independent audit agent that saw the code and the pre-registrations but none of the reasoning.</p>
+  <h2>Thirty-eight times the checker was wrong, and caught</h2>
+  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and nine in the fused-oracle studies. Of those, all but one were found by a falsification probe; the last was spotted in a model's code, which handled a case the study design had missed. Fourteen more were found afterwards by two independent audit agents that saw the code and the pre-registrations but none of the reasoning.</p>
   <div class="tbl"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>The verifier's mistake</th><th>What it would have reported</th></tr></thead><tbody id="ltbody"></tbody></table></div>
 </div></section>
 
@@ -279,7 +279,12 @@ const LEDGER = [
  ["Audit: gvr.limits","numpy complex values cast to real","a complex answer passed"],
  ["Audit: gvr.limits","passed when nothing was checked","a mistyped label made any answer pass"],
  ["Audit: gvr.limits","confirmation extreme not checked","a wrong answer passed"],
- ["Audit: harness","an absolute imaginary-part threshold","none observed; kept for reproducibility"]];
+ ["Audit: harness","an absolute imaginary-part threshold","none observed; kept for reproducibility"],
+ ["Second audit: gvr.limits","an overflow made the confirmation test inf <= inf","a wrong answer passed"],
+ ["Second audit: gvr.limits","shrink not validated","a deviation that did not shrink passed"],
+ ["Second audit: gvr.limits","zero expected values never re-checked","library and published rule differed"],
+ ["Second audit: study 9","pre-registered intervals not computed","two verdicts sat inside their thresholds unremarked"],
+ ["Second audit: tests","six kinds of bug invisible to the suite","they would have shipped"]];
 
 // ---------- hero: candidate field (exact, same maths as experiments/vpvnp/c3_signed.py)
 const V = [

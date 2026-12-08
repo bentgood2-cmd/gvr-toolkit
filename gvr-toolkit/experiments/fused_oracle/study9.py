@@ -103,7 +103,8 @@ def analyse(rows=None):
         return rate(sum(r['confirm'] == 'flag' for r in caught), len(caught))
     H = {}
     s1, c1 = flags(sel(['slow'], 'correct'), 'single'), flags(sel(['slow'], 'correct'), 'confirm')
-    H['H1'] = dict(single=s1, confirm=c1, thr='confirm <= 0.5 * single',
+    n_slow = len(sel(['slow'], 'correct'))
+    H['H1'] = dict(single=rate(s1, n_slow), confirm=rate(c1, n_slow), thr='confirm <= 0.5 * single',
                    verdict='supported' if c1 <= 0.5 * s1 else 'not supported')
     fast = sel(['fast'], 'correct')
     fs, fc = flags(fast, 'single'), flags(fast, 'confirm')
@@ -115,11 +116,12 @@ def analyse(rows=None):
     H['H4']['verdict'] = 'supported' if H['H4']['rate'] >= 0.99 else 'not supported'
     ls, lc = flags(sel(['log'], 'correct'), 'single'), flags(sel(['log'], 'correct'), 'confirm')
     removed = (ls - lc) / ls if ls else None
-    H['H5'] = dict(single=ls, confirm=lc, removed=removed, thr='removed < 0.25',
+    H['H5'] = dict(single=ls, confirm=lc, removed=rate(ls - lc, ls), thr='removed < 0.25',
                    verdict='supported' if removed is not None and removed < 0.25 else 'not supported')
+    # (audit) intervals were pre-registered for every rate; H5 and H6 now carry them, H1 carries both rates
     sc = retained(sel(['slow'], 'constant'))
     lost = 1 - sc['rate'] if sc['rate'] is not None else None
-    H['H6'] = dict(lost=lost, caught_by_single=sc['n'], kept=sc['k'], thr='lost >= 0.05',
+    H['H6'] = dict(lost=rate(sc['n'] - sc['k'], sc['n']), caught_by_single=sc['n'], kept=sc['k'], thr='lost >= 0.05',
                    verdict='supported' if lost is not None and lost >= 0.05 else 'not supported')
     R['H'] = H
     # descriptive: where the masked constant errors are (small |k-1|, large |c|, small s)
@@ -131,7 +133,7 @@ def analyse(rows=None):
         print(f"{cell:16s}", {rule: f"{x['k']}/{x['n']}" for rule, x in v.items()})
     for h, v in H.items():
         print(h, v['verdict'], {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()
-                                if k not in ('verdict', 'ci')})
+                                if k not in ('verdict',)})
     print('skipped', R['skipped'], 'masked max |k-1|', R['masked_abs_k_minus_1_max'])
 
 

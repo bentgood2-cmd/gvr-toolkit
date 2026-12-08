@@ -6,6 +6,11 @@ Study 7: stated limits (S1) and every parameter to zero (S2) with the reference;
 of problems with stated limits, on all of them, and false alarms on the correct answers.
 Study 8: Opus's reduced answers (no reference); detection on the planted errors, false alarms on correct answers.
 Writes sensitivity78_results.json.
+
+Scope (second audit): this recomputes only Study 7's stated (S1) and zero (S2) limits and Study 8's Opus
+counts; it does not recompute S3, the random-k comparison, Haiku, or anything in Study 9. Two stated limits
+whose targets lie on a constraint boundary (S3:P36 hc->2R, S4:Q01 dp->L/2) are approached by a fixed factor
+in study7.py, so the eps variants do not move them.
 """
 import json
 import math

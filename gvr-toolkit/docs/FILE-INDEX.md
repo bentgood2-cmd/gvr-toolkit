@@ -136,7 +136,7 @@ clone; `git diff` there regenerates them.
 | File | What it is |
 |------|------------|
 | `gvr/cascade.py` | Cost-ordered check cascades (0.4.0): each stage's source of truth, a warning when fewer than two sources are present, ratio and empirical ordering. |
-| `gvr/limits.py` | Mechanical limit checks (0.5.0, fixed in 0.5.1): every parameter to zero, known answers from a reference or from the reduced problems, optional second-extreme confirmation. |
+| `gvr/limits.py` | Mechanical limit checks (0.5.0, fixed in 0.5.1 and 0.5.2): every parameter to zero, known answers from a reference or from the reduced problems, optional second-extreme confirmation. |
 | `tests/test_limits.py`, `tests/test_limits_properties.py` | Unit and regression tests, and ten Hypothesis properties of `check_limits`. |
 | `experiments/fused_oracle/README.md` | The ten studies at a glance, what they mean for an oracle, corrections, how to reproduce, and a file guide. |
 | `experiments/fused_oracle/PREREG*.md`, `PREDICTIONS.md` | The pre-registrations, each written before its data, with amendments, deviations and post-audit corrections logged in place. |

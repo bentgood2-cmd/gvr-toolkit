@@ -15,7 +15,7 @@ also prove that no fix exists within its reach.
 
 | Folder | What it is |
 |---|---|
-| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.5.1): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/); the fused-oracle studies in [`gvr-toolkit/experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/). |
+| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.5.2): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/); the fused-oracle studies in [`gvr-toolkit/experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/). |
 | [`gvr-live/`](gvr-live/) | Hosted demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. See [`DEPLOY.md`](gvr-live/DEPLOY.md). |
 | [`site/`](site/) | The interactive explainer site (published with GitHub Pages) and the recorded AI repair runs behind its replays. Rerun the recording with `python -I site/record_runs.py`. |
 | [`papers/`](papers/) | *Fused Oracles: Cross-Checking Code, Mathematics and Physics* ([Markdown](papers/fused-oracle-paper.md), [PDF](papers/fused-oracle-paper.pdf)), *One Quotient, Two Maps* (the oracle-gradient paper) and *Direct Enumeration of the Distinct Partitions of a Multiset*, with sources and PDFs. |
@@ -36,16 +36,16 @@ also prove that no fix exists within its reach.
   planted dropped terms; taking every parameter to zero caught 98 %, even with a model rather than a reference
   supplying the reduced answers. See [`experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/) and
   the [paper](papers/fused-oracle-paper.md).
-- **Thirty-three caught verifier errors.** Every one was in this project's own tooling. Most were found by a
-  falsification probe and one was spotted in a model's code; the last nine were found by an independent audit
-  agent that saw the code but none of the reasoning. All are documented in
+- **Thirty-eight caught verifier errors.** Every one was in this project's own tooling. Most were found by a
+  falsification probe and one was spotted in a model's code; the last fourteen were found by two independent
+  audit agents that saw the code but none of the reasoning. All are documented in
   [`FINDINGS.md`](gvr-toolkit/docs/FINDINGS.md).
 
 ## Quick start
 
 ```bash
 pip install "./gvr-toolkit[dev]"               # dev adds pytest and hypothesis
-python -m pytest -q gvr-toolkit/tests          # 40 tests
+python -m pytest -q gvr-toolkit/tests          # 50 tests
 gvr-demo all                                   # the four domain studies
 ```
 

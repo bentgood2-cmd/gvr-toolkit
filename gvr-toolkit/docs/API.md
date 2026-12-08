@@ -157,7 +157,7 @@ cost of an order.
 
 ---
 
-## Added in 0.5.0, fixed in 0.5.1 (evidence: `experiments/fused_oracle/`, studies 7 to 9)
+## Added in 0.5.0, fixed in 0.5.1 and 0.5.2 (evidence: `experiments/fused_oracle/`, studies 7 to 9)
 
 ### `Param(name, typical, full=None, dimensionless=False)` and `Limit(param, target)`
 A problem parameter with the range the others are drawn from (`typical`) and the widest meaningful
@@ -173,10 +173,12 @@ its full range over `eps`) at `draws` points drawn from the typical ranges, and 
 its ratio to the expected value differs from 1 by more than `tol`. `expected` is a reference callable or a
 mapping from limit label to the known answer of each reduced problem; a label not being checked raises
 `ValueError`. Values keep their own type (mpmath stays mpmath), and complex or non-finite values count as
-undefined. `confirm_eps` (off by default; must lie between 0 and `eps`) re-checks a failing point at a
-more extreme value and passes it if the deviation has fallen to `shrink` times its first value: Study 9
-found it removes most false alarms from slowly converging power laws at the cost of about 4.5 % of
-constant-factor errors, and does not help logarithms, whose known answer must include its constant.
+undefined. `confirm_eps` (off by default; must lie between 0 and `eps`) re-checks a failing point, including one whose
+expected value is exactly zero, at a more extreme value and passes it if the deviation there is within `tol`
+or has fallen to `shrink` (strictly between 0 and 1) times its first value; an undefined or overflowing value
+never passes. Study 9 found it removes most false alarms from slowly converging power laws at the cost of
+about 4.5 % of constant-factor errors; with logarithms it removes none and lets 9 % through, so a
+logarithm's known answer must include its constant instead.
 
 ### `LimitReport(ok, passed, failed, unchecked, skipped, counterexample)`
 `ok` is true when no checked limit failed, which includes the case where nothing could be checked, so

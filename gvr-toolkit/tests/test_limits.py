@@ -1,7 +1,7 @@
 """Tests for gvr.limits (0.5.0): mechanical limit checks (experiments/fused_oracle, Study 7)."""
 import math
 
-from gvr import (CascadeVerifier, LimitVerifier, Param, Stage, check_limits, mechanical_limits)
+from gvr import (CascadeVerifier, Limit, LimitVerifier, Param, Stage, check_limits, mechanical_limits)
 
 # Study 6, problem B24: L-shaped pair of rods, maximum angular speed after release.
 P = [Param('M1', (0.5, 5), (0.01, 100)), Param('L1', (0.2, 2), (0.01, 10)),
@@ -123,3 +123,100 @@ def test_audit_confirm_eps_must_be_more_extreme():
     P2 = [Param('x', (0.01, 0.1)), Param('y', (1, 2))]
     with pytest.raises(ValueError):
         check_limits(lambda p: p['y'], lambda p: p['y'], P2, confirm_eps=1e-2)
+
+
+# Tests added after the second audit: each targets a bug the earlier suite could not see.
+def _spy(f, seen):
+    def g(p):
+        seen.append(dict(p))
+        return f(p)
+    return g
+
+
+def test_limit_is_actually_taken():
+    # the dropped term is 1e-4 of the answer at ordinary points (inside tolerance) but dominates as x0 -> 0
+    Q = [Param('x0', (1, 2)), Param('x1', (1, 2))]
+    f = lambda p: p['x0'] + 1e-4 * p['x1']
+    dropped = lambda p: p['x0']
+    assert abs(dropped({'x0': 1.5, 'x1': 1.5}) / f({'x0': 1.5, 'x1': 1.5}) - 1) < 1e-3
+    rep = check_limits(dropped, f, Q)
+    assert not rep.ok and 'x0->0' in rep.failed
+
+
+def test_extreme_values_are_exact():
+    Q = [Param('x', (0.5, 2), (0.1, 30)), Param('y', (1, 2))]
+    seen = []
+    check_limits(_spy(lambda p: p['y'], seen), lambda p: p['y'], Q,
+                 limits=[Limit('x', '0'), Limit('x', 'inf')], eps=1e-6)
+    xs = {round(p['x'], 12) for p in seen}
+    assert xs == {round(0.5e-6, 12), round(30 / 1e-6, 12)}
+
+
+def test_errors_just_beyond_tolerance_fail():
+    Q = [Param('x', (1, 2)), Param('y', (1, 2))]
+    f = lambda p: p['x'] * p['y']
+    for d in (1.5e-3, -1.5e-3, 5e-3, -9e-3):
+        assert not check_limits(lambda p, d=d: (1 + d) * f(p), f, Q).ok
+    for d in (9e-4, -9e-4):
+        assert check_limits(lambda p, d=d: (1 + d) * f(p), f, Q).ok
+
+
+def test_expected_exactly_zero_branch():
+    Q = [Param('x', (1, 2)), Param('y', (1, 2))]
+    zero = {'x->0': lambda p: 0.0}
+    assert check_limits(lambda p: p['x'] * p['y'], zero, Q).ok          # vanishes with x
+    assert not check_limits(lambda p: p['x'] * p['y'] + p['y'], zero, Q).ok   # does not vanish
+
+
+def test_seed_changes_the_draws():
+    Q = [Param('x', (1, 2)), Param('y', (1, 2))]
+    a, b = [], []
+    check_limits(_spy(lambda p: p['y'], a), lambda p: p['y'], Q, seed=0)
+    check_limits(_spy(lambda p: p['y'], b), lambda p: p['y'], Q, seed=1)
+    assert [p['y'] for p in a] != [p['y'] for p in b]
+
+
+def _stepwise(g1, g2):
+    # deviation g1 at the first extreme (x = 1e-9) and g2 at the second (x = 1e-14), for x in (0.01, 0.02)
+    Q = [Param('x', (0.01, 0.02)), Param('y', (1, 2))]
+    lead = lambda p: p['y']
+    cand = lambda p: p['y'] * (1 + (g1 if p['x'] > 1e-12 else g2))
+    return Q, lead, cand
+
+
+def test_confirm_tolerance_branch_alone():
+    Q, lead, cand = _stepwise(1.5e-3, 0.9e-3)       # within tol at the second extreme, not halved
+    assert not check_limits(cand, {'x->0': lead}, Q).ok
+    assert check_limits(cand, {'x->0': lead}, Q, confirm_eps=1e-12).ok
+
+
+def test_confirm_shrink_branch_alone():
+    Q, lead, cand = _stepwise(0.1, 0.04)            # halved, but still beyond tol
+    assert check_limits(cand, {'x->0': lead}, Q, confirm_eps=1e-12).ok
+    Q, lead, cand = _stepwise(0.1, 0.06)            # not halved
+    assert not check_limits(cand, {'x->0': lead}, Q, confirm_eps=1e-12).ok
+
+
+def test_confirm_respects_the_constraint():
+    Q, lead, cand = _stepwise(0.1, 0.04)
+    cons = lambda p: p['x'] > 1e-13                 # the second extreme is ruled out: cannot confirm
+    assert not check_limits(cand, {'x->0': lead}, Q, confirm_eps=1e-12, constraint=cons).ok
+
+
+def test_confirm_never_passes_an_overflow():
+    Q = [Param('x', (1, 2), (1, 10)), Param('y', (1, 2))]
+    rep = check_limits(lambda p: p['y'] * p['x'] ** 20, lambda p: p['y'] * p['x'] ** -20, Q,
+                       limits=[Limit('x', 'inf')], confirm_eps=1e-12)
+    assert not rep.ok
+
+
+def test_confirm_applies_to_zero_expected_points_and_shrink_is_validated():
+    import pytest
+    Q = [Param('x', (0.05, 0.1)), Param('y', (1, 2))]
+    slow = lambda p: p['y'] * (p['x'] / 0.1) ** 0.2   # vanishes, but slowly
+    zero = {'x->0': lambda p: 0.0}
+    assert not check_limits(slow, zero, Q).ok
+    assert check_limits(slow, zero, Q, confirm_eps=1e-12).ok
+    for bad in (0.0, 1.0, 2.0):
+        with pytest.raises(ValueError):
+            check_limits(slow, zero, Q, confirm_eps=1e-12, shrink=bad)

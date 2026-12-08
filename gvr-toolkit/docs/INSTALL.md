@@ -25,7 +25,7 @@ python -m pip install ".[dev]"   # pytest and hypothesis for the test suite
 
 ```bash
 python -m pip install -e ".[dev]"
-pytest -q                          # runs the 40 tests in tests/
+pytest -q                          # runs the 50 tests in tests/
 ```
 
 ## Building a distribution

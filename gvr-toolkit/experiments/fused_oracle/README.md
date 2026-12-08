@@ -22,13 +22,13 @@ sources, not counts. Checks that share a source of truth miss the same errors.
 | 6 | Problems no one has seen | 36 generated composite-body problems, 216 answers | 2 wrong (0.9 %), no more than on textbook problems. Both dropped a term that vanished in every limit the study had chosen, so the limit check passed them. |
 | 7 | Which limits catch a dropped term? | 370 planted term omissions in 122 verified references | Hand-chosen limits caught 61 % (184 of 300), fewer than the same number drawn at random (75 %); every parameter to zero caught 98 % (294 of 300), with no false alarm on 725 correct answers. Units caught none. |
 | 8 | The same, without a reference | Blind checker models supply 374 reduced answers | Opus's answers caught 361 of 370 (97.6 %) and all 7 real errors; 18 of 725 correct answers flagged, every one from a correct but slowly converging limit. |
-| 9 | Does a second extreme fix slow convergence? | 3,000 fresh synthetic formulas | For power laws, false alarms fell from 331 to 9 in 1,000, at the cost of 4.5 % of constant-factor errors. No help for logarithms, whose known answer must include its constant. |
-| Robustness | Do 7 to 9 survive scrutiny? | Independent audit, sensitivity runs, property tests | The audit found nine bugs (all fixed; no verdict changed). Conclusions hold across every setting except Study 8's false-alarm rate, which ranges from 6 to 42 of 725 with the extreme value. |
+| 9 | Does a second extreme fix slow convergence? | 3,000 fresh synthetic formulas | For power laws, false alarms fell from 331 to 9 in 1,000, at the cost of 4.5 % (3.3–6.0) of constant-factor errors; with logarithms it removed no false alarm and let 9 % through. Four of its six hypotheses follow from the generator's ranges, so its empirical content is that cost. |
+| Robustness | Do 7 to 9 survive scrutiny? | Two independent audits, sensitivity runs, property tests | The audits found fourteen bugs (all fixed; no verdict changed). Varying extreme, tolerance, draws and seed left Study 7's stated and zero-limit results and Study 8's detection intact; Study 8's false alarms ranged from 6 to 42 of 725. The runs did not cover Study 7's random comparison, Haiku, or Study 9. |
 
 Across all ten studies: 60 pre-registered predictions and hypotheses, 26 supported, 14 not, and 20 untestable
-because the models made too few errors. Eighteen errors in the studies' own checking code were caught and
-corrected, none changing a verdict; nine of them were found by an independent audit after the first write-up
-(ledger rows 16 to 33 in [`docs/FINDINGS.md`](../../docs/FINDINGS.md)).
+because the models made too few errors. Twenty-three errors in the studies' own checking code were caught and
+corrected, none changing a verdict; fourteen of them were found by two independent audits after the first
+write-up (ledger rows 16 to 38 in [`docs/FINDINGS.md`](../../docs/FINDINGS.md)).
 
 ## What it means for an oracle
 
@@ -46,7 +46,7 @@ corrected, none changing a verdict; nine of them were found by an independent au
 
 - [`gvr.cascade`](../../gvr/cascade.py) (0.4.0): cost-ordered check cascades that record each check's source of
   truth, warn when fewer than two sources are present, and fit their order to observed catches.
-- [`gvr.limits`](../../gvr/limits.py) (0.5.1): mechanical limit checks. Every parameter to zero by default; known
+- [`gvr.limits`](../../gvr/limits.py) (0.5.2): mechanical limit checks. Every parameter to zero by default; known
   answers from a reference or from the reduced problems; unknown limits reported as unchecked, never passed;
   optional second-extreme confirmation (off by default, with its measured trade-off documented).
   `validate_gvr_limits.py` reproduces Study 7 through the released module.
@@ -58,6 +58,11 @@ Studies 7 and 8 changed these reported numbers: 350 planted errors became 370 (a
 copy of a repeated sum); units' 2 % became 0 % (an error that collapsed to 0 had counted as a catch); hand-chosen
 limits' 173 of 283 became 184 of 300 (two limits on a constraint boundary had never been evaluated); and the
 post-hoc convergence rule's cost of 13 catches became 0. Four further bugs were fixed in `gvr.limits` 0.5.1.
+A second audit, of Study 9, the sensitivity runs and the tests, found three more bugs in `gvr.limits`'s
+confirmation option (an overflow that passed a wrong answer, an unvalidated `shrink`, zero-expected points never
+re-checked; fixed in 0.5.2), Study 9's missing pre-registered intervals (now computed: H3's and H6's include their
+thresholds), and six kinds of bug the tests could not see (14 planted bugs now each fail the suite). None
+changed a published number.
 
 ## Reproduce
 

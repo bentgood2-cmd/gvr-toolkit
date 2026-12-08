@@ -129,7 +129,7 @@ gvr/            the installable package
   spec_gate.py  relation ablation: which parts of a spec do work        (0.2.0)
   llm.py        LLMGenerator: a language model in the generator slot     (0.3.0)
   cascade.py    cost-ordered check cascades with sources of truth         (0.4.0)
-  limits.py     mechanical limit checks: every parameter to zero          (0.5.1)
+  limits.py     mechanical limit checks: every parameter to zero          (0.5.2)
   domains/      code_repair, physics, epidemiology, ethics  (each exposes run())
   cli.py        gvr-demo entry point
 docs/           conceptual + software documentation (see below)
@@ -170,8 +170,8 @@ are never read. A hosted demo built on this lives in `../gvr-live/` (see its `DE
 This project never claims a result the oracle didn't produce. The fuzzing of a mature
 library returned *no bugs*, reported as-is. A benchmark that said 5/5 was corrected to
 the true 3/5 when verified properly. An un-assertable speedup was left a measurement,
-not a guarantee. The discipline caught its own author's verifier mistakes thirty-three times
-(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and nine in the fused-oracle studies, plus nine more found by an independent audit of studies 7 and 8 and `gvr.limits`. When a pre-registered claim failed
+not a guarantee. The discipline caught its own author's verifier mistakes thirty-eight times
+(FINDINGS §1): three in the 0.2.0 study, three while building the live demo, one in a patch re-checked before submission, and nine in the fused-oracle studies, plus fourteen more found by two independent audits of studies 7 to 9, `gvr.limits` and its tests. When a pre-registered claim failed
 (signed relations vs tallies) it was reported as refuted and replaced, not quietly
 dropped. See [docs/FINDINGS.md](docs/FINDINGS.md).
 

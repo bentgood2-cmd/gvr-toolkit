@@ -121,17 +121,39 @@ def _extreme(p: Param, target: str, eps: float) -> float:
     raise ValueError(f"unknown target {target!r}; use '0' or 'inf'")
 
 
-def _converging(candidate: Fn, exp_fn: Fn, base: Point, lim: Limit, p: Param, d1: float, confirm_eps: float,
-                tol: float, shrink: float, constraint: Optional[Callable[[Point], bool]]) -> bool:
-    """True if, at the more extreme value, the deviation is within tol or has shrunk to <= shrink * d1."""
+def _deviation(a: Any, e: Any, b: Any) -> float:
+    """How far a candidate value a is from the expected e: |a/e - 1|, or, where e is exactly 0, the
+    candidate's size relative to its size b at the point's typical base. inf when undefined or overflowing."""
+    try:
+        if e == 0:
+            if b is None:
+                return math.inf
+            if b == 0:
+                return 0.0 if a == 0 else math.inf
+            d = abs(a) / abs(b)
+        else:
+            d = abs(a / e - 1)
+        d = float(d)
+    except (ArithmeticError, ValueError, TypeError):
+        return math.inf
+    return d if math.isfinite(d) else math.inf
+
+
+def _converging(candidate: Fn, exp_fn: Fn, base: Point, b: Any, lim: Limit, p: Param, d1: float,
+                confirm_eps: float, tol: float, shrink: float,
+                constraint: Optional[Callable[[Point], bool]]) -> bool:
+    """True if the first deviation is finite and, at the more extreme value, the deviation is within tol
+    or has shrunk to at most shrink * d1. An undefined value at the second point cannot confirm."""
+    if not math.isfinite(d1):
+        return False
     pt = dict(base)
     pt[lim.param] = _extreme(p, lim.target, confirm_eps)
     if constraint is not None and not constraint(pt):
         return False
     e, a = _call(exp_fn, pt), _call(candidate, pt)
-    if e is None or a is None or e == 0:
+    if e is None or a is None:
         return False
-    d2 = abs(a / e - 1)
+    d2 = _deviation(a, e, b)
     return d2 <= tol or d2 <= shrink * d1
 
 
@@ -156,17 +178,21 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
     exceed ``tol``. In Study 8 every false alarm from a correct leading behaviour came from such a
     limit; check those limits by hand, or pass a smaller ``eps``.
 
-    ``confirm_eps`` (off by default) re-checks each failing point at a second, more extreme value and
-    lets it pass if the deviation there is within ``tol`` or has fallen to at most ``shrink`` times its
-    first value, as it does when a right leading behaviour converges slowly. It cannot tell a slowly
-    converging right answer from a wrong one whose deviation happens to shrink. Study 9 (1,000 random
-    formulas per family): with power-law corrections it cut false alarms from 331 to 9 but let through
-    4.5 % of constant-factor errors (some off by 23 %); with fast corrections it changed nothing. It does
-    not help logarithms: there the single check flagged every correct answer, so a logarithmic limit
-    needs its known answer to include the constant term (``L*(log(h/x) + c)``), not just the leading one.
+    ``confirm_eps`` (off by default; 0 < confirm_eps < eps) re-checks each failing point, including points
+    whose expected value is exactly zero, at a second, more extreme value, and lets it pass if the deviation
+    there is within ``tol`` or has fallen to at most ``shrink`` (0 < shrink < 1) times its first value, as it
+    does when a right leading behaviour converges slowly. An undefined or overflowing value never passes. The
+    rule cannot tell a slowly converging right answer from a wrong one whose deviation happens to shrink.
+    Study 9 (1,000 random formulas per family): with power-law corrections it cut false alarms from 331 to 9
+    but let through 4.5 % of constant-factor errors (some 23 % off); with fast corrections it changed
+    nothing; with logarithms it removed no false alarm and let through 9 % of constant-factor errors, so it
+    hurts there. A logarithmic limit needs its known answer to include the constant term
+    (``L*(log(h/x) + c)``), not just the leading one.
     """
     if confirm_eps is not None and not 0 < confirm_eps < eps:
         raise ValueError(f"confirm_eps must be more extreme than eps: 0 < confirm_eps < {eps}")
+    if not 0 < shrink < 1:
+        raise ValueError("shrink must lie strictly between 0 and 1")
     by_name = {p.name: p for p in params}
     limits = list(limits) if limits is not None else mechanical_limits(params)
     if not callable(expected):
@@ -202,15 +228,13 @@ def check_limits(candidate: Fn, expected: Union[Fn, Mapping[str, Fn]], params: S
             a = _call(candidate, pt)
             if a is None:
                 failed_at = pt
-            elif e == 0:
-                b = _call(candidate, base)
-                if b is None or abs(a) > tol * abs(b):
-                    failed_at = pt
-            elif abs(a / e - 1) > tol:
-                if not (confirm_eps is not None and
-                        _converging(candidate, exp_fn, base, lim, p, abs(a / e - 1), confirm_eps, tol, shrink,
-                                    constraint)):
-                    failed_at = pt
+                continue
+            b = _call(candidate, base) if e == 0 else None
+            d1 = _deviation(a, e, b)
+            if d1 > tol and not (confirm_eps is not None and
+                                 _converging(candidate, exp_fn, base, b, lim, p, d1, confirm_eps, tol, shrink,
+                                             constraint)):
+                failed_at = pt
         if failed_at is not None:
             rep.failed.append(lim.label)
             if rep.counterexample is None:

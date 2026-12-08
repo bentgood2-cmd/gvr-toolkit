@@ -93,3 +93,6 @@ errors the author's own checks had missed, four of them in `gvr.limits`: all fix
 tests, corrected numbers reported in place, no verdict changed. Added Hypothesis property tests (each of six
 planted bugs fails them) and a sensitivity analysis that showed one claim, Study 8's false-alarm rate, holds
 only at the pre-registered setting.
+A second audit, of Study 9, the sensitivity runs and the tests, found three more bugs in the
+confirmation option (fixed in 0.5.2), Study 9's missing pre-registered intervals, and that the tests could
+not see six kinds of bug; the suite now fails on each of 14 planted bugs. No published number changed.

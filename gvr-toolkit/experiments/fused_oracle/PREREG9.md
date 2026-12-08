@@ -41,3 +41,16 @@ Supported if the point estimate meets the threshold; 95 % Clopper-Pearson interv
 
 ## Decision fixed in advance
 confirm_eps stays off by default whatever the result; its documentation will state the measured trade-off.
+
+
+## Corrections after a second independent audit (2026-12-08, after the first write-up)
+- The pre-registered 95 % intervals for H1, H5 and H6 were not computed; they are now in study9_results.json.
+  H3 (95.5 %, 94.7 to 96.2) and H6 (4.5 %, 3.3 to 6.0) both have intervals that include their thresholds, so
+  neither verdict is distinguishable from its threshold.
+- The auditor showed that four hypotheses follow from the generator's ranges and could have been computed on
+  paper: H2 (fast deviations are at most about 1.5e-7), H4 (exponent-error deviations grow between the two
+  extremes), H5 (a logarithmic deviation shrinks by a factor of at least 0.56, never 0.5) and H1 (only the
+  smallest exponents s < 0.06, about 1 % of formulas, stay flagged). The five draws per formula are
+  redundant because y cancels. Study 9 therefore confirms that the code implements the rule; its empirical
+  content is H3 and H6, the cost on constant errors.
+- Under confirm_eps, 9.0 % of the log family's constant errors passed (90 of 996), twice the power-law cost.
