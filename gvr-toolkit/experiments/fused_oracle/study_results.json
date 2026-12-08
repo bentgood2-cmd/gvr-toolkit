@@ -1,0 +1,137 @@
+{
+ "n_mutants": 212,
+ "n_formulas": 20,
+ "n_with_sim": 138,
+ "false_alarms": [],
+ "caught_all": {
+  "units": [
+   0.6698113207547169,
+   212
+  ],
+  "examples": [
+   1.0,
+   212
+  ],
+  "reference": [
+   1.0,
+   212
+  ],
+  "self": [
+   0.0,
+   212
+  ]
+ },
+ "caught_sim_subset": {
+  "units": [
+   0.6014492753623188,
+   138
+  ],
+  "examples": [
+   1.0,
+   138
+  ],
+  "data": [
+   1.0,
+   138
+  ],
+  "reference": [
+   1.0,
+   138
+  ]
+ },
+ "fused": {
+  "units+examples (all)": 1.0,
+  "units+examples+data (sim subset)": 1.0,
+  "units+data (sim subset)": 1.0
+ },
+ "independence": {
+  "units~examples (all)": {
+   "miss_a": 0.330188679245283,
+   "miss_b": 0.0,
+   "product": 0.0,
+   "joint": 0.0,
+   "ratio": null
+  },
+  "units~data (sim)": {
+   "miss_a": 0.39855072463768115,
+   "miss_b": 0.0,
+   "product": 0.0,
+   "joint": 0.0,
+   "ratio": null
+  },
+  "examples~data (sim)": {
+   "miss_a": 0.0,
+   "miss_b": 0.0,
+   "product": 0.0,
+   "joint": 0.0,
+   "ratio": null
+  }
+ },
+ "by_operator": {
+  "const /2": {
+   "n": 4,
+   "units": 0,
+   "examples": 4,
+   "reference": 4,
+   "fused_ue": 4
+  },
+  "const x2": {
+   "n": 5,
+   "units": 0,
+   "examples": 5,
+   "reference": 5,
+   "fused_ue": 5
+  },
+  "exponent doubled": {
+   "n": 19,
+   "units": 18,
+   "examples": 19,
+   "reference": 19,
+   "fused_ue": 19
+  },
+  "exponent dropped": {
+   "n": 24,
+   "units": 20,
+   "examples": 24,
+   "reference": 24,
+   "fused_ue": 24
+  },
+  "exponent halved": {
+   "n": 22,
+   "units": 19,
+   "examples": 22,
+   "reference": 22,
+   "fused_ue": 22
+  },
+  "factor dropped": {
+   "n": 61,
+   "units": 41,
+   "examples": 61,
+   "reference": 61,
+   "fused_ue": 61
+  },
+  "factor moved num<->den": {
+   "n": 61,
+   "units": 41,
+   "examples": 61,
+   "reference": 61,
+   "fused_ue": 61
+  },
+  "sign flip": {
+   "n": 12,
+   "units": 3,
+   "examples": 12,
+   "reference": 12,
+   "fused_ue": 12
+  },
+  "sin<->cos": {
+   "n": 4,
+   "units": 0,
+   "examples": 4,
+   "reference": 4,
+   "fused_ue": 4
+  }
+ },
+ "escaped_units_and_examples": [],
+ "escaped_units": 70
+}
