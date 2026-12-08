@@ -91,6 +91,15 @@ def examples(pid):
             vals[s] = lo if lo == hi else round_sf(lo + q[i % 2] * (hi - lo), lo, hi)
         if ok_cons(pid, vals) and vals not in out: out.append(vals)
         if len(out) == 2: return out
+    # fallback (study 6): three-way quantile patterns, used only when the two-way ones cannot meet a constraint,
+    # so studies 3 and 4 reproduce exactly
+    for q in ((0.5, 0.3, 0.8), (0.3, 0.8, 0.5), (0.8, 0.5, 0.3), (0.2, 0.6, 0.9)):
+        vals = {}
+        for i, s_ in enumerate(syms):
+            lo, hi = syms[s_][2]
+            vals[s_] = lo if lo == hi else round_sf(lo + q[i % 3] * (hi - lo), lo, hi)
+        if ok_cons(pid, vals) and vals not in out: out.append(vals)
+        if len(out) == 2: return out
     raise AssertionError(pid)
 
 def agree_on(f1, f2, pts, tol=TOL):
@@ -184,10 +193,19 @@ def main(files):
         same = [o for o in others if agree_on(fa, lam(parsed[(o["run"], pid)], names), pts)]
         row["consensus"] = len(same) == len(others)
         row["shared_with"] = [o["run"] for o in same if o["error"]] if row["error"] else []
+        row["agrees_with"] = [o["run"] for o in same]
+    # majority vote (added for study 6): an answer passes if its agreement class is the unique largest
+    for row in rows:
+        if not row["format_ok"]: row["majority"] = None; continue
+        peers = [o for o in rows if o["pid"] == row["pid"] and o["format_ok"]]
+        size = {o["run"]: 1 + len(o["agrees_with"]) for o in peers}
+        mine = size[row["run"]]
+        rivals = {size[o["run"]] for o in peers if o["run"] != row["run"] and o["run"] not in row["agrees_with"]}
+        row["majority"] = all(mine > k for k in rivals)
     json.dump(rows, open(f"{OUT}_rows.json", "w"), indent=1, default=str)
 
     ok = [q for q in rows if q["format_ok"]]; wrong = [q for q in ok if q["error"]]; right = [q for q in ok if not q["error"]]
-    checks = ["units", "limits", "consensus", "examples", "typical", "full", "symbolic"]
+    checks = ["units", "limits", "consensus", "majority", "examples", "typical", "full", "symbolic"]
     R = dict(answers=len(rows), format_failures=len(rows) - len(ok), wrong=len(wrong), right=len(right))
     R["by_model"] = {}
     for mname in sorted({q["model"] for q in rows}):
@@ -210,6 +228,9 @@ def main(files):
         "H4": dict(stat=shared / len(wrong) if wrong else None, thr=">=0.10", ci=cp(shared, len(wrong))),
         "H5": dict(stat=R["false_alarm"]["symbolic"]["rate"], thr="<=0.10", ci=R["false_alarm"]["symbolic"]["ci"]),
         "H6": {m: R["by_model"][m]["rate"] for m in R["by_model"]},
+        "majority": dict(catch=R["catch"]["majority"], false_alarm=R["false_alarm"]["majority"]),
+        "ref_free_with_majority": dict(k=sum(any(q[c] is False for c in ["units", "limits", "majority"]) for q in wrong), n=len(wrong),
+                                       fa=sum(any(q[c] is False for c in ["units", "limits", "majority"]) for q in right), fa_n=len(right)),
     }
     R["mean_cost_s"] = {c: sum(q["cost"][c] for q in ok) / len(ok) for c in ["units", "limits", "examples", "typical", "full", "symbolic"]}
     json.dump(R, open(f"{OUT}_results.json", "w"), indent=1)

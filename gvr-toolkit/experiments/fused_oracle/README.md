@@ -36,9 +36,25 @@ Code and data behind the paper *Fused Oracles: Cross-Checking Code, Mathematics 
   hold each model's module verbatim. `posthoc5_zero.py`: the interior zero of log(sinh x) that a model,
   not the design, found.
 
+- `PREREG6.md`, `problems6.py`: study 6, 36 generated problems (12 composite rigid bodies, three
+  questions each) whose answers cannot be recalled. `verify6.py` checks every reference against
+  numerical integration of the mass distribution and simulation of the pendulum. `selftest6/` holds
+  the references and planted errors the harness was run on before collection; `answers6/` the answers
+  verbatim; `analysis6.py` scores the pre-registered hypotheses
+  (`PROBLEMS=problems6 OUT=study6 python study3.py answers6/*.json && python analysis6.py`). The
+  updated `study3.py` (majority vote, example fallback) reproduces studies 3 and 4 row for row.
+
 Run from this folder: `python fused_oracle.py`, `python mutation_study.py`,
 `python study2.py`, `python correlation.py`, `python verify3.py`, `python study3.py answers3/*.json`
 (needs `sympy`, `scipy`, `numpy`, `mpmath`).
+
+Study 6 headline: on generated problems that could not be recalled, the error rate was no higher than
+on textbook ones: 2 of 216 answers wrong (0.9 %; Studies 3 to 5 had 6 of 806, Fisher p = 0.68), both
+from one Haiku run, which dropped the L-shape's sideways offset from its centre of mass. Units and
+limits passed both: the two pre-registered limits (second rod's mass or length to zero) are exactly the
+ones in which the dropped term vanishes. Examples, full-domain tests and majority vote caught both, with
+no false alarms on 214 correct answers. H1 not supported, H2 to H5 untested, H6 supported only on its
+point estimate (one-sided Fisher p = 0.64).
 
 Study 5 headline: with the dangerous regimes named in the prompt, six model runs wrote 174 functions and
 none was wrong; every model used the standard numerical remedies. With definitions only (5b), 1 of 116
