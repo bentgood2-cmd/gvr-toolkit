@@ -1,0 +1,162 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index a4545e5..2996804 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -3541,7 +3541,7 @@ def partitions(iterable):
+         yield [sequence[i:j] for i, j in zip((0,) + i, i + (n,))]
+ 
+ 
+-def set_partitions(iterable, k=None, min_size=None, max_size=None):
++def set_partitions(iterable, k=None, min_size=None, max_size=None, distinct=False):
+     """
+     Yield the set partitions of *iterable* into *k* parts. Set partitions are
+     not order-preserving.
+@@ -3584,6 +3584,15 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
+     >>> list(set_partitions([]))
+     []
+ 
++    Partitions are generated positionally, so an *iterable* with repeated
++    elements yields value-duplicate partitions. Pass *distinct* as ``True`` to
++    yield each partition once by value (requires hashable elements):
++
++    >>> list(set_partitions([1, 1, 2]))
++    [[[1, 1, 2]], [[1], [1, 2]], [[1, 1], [2]], [[1], [1, 2]], [[1], [1], [2]]]
++    >>> list(set_partitions([1, 1, 2], distinct=True))
++    [[[1, 1, 2]], [[1, 1], [2]], [[1, 2], [1]], [[1], [1], [2]]]
++
+     """
+     L = list(iterable)
+     n = len(L)
+@@ -3614,17 +3623,75 @@ def set_partitions(iterable, k=None, min_size=None, max_size=None):
+                 for i in range(len(p)):
+                     yield p[:i] + [[e] + p[i]] + p[i + 1 :]
+ 
++    def _within(z):
++        return all(min_size <= len(bk) <= max_size for bk in z)
++
+     if k is None:
+-        for k in range(1, n + 1):
+-            yield from filter(
+-                lambda z: all(min_size <= len(bk) <= max_size for bk in z),
+-                set_partitions_helper(L, k),
+-            )
+-    else:
+-        yield from filter(
+-            lambda z: all(min_size <= len(bk) <= max_size for bk in z),
+-            set_partitions_helper(L, k),
++        raw = chain.from_iterable(
++            set_partitions_helper(L, kk) for kk in range(1, n + 1)
+         )
++    else:
++        raw = set_partitions_helper(L, k)
++    raw = filter(_within, raw)
++
++    if not distinct:
++        yield from raw
++        return
++
++    if n == 0:
++        return
++
++    try:
++        counts = Counter(L)
++    except TypeError:
++        # unhashable elements: fall back to generate-and-filter deduplication
++        seen = set()
++        for z in raw:
++            key = frozenset(
++                Counter(frozenset(Counter(p).items()) for p in z).items()
++            )
++            if key not in seen:
++                seen.add(key)
++                yield z
++        return
++
++    if all(c == 1 for c in counts.values()):
++        # No duplicate values: every positional partition is already distinct,
++        # so the output matches the default exactly (same order, no extra work).
++        yield from raw
++        return
++
++    # Duplicates present. Generate the distinct partitions of the multiset
++    # directly, instead of generating all set(permutations)-style partitions and
++    # discarding duplicates. A partition is a multiset of block count-vectors
++    # summing to the element counts; emitting blocks in non-increasing
++    # lexicographic order yields each distinct partition exactly once.
++    values = list(counts)
++    cnts = tuple(counts[v] for v in values)
++    dims = len(values)
++
++    def vector_partitions(remaining, previous):
++        if not any(remaining):
++            yield []
++            return
++        for block in product(*[range(c, -1, -1) for c in remaining]):
++            if not any(block):
++                continue
++            if previous is not None and block > previous:
++                continue
++            reduced = tuple(remaining[i] - block[i] for i in range(dims))
++            for rest in vector_partitions(reduced, block):
++                yield [block, *rest]
++
++    for vparts in vector_partitions(cnts, None):
++        if k is not None and len(vparts) != k:
++            continue
++        partition = [
++            [values[i] for i in range(dims) for _ in range(block[i])]
++            for block in vparts
++        ]
++        if _within(partition):
++            yield partition
+ 
+ 
+ class time_limited:
+diff --git a/more_itertools/more.pyi b/more_itertools/more.pyi
+index ca5cf57..8ddfed9 100644
+--- a/more_itertools/more.pyi
++++ b/more_itertools/more.pyi
+@@ -708,6 +708,7 @@ def set_partitions(
+     k: int | None = ...,
+     min_size: int | None = ...,
+     max_size: int | None = ...,
++    distinct: bool = ...,
+ ) -> Iterator[list[list[_T]]]: ...
+ 
+ class time_limited(Generic[_T_co], Iterator[_T_co]):
+diff --git a/tests/test_more.py b/tests/test_more.py
+index b0e4599..1e7ce21 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -4436,6 +4436,31 @@ class SetPartitionsTests(TestCase):
+         for p in mi.set_partitions(a):
+             self.assertFalse(self._normalize_partition(p).has_duplicates())
+ 
++    def test_distinct(self):
++        # distinct=False (default) is unchanged for distinct elements
++        for n in range(5):
++            xs = list(range(n))
++            self.assertEqual(
++                list(mi.set_partitions(xs)),
++                list(mi.set_partitions(xs, distinct=True)),
++            )
++        # for a multiset, distinct=True yields each partition once by value
++        self.assertEqual(
++            list(mi.set_partitions([1, 1, 2], distinct=True)),
++            [[[1, 1, 2]], [[1, 1], [2]], [[1, 2], [1]], [[1], [1], [2]]],
++        )
++        # distinct output equals the value-dedupe of the full output (complete,
++        # no duplicates)
++        def canon(part):
++            return frozenset(
++                Counter(frozenset(Counter(p).items()) for p in part).items()
++            )
++        for data in ([1, 1, 2], [0, 0, 0, 1], [1, 1, 2, 2]):
++            full = list(mi.set_partitions(data))
++            dist = list(mi.set_partitions(data, distinct=True))
++            self.assertEqual({canon(p) for p in dist}, {canon(p) for p in full})
++            self.assertEqual(len(dist), len({canon(p) for p in dist}))
++
+     def test_found_all(self):
+         """small example, hand-checked"""
+         expected = [

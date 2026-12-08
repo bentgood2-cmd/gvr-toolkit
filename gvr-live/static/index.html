@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GVR Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same system as the GVR site: deep green #00463c, lime-white #e6f5c8, coral #ff6f59 for failures; Inter Tight + Inter */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1714);--ink:light-dark(#0f1c18,#e8efe9);--mute:light-dark(#4d5e58,#9fb2aa);--line:light-dark(#d6dfdb,#24352f);--panel:light-dark(#f3f7f4,#13211d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--ok:light-dark(#0a7a55,#5fd3a2);--bad:light-dark(#c2412b,#ff8a78)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--green);color:var(--lime)}
+header h1{font-size:clamp(32px,4vw,48px);color:#fff}
+header p{max-width:68ch;color:#cfe6d6}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tab{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid #5d8f80;background:transparent;color:var(--lime);font:500 15px ui-monospace,Menlo,monospace;cursor:pointer}
+.tab[aria-selected=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--coral);color:#2a0d07;font:700 17px "Inter Tight",Inter,sans-serif;cursor:pointer;margin-top:16px}
+.go:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,monospace}
+.add{background:color-mix(in srgb,var(--ok) 18%,transparent);display:block}
+.mode{display:inline-block;padding:4px 10px;border-radius:6px;font-weight:600;font-size:14px;margin-bottom:10px}
+.m-live{background:var(--coral);color:#2a0d07}.m-recorded,.m-offline{background:var(--lime);color:var(--green)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+li b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:2px}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--green)}
+.small{font-size:14px;color:var(--mute)}
+.final{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(24px,3vw,32px);margin-top:6px}
+footer{background:var(--green);color:#cfe6d6;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>GVR Live: an AI fixes real bugs, and the fixes have to prove it</h1>
+  <p>Pick a bug from the QuixBugs benchmark. A language model proposes a fix. GVR checks it against the benchmark's tests and 300 comparisons with a correct version, then mutates the fix to measure how much those checks actually pin down. Model code runs only in an isolated sandbox.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Bug"></div>
+  <button class="go" id="go">Run it live</button>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <div><h3 style="margin-bottom:10px">The buggy program</h3><pre id="src">Loading…</pre><p class="small" id="spec"></p></div>
+  <div><div id="modebox"></div><ol id="log"><li><b>Ready</b><span class="small">Press "Run it live". A run takes a few seconds; each step appears as it happens.</span></li></ol></div>
+</div></main>
+
+<footer class="band"><div class="wrap">Brett Goodwin · U-AIS Research Group · gvr-toolkit · Bugs from QuixBugs (MIT licence, James Koppel). Model output is never trusted on its own word: only the verifiers decide.</div></footer>
+
+<script>
+{
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+let progs = [], cur = null, es = null, buggy = "";
+const v = x => x[0] ? `<span class="pass">pass</span> <span class="small">${esc(x[1])}</span>` : `<span class="fail">fail</span> <span class="small">${esc(x[1])}</span>`;
+function show(name){
+  cur = name; const p = progs.find(q => q.name === name); buggy = p.buggy;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.n === name));
+  $("src").textContent = p.buggy; $("spec").textContent = p.spec.split("\n").slice(0, 6).join(" ");
+}
+function codeDiff(code){
+  const old = new Set(buggy.split("\n").map(s => s.trim()));
+  return code.split("\n").map(l => old.has(l.trim()) ? esc(l) : `<span class="add">${esc(l)}</span>`).join("\n");
+}
+function add(html){ const li = document.createElement("li"); li.innerHTML = html; $("log").appendChild(li); li.scrollIntoView({block: "nearest"}); }
+const MODES = {live: "Live model call", recorded: "Recorded run, 8 Dec 2026", offline: "Offline test model"};
+function onEvent(e){
+  if (e.step === "start"){
+    $("log").innerHTML = "";
+    $("modebox").innerHTML = `<span class="mode m-${esc(e.mode)}">${esc(MODES[e.mode] || e.mode)}</span>${e.why ? ` <span class="small">(${esc(e.why)})</span>` : ""}`;
+  } else if (e.step === "baseline"){
+    add(`<b>The buggy version fails</b>Benchmark tests: ${v(e.tests)}<br>300 comparisons: ${v(e.diff)}`);
+  } else if (e.step === "proposal"){
+    add(`<b>Attempt ${e.attempt}: the model proposes a fix</b>` + (e.code ? `<pre>${codeDiff(e.code)}</pre>` : `<pre><span class="add">${esc(e.fix_line)}</span></pre>`) + (e.note ? `<span class="small">${esc(e.note)}</span>` : ""));
+  } else if (e.step === "verdict"){
+    add(`<b>Verified by the oracles, not by the model</b>Benchmark tests: ${v(e.tests)}<br>300 comparisons: ${v(e.diff)}`);
+  } else if (e.step === "gate_start"){
+    add(`<b>Gate: ${e.mutants} mutants of the accepted fix</b><span class="small">Each mutant a verifier still accepts is behaviour it does not pin down.</span>`);
+  } else if (e.step === "gate"){
+    const ci = e.ci95 ? ` · 95% interval ${(100 * e.ci95[0]).toFixed(0)}–${(100 * e.ci95[1]).toFixed(0)}%` : "";
+    add(`<b>${esc(e.verifier)}: killed ${e.killed} of ${e.total}</b><div class="meter"><i style="width:${(100 * e.killed / Math.max(1, e.total)).toFixed(1)}%"></i></div>` +
+        `<span class="small">${e.real_gaps} real gap${e.real_gaps === 1 ? "" : "s"}, ${e.equivalent} harmless equivalent${e.equivalent === 1 ? "" : "s"}${ci}${e.gap_examples && e.gap_examples.length ? ` · unpinned: <code>${esc(e.gap_examples[0])}</code>` : ""}</span>`);
+  } else if (e.step === "done"){
+    add(`<b>Decision</b><div class="final">${e.fixed ? (e.summary === "merge" ? "Merge" : "Fix verified, escalate for review") : "No verified fix: escalate"}</div><span class="small">${esc(e.summary)}</span>`);
+    finish();
+  } else if (e.step === "error"){ add(`<b>Something failed on the server</b><span class="small">${esc(e.message)}</span>`); finish(); }
+}
+function finish(){ if (es){ es.close(); es = null; } $("go").disabled = false; $("go").textContent = "Run it again"; }
+$("go").addEventListener("click", () => {
+  if (!cur || es) return;
+  $("go").disabled = true; $("go").textContent = "Running…";
+  es = new EventSource("/api/repair?program=" + encodeURIComponent(cur));
+  es.onmessage = m => { try { onEvent(JSON.parse(m.data)); } catch (_) {} };
+  es.onerror = () => { add(`<b>Connection closed</b><span class="small">Try again in a moment.</span>`); finish(); };
+});
+fetch("/api/programs").then(r => r.json()).then(list => {
+  progs = list;
+  $("tabs").innerHTML = list.map(p => `<button class="tab" role="tab" data-n="${esc(p.name)}">${esc(p.name)}</button>`).join("");
+  $("tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t && !es) show(t.dataset.n); });
+  show(list[0].name);
+});
+}
+</script>
+</body>
+</html>

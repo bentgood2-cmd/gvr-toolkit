@@ -1,0 +1,146 @@
+{
+ "totals": {
+  "masked": 10,
+  "masked_equiv": 7,
+  "predicted": 12,
+  "predicted_equiv": 7,
+  "pooled_recall": 0.5454545454545454,
+  "recall_wilson95": [
+   0.3465979532073493,
+   0.7307970581918668
+  ]
+ },
+ "per_function": {
+  "lower_bound": [],
+  "gcd": [],
+  "is_prime": [
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(n):\n    if n <= 1:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": false,
+    "src": "def f(n):\n    if n <= 2:\n        return False\n    d = 2\n    while d + d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True"
+   },
+   {
+    "kind": "masked",
+    "survives_5000": false,
+    "src": "def f(n):\n    if n < 2:\n        return False\n    d = 3\n    while d + d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True"
+   },
+   {
+    "kind": "masked",
+    "survives_5000": false,
+    "src": "def f(n):\n    if n < 2:\n        return False\n    d = 2\n    while d + d < n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": false,
+    "src": "def f(n):\n    if n < 3:\n        return False\n    d = 2\n    while d + d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True"
+   }
+  ],
+  "max_subarray": [],
+  "insertion_sort": [
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(a):\n    a = list(a)\n    for i in range(0, len(a)):\n        j = i\n        while j > 0 and a[j - 1] >= a[j]:\n            a[j - 1], a[j] = (a[j], a[j - 1])\n            j = j - 1\n    return a"
+   },
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(a):\n    a = list(a)\n    for i in range(1, len(a)):\n        j = i\n        while j >= 1 and a[j - 1] > a[j]:\n            a[j - 1], a[j] = (a[j], a[j - 1])\n            j = j - 1\n    return a"
+   }
+  ],
+  "clamp": [
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(x, lo, hi):\n    if lo >= hi:\n        lo, hi = (hi, lo)\n    if x <= lo:\n        return lo\n    if x > hi:\n        return hi\n    return x"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(x, lo, hi):\n    if lo >= hi:\n        lo, hi = (hi, lo)\n    if x < lo:\n        return lo\n    if x >= hi:\n        return hi\n    return x"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(x, lo, hi):\n    if lo > hi:\n        lo, hi = (hi, lo)\n    if x <= lo:\n        return lo\n    if x >= hi:\n        return hi\n    return x"
+   }
+  ],
+  "digit_sum": [
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(n):\n    s = 0\n    while n >= 1:\n        s = s + n % 10\n        n = n // 10\n    return s"
+   }
+  ],
+  "fast_pow": [
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(b, e):\n    r = 1\n    while e >= 1:\n        if e % 2 == 1:\n            r = r * b\n        b = b * b\n        e = e // 2\n    return r"
+   },
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(b, e):\n    r = 1\n    while e > 0:\n        if e % 2 != 0:\n            r = r * b\n        b = b * b\n        e = e // 2\n    return r"
+   }
+  ],
+  "count_inversions": [
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(a):\n    c = 0\n    for i in range(len(a)):\n        for j in range(i - 0, len(a)):\n            if a[i] > a[j]:\n                c = c + 1\n    return c"
+   }
+  ],
+  "leap_year": [
+   {
+    "kind": "masked",
+    "survives_5000": false,
+    "src": "def f(y):\n    if y // 400 == -1:\n        return True\n    if y % 100 == 0:\n        return False\n    return y % 4 == 0"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": false,
+    "src": "def f(y):\n    if y % 401 == 1:\n        return True\n    if y % 100 == 0:\n        return False\n    return y % 4 == 0"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": false,
+    "src": "def f(y):\n    if y % 401 == -1:\n        return True\n    if y % 100 == 0:\n        return False\n    return y % 4 == 0"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": false,
+    "src": "def f(y):\n    if y % 399 == -1:\n        return True\n    if y % 100 == 0:\n        return False\n    return y % 4 == 0"
+   }
+  ],
+  "median3": [
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(a, b, c):\n    if a >= b:\n        a, b = (b, a)\n    if b >= c:\n        b, c = (c, b)\n    if a > b:\n        a, b = (b, a)\n    return b"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(a, b, c):\n    if a >= b:\n        a, b = (b, a)\n    if b > c:\n        b, c = (c, b)\n    if a >= b:\n        a, b = (b, a)\n    return b"
+   },
+   {
+    "kind": "predicted",
+    "survives_5000": true,
+    "src": "def f(a, b, c):\n    if a > b:\n        a, b = (b, a)\n    if b >= c:\n        b, c = (c, b)\n    if a >= b:\n        a, b = (b, a)\n    return b"
+   }
+  ],
+  "binom": [
+   {
+    "kind": "masked",
+    "survives_5000": true,
+    "src": "def f(n, k):\n    if k <= -1 or k > n:\n        return 0\n    r = 1\n    for i in range(1, k + 1):\n        r = r * (n - k + i) // i\n    return r"
+   }
+  ]
+ }
+}

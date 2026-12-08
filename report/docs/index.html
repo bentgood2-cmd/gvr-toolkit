@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate → Verify → Repair — Documentation</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#555;--bg:#fcfcfa;--line:#e3e3df;--accent:#8a5a2b;--code:#f4f2ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+#wrap{display:flex;max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;width:210px;padding:28px 16px;height:100vh;border-right:1px solid var(--line);font-size:14px}
+nav b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:6px;margin-bottom:2px}
+nav a:hover{background:var(--code);color:var(--accent)}
+main{flex:1;min-width:0;padding:40px 48px 120px;max-width:800px}
+section{border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:40px}
+h1{font-size:30px;margin:.2em 0 .6em;line-height:1.2}
+h2{font-size:22px;margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+h3{font-size:17px;margin-top:1.5em}
+a{color:var(--accent)}
+code{background:var(--code);padding:.12em .4em;border-radius:4px;font:13.5px/1.5 'SF Mono',Menlo,Consolas,monospace}
+pre{background:var(--code);padding:16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+@media(max-width:720px){#wrap{flex-direction:column}nav{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid var(--line)}main{padding:24px}}
+</style></head><body><div id="wrap">
+<nav><b>Contents</b><a href="#readme">Overview</a><a href="#quotient">The Quotient</a><a href="#changelog">Narrative</a><a href="#architecture">Architecture</a><a href="#benchmarks">Benchmarks</a><a href="#contribution">Contribution</a><a href="#findings">Findings</a><a href="#file-index">File Index</a></nav>
+<main><section id="readme">
+<h1 id="generate-verify-repair">Generate → Verify → Repair</h1>
+<p>A research codebase built from scratch, tracing one idea from raw machine code to a
+real open-source contribution: <strong>a program can reliably improve code when, and only
+when, it can check the result against a real oracle — and the oracle, not the
+generator, is the hard part.</strong></p>
+<p>This directory documents everything in the workspace. Start here, then follow the
+links.</p>
+<ul>
+<li><a href="#architecture">ARCHITECTURE.md</a> — the repair system: pluggable generator, tiered
+  verifier, mutation gate, survivor triage.</li>
+<li><a href="#benchmarks">BENCHMARKS.md</a> — how the system is evaluated and the honest numbers.</li>
+<li><a href="#contribution">CONTRIBUTION.md</a> — the <code>more-itertools</code> <code>set_partitions(distinct=)</code>
+  work (issue #616): bug analysis, the direct multiset-partition algorithm, proof.</li>
+<li><a href="#findings">FINDINGS.md</a> — what was actually learned, including every mistake the
+  verifiers caught and the limits the method bottoms out on.</li>
+<li><a href="#file-index">FILE-INDEX.md</a> — an annotated index of every file.</li>
+<li><a href="#api">API.md</a>, <a href="#quickstart">QUICKSTART.md</a>, <a href="#install">INSTALL.md</a> — using the package.</li>
+<li><a href="../experiments/vpvnp/REPORT.md">../experiments/vpvnp/REPORT.md</a> — the 0.2.0 study: six
+  consequences of VP ≠ VNP tested against pre-registered rules (FINDINGS §9).</li>
+</ul>
+<h2 id="the-through-line">The through-line</h2>
+<p>The work began with a neural network written directly in x86-64 machine code that
+reads and regenerates its own bytes, and that learns what its own instructions do by
+watching the CPU single-step. From there the question generalized: if a system can
+<em>propose</em> a change, what does it take to <em>trust</em> the change? The answer, re-discovered
+at every level, is a loop:</p>
+<pre><code>        ┌─────────────┐     candidate      ┌──────────────┐
+        │  GENERATOR  │ ─────────────────► │   VERIFIER   │
+        │ (pluggable) │ ◄───────────────── │ (the oracle) │
+        └─────────────┘   counterexample   └──────────────┘
+              ▲                                    │ pass
+              │ repair                             ▼
+              └──────────────────────────  accept / gate / escalate
+</code></pre>
+<p>The generator sets the <em>ceiling</em> (it decides which fixes are even reachable); the
+verifier sets the <em>floor of trust</em> (a weak verifier doesn't just miss bugs, it
+manufactures false success). Almost every real finding in this codebase came from a
+verifier being wrong — usually one of ours — and being caught.</p>
+<h2 id="what-is-here-in-one-paragraph">What is here, in one paragraph</h2>
+<p>A machine-code self-modeling net and the differential harnesses that check it; a
+discrete-diffusion code generator with an interpreter oracle; cross-language program
+repair across 13 languages; an overfitting defense (anchor tests + consensus +
+abstain/escalate); a three-rung benchmark of progressively harder bugs (subtle
+algorithmic → correct-output performance/concurrency → metamorphic with no reference);
+a unified repair <strong>agent</strong> with a tiered verifier and a pluggable LLM-generator slot;
+a mutation-testing <strong>coverage gate</strong> and <strong>survivor triage</strong>; a BugsInPy-style
+real-bug benchmark on <code>more-itertools</code>; and a real, mergeable contribution to that
+library with a direct multiset-partition algorithm that is ~15,000× faster on
+duplicate-heavy input. Version 0.2.0 adds four verifier instruments, each admitted only
+after a pre-registered test: sampled strength with exact intervals, an invariance probe,
+impossibility certificates for affine generators, and spec relation ablation.</p>
+<h2 id="running-things">Running things</h2>
+<p>Everything is standard Python 3 (plus NASM/Unicorn for the assembly phase, and
+<code>pytest</code> for the library work). Scripts are self-contained and print their own
+results; most finish in seconds. The <code>more-itertools</code> work runs against a local clone
+under <code>oss/repo</code> with <code>PYTHONPATH</code> pointed at it. See each file's header and
+<a href="#file-index">FILE-INDEX.md</a>.</p>
+<h2 id="the-honesty-rule">The honesty rule</h2>
+<p>This codebase holds itself to one standard above cleverness: <strong>never claim a result
+the oracle didn't actually produce.</strong> The fuzzing of a mature library returned <em>no
+bugs</em>, and that null result is reported as-is rather than dressed up. A "fix" that
+passed one test but failed the full suite was downgraded from 5/5 to the true 3/5. An
+optimization's speedup that couldn't be made into a deterministic assertion was left
+as a measurement, not a guarantee. See <a href="#findings">FINDINGS.md</a>.</p>
+</section><section id="quotient">
+<h1 id="the-quotient-one-structure-behind-generation-and-verification">The Quotient: one structure behind generation and verification</h1>
+<p>Everything in this codebase is one control loop — <em>generate</em> a candidate, <em>verify</em> it
+against an oracle, <em>repair</em> on the feedback — and the loop has a single underlying
+object: an <strong>equivalence relation on the candidate space</strong>. Both halves of the loop are
+maps out of the resulting quotient. This section states that frame; the rest of the
+report is its instances, and <a href="#findings">FINDINGS</a> §8 closes the loop back onto it.</p>
+<p>Let <code>X</code> be the candidate space (programs, orbits, model fits, Turing machines, set
+partitions) and <code>~</code> an equivalence on it — very often the orbits of a symmetry group
+acting on <code>X</code>. Write <code>X/~</code> for the quotient.</p>
+<p><strong>Generation is a section.</strong> A generator that emits every element of <code>X</code> and discards
+redundancy pays <code>|X|</code>; one that emits a single representative per class — a <em>section</em> of
+the quotient map — pays only <code>|X/~|</code>. That class count is a hard floor: no correct
+enumerator that respects <code>~</code> can emit fewer distinct objects. Choosing a <strong>canonical
+form</strong> is choosing a section.</p>
+<p><strong>Verification is a labeling by invariants.</strong> A verifier is a family of functions the
+answer must satisfy; the useful ones are <strong>class invariants</strong> — constant on each class,
+i.e. they factor through <code>X/~</code>. Three tiers, by how much they pin:</p>
+<ul>
+<li><strong>Reference</strong> — the invariant <em>is</em> the class label (differential testing against a
+  trusted reference). The only tier that pins an answer.</li>
+<li><strong>Metamorphic</strong> — a nontrivial invariant the answer must obey (round-trip identity,
+  conservation law, invariance under an irrelevant transformation). <strong>Necessary, not
+  sufficient</strong>: constant on classes does not mean it <em>separates</em> them.</li>
+<li><strong>Consensus</strong> — several invariants must agree. Detects disagreement, not truth: if the
+  true value lies outside every verifier's range, they can all agree and all be wrong.</li>
+</ul>
+<p><strong>Verifier strength is a separation.</strong> The invariants a verifier carries induce their own
+quotient (points it cannot tell apart); the verifier is as strong as that quotient is
+<em>fine</em> relative to the quotient induced by truth. The <strong>coverage gate</strong> measures this
+directly: a surviving mutant is two points the verifier merged that truth separates. The
+generator's floor and the verifier's strength are the <strong>same measurement at opposite
+ends</strong> — one counts the classes that must be covered, the other the classes that can be
+distinguished.</p>
+<h2 id="the-oracle-gradient-is-separability">The oracle gradient is separability</h2>
+<p>Ordering domains by how finely their <em>computable</em> invariants separate the truth quotient
+reproduces the oracle gradient, now with a precise meaning at each step. Code and physics
+have a reference (an exact label); epidemiology's invariants merge genuinely distinct
+parameters; ethics has no truth label at all, only consistency; and busy beaver is the
+limit — the truth quotient is well-defined but no computable invariant separates it, and
+for an explicit known machine the separation is independent of ZFC.</p>
+<h2 id="six-instances-of-one-structure">Six instances of one structure</h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Equivalence <code>~</code></th>
+<th>Generation floor</th>
+<th>Strongest invariant</th>
+<th>Separates truth?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiset partitions</td>
+<td>equal-element swaps</td>
+<td><code>p(n)</code> (all-equal) up to Bell(n)</td>
+<td>canonical form = exact label</td>
+<td>yes — exact enumeration</td>
+</tr>
+<tr>
+<td>Code repair</td>
+<td>behavioral equivalence</td>
+<td>reachable edits (generator-bound)</td>
+<td>trusted reference</td>
+<td>yes — pins the class</td>
+</tr>
+<tr>
+<td>Orbital mechanics</td>
+<td>— (continuous params)</td>
+<td>—</td>
+<td>observations (reference)</td>
+<td>yes; conservation laws do not</td>
+</tr>
+<tr>
+<td>Epidemiology</td>
+<td>fits with equal early residual</td>
+<td>—</td>
+<td>growth-rate / consensus</td>
+<td>no — merges distinct R₀; truth outside class</td>
+</tr>
+<tr>
+<td>Ethics</td>
+<td>frameworks up to consistency</td>
+<td>6 candidates</td>
+<td>anonymity / Pareto / transitivity</td>
+<td>no label exists — rejects only</td>
+</tr>
+<tr>
+<td>Busy beaver</td>
+<td>state relabeling (S_n) + reachability</td>
+<td>Burnside over partitions of n → ~10⁸ seeds</td>
+<td>sound deciders (partial)</td>
+<td>label exists, not computably separable</td>
+</tr>
+</tbody>
+</table>
+<p>Reading top to bottom traces the gradient from exact enumeration to formal unknowability.
+The generation floor is studied directly in <a href="#contribution">CONTRIBUTION</a> (the Bell(n) →
+<code>p(n)</code> collapse behind the more-itertools fix); the verification side is the four domains
+in <a href="#benchmarks">BENCHMARKS</a> and <a href="#findings">FINDINGS</a>. What transfers across all six
+is the structure — section, canonical form, representatives, class invariant — not any
+numerical identity between domains.</p>
+<h2 id="the-verifiers-quotient-is-an-orbit-structure-020">The verifier's quotient is an orbit structure (0.2.0)</h2>
+<p>Testing six consequences of the 2026 VP ≠ VNP results sharpened one line of this frame. The
+quotient a verifier induces is the orbit partition of its <strong>invariance group</strong>: a verifier
+pins an answer only up to the transformations it cannot see, and aggregation (sums, votes,
+magnitudes) enlarges that group. The contrast the results suggested — "signed relations pin,
+positive tallies don't" — was refuted: an unsigned sum of squares separates exactly as well as
+per-point signed equality, while a <em>signed</em> sum is the weakest check of all, because
+cancellation is how wrong candidates get through.</p>
+<p>That reading turns three questions into instruments. <em>Which orbits did the verifier merge?</em>
+— probe it with whole-candidate transformations (<code>probe_invariance</code>; it found the physics
+conservation check blind to every tested rotation while the local gate passed). <em>Does the
+generator's section reach the target class at all?</em> — for affine families, an exact rank
+test proves it does not (<code>certify_affine</code>). <em>Which invariants in the spec actually cut the
+quotient?</em> — ablate them one at a time (<code>ablate_relations</code>). Results: FINDINGS §9 and
+<code>experiments/vpvnp/REPORT.md</code>.</p>
+</section><section id="changelog">
+<h1 id="session-narrative">Session Narrative</h1>
+<p>The arc of the work, in the order it happened. Each phase set up the next; the
+through-line is in <a href="#readme">README.md</a>.</p>
+<h2 id="phase-1-can-a-program-understand-itself">Phase 1 — Can a program understand itself?</h2>
+<p>Started with a neural network written directly in x86-64 machine code that reads and
+regenerates its own bytes, then learns what its own instructions <em>do</em> by single-stepping
+the CPU and watching the effects. Added evolutionary and "fractal" self-adaptation,
+learning-progress fitness, and calibrated self-knowledge. Built differential harnesses
+(objdump/capstone/Unicorn) to check it — the first appearance of "the verifier is the
+hard part" (a register-parsing bug in the harness inflated false findings until it was
+cross-checked against capstone's own API).</p>
+<h2 id="phase-2-from-self-modeling-to-code">Phase 2 — From self-modeling to code</h2>
+<p>Generalized to code: a discrete-diffusion generator that writes a whole program at once
+and checks it against an interpreter oracle; transfer and active-learning studies that
+produced the recurring law — <em>selection beats random only when the informative signal is
+rare and there is enough learnable data.</em> Crystallized the universal <code>(generator, oracle)</code>
+<code>Engine</code>.</p>
+<h2 id="phase-3-universal-repair">Phase 3 — Universal repair</h2>
+<p>Pushed the loop across languages (3 → 10 → 13, real toolchains) and into an automated
+repair agent with a pluggable generator slot. Confronted overfitting head-on: anchor
+tests, a consensus strange-loop, and abstain/escalate, with a measured precision/coverage
+frontier. On QuixBugs, blind mutation managed ~22%; Claude-as-model reached 100%; learned
+ranking (SBFL) did <strong>not</strong> reliably transfer — reported as a negative.</p>
+<h2 id="phase-4-harder-bugs-honest-oracles">Phase 4 — Harder bugs, honest oracles</h2>
+<p>Built three rungs of increasing difficulty: subtle algorithmic bugs (differential
+oracle), correct-output performance/concurrency bugs (scaling/stress oracle), and
+metamorphic bugs with no reference at all (plus verify-the-verifier). The oracle had to
+be debugged twice in rung 2. Unified everything into one agent with a tiered verifier.</p>
+<h2 id="phase-5-what-optimize-really-needs">Phase 5 — What "optimize" really needs</h2>
+<p>Optimized <code>exactly_n</code> and discovered that a correctness oracle is blind to a
+constant-factor win; a timed A/B revealed and guided it; a deterministic oracle then
+<em>refuted</em> my explanation of the win. Settled on bounded-consumption as the assertable
+contract and left the raw speedup as an honest measurement.</p>
+<h2 id="phase-6-real-bugs">Phase 6 — Real bugs</h2>
+<p>Built a BugsInPy-style benchmark on <code>more-itertools</code>: reproduce the buggy parent of a
+historical fix, use the maintainer's own test as the oracle, fix blind. Improved detection
+(4/11 → 12/26 reproduced). The headline correction of the whole session happened here: a
+reported 5/5 was really 3/5, because the harness under-verified (one test node, not the
+full class). Corrected to 8/8 once the oracle was complete.</p>
+<h2 id="phase-7-coverage-and-the-verifiers-own-blind-spots">Phase 7 — Coverage, and the verifier's own blind spots</h2>
+<p>Added a mutation-testing coverage gate (mutation score = verifier strength) and survivor
+triage (equivalent mutant vs real gap). The gate caught two of my own tooling bugs before
+catching anything in the code.</p>
+<h2 id="phase-8-open-bugs-and-a-real-contribution">Phase 8 — Open bugs and a real contribution</h2>
+<p>Fuzzed HEAD for <em>open</em> bugs and honestly found none (~18,000 seeds, every candidate traced
+to a test error or intended behavior). Turned the one genuinely-actionable open issue
+(#616) into a mergeable patch: an opt-in <code>distinct=</code> for <code>set_partitions</code>, backed by a
+direct multiset-partition generator that crosses the Bell(n) ceiling (~15,000× faster on
+duplicate-heavy input), proven on 196/196 configurations.</p>
+<h2 id="phase-9-documentation">Phase 9 — Documentation</h2>
+<p>Documented the whole codebase (this <code>docs/</code> set), added module docstrings to every file,
+and rendered a browsable version.</p>
+<h2 id="phase-10-vp-vnp-tested-against-the-architecture-020">Phase 10 — VP ≠ VNP, tested against the architecture (0.2.0)</h2>
+<p>Turned six proposed consequences of the VP ≠ VNP results into pre-registered tests. One
+claim (signed relations vs tallies) was refuted and replaced by the invariance rule; one
+of my own predictions (that a spec gate would add nothing) was wrong. Added four modules
+whose tests passed — <code>strength</code>, <code>invariance</code>, <code>impossibility</code>, <code>spec_gate</code> — each
+re-validated by re-deriving the experiment outcomes through the shipped code. See
+<code>experiments/vpvnp/REPORT.md</code> and FINDINGS §9. Brought every document up to date
+(README, ARCHITECTURE, QUICKSTART, INSTALL, BENCHMARKS, FINDINGS §1, the report and the
+oracle-gradient paper), and made the PDF build scripts path-independent.</p>
+<h2 id="phase-11-a-model-in-the-loop-live-030">Phase 11 — A model in the loop, live (0.3.0)</h2>
+<p>Recorded six real QuixBugs repairs with Claude as the generator (one first attempt each,
+written before any run): every fix passed both oracles, and the gate escalated four of six
+because the tests left behaviour unpinned. The recording harness had two bugs of its own
+(a substring match patched the wrong line; triage judged equivalence on one distribution),
+both caught and fixed before the recording. Added <code>LLMGenerator</code> and an <code>observe</code> feedback
+hook to <code>repair</code>, then built <code>gvr-live/</code>: a hosted demo that streams live model repairs
+through sandboxed verification, gating and triage. Its first sandbox batched mutants in one
+process, so one runaway mutant marked a whole batch as killed; it now isolates every source.</p>
+</section><section id="architecture">
+<h1 id="architecture">Architecture</h1>
+<p>The repair system is four pluggable pieces. Each was built and validated in
+isolation, then integrated in <code>agent.py</code> and <code>agent_gate.py</code>.</p>
+<pre><code>   ┌────────────────────────────────────────────────────────────────────┐
+   │                          REPAIR PIPELINE                           │
+   │                                                                    │
+   │   buggy ──► VERIFIER ──fail+counterexample──► GENERATOR            │
+   │               │                                   │  candidate     │
+   │               │ ◄─────────────────────────────────┘                │
+   │               ▼ pass                                               │
+   │             GATE (mutation score)                                  │
+   │               │                                                    │
+   │      ┌────────┼─────────┐                                          │
+   │      ▼        ▼         ▼                                          │
+   │  AUTO-MERGE  ESCALATE  INCONCLUSIVE ──► TRIAGE (equiv vs real gap) │
+   │                                                                    │
+   │  0.2.0 instruments (opt-in, beside the loop):                      │
+   │   budget exhausted? ─► IMPOSSIBILITY certificate (no fix exists)   │
+   │   population too big? ─► STRENGTH estimate with exact interval     │
+   │   far-away blind spots? ─► INVARIANCE probe (structured transforms)│
+   │   which checks do work? ─► SPEC ablation (relation by relation)    │
+   └────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h2 id="1-generator-pluggable-slot">1. Generator (pluggable slot)</h2>
+<p>The generator proposes a candidate fix given the buggy source and the verifier's
+counterexample. It is a swappable interface so the same loop can run with:</p>
+<ul>
+<li><strong>Claude-as-model</strong> (<code>agent.py</code> <code>ClaudeModel</code>): one grounded candidate from reasoning
+  about the bug + the failing case. This is what fixed the real bugs.</li>
+<li><strong>Blind mutation</strong> (<code>agent.py</code> <code>Mutation</code>, <code>repair_agent.py</code> <code>MutationGenerator</code>):
+  AST operator/constant mutations tried against the oracle until one passes. ~22% on
+  QuixBugs.</li>
+<li><strong>LLM backend</strong> (<code>repair_agent.py</code> <code>LLMGenerator</code>, <code>client_assistant.py</code>): an
+  OpenAI-compatible slot (<code>LLM_API_BASE</code>/<code>LLM_API_KEY</code>/<code>LLM_MODEL</code>), used in dry-run
+  here since the sandbox has no model API.</li>
+</ul>
+<p><strong>The generator sets the ceiling.</strong> <code>agent_gate.py</code> demonstrates this directly: on the
+same verifier, blind mutation fixes <code>merge</code> (an operator flip it can express) but
+<em>cannot</em> fix <code>dijkstra</code> (whose fix deletes a statement), while Claude one-shots both. A
+perfect oracle cannot rescue a generator that can't reach the fix.</p>
+<h2 id="2-verifier-tiered-oracle">2. Verifier (tiered oracle)</h2>
+<p>Verification is first-class and tiered by strength. The agent uses the strongest
+oracle a given bug admits:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it checks</th>
+<th>Where</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reference / differential</strong></td>
+<td>output == an independent correct implementation, over randomized inputs</td>
+<td><code>hard.py</code></td>
+<td>Dijkstra vs Bellman-Ford</td>
+</tr>
+<tr>
+<td><strong>Property / invariant</strong></td>
+<td>a structural law holds</td>
+<td><code>hard.py</code></td>
+<td>topo order valid; partition conserves items</td>
+</tr>
+<tr>
+<td><strong>Scaling</strong></td>
+<td>complexity, not value (log-log slope)</td>
+<td><code>hard2.py</code></td>
+<td>quadratic <code>dedupe</code></td>
+</tr>
+<tr>
+<td><strong>Stress / concurrency</strong></td>
+<td>an invariant under adversarial scheduling</td>
+<td><code>hard2.py</code></td>
+<td>lost-update race</td>
+</tr>
+<tr>
+<td><strong>Metamorphic</strong></td>
+<td>relations the answer must satisfy, <em>no reference needed</em></td>
+<td><code>rung3.py</code></td>
+<td><code>decode(encode(x))==x</code>; <code>var(x)==var(x+1e8)</code></td>
+</tr>
+<tr>
+<td><strong>Consensus</strong></td>
+<td>the oracle itself, by agreement among independent oracles on known-correct code</td>
+<td><code>rung3.py</code></td>
+<td>flags the oracle that rejects correct code</td>
+</tr>
+</tbody>
+</table>
+<p>Counterexamples are returned smallest-first (inputs generated in increasing size), so
+the generator receives a minimal failing case.</p>
+<h2 id="3-gate-mutation-testing-coverage-check">3. Gate (mutation-testing coverage check)</h2>
+<p>After a fix passes correctness, <code>coverage_gate.py</code> / <code>agent_gate.py</code> ask a different
+question: <em>does the oracle actually pin this behavior down?</em> It mutates the fixed
+function (one comparison/operator at a time, via tokenizer so spacing is irrelevant)
+and re-runs the oracle:</p>
+<ul>
+<li>a mutant the oracle <strong>kills</strong> → behavior is pinned;</li>
+<li>a mutant that <strong>survives</strong> (oracle still passes) → behavior the oracle doesn't
+  constrain;</li>
+<li>a <strong>red baseline</strong> (the fix fails its own tests) → rejected before any mutation.</li>
+</ul>
+<p>The mutation score is a <em>quantitative measure of verifier strength</em>. The same <code>merge</code>
+fix scores 5/5 under a strong differential oracle (AUTO-MERGE) and 3/5 under a weak
+two-case oracle (ESCALATE). The gate never silently auto-merges; <code>INCONCLUSIVE</code> is
+returned when it cannot generate mutants, rather than a vacuous pass.</p>
+<h2 id="4-triage-equivalent-mutant-vs-real-gap">4. Triage (equivalent mutant vs real gap)</h2>
+<p>A surviving mutant is not automatically a coverage gap — it may be an <em>equivalent
+mutant</em> (behaviorally identical, hence unkillable). <code>triage.py</code> differential-tests the
+fix against each survivor over a hardened input distribution (<code>probes.py</code>: distinct
+values, duplicates, negatives, wide ranges, structural edges):</p>
+<ul>
+<li>identical output on every probe → <strong>equivalent</strong> (harmless; the oracle was right);</li>
+<li>a differing input → <strong>true gap</strong> (the oracle under-tests; a human should look).</li>
+</ul>
+<p>This turns "ESCALATE: trust me, probably fine" into "N proven-equivalent, M real gaps."
+Its honest limit: "equivalent" means <em>no difference found under the probe
+distribution</em>, not a proof — distinguishing equivalent mutants from real gaps is
+undecidable in general, so triage is a review aid, not a verdict.</p>
+<h2 id="5-instruments-added-in-020-gvrstrengthpy-invariancepy-impossibilitypy-spec_gatepy">5. Instruments added in 0.2.0 (<code>gvr/strength.py</code>, <code>invariance.py</code>, <code>impossibility.py</code>, <code>spec_gate.py</code>)</h2>
+<p>None of these changes what the loop decides; each answers a question the loop could not.
+All four were admitted only after a pre-registered test (<code>experiments/vpvnp/PREREG.md</code>,
+results in <code>REPORT.md</code>), and each module was re-validated by re-deriving the experiment
+outcomes through the shipped code.</p>
+<ul>
+<li><strong>Strength estimate.</strong> <code>gate</code> enumerates; when the mutant population is too large
+  (higher-order mutants grow as C(m, k)) <code>estimate_strength</code> samples it and returns an
+  exact Clopper–Pearson interval. "Killed all 50 sampled" reads as "strength ≥ 0.93", not
+  100 %. A measurement aid only: higher-order survivors were mostly equivalent rewrites.</li>
+<li><strong>Invariance probe.</strong> A verifier pins an answer only up to its invariance group, and
+  aggregation (sums, votes) adds invariances. Local mutation explores a neighbourhood;
+  <code>probe_invariance</code> applies whole-candidate transformations (sign flip, rotation,
+  reflection…) and reports which ones the verifier cannot see. It finds only what is in its
+  transform library.</li>
+<li><strong>Impossibility certificate.</strong> When the generator is affine in its parameters and the
+  verifier is exact equality on finitely many inputs, <code>certify_affine</code> proves by exact
+  rational rank that no parameter vector can pass — turning "budget exhausted" into
+  "no fix exists in this family". One-sided: it never claims a fix <em>does</em> exist.
+  Blind spot: rank-deficient basis with the target in span.</li>
+<li><strong>Spec ablation.</strong> <code>ablate_relations</code> runs each metamorphic relation alone against a
+  mutant pool. A relation that rejects nothing is vacuous, unreached by the sampler, or
+  guarding a fault the mutators never make. Complements the candidate gate (stronger on
+  vacuous relations and weak samplers, weaker on weakened properties); neither catches a
+  spec that precisely encodes the wrong intent.</li>
+</ul>
+<h2 id="where-it-bottoms-out">Where it bottoms out</h2>
+<p>Trust is not infinite-regress. Every tier grounds on exactly one of three things: a
+<strong>trusted reference</strong>, a <strong>mathematical axiom</strong> (a metric law, shift-invariance), or a
+<strong>human</strong>. The consensus tier catches a broken oracle only by testing it against code
+<em>already known</em> correct — moving the trust, not eliminating it. This is stated plainly
+rather than hidden; see <a href="#findings">FINDINGS.md</a>.</p>
+</section><section id="benchmarks">
+<h1 id="benchmarks">Benchmarks</h1>
+<p>Four evaluation layers, from authored toy bugs to real open-source bugs. Numbers are
+as produced in-session; re-running the scripts reproduces them.</p>
+<h2 id="1-quixbugs-quixbugspy-me_as_modelpy-sbflpy">1. QuixBugs (<code>quixbugs.py</code>, <code>me_as_model.py</code>, <code>sbfl.py</code>)</h2>
+<p>Classic single-line-ish bug benchmark.</p>
+<ul>
+<li><strong>Blind mutation generator</strong>: ~22% fixed. Mutations are cheap but only reach bugs
+  expressible as a single operator/constant edit.</li>
+<li><strong>Claude as code model</strong> (<code>me_as_model.py</code>): 100% (27/27 after a one-iteration
+  repair of <code>subsequences</code>, where the counterexample revealed an exclusive-vs-inclusive
+  bound).</li>
+<li><strong>Fault localization</strong> (<code>sbfl.py</code>, Ochiai): mixed — helped only when tests gave a
+  pass/fail contrast; underperformed random on all-failing bugs. Reported as a
+  negative, not buried.</li>
+</ul>
+<p><strong>Honest conclusion:</strong> the learned ranking (verifier/SBFL features) did <strong>not</strong>
+reliably transfer across diverse bugs; the generator is the lever.</p>
+<h2 id="2-the-three-rungs-authored-increasingly-hard-oracles">2. The three rungs (authored, increasingly hard oracles)</h2>
+<h3 id="rung-1-subtle-algorithmic-bugs-hardpy-hard_fixpy">Rung 1 — subtle algorithmic bugs (<code>hard.py</code> / <code>hard_fix.py</code>)</h3>
+<p>8 bugs: Dijkstra (visited-at-relax), Kahn topo (enqueue timing), LRU (get recency),
+interval merge (touching), <code>lower_bound</code> (off-by-one), edit distance (missing
+substitution), quickselect (partition bound / hang), union-find (one-hop find). Oracle:
+differential vs an independent reference + invariants, smallest-first.
+<strong>Result: 8/8 fixed and verified</strong> (each over hundreds of randomized inputs).</p>
+<h3 id="rung-2-correct-output-so-the-oracle-is-the-hard-part-hard2py-hard2_fixpy">Rung 2 — correct output, so the oracle is the hard part (<code>hard2.py</code> / <code>hard2_fix.py</code>)</h3>
+<p>Accidentally-quadratic <code>dedupe</code>/<code>pair_count</code> and a threading lost-update race. A
+pass/fail oracle is blind to these. Oracles: log-log <strong>scaling slope</strong> and a
+<strong>stress-scheduled</strong> invariant.
+<strong>Result: 3/3</strong> — after the oracle itself was fixed twice (a path graph that never
+filled the BFS queue; a GIL-safe local RMW that never raced). The bug was in the
+verifier, not the code.</p>
+<h3 id="rung-3-no-reference-possible-the-oracle-may-be-wrong-rung3py-rung3_fixpy">Rung 3 — no reference possible / the oracle may be wrong (<code>rung3.py</code> / <code>rung3_fix.py</code>)</h3>
+<p>Metamorphic oracles: RLE <code>decode(encode(x))==x</code>; <code>variance</code> shift-invariance (catches
+catastrophic cancellation with no true value); Floyd-Warshall metric axioms. Plus
+<strong>verify-the-verifier</strong>: given several oracles for <code>median</code>, auto-flag the one that
+rejects known-correct implementations.
+<strong>Result: 3/3 metamorphic + faulty oracle correctly identified.</strong> Honest limit:
+metamorphic relations are necessary, not sufficient.</p>
+<h2 id="3-exactly_n-optimization-optimize_exactly_npy-opcountpy">3. <code>exactly_n</code> optimization (<code>optimize_exactly_n.py</code>, <code>opcount.py</code>)</h2>
+<p>A case study in <em>which oracle an optimization needs</em>:
+- A correctness oracle is <strong>blind</strong> to a constant-factor optimization — every variant
+  passes it.
+- A <strong>timed A/B</strong> (correctness held fixed) showed the real win (~6× on the hot path)
+  and rejected a slower first attempt of mine, teaching the right technique
+  (offload the skip to <code>islice</code> at C speed).
+- A <strong>deterministic</strong> oracle refuted my story: peak memory is O(1) for all variants
+  (<code>ilen</code> streams via a <code>maxlen=1</code> deque), so the win is allocation churn, not peak —
+  <em>irreducibly empirical</em>, not a clean invariant. The assertable contract that
+  survived is <strong>bounded consumption</strong> (<code>opcount.py</code>), which catches a <code>sum()</code>-based
+  rewrite that passes values but over-reads and would hang on infinite input.</p>
+<h2 id="4-real-bugs-on-more-itertools-bench_osspy-bench_oss2py">4. Real bugs on <code>more-itertools</code> (<code>bench_oss.py</code>, <code>bench_oss2.py</code>, …)</h2>
+<p>BugsInPy-style: check out the <strong>buggy parent</strong> of a historical fix commit, overlay only
+the fix's regression test (the oracle), confirm it fails, then fix <em>blind</em> with
+Claude-as-generator against the maintainer's own test.</p>
+<ul>
+<li><strong>Reproduce yield:</strong> 4/11 with v1 detection → <strong>12/26</strong> with v2 (<code>bench_oss2.py</code>,
+  which runs touched test classes before/after overlay, catching <em>modified</em> tests, not
+  just added ones).</li>
+<li><strong>Blind fixes, full-class verified (<code>reverify2.py</code>, <code>fixnew.py</code>):</strong> <code>chunked_even</code>,
+  <code>bucket</code>, <code>numeric_range.__reversed__</code>, <code>partial_product</code>+<code>gray_product</code>, <code>exactly_n</code>,
+  <code>sliced</code>, <code>interleave_evenly</code>, <code>one</code>/<code>only</code> — <strong>8/8 attempted</strong>, each matching the
+  maintainer's fix on the dimension the test checks (4 verbatim-equivalent).</li>
+<li><strong>Critical correction:</strong> first-pass was reported as 5/5, but the harness ran one test
+  node, not the full class. Full-class verification revealed the true rate was 3/5 —
+  <code>chunked_even</code> diverged on negative <code>n</code>, and <code>partial_product</code> fixed one of two
+  functions the commit touched. Both misses were the <em>harness under-verifying</em>, not the
+  generation. Corrected to 8/8 once the oracle was complete.</li>
+</ul>
+<p><strong>Honest scope:</strong> this is one library, hand-mined, bugs already fixed upstream (that is
+what gives the ground truth). It is "8/8 attempted on hand-mined bugs," <strong>not</strong> a
+general fix rate — a real rate needs an established corpus (BugsInPy/Defects4J) the
+sandbox can't provision.</p>
+<h2 id="5-fuzzing-head-for-open-bugs-fuzzpy-fuzz2py-fuzz3py">5. Fuzzing HEAD for <em>open</em> bugs (<code>fuzz.py</code>, <code>fuzz2.py</code>, <code>fuzz3.py</code>)</h2>
+<p>Contract/differential/metamorphic fuzzing of <code>more-itertools 11.2.1</code>: ~18,000 seeds,
+~25 checks, 160 doctests, <code>numeric_range</code> extremes vs builtin <code>range</code>.
+<strong>Result: zero bugs found.</strong> Four candidate "bugs" all dissolved under scrutiny into
+test errors (non-iterable input to <code>flatten</code>, a numeric predicate on strings) or
+intended behavior (<code>range</code> overflows <code>len()</code> above <code>sys.maxsize</code> too). The null result
+is reported as-is; no bug was manufactured.</p>
+<h2 id="6-the-020-study-six-consequences-of-vp-vnp-experimentsvpvnp">6. The 0.2.0 study: six consequences of VP ≠ VNP (<code>experiments/vpvnp/</code>)</h2>
+<p>Hypotheses, metrics and add/don't-add rules were written before any run (<code>PREREG.md</code>).
+Every number below comes from <code>results/*.json</code>; full write-up in <code>REPORT.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Measurement</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 higher-order strength not predictable from first order</td>
+<td>12 functions, all 1 010 2nd-order and 4 566 3rd-order mutants enumerated</td>
+<td>survivor recall 0.55 (95 % CI 0.35–0.73); 7/10 misses were equivalent rewrites</td>
+<td>rule met; weak in substance</td>
+</tr>
+<tr>
+<td>C2 report a bound</td>
+<td>Clopper–Pearson, 1 000 resamples per cell</td>
+<td>coverage 0.987 (min 0.955); zero-hit samples in up to 77 % of n=50 runs</td>
+<td>supported</td>
+</tr>
+<tr>
+<td>C3 signed relations pin, tallies don't</td>
+<td>exact accepted sets over [−3,3]^d, 50 seeds/cell</td>
+<td>Σr² ≡ per-point signed; Σr (signed aggregate) worst</td>
+<td><strong>refuted</strong>; invariance rule instead</td>
+</tr>
+<tr>
+<td>C3 probe vs local gate</td>
+<td>200 instances; shipped physics domain</td>
+<td>probe 200/200 vs local 0/200; physics: 11 rotations survive, local gate AUTO_MERGE</td>
+<td>probe added</td>
+</tr>
+<tr>
+<td>C4 impossibility certificates</td>
+<td>600 instances vs brute force</td>
+<td>0 false; 300/400 certified; rank-deficient in-span 0/100</td>
+<td>supported</td>
+</tr>
+<tr>
+<td>C5 spec gate</td>
+<td>3 functions × 4 spec conditions + wrong reference</td>
+<td>vacuous 3/3 (gate 1/3), weak sampler 3/3 (gate 1/3), weaker property 1/3 (gate 2/3), 0 false alarms</td>
+<td>supported; my prediction was wrong</td>
+</tr>
+<tr>
+<td>C6 proven floor ≠ cost</td>
+<td>—</td>
+<td>asymptotic bounds, unspecified constants</td>
+<td>doc note only</td>
+</tr>
+</tbody>
+</table>
+</section><section id="contribution">
+<h1 id="contribution-set_partitionsdistinct-for-more-itertools-616">Contribution: <code>set_partitions(distinct=)</code> for more-itertools (#616)</h1>
+<p>A real, mergeable enhancement, built against a local clone at HEAD
+(<code>more-itertools 11.2.1</code>). Patch: <code>set_partitions_distinct.patch</code>. Verification:
+<code>verify_616.py</code>, <code>msp.py</code>.</p>
+<h2 id="the-issue">The issue</h2>
+<p><code>more-itertools</code> issue <strong>#616</strong> ("set_partitions ignoring duplicates", labeled
+<code>pr-welcome</code>). <code>set_partitions</code> enumerates partitions <strong>positionally</strong>, so a multiset
+yields value-duplicate partitions:</p>
+<pre><code class="language-python">&gt;&gt;&gt; list(set_partitions([1, 1, 2]))
+[[[1, 1, 2]], [[1], [1, 2]], [[1, 1], [2]], [[1], [1, 2]], [[1], [1], [2]]]
+#                                            ^^^^^^^^^^^^^^  duplicate by value
+</code></pre>
+<p><strong>Classified honestly as an enhancement, not a bug.</strong> The docstring only ever
+documents distinct-element inputs and makes no distinctness promise, so the current
+behavior does not violate its contract. The tracker agrees: the label is <code>pr-welcome</code>,
+and only 2 of the repo's issues are labeled <code>bug</code>. The fix is therefore <strong>additive and
+opt-in</strong>, not a correction of "wrong" behavior.</p>
+<h2 id="the-design">The design</h2>
+<p>Add a parameter <code>distinct=False</code>.</p>
+<ul>
+<li><code>distinct=False</code> (default): <strong>byte-identical to today.</strong> Verified over 3,000
+  distinct-input checks and the full 630-test suite. Nothing breaks; the maintainers
+  can flip the default later if they choose.</li>
+<li><code>distinct=True</code>: yields each partition once by value.</li>
+</ul>
+<p><code>distinct=True</code> is a <strong>strict refinement</strong> of the default:</p>
+<ol>
+<li><strong>No duplicate values</strong> → every positional partition is already distinct, so it
+   yields the default output unchanged (same order, no extra work).</li>
+<li><strong>Duplicates present</strong> → the direct multiset-partition generator (below).</li>
+<li><strong>Unhashable elements</strong> → falls back to generate-and-filter deduplication.</li>
+</ol>
+<h2 id="the-algorithm-crossing-the-belln-ceiling">The algorithm (crossing the Bell(n) ceiling)</h2>
+<p>A naive dedup generates all <strong>Bell(n)</strong> positional partitions and filters to the
+~<strong>p(n)</strong> distinct ones — catastrophic waste (<code>[0]*12</code>: 115,975 generated, 77 kept).</p>
+<p>The direct generator instead treats a partition as a <strong>multiset of block
+count-vectors</strong> over the distinct values, summing to the element counts. Emitting the
+blocks in <strong>non-increasing lexicographic order</strong> makes each distinct partition appear
+exactly once (that ordering is a unique canonical form for a multiset of vectors):</p>
+<pre><code class="language-python">def vector_partitions(remaining, previous):
+    if not any(remaining):
+        yield []
+        return
+    for block in product(*[range(c, -1, -1) for c in remaining]):  # descending lex
+        if not any(block):           continue
+        if previous is not None and block &gt; previous: continue     # non-increasing
+        reduced = tuple(remaining[i] - block[i] for i in range(dims))
+        for rest in vector_partitions(reduced, block):
+            yield [block, *rest]
+</code></pre>
+<p>Each block-vector maps back to <code>[value_i repeated block[i] times]</code>. <code>k</code>, <code>min_size</code>,
+and <code>max_size</code> are applied as filters on the generated (already small) set.</p>
+<h2 id="proof-and-speed">Proof and speed</h2>
+<p><strong>Correctness</strong> (<code>msp.py</code>): the direct generator matched the previous
+generate-and-filter output <strong>exactly on 196/196 configurations</strong> — every
+<code>data × k × min_size × max_size</code> combination — compared as multisets of a canonical
+key. (The verification itself had a bug first: <code>sorted()</code> on <code>frozenset</code>s, whose <code>&lt;</code> is
+subset, a partial order — caught and fixed before trusting the result.)</p>
+<p><strong>Speed</strong> (direct vs generate-and-filter):</p>
+<table>
+<thead>
+<tr>
+<th>input</th>
+<th>distinct count</th>
+<th>generate-and-filter</th>
+<th>direct</th>
+<th>speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0]*10</code></td>
+<td>42</td>
+<td>295 ms</td>
+<td>0.7 ms</td>
+<td>~430×</td>
+</tr>
+<tr>
+<td><code>[0]*12</code></td>
+<td>77</td>
+<td>12.3 s</td>
+<td>0.8 ms</td>
+<td>~15,000×</td>
+</tr>
+<tr>
+<td><code>[0]*14</code></td>
+<td>135</td>
+<td>(minutes)</td>
+<td>1.5 ms</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="whats-in-the-patch">What's in the patch</h2>
+<ul>
+<li><code>more_itertools/more.py</code>: the <code>distinct=</code> parameter, the strict-refinement routing,
+  the direct generator, the unhashable fallback, and a docstring with a passing
+  doctest.</li>
+<li><code>more_itertools/more.pyi</code>: the type stub updated to match.</li>
+<li><code>tests/test_more.py</code>: a <code>test_distinct</code> in <code>SetPartitionsTests</code> — regression on
+  distinct inputs (identical to default), the documented <code>[1,1,2]</code> case, and an
+  oracle check that the output equals the value-dedupe of the full enumeration,
+  complete and duplicate-free.</li>
+</ul>
+<p>Full suite after the patch: <strong>630 passed, 11,327 subtests, 113 doctests</strong> (the one
+<code>IterOnlyRange</code> failure under <code>--doctest-modules</code> is pre-existing, proven by stashing
+the change and reproducing it).</p>
+<h2 id="status">Status</h2>
+<p>The patch is complete and mergeable. Opening the PR is blocked only by this session's
+GitHub access (the repo attach was denied by the environment); once access is enabled
+the branch can be pushed and a PR opened against #616, or the patch submitted manually.</p>
+</section><section id="findings">
+<h1 id="findings">Findings</h1>
+<p>The durable results, stated honestly — including the ones that corrected me.</p>
+<h2 id="1-the-verifier-is-the-hard-part">1. The verifier is the hard part</h2>
+<p>The generator decides which fixes are <em>reachable</em>; the verifier decides which claims
+are <em>true</em>. A weak verifier is worse than no verifier, because it manufactures false
+confidence. Nearly every real finding in this codebase was a verifier being wrong and
+getting caught:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>The verifier bug</th>
+<th>Consequence if trusted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rung 2 scaling</td>
+<td>path graph never filled the BFS queue</td>
+<td>a real O(V²) bug would pass</td>
+</tr>
+<tr>
+<td>Rung 2 race</td>
+<td>local read-modify-write is GIL-safe; never raced</td>
+<td>a real race would pass</td>
+</tr>
+<tr>
+<td>Rung 2 perf</td>
+<td><code>pop(0)</code>'s O(n) is a C <code>memmove</code> — too cheap to show</td>
+<td>mis-picked a non-bug as the target</td>
+</tr>
+<tr>
+<td>Real-bug bench</td>
+<td>ran one test node, not the full class</td>
+<td>reported 5/5 when the truth was 3/5</td>
+</tr>
+<tr>
+<td>Coverage gate v1</td>
+<td>"killed" counted collection errors against a red baseline</td>
+<td>42/42 fake kills</td>
+</tr>
+<tr>
+<td>Coverage gate mutator</td>
+<td>only matched space-padded operators</td>
+<td>vacuous 0/0 "pass"</td>
+</tr>
+<tr>
+<td><code>#616</code> verification</td>
+<td><code>sorted()</code> on <code>frozenset</code>s (subset is a partial order)</td>
+<td>equal partition sets compared unequal</td>
+</tr>
+<tr>
+<td>Triage</td>
+<td>duplicate-heavy probe distribution</td>
+<td>would miss a real gap on distinct inputs</td>
+</tr>
+<tr>
+<td>0.2.0 spec ablation (draft)</td>
+<td>crashes credited to whichever relation ran the candidate</td>
+<td>a tautology looked like it did work</td>
+</tr>
+<tr>
+<td>0.2.0 certificate test design</td>
+<td>every rank-deficient test case happened to be solvable</td>
+<td>completeness reported as 100 %; truth 75 %</td>
+</tr>
+<tr>
+<td>0.2.0 invariance probe</td>
+<td>transforms that raised were silently "skipped"</td>
+<td>validation saw zero blind spots where there were eleven</td>
+</tr>
+<tr>
+<td>Replay recording harness</td>
+<td>patched the AI's fix onto the first substring match (<code>return []</code> inside the <code>n == 1</code> branch)</td>
+<td>a correct AI fix recorded as failing</td>
+</tr>
+<tr>
+<td>Replay triage</td>
+<td>judged equivalence on one input distribution only</td>
+<td>real gaps labelled harmless</td>
+</tr>
+<tr>
+<td>Live sandbox v1</td>
+<td>ran a batch of mutants in one child; one runaway mutant crashed it</td>
+<td>the whole batch counted as killed</td>
+</tr>
+</tbody>
+</table>
+<p>The discipline that held: <strong>when a result looked too clean or too alarming, the next
+move was to doubt the verifier, not celebrate or panic.</strong> That reflex found all of the
+above.</p>
+<h2 id="2-trust-bottoms-out-there-is-no-free-oracle">2. Trust bottoms out — there is no free oracle</h2>
+<p>Every verification tier grounds on one of exactly three things:</p>
+<ol>
+<li>a <strong>trusted reference</strong> implementation (differential testing),</li>
+<li>a <strong>mathematical axiom</strong> the answer must obey (metric laws, shift-invariance,
+   round-trip identity), or</li>
+<li>a <strong>human</strong>.</li>
+</ol>
+<p>"Verify the verifier" (rung 3) catches a broken oracle only by testing it against code
+<em>already known</em> correct — it moves the trust, it does not remove it. Metamorphic
+oracles are <strong>necessary but not sufficient</strong>: <code>variance</code> passing shift-invariance does
+not prove it correct, only shift-invariant. This is a real ceiling, acknowledged rather
+than papered over.</p>
+<h2 id="3-some-wins-are-irreducibly-empirical">3. Some wins are irreducibly empirical</h2>
+<p>The <code>exactly_n</code> optimization is ~6× faster, but that speedup could <strong>not</strong> be turned
+into a deterministic, machine-independent assertion: it is allocation churn and
+cycles, which peak-memory and item-count oracles both miss. So it is reported as a
+<em>measurement</em>, not a guarantee. The assertable contract that did survive was
+<strong>bounded consumption</strong> — a different, deterministic property that happens to catch a
+realistic regression. Lesson: decompose a vague goal ("fast") into the properties you
+<em>can</em> pin down, and be honest that a residue stays measurement-only.</p>
+<h2 id="4-fixed-and-optimized-and-correct-are-different-oracles">4. "Fixed" and "optimized" and "correct" are different oracles</h2>
+<ul>
+<li>A correctness fix can be genuinely done while an optimization remains invisible to
+  that oracle (you need a timed or scaling oracle for the latter).</li>
+<li>A fix can pass the tests and still be wrong where the tests are silent — the
+  <code>chunked_even</code> negative-<code>n</code> divergence passed one test node and failed the full
+  regression. Coverage (mutation testing) is the tool that surfaces "passes but
+  unpinned."</li>
+</ul>
+<h2 id="5-mature-code-is-genuinely-robust-null-results-are-results">5. Mature code is genuinely robust; null results are results</h2>
+<p>~18,000 fuzzing seeds against <code>more-itertools</code> HEAD found <strong>zero</strong> bugs. Every
+candidate was traced to a test error or intended behavior, and none was promoted to a
+"finding." Reporting zero honestly is the correct outcome; inventing a bug to have
+something to ship would be the one unforgivable move.</p>
+<h2 id="6-equivalent-mutants-and-the-limits-of-coverage">6. Equivalent mutants and the limits of coverage</h2>
+<p>Mutation testing surfaces survivors, but a survivor may be an <em>equivalent mutant</em>
+(behaviorally identical — e.g. <code>&lt;</code> vs <code>&lt;=</code> in a Dijkstra relaxation test, or a guarded
+<code>== 0</code> vs <code>&lt;= 0</code>). Triage separates these by differential testing, but the separation
+is testing-strength, not proof — the equivalent-mutant problem is undecidable. So the
+gate + triage are a <strong>review aid</strong>, never an automatic verdict, and they never silently
+auto-merge.</p>
+<h2 id="7-the-practical-shape-of-a-repair-service">7. The practical shape of a repair service</h2>
+<p>Running this against real bugs made the commercial reality concrete: the deliverable
+customers actually need is <strong>test coverage plus fixes</strong>, not fixes alone — because an
+auto-fix can pass a client's CI while being subtly wrong if their tests under-cover
+(exactly the <code>chunked_even</code> failure mode). That is why the abstain/escalate machinery
+(<code>overfit*.py</code>) and the coverage gate exist.</p>
+<h2 id="8-the-ceiling-belongs-to-the-generator-the-floor-belongs-to-the-problem">8. The ceiling belongs to the generator; the floor belongs to the problem</h2>
+<p>The <code>#616</code> multiset-partition work turned out to be the whole thesis restated in
+combinatorics, in a domain with no verifier at all. A naive generator enumerates all
+Bell(<em>n</em>) positional partitions — the <strong>ceiling it can reach</strong>, mostly waste on
+duplicate-heavy input. The count of genuinely distinct partitions is far smaller; for
+<em>n</em> identical elements it is exactly the integer-partition count <em>p</em>(<em>n</em>) — the <strong>floor
+the problem actually has</strong>, fixed by the input's structure and independent of any
+algorithm. The direct generator's ~15,000× speedup is nothing but the Bell(<em>n</em>)/<em>p</em>(<em>n</em>)
+gap paid back: it tracks the floor instead of the ceiling.</p>
+<p>That is the same split that organizes the repair loop — the generator sets what is
+<em>reachable</em>, the structure of the problem sets what is <em>real</em> — surfacing in a place
+where it could not be an artifact of how this system was built. It is not encoded
+anywhere in the toolkit; it is a cross-domain confirmation of the principle, recorded
+here because it is the cleanest instance of it in the whole body of work.</p>
+<h2 id="9-what-vp-vnp-does-and-does-not-say-about-this-architecture">9. What VP ≠ VNP does and does not say about this architecture</h2>
+<p>The VP ≠ VNP proofs of 23 Nov 2026 (Anthropic; OpenAI) are, in this project's terms, a
+proven case of a cheap verifier that does not yield a cheap generator: a VNP polynomial
+is a cheap check summed over every candidate, and no poly-size algebraic circuit
+computes the permanent (outside characteristic 2, where it equals the determinant). Six consequences for GVR were proposed and each was tested against a
+pre-registered rule (<code>experiments/vpvnp/PREREG.md</code>, full results in <code>REPORT.md</code>):</p>
+<ol>
+<li><strong>Strength over higher-order mutants is not predictable from first order</strong> — rule met
+   (survivor recall 0.55, CI 0.35–0.73), but 7 of 10 missed survivors were equivalent
+   rewrites and no real gate decision changed. Shipped as a measurement aid only
+   (<code>estimate_strength</code>).</li>
+<li><strong>Report a bound, not a point</strong> — supported. Exact intervals were calibrated (coverage
+   0.987); at n = 50, up to 77 % of samples saw zero survivors while survivors existed,
+   where a point estimate would claim 100 % strength.</li>
+<li><strong>"Signed relations pin, tallies don't" — refuted as stated.</strong> Signed-per-point and
+   unsigned sum-of-squares checks accepted identical sets; the signed <em>aggregate</em>
+   (Σ residuals = 0) was the worst verifier. The correct rule: <strong>a verifier pins an answer
+   only up to its invariance group, and aggregation adds invariances.</strong> <code>probe_invariance</code>
+   found the physics conservation check blind to all 11 rotations while the local gate
+   reported AUTO_MERGE.</li>
+<li><strong>An impossibility tier works where the generator is affine</strong> — 0 false certificates in
+   600 instances, 75 % of impossible instances certified; the blind spot is a
+   rank-deficient basis with the target in span (<code>certify_affine</code>).</li>
+<li><strong>Gate the spec as well as the candidate</strong> — relation ablation localized 3/3 planted
+   vacuous relations and flagged 3/3 weak samplers (candidate gate: 1/3 each), with no false
+   alarms; it is weaker on weakened properties, so the two are complementary. Neither
+   catches a spec that precisely encodes the wrong intent (<code>ablate_relations</code>).</li>
+<li><strong>A proven floor is a guarantee, not a cost estimate.</strong> The permanent's proven lower
+   bound is quasi-polynomial (exp(Ω(log^{4/3} n))) against a ~2^n upper bound. A floor
+   certifies the minimum work any method needs; it says nothing about what the best
+   method actually costs.</li>
+</ol>
+</section><section id="file-index">
+<h1 id="file-index">File Index</h1>
+<p>Every file in the workspace, grouped by the phase that produced it. Line counts are
+approximate. Scripts are self-contained and print their own results unless noted.</p>
+<h2 id="phase-1-machine-code-self-learning">Phase 1 — Machine-code self-learning</h2>
+<p>A neural network written directly in x86-64 (NASM <code>-f bin</code>, hand-written ELF, Linux
+syscalls, no libc) that reads/regenerates its own bytes and learns its own instruction
+semantics by single-stepping the CPU (SIGTRAP), with sandboxed <code>fork</code>+signal
+experiments.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selfnet.asm</code> … <code>selfnet10.asm</code></td>
+<td>The machine-code self-learning net series (SSE2/x87 backprop, softmax, Adam, minibatching), each iteration adding self-reference / self-modeling.</td>
+</tr>
+<tr>
+<td><code>verify2.py</code>, <code>verify3.py</code>, <code>verify4.py</code></td>
+<td>objdump/capstone harnesses that check the assembled bytes against intended semantics.</td>
+</tr>
+<tr>
+<td><code>x86sem.py</code></td>
+<td>x86 instruction-semantics reference used to validate what the net learned.</td>
+</tr>
+<tr>
+<td><code>emu_diff.py</code></td>
+<td>Differential test: run every instruction the net observed through the Unicorn CPU emulator and diff against the real CPU.</td>
+</tr>
+<tr>
+<td><code>anomaly_report.py</code></td>
+<td>Triage: where the real CPU disagrees with the capstone disassembler (the "capstone gaps").</td>
+</tr>
+<tr>
+<td><code>calib.py</code></td>
+<td>Confidence calibration / "knows vs is" self-knowledge (bisection on an exponent, ECE).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-2-code-generation-transfer-active-learning">Phase 2 — Code generation, transfer, active learning</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>codegen.py</code></td>
+<td>Toy discrete-diffusion (mask-predict) code generator + verifier-guided decoding + interpreter oracle.</td>
+</tr>
+<tr>
+<td><code>multidomain.py</code></td>
+<td>Multi-domain transfer study (how much a learned signal carries across domains).</td>
+</tr>
+<tr>
+<td><code>proto.py</code>, <code>proto2.py</code>, <code>proto_train.py</code>, <code>proto_conv.py</code></td>
+<td>Active-learning / convergence prototypes. The recurring law: selection beats random only when the informative signal is rare and there is enough learnable data.</td>
+</tr>
+<tr>
+<td><code>proto_active.py</code></td>
+<td>Active-learning study (gradient-alignment / surprise fitness).</td>
+</tr>
+<tr>
+<td><code>proto_opt.py</code>, <code>ref.py</code></td>
+<td>Small optimization / reference prototypes.</td>
+</tr>
+<tr>
+<td><code>engine.py</code></td>
+<td>The universal <code>Engine</code> abstraction with <code>ArithDomain</code> and <code>PatchDomain</code> adapters — first form of the generate→verify→repair loop over a <code>(generator, oracle)</code> interface.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-3-universal-repair-polyglot-overfitting">Phase 3 — Universal repair, polyglot, overfitting</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>polyglot.py</code>, <code>polyglot2.py</code>, <code>polyglot3.py</code></td>
+<td>Cross-language repair across 3 → 10 → 13 languages with real toolchains; leave-one-language-out verifier transfer.</td>
+</tr>
+<tr>
+<td><code>stress.py</code></td>
+<td>Two-edit-bug stress test (bugs needing more than one change).</td>
+</tr>
+<tr>
+<td><code>overfit.py</code>, <code>overfit2.py</code>, <code>overfit3.py</code></td>
+<td>Overfitting defense: ≥2–3 anchor tests, a consensus "strange loop" (patches vote, credibility re-weights the vote), and a measured precision/coverage frontier.</td>
+</tr>
+<tr>
+<td><code>overfit_policy.py</code></td>
+<td>The abstain-and-escalate policy (gate 0.5 → ~97% auto-fixed at ~98% precision).</td>
+</tr>
+<tr>
+<td><code>quixbugs.py</code></td>
+<td>QuixBugs harness: <code>load</code>, <code>passes</code>, <code>sites</code>, <code>mutants</code>; AST mutation generator (~22%).</td>
+</tr>
+<tr>
+<td><code>me_as_model.py</code></td>
+<td>Claude-authored fixes for the QuixBugs programs (100% after a 1-iteration repair).</td>
+</tr>
+<tr>
+<td><code>sbfl.py</code></td>
+<td>Spectrum-based fault localization (Ochiai). Reported as a mixed/negative result.</td>
+</tr>
+<tr>
+<td><code>repair_agent.py</code></td>
+<td>Automated agent with a pluggable generator slot: <code>MutationGenerator</code> (live) and <code>LLMGenerator</code> (OpenAI-compatible, dry-run).</td>
+</tr>
+<tr>
+<td><code>code_patcher.py</code></td>
+<td>Applies/represents patches for the agent suite.</td>
+</tr>
+<tr>
+<td><code>client_assistant.py</code></td>
+<td>Client-facing code-explaining assistant wired to the repo + the agent's diffs; routes explain/factual/escalate; draft-and-approve or disclosed-assistant mode; pluggable LLM slot. Never impersonates the human.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-4-hard-benchmarks-the-unified-agent">Phase 4 — Hard benchmarks + the unified agent</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hard.py</code> / <code>hard_fix.py</code></td>
+<td><strong>Rung 1</strong>: 8 subtle algorithmic bugs + differential/property oracle; the fixes.</td>
+</tr>
+<tr>
+<td><code>hard2.py</code> / <code>hard2_fix.py</code></td>
+<td><strong>Rung 2</strong>: correct-output bugs (quadratic, race) + scaling/stress oracle; the fixes.</td>
+</tr>
+<tr>
+<td><code>rung3.py</code> / <code>rung3_fix.py</code></td>
+<td><strong>Rung 3</strong>: metamorphic oracles (no reference) + verify-the-verifier; the fixes.</td>
+</tr>
+<tr>
+<td><code>agent.py</code></td>
+<td>The unified repair agent: tiered verifier (<code>v_reference</code>/<code>v_scaling</code>/<code>v_metamorphic</code>), pluggable generators (<code>ClaudeModel</code>, <code>Mutation</code>), the repair loop, and the consensus guard.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-5-optimization-deterministic-oracles">Phase 5 — Optimization + deterministic oracles</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>optimize_exactly_n.py</code></td>
+<td><code>exactly_n</code> optimization proven by a timed A/B with correctness held fixed; shows a correctness oracle is blind to speed.</td>
+</tr>
+<tr>
+<td><code>opcount.py</code></td>
+<td>Deterministic, assertable efficiency oracles: bounded-consumption (catches the <code>sum()</code> rewrite) and an allocation-scaling probe that <em>refuted</em> the "O(n) peak" hypothesis.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-6-real-bug-benchmark-more-itertools">Phase 6 — Real-bug benchmark (<code>more-itertools</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bench_oss.py</code></td>
+<td>BugsInPy-style harness v1: buggy parent + overlaid regression test; added-test detection.</td>
+</tr>
+<tr>
+<td><code>bench_oss2.py</code></td>
+<td>v2 detection (touched classes before/after overlay) → 12/26 reproduced.</td>
+</tr>
+<tr>
+<td><code>bench_fix.py</code></td>
+<td>Apply + verify the first batch of blind fixes; compare to upstream.</td>
+</tr>
+<tr>
+<td><code>reverify.py</code>, <code>reverify2.py</code></td>
+<td>Re-verify fixes against <strong>full</strong> test classes (this is what corrected 5/5 → the true 3/5 → corrected 5/5).</td>
+</tr>
+<tr>
+<td><code>surface.py</code></td>
+<td>Surface buggy functions + failing tests for new reproduced bugs.</td>
+</tr>
+<tr>
+<td><code>fixnew.py</code></td>
+<td>The 3 additional blind fixes (<code>sliced</code>, <code>interleave_evenly</code>, <code>one</code>/<code>only</code>), full-class verified.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-7-coverage-gate-triage">Phase 7 — Coverage gate + triage</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coverage_gate.py</code></td>
+<td>Mutation-testing gate: rejects red baselines, scores surviving behaviors, honest about equivalent mutants.</td>
+</tr>
+<tr>
+<td><code>agent_gate.py</code></td>
+<td>The gate wired into the agent as a post-fix stage, generalized to run against any tier oracle; shows mutation score = verifier strength.</td>
+</tr>
+<tr>
+<td><code>triage.py</code></td>
+<td>Separates equivalent mutants from true coverage gaps by differential testing fix vs mutant.</td>
+</tr>
+<tr>
+<td><code>probes.py</code></td>
+<td>Hardened per-domain probe distributions (distinct/dup/negative/wide/edge) used by triage.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-8-open-bug-hunt-the-contribution">Phase 8 — Open-bug hunt + the contribution</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fuzz.py</code>, <code>fuzz2.py</code>, <code>fuzz3.py</code></td>
+<td>Contract/differential/metamorphic fuzzers of <code>more-itertools</code> HEAD (null result, honestly reported).</td>
+</tr>
+<tr>
+<td><code>msp.py</code></td>
+<td>The direct multiset-partition generator + exhaustive verification (196/196) + benchmark.</td>
+</tr>
+<tr>
+<td><code>verify_616.py</code></td>
+<td>Verification of the opt-in <code>distinct=</code> enhancement (regression + completeness).</td>
+</tr>
+<tr>
+<td><code>exactly_n.patch</code></td>
+<td>Patch: the <code>exactly_n</code> negative-<code>n</code> fix + C-offload optimization + deterministic consumption test (already merged upstream; kept as a worked example).</td>
+</tr>
+<tr>
+<td><code>set_partitions_distinct.patch</code></td>
+<td><strong>The deliverable</strong>: opt-in <code>distinct=</code> for <code>set_partitions</code> backed by the direct generator. Mergeable against #616.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="misc-scaffolding">Misc / scaffolding</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rigor.py</code>, <code>rigor2.py</code></td>
+<td>Rigor sweeps (rigor.py exceeded the background time limit and was replaced by the leaner rigor2.py).</td>
+</tr>
+<tr>
+<td><code>repair_test.py</code></td>
+<td>Test scaffolding for the repair agent.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-ossrepo-clone">The <code>oss/repo</code> clone</h2>
+<p>A local clone of <code>more-itertools</code> is checked out under <code>oss/repo</code>. The library work
+runs against it with <code>PYTHONPATH=/home/claude/oss/repo</code>. The patches apply to this
+clone; <code>git diff</code> there regenerates them.</p>
+<h2 id="phase-10-vp-vnp-study-experimentsvpvnp">Phase 10 — VP ≠ VNP study (<code>experiments/vpvnp/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PREREG.md</code></td>
+<td>Hypotheses, metrics and add/don't-add rules, written before any run.</td>
+</tr>
+<tr>
+<td><code>REPORT.md</code></td>
+<td>Results against the registration, including the refuted claim and the wrong prediction.</td>
+</tr>
+<tr>
+<td><code>corpus.py</code></td>
+<td>12-function corpus with trusted references + AST mutation engine (first/higher order).</td>
+</tr>
+<tr>
+<td><code>c1c2_strength.py</code>, <code>c1_triage.py</code></td>
+<td>C1/C2: exact higher-order mutant enumeration, first-order predictor, CI calibration; survivor triage.</td>
+</tr>
+<tr>
+<td><code>c3_signed.py</code></td>
+<td>C3: signed vs tally verifiers (exact accepted sets), probe vs local gate, physics conservation probe.</td>
+</tr>
+<tr>
+<td><code>c4_impossible.py</code></td>
+<td>C4: impossibility certificates vs brute force and <code>repair</code> exhaustion (600 instances).</td>
+</tr>
+<tr>
+<td><code>c5_specgate.py</code>, <code>c5_specgate_defs.py</code></td>
+<td>C5: planted spec defects; candidate gate vs relation ablation.</td>
+</tr>
+<tr>
+<td><code>validate_modules.py</code></td>
+<td>Re-derives C2–C5 outcomes through the shipped modules; asserts they match.</td>
+</tr>
+<tr>
+<td><code>symmetry_sat.py</code></td>
+<td>Companion study: SAT formula automorphism groups (nauty), lex-leader payoff, semantic vs syntactic symmetry (needs <code>pynauty</code>, <code>python-sat</code>).</td>
+</tr>
+<tr>
+<td><code>results/*.json</code></td>
+<td>Raw outputs behind every number in <code>REPORT.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-11-live-demo-gvr-live-outside-the-package">Phase 11 — Live demo (<code>../gvr-live/</code>, outside the package)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.py</code></td>
+<td>FastAPI app: live / recorded / offline modes, rate limit and daily cap, SSE stream of each step.</td>
+</tr>
+<tr>
+<td><code>sandbox.py</code></td>
+<td>One resource-limited child process per candidate or mutant; empty environment.</td>
+</tr>
+<tr>
+<td><code>programs.py</code></td>
+<td>The six bundled QuixBugs programs, input generators, AST mutation engine.</td>
+</tr>
+<tr>
+<td><code>static/index.html</code></td>
+<td>The live page.</td>
+</tr>
+<tr>
+<td><code>recorded_runs.json</code></td>
+<td>The 8 Dec 2026 recording (Claude as generator), served when live runs are unavailable.</td>
+</tr>
+<tr>
+<td><code>Dockerfile</code>, <code>DEPLOY.md</code></td>
+<td>Container build and hosting guide.</td>
+</tr>
+<tr>
+<td><code>tests/test_live.py</code></td>
+<td>End-to-end, sandbox isolation, no-secrets, recorded-mode and rate-limit tests.</td>
+</tr>
+</tbody>
+</table>
+</section></main>
+</div></body></html>

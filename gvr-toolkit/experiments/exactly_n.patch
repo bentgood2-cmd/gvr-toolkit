@@ -1,0 +1,62 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 4029be5..f33aec1 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -3080,7 +3080,16 @@ def exactly_n(iterable, n, predicate=bool):
+     so avoid calling it on infinite iterables.
+ 
+     """
+-    return ilen(islice(filter(predicate, iterable), n + 1)) == n
++    if n < 0:
++        return False
++    iterator = filter(predicate, iterable)
++    sentinel = object()
++    if n == 0:
++        return next(iterator, sentinel) is sentinel
++    iterator = islice(iterator, n - 1, None)
++    if next(iterator, sentinel) is sentinel:
++        return False
++    return next(iterator, sentinel) is sentinel
+ 
+ 
+ def circular_shifts(iterable, steps=1):
+diff --git a/tests/test_more.py b/tests/test_more.py
+index 12033b8..e8cc6a4 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -3688,6 +3688,35 @@ class ExactlyNTests(TestCase):
+         self.assertTrue(mi.exactly_n([], 0))
+         self.assertFalse(mi.exactly_n([], 1))
+ 
++    def test_negative_n(self):
++        """A negative *n* can never match, so return ``False``"""
++        self.assertFalse(mi.exactly_n([True], -1))
++        self.assertFalse(mi.exactly_n([True], -10))
++        self.assertFalse(mi.exactly_n([], -5))
++
++    def test_stops_early(self):
++        """At most ``n + 1`` matching items are consumed from the source"""
++
++        class Counter:
++            def __init__(self, source):
++                self._it = iter(source)
++                self.read = 0
++
++            def __iter__(self):
++                return self
++
++            def __next__(self):
++                value = next(self._it)
++                self.read += 1
++                return value
++
++        # 1000 matches available, but exactly_n(.., 3) must decide at the 4th
++        counter = Counter([1] * 1000)
++        self.assertFalse(mi.exactly_n(counter, 3))
++        self.assertEqual(counter.read, 4)
++        # an unbounded source must not be drained (would hang if it were)
++        self.assertFalse(mi.exactly_n(repeat(True), 5))
++
+ 
+ class AlwaysReversibleTests(TestCase):
+     """Tests for ``always_reversible()``"""

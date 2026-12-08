@@ -1,0 +1,211 @@
+{
+ "cases": {
+  "sort/correct": {
+   "gate": "ESCALATE",
+   "real_gaps": 0,
+   "equivalent": 2,
+   "cand_gate_detects": false,
+   "dead_relations": [],
+   "unique_kills": {
+    "sorted": 10,
+    "permutation": 2
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "sort/vacuous": {
+   "gate": "ESCALATE",
+   "real_gaps": 2,
+   "equivalent": 2,
+   "cand_gate_detects": true,
+   "dead_relations": [
+    "VACUOUS_len_nonneg"
+   ],
+   "unique_kills": {
+    "sorted": 12,
+    "VACUOUS_len_nonneg": 0
+   },
+   "planted_dead": "VACUOUS_len_nonneg",
+   "spec_gate_localizes": true
+  },
+  "sort/weak_sampler": {
+   "gate": "ESCALATE",
+   "real_gaps": 15,
+   "equivalent": 2,
+   "cand_gate_detects": true,
+   "dead_relations": [
+    "permutation"
+   ],
+   "unique_kills": {
+    "sorted": 3,
+    "permutation": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "sort/weaker_property": {
+   "gate": "ESCALATE",
+   "real_gaps": 2,
+   "equivalent": 2,
+   "cand_gate_detects": true,
+   "dead_relations": [
+    "same_length"
+   ],
+   "unique_kills": {
+    "sorted": 12,
+    "same_length": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "gcd/correct": {
+   "gate": "AUTO_MERGE",
+   "real_gaps": 0,
+   "equivalent": 0,
+   "cand_gate_detects": false,
+   "dead_relations": [],
+   "unique_kills": {
+    "divides_both": 0,
+    "maximal": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "gcd/vacuous": {
+   "gate": "AUTO_MERGE",
+   "real_gaps": 0,
+   "equivalent": 0,
+   "cand_gate_detects": false,
+   "dead_relations": [
+    "VACUOUS_is_int"
+   ],
+   "unique_kills": {
+    "divides_both": 1,
+    "VACUOUS_is_int": 0
+   },
+   "planted_dead": "VACUOUS_is_int",
+   "spec_gate_localizes": true
+  },
+  "gcd/weak_sampler": {
+   "gate": "AUTO_MERGE",
+   "real_gaps": 0,
+   "equivalent": 0,
+   "cand_gate_detects": false,
+   "dead_relations": [
+    "divides_both",
+    "maximal"
+   ],
+   "unique_kills": {
+    "divides_both": 0,
+    "maximal": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "gcd/weaker_property": {
+   "gate": "AUTO_MERGE",
+   "real_gaps": 0,
+   "equivalent": 0,
+   "cand_gate_detects": false,
+   "dead_relations": [],
+   "unique_kills": {
+    "divides_both": 1
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "clamp/correct": {
+   "gate": "ESCALATE",
+   "real_gaps": 0,
+   "equivalent": 3,
+   "cand_gate_detects": false,
+   "dead_relations": [],
+   "unique_kills": {
+    "in_range": 0,
+    "fixed_inside": 0,
+    "edges": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "clamp/vacuous": {
+   "gate": "ESCALATE",
+   "real_gaps": 0,
+   "equivalent": 3,
+   "cand_gate_detects": false,
+   "dead_relations": [
+    "VACUOUS_self_equal"
+   ],
+   "unique_kills": {
+    "in_range": 0,
+    "fixed_inside": 1,
+    "VACUOUS_self_equal": 0
+   },
+   "planted_dead": "VACUOUS_self_equal",
+   "spec_gate_localizes": true
+  },
+  "clamp/weak_sampler": {
+   "gate": "ESCALATE",
+   "real_gaps": 0,
+   "equivalent": 3,
+   "cand_gate_detects": false,
+   "dead_relations": [
+    "in_range",
+    "edges"
+   ],
+   "unique_kills": {
+    "in_range": 0,
+    "fixed_inside": 3,
+    "edges": 0
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "clamp/weaker_property": {
+   "gate": "ESCALATE",
+   "real_gaps": 1,
+   "equivalent": 3,
+   "cand_gate_detects": true,
+   "dead_relations": [],
+   "unique_kills": {
+    "in_range": 2
+   },
+   "planted_dead": null,
+   "spec_gate_localizes": false
+  },
+  "sort/wrong_but_strong": {
+   "candidate_violates_intent": true,
+   "survivor_triage": {
+    "equivalent": 2,
+    "gaps": 0
+   },
+   "gate": "ESCALATE",
+   "killed": 19,
+   "total": 21,
+   "spec_mutants_flipping_verdict": "3/3",
+   "cand_gate_detects": false,
+   "spec_gate_detects": false
+  }
+ },
+ "summary": {
+  "false_alarms_on_correct": {
+   "cand_gate": 0,
+   "spec_gate_dead": 0
+  },
+  "vacuous": {
+   "cand_gate_detects": 1,
+   "spec_gate_localizes": 3,
+   "n": 3
+  },
+  "weak_sampler": {
+   "cand_gate_detects": 1,
+   "spec_gate_flags": 3,
+   "n": 3
+  },
+  "weaker_property": {
+   "cand_gate_detects": 2,
+   "spec_gate_flags": 1,
+   "n": 3
+  }
+ }
+}

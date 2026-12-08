@@ -1,0 +1,312 @@
+{
+ "recorded": "2026-12-08",
+ "gvr_version": "0.2.0",
+ "generator": "Claude Opus 5.5 (first attempt per bug, written before any run)",
+ "benchmark": "QuixBugs (MIT, James Koppel), python_programs + json_testcases",
+ "harness_errors_caught": [
+  "v1 of this harness patched the AI's fix by substring replacement; for get_factors the line '    return []' also matched inside '        return []' (the n == 1 branch), so the wrong line was patched and the correct fix was recorded as failing. Fixed to exact whole-line matching before this recording.",
+  "v1 triage judged equivalence on the differential input distribution alone; a mutant can agree there and still differ on the benchmark's own inputs. Triage now calls a survivor a real gap if either oracle tells it apart."
+ ],
+ "runs": [
+  {
+   "program": "bitcount",
+   "buggy_source": "def bitcount(n):\n    count = 0\n    while n:\n        n ^= n - 1\n        count += 1\n    return count",
+   "bug_line": "n ^= n - 1",
+   "ai_fix_line": "n &= n - 1",
+   "ai_reasoning": "n & (n-1) clears the lowest set bit; XOR with n-1 sets/clears a run of bits instead, so the loop never terminates for most n.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "error on (127,): Timeout: "
+    ],
+    "differential_300": [
+     false,
+     "error on (50494,): Timeout: "
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 9 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "AUTO_MERGE",
+    "killed": 7,
+    "total": 7,
+    "ci95_if_sampled": [
+     0.5903836027749966,
+     1.0
+    ],
+    "real_gaps": 0,
+    "equivalent": 0,
+    "gap_examples": []
+   },
+   "gate_differential": {
+    "decision": "AUTO_MERGE",
+    "killed": 7,
+    "total": 7,
+    "real_gaps": 0,
+    "equivalent": 0
+   },
+   "fixed_line_number": 5,
+   "n_benchmark_tests": 9,
+   "seconds": 1.09
+  },
+  {
+   "program": "find_first_in_sorted",
+   "buggy_source": "def find_first_in_sorted(arr, x):\n    lo = 0\n    hi = len(arr)\n\n    while lo <= hi:\n        mid = (lo + hi) // 2\n\n        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):\n            return mid\n\n        elif x <= arr[mid]:\n            hi = mid\n\n        else:\n            lo = mid + 1\n\n    return -1",
+   "bug_line": "while lo <= hi:",
+   "ai_fix_line": "while lo < hi:",
+   "ai_reasoning": "hi = len(arr) is exclusive; with <= the loop reads arr[len(arr)] when x is larger than every element.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "error on ([3, 4, 5, 5, 5, 5, 6], 7): IndexError: list index out of range"
+    ],
+    "differential_300": [
+     false,
+     "error on ([6, 6, 6, 6, 6], 2): Timeout: "
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 7 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "ESCALATE",
+    "killed": 21,
+    "total": 25,
+    "ci95_if_sampled": [
+     0.6391715455407279,
+     0.9546205476282904
+    ],
+    "real_gaps": 4,
+    "equivalent": 0,
+    "gap_examples": [
+     "    lo = 1",
+     "    lo = -1",
+     "        if x == arr[mid] and (mid == 1 or x != arr[mid - 1]):"
+    ]
+   },
+   "gate_differential": {
+    "decision": "ESCALATE",
+    "killed": 21,
+    "total": 25,
+    "real_gaps": 4,
+    "equivalent": 0
+   },
+   "fixed_line_number": 5,
+   "n_benchmark_tests": 7,
+   "seconds": 2.46
+  },
+  {
+   "program": "get_factors",
+   "buggy_source": "def get_factors(n):\n    if n == 1:\n        return []\n\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return []",
+   "bug_line": "return []",
+   "ai_fix_line": "return [n]",
+   "ai_reasoning": "If no divisor up to sqrt(n) exists, n itself is prime and must be returned; the bug drops the last prime factor.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "differs on (100,): [2, 2, 5] != [2, 2, 5, 5]"
+    ],
+    "differential_300": [
+     false,
+     "differs on (1578,): [2, 3] != [2, 3, 263]"
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 11 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "ESCALATE",
+    "killed": 13,
+    "total": 14,
+    "ci95_if_sampled": [
+     0.6613155100681788,
+     0.9981932193408746
+    ],
+    "real_gaps": 0,
+    "equivalent": 1,
+    "gap_examples": []
+   },
+   "gate_differential": {
+    "decision": "ESCALATE",
+    "killed": 12,
+    "total": 14,
+    "real_gaps": 1,
+    "equivalent": 1
+   },
+   "fixed_line_number": 10,
+   "n_benchmark_tests": 11,
+   "seconds": 0.2
+  },
+  {
+   "program": "max_sublist_sum",
+   "buggy_source": "def max_sublist_sum(arr):\n    max_ending_here = 0\n    max_so_far = 0\n\n    for x in arr:\n        max_ending_here = max_ending_here + x\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far",
+   "bug_line": "max_ending_here = max_ending_here + x",
+   "ai_fix_line": "max_ending_here = max(0, max_ending_here + x)",
+   "ai_reasoning": "Kadane's algorithm must reset the running sum to 0 when it goes negative.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "differs on ([4, -5, 2, 1, -1, 3],): 4 != 5"
+    ],
+    "differential_300": [
+     false,
+     "differs on ([2, -6, -9, -3, -3, 9],): 2 != 9"
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 6 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "ESCALATE",
+    "killed": 6,
+    "total": 7,
+    "ci95_if_sampled": [
+     0.4212768029568048,
+     0.9963897031380994
+    ],
+    "real_gaps": 1,
+    "equivalent": 0,
+    "gap_examples": [
+     "    max_so_far = -1"
+    ]
+   },
+   "gate_differential": {
+    "decision": "AUTO_MERGE",
+    "killed": 7,
+    "total": 7,
+    "real_gaps": 0,
+    "equivalent": 0
+   },
+   "fixed_line_number": 7,
+   "n_benchmark_tests": 6,
+   "seconds": 0.32
+  },
+  {
+   "program": "lis",
+   "buggy_source": "def lis(arr):\n    ends = {}\n    longest = 0\n\n    for i, val in enumerate(arr):\n\n        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\n\n        length = max(prefix_lengths) if prefix_lengths else 0\n\n        if length == longest or val < arr[ends[length + 1]]:\n            ends[length + 1] = i\n            longest = length + 1\n\n    return longest",
+   "bug_line": "longest = length + 1",
+   "ai_fix_line": "longest = max(longest, length + 1)",
+   "ai_reasoning": "Updating ends[length+1] for a shorter subsequence must not shrink the best length found so far.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "differs on ([4, 1, 5, 3, 7, 6, 2],): 2 != 3"
+    ],
+    "differential_300": [
+     false,
+     "differs on ([-12, 16, -16, -4, -13, 11, 8, 10, 4],): 3 != 4"
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 12 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "ESCALATE",
+    "killed": 22,
+    "total": 24,
+    "ci95_if_sampled": [
+     0.7300271984423964,
+     0.9897436587187498
+    ],
+    "real_gaps": 0,
+    "equivalent": 2,
+    "gap_examples": []
+   },
+   "gate_differential": {
+    "decision": "ESCALATE",
+    "killed": 22,
+    "total": 24,
+    "real_gaps": 0,
+    "equivalent": 2
+   },
+   "fixed_line_number": 14,
+   "n_benchmark_tests": 12,
+   "seconds": 0.51
+  },
+  {
+   "program": "to_base",
+   "buggy_source": "import string\ndef to_base(num, b):\n    result = ''\n    alphabet = string.digits + string.ascii_uppercase\n    while num > 0:\n        i = num % b\n        num = num // b\n        result = result + alphabet[i]\n    return result",
+   "bug_line": "result = result + alphabet[i]",
+   "ai_fix_line": "result = alphabet[i] + result",
+   "ai_reasoning": "Digits come out least-significant first, so each new digit must be prepended.",
+   "baseline": {
+    "benchmark_tests": [
+     false,
+     "differs on (31, 16): 'F1' != '1F'"
+    ],
+    "differential_300": [
+     false,
+     "differs on (885441, 31): 'JBMT' != 'TMBJ'"
+    ]
+   },
+   "candidate": {
+    "benchmark_tests": [
+     true,
+     "matched reference on 10 inputs"
+    ],
+    "differential_300": [
+     true,
+     "matched reference on 300 inputs"
+    ]
+   },
+   "gate_benchmark_tests": {
+    "decision": "AUTO_MERGE",
+    "killed": 8,
+    "total": 8,
+    "ci95_if_sampled": [
+     0.6305833524471807,
+     1.0
+    ],
+    "real_gaps": 0,
+    "equivalent": 0,
+    "gap_examples": []
+   },
+   "gate_differential": {
+    "decision": "AUTO_MERGE",
+    "killed": 8,
+    "total": 8,
+    "real_gaps": 0,
+    "equivalent": 0
+   },
+   "fixed_line_number": 9,
+   "n_benchmark_tests": 10,
+   "seconds": 0.36
+  }
+ ]
+}

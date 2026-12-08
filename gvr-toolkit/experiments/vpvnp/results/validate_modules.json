@@ -1,0 +1,35 @@
+{
+ "strength_cp_coverage_n50": [
+  0.985,
+  0.975,
+  0.995
+ ],
+ "invariance": {
+  "V_abs_blind": 200,
+  "physics_blind_to": [
+   "rot30",
+   "rot60",
+   "rot90",
+   "rot120",
+   "rot150",
+   "rot180",
+   "rot210",
+   "rot240",
+   "rot270",
+   "rot300",
+   "rot330"
+  ],
+  "physics_sees": [
+   "reflect_x",
+   "time_reverse"
+  ]
+ },
+ "impossibility": {
+  "instances": 600,
+  "mismatches_vs_experiment": 0,
+  "false_certificates": 0
+ },
+ "spec_gate": {
+  "cases_reproduced": 12
+ }
+}

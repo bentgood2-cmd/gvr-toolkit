@@ -1,0 +1,73 @@
+# GVR: Generate → Verify → Repair
+
+**Trust AI-written code fixes only when they prove it.**
+
+An AI model proposes a fix. GVR never takes the model's word for it: every candidate
+has to pass tiered external oracles. A mutation gate then perturbs the accepted fix to
+measure how much those oracles actually pin down, and triage separates harmless
+equivalent rewrites from real gaps in the tests. Where the generator is affine, GVR can
+also prove that no fix exists within its reach.
+
+> The generator decides which answers are *reachable*; the verifier decides which are
+> *trustworthy*. A weak verifier doesn't just miss errors. It manufactures false confidence.
+
+## What's here
+
+| Folder | What it is |
+|---|---|
+| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.3.0): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, and `LLMGenerator`. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/). |
+| [`gvr-live/`](gvr-live/) | Hosted demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. See [`DEPLOY.md`](gvr-live/DEPLOY.md). |
+| [`webby-site/`](webby-site/) | The interactive explainer site and the recorded AI repair runs behind its replays. |
+| [`papers/`](papers/) | *One Quotient, Two Maps* (the oracle-gradient paper) and *Direct Enumeration of the Distinct Partitions of a Multiset*, with sources and PDFs. |
+| [`report/`](report/) | The full project report (PDF) and its build scripts. |
+
+## Results in brief
+
+- **Six real bugs, six AI fixes.** On QuixBugs, every AI fix passed the benchmark
+  tests and 300 comparisons with a correct version. The gate still escalated four of
+  six, because the tests left real behaviour unchecked.
+- **Pre-registered instruments.** Version 0.2.0 tested six claims against rules fixed
+  before any run. One claim was refuted. Four tools were admitted: sampled strength with
+  exact intervals, an invariance probe, impossibility certificates and spec ablation.
+  See [`gvr-toolkit/experiments/vpvnp/REPORT.md`](gvr-toolkit/experiments/vpvnp/REPORT.md).
+- **Fourteen caught verifier errors.** Every one was in this project's own tooling,
+  found by a falsification probe, and is documented in
+  [`FINDINGS.md`](gvr-toolkit/docs/FINDINGS.md).
+
+## Quick start
+
+```bash
+pip install ./gvr-toolkit
+python -m pytest -q gvr-toolkit/tests          # 12 tests
+gvr-demo all                                   # the four domain studies
+```
+
+```python
+from gvr import ReferenceVerifier, Generator, repair, certify_affine
+
+class G(Generator):
+    def propose(self, buggy, ce):
+        yield from range(-10, 11)                    # candidates c for f(x) = x + c
+
+v = ReferenceVerifier(lambda x: x + 3, lambda c, x: x + c, lambda n: range(n), n=20)
+print(repair(0, G(), v).candidate)                   # 3
+
+xs = range(5)                                        # can this family ever reach x + 12?
+print(certify_affine([[1] for _ in xs], list(xs), [x + 12 for x in xs], box=10).status)  # IMPOSSIBLE
+```
+
+## How AI was used
+
+A language model fills GVR's generator slot. Its output is judged only by external
+oracles. The toolkit, experiments and site were developed with an AI assistant working
+under the author's direction, and the same verification discipline was applied to that
+work.
+
+## Licence
+
+Copyright © 2026 Brett Goodwin. **All rights reserved.** The source is visible here for
+review. No use, copying, modification or redistribution is permitted without written
+permission. See [LICENSE](LICENSE). Third-party material keeps its own licence:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Licensing enquiries: [github.com/bentgood2-cmd](https://github.com/bentgood2-cmd)

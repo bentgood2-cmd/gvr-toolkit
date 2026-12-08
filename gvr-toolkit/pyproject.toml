@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gvr-toolkit"
+version = "0.3.0"
+description = "Generate -> Verify -> Repair: a tiered-verifier framework for trustworthy automated improvement, demonstrated across code, physics, epidemiology, and ethics."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary. Copyright (c) 2026 Brett Goodwin. All rights reserved." }
+authors = [{ name = "Brett Goodwin" }]
+keywords = ["verification", "program-repair", "oracle", "metamorphic-testing", "mutation-testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: Other/Proprietary License",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.6", "markdown>=3.4"]
+dev = ["pytest>=7"]
+llm = ["anthropic>=0.40"]
+live = ["anthropic>=0.40", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.urls]
+Documentation = "https://example.invalid/gvr/docs"
+
+[project.scripts]
+gvr-demo = "gvr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gvr*"]
+
+[tool.setuptools.package-data]
+gvr = ["../docs/*.md"]

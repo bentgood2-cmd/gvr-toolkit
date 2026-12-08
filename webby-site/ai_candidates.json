@@ -1,0 +1,15 @@
+{
+ "_note": "Written by Claude (Opus 5.5) acting as the GVR generator on 2026-12-08, one first attempt per bug, before any of them was run. Each is the full replacement of the one buggy line shown.",
+ "bitcount": {"bug_line": "        n ^= n - 1", "fix_line": "        n &= n - 1",
+              "reasoning": "n & (n-1) clears the lowest set bit; XOR with n-1 sets/clears a run of bits instead, so the loop never terminates for most n."},
+ "find_first_in_sorted": {"bug_line": "    while lo <= hi:", "fix_line": "    while lo < hi:",
+              "reasoning": "hi = len(arr) is exclusive; with <= the loop reads arr[len(arr)] when x is larger than every element."},
+ "get_factors": {"bug_line": "    return []", "fix_line": "    return [n]",
+              "reasoning": "If no divisor up to sqrt(n) exists, n itself is prime and must be returned; the bug drops the last prime factor."},
+ "max_sublist_sum": {"bug_line": "        max_ending_here = max_ending_here + x", "fix_line": "        max_ending_here = max(0, max_ending_here + x)",
+              "reasoning": "Kadane's algorithm must reset the running sum to 0 when it goes negative."},
+ "lis": {"bug_line": "            longest = length + 1", "fix_line": "            longest = max(longest, length + 1)",
+              "reasoning": "Updating ends[length+1] for a shorter subsequence must not shrink the best length found so far."},
+ "to_base": {"bug_line": "        result = result + alphabet[i]", "fix_line": "        result = alphabet[i] + result",
+              "reasoning": "Digits come out least-significant first, so each new digit must be prepended."}
+}

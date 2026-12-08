@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Generate Verify Repair</title>
+<meta name="claude:search" content="An interactive research site about checking AI-written code fixes: a live field of candidate answers shows which wrong answers each kind of checker lets through, replays of real AI bug fixes run through a verification framework, and small calculators for confidence intervals and impossibility proofs. Deep green and white, transit-map style. Also known as GVR, generate-verify-repair, verifier strength, mutation testing explainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work, research shown to award judges and engineers: exact, calm, confident
+   IDEA   a transit authority's network map: candidates are stops, checkers are lines that either reach the true stop or let you off early
+   PICTURE the live candidate field: all 343 answers to a small problem, lit by what the chosen checker accepts
+   COLOUR deep green #00463c ground for the first screen, lime-white #e6f5c8 marks, coral #ff6f59 for wrong answers that pass; white below
+   TYPE   Inter Tight 700 display + Inter text
+   LAYOUT laptop: title and controls left third, field right two thirds; phone: title, field, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#0f1c18,#e8efe9);--mute:light-dark(#4d5e58,#9fb2aa);--line:light-dark(#d6dfdb,#24352f);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--panel:light-dark(#f3f7f4,#13211d);--ok:light-dark(#0a7a55,#5fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:.4em 0 .8em;max-width:68ch}
+a{color:inherit}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--lime);border-bottom:1px solid #0b5a4e}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--green);color:var(--lime)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+.hero h1{font-size:clamp(34px,4.4vw,52px);color:#fff}
+.hero p{color:#cfe6d6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid #5d8f80;background:transparent;color:var(--lime);cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime);font-weight:600}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row label{font-size:15px}
+input[type=range]{accent-color:var(--coral);width:160px;height:44px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:600}
+.readout{margin-top:14px;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(36px,4.6vw,56px);line-height:1;color:#fff}
+.readout span{color:var(--coral)}
+.why{min-height:4.6em}
+.field{position:relative;min-height:600px;background:#00382f;border-radius:14px}
+.field>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:10px;color:#cfe6d6}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.field{min-height:360px}}
+@media(max-width:600px){.field{min-height:520px}}
+</style>
+<nav><div class="wrap"><b>GVR</b><a href="#loop">The loop</a><a href="#replays">AI replays</a><a href="#tools">Instruments</a><a href="#evidence">Evidence</a><a href="#ledger">Ledger</a><a href="#ai">How AI was used</a></div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Generate → Verify → Repair</h1>
+    <p>An AI can write the fix. Whether you can trust it depends on the checker, so this framework checks the checker too.</p>
+    <p class="small">Below are all 343 answers to a small problem: find the three coefficients of a curve from a few sample points. Pick a checker and see which wrong answers it lets through.</p>
+    <div class="readout" id="ro" aria-live="polite"></div>
+    <p class="why small" id="why"></p>
+    <div class="chips" id="vchips" role="group" aria-label="Checker"></div>
+    <div class="row"><label for="m">Sample points: <b id="mv">5</b></label><input id="m" type="range" min="1" max="7" value="5"><button class="btn" id="newt">New true answer</button></div>
+  </div>
+  <div>
+    <div class="field" id="field"><svg id="fsvg" role="img" aria-label="Grid of 343 candidate answers"></svg></div>
+    <div class="key"><span><i style="background:#fff;box-shadow:0 0 0 3px var(--lime)"></i>True answer</span><span><i style="background:var(--coral)"></i>Wrong answer the checker accepts</span><span><i style="background:#2f6f62"></i>Rejected</span></div>
+  </div>
+</div></header>
+
+<style>
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 8px;position:relative}
+.stop{padding:0 10px 0 0;position:relative}
+.stop .dot{width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--green);position:relative;z-index:1}
+.stop:not(:last-child)::before{content:"";position:absolute;top:10px;left:13px;right:0;height:6px;background:var(--green)}
+.stop h3{margin:12px 0 4px}
+.stop p{font-size:15px;color:var(--mute)}
+.stop.ai .dot{border-color:var(--coral)}
+.token{position:absolute;top:5px;left:0;width:16px;height:16px;border-radius:50%;background:var(--coral);z-index:2;animation:ride 9s linear infinite}
+@keyframes ride{0%{left:5px}100%{left:calc(80% + 5px)}}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 14px 40px}.stop .dot{position:absolute;left:0;top:0}.stop:not(:last-child)::before{top:13px;left:10px;width:6px;height:100%;right:auto}.stop h3{margin-top:0}.token{display:none}}
+</style>
+<section class="band" id="loop"><div class="wrap">
+  <h2>The checker is the hard part</h2>
+  <p>The generator decides which answers are reachable. The verifier decides which are trustworthy. A weak verifier doesn't just miss errors; it manufactures false confidence. So GVR treats verification as the main product and measures how strong each verifier actually is.</p>
+  <div class="route"><span class="token" aria-hidden="true"></span>
+    <div class="stop ai"><div class="dot"></div><h3>Generate</h3><p>An AI model (or a mutator) proposes a candidate fix, steered by the last counterexample.</p></div>
+    <div class="stop"><div class="dot"></div><h3>Verify</h3><p>Tiered oracles: a trusted reference pins the answer; relations can only reject; consensus detects disagreement, not truth.</p></div>
+    <div class="stop"><div class="dot"></div><h3>Gate</h3><p>Mutate the accepted fix. Every mutant the verifier still accepts is behaviour it doesn't pin down.</p></div>
+    <div class="stop"><div class="dot"></div><h3>Triage</h3><p>Separate harmless equivalent rewrites from real gaps in the tests.</p></div>
+    <div class="stop"><div class="dot"></div><h3>Decide</h3><p>Merge, escalate to a human, or prove that no fix exists in reach.</p></div>
+  </div>
+</div></section>
+
+<style>
+#replays{background:var(--panel)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:500 15px/1.2 ui-monospace,Menlo,monospace}
+.tab[aria-selected=true]{background:var(--green);color:var(--lime);border-color:var(--green)}
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.diff{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.diff div{font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre}
+.del{color:#c2412b;text-decoration:line-through}
+.add{color:var(--ok);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;opacity:1;transition:opacity .3s}
+.steps li.dim{opacity:.35}
+.steps b{display:block;margin-bottom:2px}
+.pass{color:var(--ok);font-weight:600}.fail{color:#c2412b;font-weight:600}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--green)}
+@media(max-width:860px){.rp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="replays"><div class="wrap">
+  <h2>Six real bugs, six AI fixes, every verdict computed</h2>
+  <p>Recorded 8 December 2026. Claude (Opus 5.5) wrote one fix per bug as the generator, each a first attempt written down before anything ran. Every verdict below was computed by gvr 0.2.0. Bugs from the QuixBugs benchmark (MIT licence, James Koppel).</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Programs"></div>
+  <div class="rp">
+    <div><div class="diff" id="diff"></div><p class="small mute" id="reason"></p><button class="btn" id="replay">Replay the run</button></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <p class="small mute">Across all six: every fix passed both oracles. The gate escalated four of six because the tests left behaviour unpinned. In <code>max_sublist_sum</code> the benchmark's six tests miss a real gap that 300 random comparisons catch; in <code>get_factors</code> it is the other way round. Neither oracle alone was enough.</p>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.tool{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.tool .big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:10px 0 4px}
+.ci{position:relative;height:44px;margin:14px 0 4px;border-bottom:2px solid var(--line)}
+.ci .bar{position:absolute;top:12px;height:16px;background:var(--green);border-radius:8px}
+.ci .pt{position:absolute;top:6px;width:4px;height:28px;background:var(--coral);border-radius:2px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0}
+.grid2 label{display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.grid2 input{width:100%;min-height:44px;font-size:16px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.verdict{display:inline-block;padding:4px 10px;border-radius:6px;font-weight:700;font-family:"Inter Tight",Inter,system-ui,sans-serif}
+.v-imp{background:var(--coral);color:#2a0d07}.v-und{background:var(--lime);color:var(--green)}
+.also{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:820px){.tools,.also{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2>Four instruments, each admitted only after a pre-registered test</h2>
+  <p>Version 0.2.0 added four tools. For each one, the hypothesis, the metric and the rule for adding it were written down before any experiment ran. Two run live below, with the same maths the package uses.</p>
+  <div class="tools">
+    <div class="tool">
+      <h3>Strength is a sample, so report a bound</h3>
+      <p class="small mute">The gate killed <i>k</i> of <i>n</i> sampled mutants. How strong is the verifier, honestly?</p>
+      <div class="row"><label for="kk">Killed <b id="kv">50</b></label><input id="kk" type="range" min="0" max="50" value="50"><label for="nn">of <b id="nv">50</b></label><input id="nn" type="range" min="5" max="400" value="50"></div>
+      <div class="big" id="cibig"></div>
+      <div class="ci" id="ci"><div class="bar" id="cibar"></div><div class="pt" id="cipt"></div></div>
+      <div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="small" id="citext"></p>
+    </div>
+    <div class="tool">
+      <h3>Prove that no fix is in reach</h3>
+      <p class="small mute">The generator can only produce <code>a·x + c</code> with whole numbers |a|, |c| ≤ B. The reference is <code>p·x² + q·x + r</code>.</p>
+      <div class="grid2">
+        <label for="ip">p<input id="ip" type="number" value="0" step="1"></label>
+        <label for="iq">q<input id="iq" type="number" value="12" step="1"></label>
+        <label for="ir">r<input id="ir" type="number" value="1" step="1"></label>
+        <label for="ib">B (box)<input id="ib" type="number" value="10" min="0" step="1"></label>
+      </div>
+      <div class="big" id="imp"></div>
+      <p class="small" id="imptext"></p>
+    </div>
+  </div>
+  <div class="also">
+    <div><h3>Invariance probe</h3><p>A verifier pins an answer only up to the transformations it cannot see. On the orbital-physics study, the conservation check accepted all 11 rotated orbits it was shown, while the ordinary mutation gate reported every mutant killed. The probe found the blind spot automatically.</p></div>
+    <div><h3>Spec ablation</h3><p>Run each rule of a specification alone against the mutants. In three test programs it found 3 of 3 planted do-nothing rules and 3 of 3 weak input samplers. The ordinary gate caught 1 of 3 of each. It does worse on rules that were weakened, so the two tools complement each other.</p></div>
+  </div>
+</div></section>
+
+<style>
+#evidence{background:var(--green);color:var(--lime)}
+#evidence h2{color:#fff}
+#evidence p{color:#cfe6d6}
+.claims{display:grid;gap:0;margin-top:14px;border-top:1px solid #2c6a5d}
+.claim{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) minmax(0,1.2fr);gap:16px;padding:14px 0;border-bottom:1px solid #2c6a5d}
+.claim b{color:#fff}
+.tag{justify-self:start;padding:3px 10px;border-radius:6px;font-size:14px;font-weight:600;background:var(--lime);color:var(--green);white-space:nowrap}
+.tag.no{background:var(--coral);color:#2a0d07}
+@media(max-width:720px){.claim{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="evidence"><div class="wrap">
+  <h2>One claim refuted, one prediction wrong, both published</h2>
+  <p>The 2026 proofs that VP ≠ VNP (an algebraic version of "checking is easier than finding") suggested six consequences for this framework. Each was tested against a rule fixed in advance. These are the results as they came out.</p>
+  <div class="claims" id="claims"></div>
+</div></section>
+
+<style>
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);min-width:6.5em;color:var(--mute)}}
+</style>
+<section class="band" id="ledger"><div class="wrap">
+  <h2>Fourteen times the checker was wrong, and caught</h2>
+  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, and one while building the live demo. Every one was found by a falsification probe, not by inspection.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>The verifier's mistake</th><th>What it would have reported</th></tr></thead><tbody id="ltbody"></tbody></table></div>
+</div></section>
+
+<style>
+#ai{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:10px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--green);color:#cfe6d6}
+footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff}
+</style>
+<section class="band" id="ai"><div class="wrap">
+  <h2>How AI was used, and what is checked by code</h2>
+  <div class="cols">
+    <div><h3>In the product</h3><p>An AI model fills GVR's generator slot and proposes fixes. GVR never trusts the model's own claim of success: every candidate is judged by external oracles, and the gate measures how much those oracles actually pin down.</p></div>
+    <div><h3>In building it</h3><p>The toolkit, experiments and this site were developed with an AI assistant (Claude) working under the author's direction. The method was applied to that work too: findings were pre-registered, and each module was re-validated by re-deriving its results through the shipped code.</p></div>
+    <div><h3>What you can verify</h3><p>Every number on this page comes from a script and a results file in the toolkit: the replays from <code>runs.json</code>, the study from <code>experiments/vpvnp/results</code>. The two calculators above run the package's exact maths in your browser.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Brett Goodwin</b> · U-AIS Research Group · 2026<br><span class="small">gvr-toolkit 0.3.0 · © 2026 Brett Goodwin, all rights reserved</span></div>
+  <div class="small">Papers: <i>One Quotient, Two Maps: Generation and Verification Over an Equivalence Structure</i>; <i>Direct Enumeration of the Distinct Partitions of a Multiset</i>.</div>
+</div></footer>
+
+<script>
+{
+const RUNS = [{"program":"bitcount","bug_line":"n ^= n - 1","ai_fix_line":"n &= n - 1","ai_reasoning":"n & (n-1) clears the lowest set bit; XOR with n-1 sets/clears a run of bits instead, so the loop never terminates for most n.","baseline":{"benchmark_tests":[false,"error on (127,): Timeout: "],"differential_300":[false,"error on (50494,): Timeout: "]},"candidate":{"benchmark_tests":[true,"matched reference on 9 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"AUTO_MERGE","killed":7,"total":7,"real_gaps":0,"equivalent":0,"gap_examples":[]},"gate_differential":{"decision":"AUTO_MERGE","killed":7,"total":7,"real_gaps":0,"equivalent":0},"n_benchmark_tests":9},{"program":"find_first_in_sorted","bug_line":"while lo \u003c= hi:","ai_fix_line":"while lo \u003c hi:","ai_reasoning":"hi = len(arr) is exclusive; with \u003c= the loop reads arr[len(arr)] when x is larger than every element.","baseline":{"benchmark_tests":[false,"error on ([3, 4, 5, 5, 5, 5, 6], 7): IndexError: list index out of range"],"differential_300":[false,"error on ([6, 6, 6, 6, 6], 2): Timeout: "]},"candidate":{"benchmark_tests":[true,"matched reference on 7 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"ESCALATE","killed":21,"total":25,"real_gaps":4,"equivalent":0,"gap_examples":["    lo = 1","    lo = -1","        if x == arr[mid] and (mid == 1 or x != arr[mid - 1]):"]},"gate_differential":{"decision":"ESCALATE","killed":21,"total":25,"real_gaps":4,"equivalent":0},"n_benchmark_tests":7},{"program":"get_factors","bug_line":"return []","ai_fix_line":"return [n]","ai_reasoning":"If no divisor up to sqrt(n) exists, n itself is prime and must be returned; the bug drops the last prime factor.","baseline":{"benchmark_tests":[false,"differs on (100,): [2, 2, 5] != [2, 2, 5, 5]"],"differential_300":[false,"differs on (1578,): [2, 3] != [2, 3, 263]"]},"candidate":{"benchmark_tests":[true,"matched reference on 11 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"ESCALATE","killed":13,"total":14,"real_gaps":0,"equivalent":1,"gap_examples":[]},"gate_differential":{"decision":"ESCALATE","killed":12,"total":14,"real_gaps":1,"equivalent":1},"n_benchmark_tests":11},{"program":"max_sublist_sum","bug_line":"max_ending_here = max_ending_here + x","ai_fix_line":"max_ending_here = max(0, max_ending_here + x)","ai_reasoning":"Kadane's algorithm must reset the running sum to 0 when it goes negative.","baseline":{"benchmark_tests":[false,"differs on ([4, -5, 2, 1, -1, 3],): 4 != 5"],"differential_300":[false,"differs on ([2, -6, -9, -3, -3, 9],): 2 != 9"]},"candidate":{"benchmark_tests":[true,"matched reference on 6 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"ESCALATE","killed":6,"total":7,"real_gaps":1,"equivalent":0,"gap_examples":["    max_so_far = -1"]},"gate_differential":{"decision":"AUTO_MERGE","killed":7,"total":7,"real_gaps":0,"equivalent":0},"n_benchmark_tests":6},{"program":"lis","bug_line":"longest = length + 1","ai_fix_line":"longest = max(longest, length + 1)","ai_reasoning":"Updating ends[length+1] for a shorter subsequence must not shrink the best length found so far.","baseline":{"benchmark_tests":[false,"differs on ([4, 1, 5, 3, 7, 6, 2],): 2 != 3"],"differential_300":[false,"differs on ([-12, 16, -16, -4, -13, 11, 8, 10, 4],): 3 != 4"]},"candidate":{"benchmark_tests":[true,"matched reference on 12 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"ESCALATE","killed":22,"total":24,"real_gaps":0,"equivalent":2,"gap_examples":[]},"gate_differential":{"decision":"ESCALATE","killed":22,"total":24,"real_gaps":0,"equivalent":2},"n_benchmark_tests":12},{"program":"to_base","bug_line":"result = result + alphabet[i]","ai_fix_line":"result = alphabet[i] + result","ai_reasoning":"Digits come out least-significant first, so each new digit must be prepended.","baseline":{"benchmark_tests":[false,"differs on (31, 16): 'F1' != '1F'"],"differential_300":[false,"differs on (885441, 31): 'JBMT' != 'TMBJ'"]},"candidate":{"benchmark_tests":[true,"matched reference on 10 inputs"],"differential_300":[true,"matched reference on 300 inputs"]},"gate_benchmark_tests":{"decision":"AUTO_MERGE","killed":8,"total":8,"real_gaps":0,"equivalent":0,"gap_examples":[]},"gate_differential":{"decision":"AUTO_MERGE","killed":8,"total":8,"real_gaps":0,"equivalent":0},"n_benchmark_tests":10}];
+const CLAIMS = [
+ ["Higher-order strength can't be predicted from first-order results","First-order results predicted only 55% of the true survivors (95% CI 35–73%), but 7 of the 10 misses were harmless equivalent rewrites.","Met, weak",0],
+ ["Report a bound, not a point","Exact intervals held 98.7% coverage. At 50 samples, up to 77% of runs saw zero survivors while survivors existed.","Supported",0],
+ ["Signed checks pin answers; tallies don't","Refuted. Sum of squares pinned exactly as well as signed equality; the signed sum was the weakest checker.","Refuted",1],
+ ["An impossibility tier","No false certificate in 600 instances; 75% of impossible cases proven, with one known blind spot.","Supported",0],
+ ["Gate the specification too","Found 3/3 do-nothing rules and 3/3 weak samplers (the ordinary gate found 1/3 of each). I had predicted it would add nothing.","Supported",0],
+ ["A proven floor is not a cost","Not testable: asymptotic bounds with unknown constants. Recorded as a note only.","Note only",0]];
+const LEDGER = [
+ ["Scaling benchmark","test input never exercised the slow path","a real O(V²) bug would pass"],
+ ["Race benchmark","the critical section was accidentally atomic","a real race would pass"],
+ ["Performance","the 'slow' step was a fast C memmove","the wrong optimisation target"],
+ ["Real-bug benchmark","ran one test, not the full suite","5/5 fixed; the truth was 3/5"],
+ ["Coverage gate v1","counted crashes against a failing baseline as kills","42/42 fake kills"],
+ ["Gate mutator","matched only space-padded operators","a vacuous 0/0 pass"],
+ ["Library contribution","sorted a partial order","equal sets compared unequal"],
+ ["Triage","probe inputs were duplicate-heavy","a real gap missed"],
+ ["Spec ablation draft","credited crashes to whichever rule ran first","a do-nothing rule seemed to work"],
+ ["Certificate test","every hard test case happened to be solvable","completeness 100%; truth 75%"],
+ ["Invariance probe","silently skipped transforms that errored","0 blind spots; truth 11"],
+ ["Replay harness","patched the fix onto the wrong 'return []' line","a correct AI fix recorded as failing"],
+ ["Replay triage","judged equivalence on one input distribution","real gaps labelled harmless"],
+ ["Live demo sandbox","ran a batch of mutants in one process; one runaway crashed it","the whole batch counted as killed"]];
+
+// ---------- hero: candidate field (exact, same maths as experiments/vpvnp/c3_signed.py)
+const V = [
+ ["eq","Every point matches","Signed, point by point: only the true answer fits once there are at least 3 points."],
+ ["sq","Squared errors sum to 0","Unsigned, yet identical to point-by-point matching. Sign is not what matters."],
+ ["abs","Magnitudes match","Blind to a sign flip: the mirror-image answer always passes."],
+ ["vote","Most points match","A vote adds tolerance. With few points, near misses pass."],
+ ["sum","Errors sum to 0","Signed but aggregated: errors cancel, so many wrong answers pass."]];
+const XS = [-2,2,-1,1,0,3,-3];
+let vk = "sum", m = 5, seed = 7, truth = [0,0,0];
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function newTruth(){ do { truth = [0,1,2].map(() => Math.floor(rnd() * 7) - 3) } while (!truth.some(v => v)); }
+const f = (c, x) => c[0] + c[1] * x + c[2] * x * x;
+function accepts(c){
+  const xs = XS.slice(0, m), r = xs.map(x => f(c, x) - f(truth, x));
+  if (vk === "eq") return r.every(v => v === 0);
+  if (vk === "sq") return r.reduce((a, v) => a + v * v, 0) === 0;
+  if (vk === "abs") return xs.every(x => Math.abs(f(c, x)) === Math.abs(f(truth, x)));
+  if (vk === "vote") return r.filter(v => v === 0).length >= Math.ceil(m / 2);
+  return r.reduce((a, v) => a + v, 0) === 0;
+}
+const fs = document.getElementById("fsvg");
+function drawField(){
+  const W = fs.clientWidth, H = fs.clientHeight; if (!W || !H) return;
+  const cols = W < 520 ? 2 : W < 760 ? 4 : 7, rows = Math.ceil(7 / cols);
+  const pad = 16, lab = 22, gw = (W - pad * 2) / cols, gh = (H - pad * 2) / rows;
+  const cell = Math.min((gw - 14) / 7, (gh - lab - 8) / 7), r = Math.max(2.5, cell * .32);
+  let s = "", bad = 0;
+  for (let a = 0; a < 7; a++){
+    const gx = pad + (a % cols) * gw + (gw - cell * 7) / 2, gy = pad + Math.floor(a / cols) * gh;
+    s += `<text x="${gx + cell * 3.5}" y="${gy + 14}" text-anchor="middle" fill="#cfe6d6" font-size="13">a = ${a - 3}</text>`;
+    for (let b = 0; b < 7; b++) for (let c = 0; c < 7; c++){
+      const cand = [a - 3, b - 3, c - 3], isT = cand.every((v, i) => v === truth[i]), ok = accepts(cand);
+      const cx = gx + c * cell + cell / 2, cy = gy + lab + b * cell + cell / 2;
+      if (isT) s += `<circle cx="${cx}" cy="${cy}" r="${r + 3}" fill="#fff" stroke="#e6f5c8" stroke-width="3"/>`;
+      else if (ok){ bad++; s += `<circle cx="${cx}" cy="${cy}" r="${r + 1.5}" fill="#ff6f59"/>`; }
+      else s += `<circle cx="${cx}" cy="${cy}" r="${r * .7}" fill="#2f6f62"/>`;
+    }
+  }
+  fs.innerHTML = s;
+  document.getElementById("ro").innerHTML = `<span>${bad}</span> wrong ${bad === 1 ? "answer passes" : "answers pass"}`;
+  document.getElementById("why").textContent = V.find(v => v[0] === vk)[2] + ` True answer: a = ${truth[0]}, b = ${truth[1]}, c = ${truth[2]}.`;
+}
+const vc = document.getElementById("vchips");
+vc.innerHTML = V.map(v => `<button class="chip" data-k="${v[0]}" aria-pressed="${v[0] === vk}">${v[1]}</button>`).join("");
+vc.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; vk = b.dataset.k; vc.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); drawField(); });
+const mi = document.getElementById("m");
+mi.addEventListener("input", () => { m = +mi.value; document.getElementById("mv").textContent = m; drawField(); });
+document.getElementById("newt").addEventListener("click", () => { newTruth(); drawField(); });
+newTruth();
+const roF = new ResizeObserver(drawField); roF.observe(fs);
+
+// ---------- replays
+const esc = t => String(t).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const verd = v => v[0] ? `<span class="pass">pass</span>` : `<span class="fail">fail</span> <span class="small">${esc(v[1].replace("Timeout: ", "hung (timed out)"))}</span>`;
+let cur = 0;
+function showRun(i){
+  cur = i; const R = RUNS[i];
+  document.querySelectorAll(".tab").forEach((t, j) => t.setAttribute("aria-selected", j === i));
+  document.getElementById("diff").innerHTML = `<div class="mute"># ${esc(R.program)}.py</div><div class="del">- ${esc(R.bug_line)}</div><div class="add">+ ${esc(R.ai_fix_line)}</div>`;
+  document.getElementById("reason").textContent = "The model's reasoning: " + R.ai_reasoning;
+  const g1 = R.gate_benchmark_tests, g2 = R.gate_differential;
+  const gateLi = (t, g) => `<li><b>${t}: ${g.decision === "AUTO_MERGE" ? "auto-merge" : "escalate"} (killed ${g.killed} of ${g.total})</b><div class="meter"><i style="width:${(100 * g.killed / g.total).toFixed(1)}%"></i></div><span class="small">${g.real_gaps} real gap${g.real_gaps === 1 ? "" : "s"}, ${g.equivalent} harmless equivalent${g.equivalent === 1 ? "" : "s"}${g.gap_examples && g.gap_examples.length ? ". Unpinned, e.g. <code>" + esc(g.gap_examples[0].trim()) + "</code>" : ""}</span></li>`;
+  document.getElementById("steps").innerHTML =
+    `<li><b>1 · The buggy program fails</b>Benchmark tests: ${verd(R.baseline.benchmark_tests)}<br>300 random comparisons: ${verd(R.baseline.differential_300)}</li>` +
+    `<li><b>2 · The AI's fix is verified</b>All ${R.n_benchmark_tests} benchmark tests: ${verd(R.candidate.benchmark_tests)}<br>300 comparisons with a correct version: ${verd(R.candidate.differential_300)}</li>` +
+    gateLi("3 · Gate under the benchmark tests", g1) + gateLi("4 · Gate under 300 comparisons", g2);
+}
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = RUNS.map((R, i) => `<button class="tab" role="tab" data-i="${i}">${esc(R.program)}</button>`).join("");
+tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) showRun(+t.dataset.i); });
+document.getElementById("replay").addEventListener("click", () => {
+  const li = [...document.querySelectorAll("#steps li")]; li.forEach(l => l.classList.add("dim"));
+  li.forEach((l, j) => setTimeout(() => l.classList.remove("dim"), 500 + j * 700));
+});
+if (RUNS.length) showRun(0);
+
+// ---------- exact Clopper-Pearson interval (same as gvr.clopper_pearson)
+const lg = x => { const c = [76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; for (const k of c) s += k / ++y; return -t + Math.log(2.5066282746310005 * s / x); };
+const lch = (n, k) => lg(n + 1) - lg(k + 1) - lg(n - k + 1);
+function cdf(x, n, p){ if (x < 0) return 0; if (x >= n) return 1; let s = 0; for (let k = 0; k <= x; k++) s += Math.exp(lch(n, k) + k * Math.log(p) + (n - k) * Math.log1p(-p)); return Math.min(1, s); }
+function bis(fn){ let lo = 0, hi = 1; for (let i = 0; i < 60; i++){ const mid = (lo + hi) / 2; if (fn(mid)) hi = mid; else lo = mid; } return (lo + hi) / 2; }
+function cp(x, n, a = .05){
+  const lo = x === 0 ? 0 : bis(p => 1 - cdf(x - 1, n, p) >= a / 2);
+  const hi = x === n ? 1 : bis(p => cdf(x, n, p) <= a / 2);
+  return [lo, hi];
+}
+const kk = document.getElementById("kk"), nn = document.getElementById("nn");
+const pct = v => (100 * v).toFixed(1) + "%";
+function drawCI(){
+  const n = +nn.value; kk.max = n; if (+kk.value > n) kk.value = n; const k = +kk.value;
+  document.getElementById("kv").textContent = k; document.getElementById("nv").textContent = n;
+  const [lo, hi] = cp(k, n), est = k / n;
+  document.getElementById("cibig").textContent = k === n ? `at least ${pct(lo)}` : `${pct(lo)} to ${pct(hi)}`;
+  const bar = document.getElementById("cibar"); bar.style.left = (100 * lo) + "%"; bar.style.width = Math.max(.6, 100 * (hi - lo)) + "%";
+  document.getElementById("cipt").style.left = `calc(${100 * est}% - 2px)`;
+  document.getElementById("citext").textContent = k === n
+    ? `A point estimate says 100%. Killing all ${n} sampled mutants only supports "at least ${pct(lo)}" with 95% confidence.`
+    : `Point estimate ${pct(est)}; the exact 95% interval for the verifier's true kill rate is ${pct(lo)} to ${pct(hi)}.`;
+}
+kk.addEventListener("input", drawCI); nn.addEventListener("input", drawCI); drawCI();
+
+// ---------- impossibility certificate for the family a·x + c (basis [x, 1] is full rank on ≥ 2 distinct points)
+function drawImp(){
+  const p = Math.round(+document.getElementById("ip").value || 0), q = Math.round(+document.getElementById("iq").value || 0),
+        r = Math.round(+document.getElementById("ir").value || 0), B = Math.max(0, Math.round(+document.getElementById("ib").value || 0));
+  const el = document.getElementById("imp"), tx = document.getElementById("imptext"), tries = (2 * B + 1) ** 2;
+  let v, why;
+  if (p !== 0){ v = "Impossible"; why = `The x² term lies outside everything a·x + c can express (rank test on 3 sample points).`; }
+  else if (Math.abs(q) > B || Math.abs(r) > B){ v = "Impossible"; why = `The only solution is a = ${q}, c = ${r}, which falls outside the generator's box |a|, |c| ≤ ${B}.`; }
+  else { v = "Reachable"; why = `a = ${q}, c = ${r} is inside the box, so the certificate correctly makes no claim.`; }
+  el.innerHTML = `<span class="verdict ${v === "Impossible" ? "v-imp" : "v-und"}">${v}</span>`;
+  tx.textContent = why + (v === "Impossible" ? ` Without the certificate, repair would try all ${tries.toLocaleString()} candidates and learn only "budget exhausted".` : "");
+}
+["ip","iq","ir","ib"].forEach(id => document.getElementById(id).addEventListener("input", drawImp)); drawImp();
+
+// ---------- evidence + ledger
+document.getElementById("claims").innerHTML = CLAIMS.map(c => `<div class="claim"><b>${c[0]}</b><span>${c[1]}</span><span class="tag ${c[3] ? "no" : ""}">${c[2]}</span></div>`).join("");
+document.getElementById("ltbody").innerHTML = LEDGER.map((l, i) => `<tr><td data-l="#">${i + 1}</td><td data-l="Where">${l[0]}</td><td data-l="Mistake">${l[1]}</td><td data-l="Would report">${l[2]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+{
+ "per_function": {
+  "lower_bound": {
+   "m_sites": 13,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.1082828640000173,
+   "k2": {
+    "n_homs": 73,
+    "time_s": 0.6171406640000043,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   },
+   "k3": {
+    "n_homs": 231,
+    "time_s": 1.418296663999996,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "gcd": {
+   "m_sites": 4,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.0008556399999974929,
+   "k2": {
+    "n_homs": 5,
+    "time_s": 0.0009168649999935496,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   },
+   "k3": {
+    "n_homs": 2,
+    "time_s": 0.0007876500000065789,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "is_prime": {
+   "m_sites": 16,
+   "fom_survival": 0.1875,
+   "fom_time_s": 0.029006909000003134,
+   "k2": {
+    "n_homs": 114,
+    "time_s": 0.2214360860000113,
+    "s_true": 0.043859649122807015,
+    "s_pred_P0": 0.02631578947368421,
+    "abs_err": 0.017543859649122806,
+    "rel_err": 0.4,
+    "masking_rate": 0.02631578947368421,
+    "anti_coupling_rate": 0.008771929824561403,
+    "survivor_recall": 0.4,
+    "n_true_survivors": 5,
+    "cp_n50": {
+     "coverage": 0.983,
+     "zero_hit_while_positive": 0.114
+    },
+    "cp_n200": {
+     "coverage": 0.955,
+     "zero_hit_while_positive": 0.001
+    }
+   },
+   "k3": {
+    "n_homs": 476,
+    "time_s": 0.9986615500000084,
+    "s_true": 0.01050420168067227,
+    "s_pred_P0": 0.0021008403361344537,
+    "abs_err": 0.008403361344537816,
+    "rel_err": 0.8,
+    "masking_rate": 0.01050420168067227,
+    "anti_coupling_rate": 0.0021008403361344537,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 5,
+    "cp_n50": {
+     "coverage": 0.982,
+     "zero_hit_while_positive": 0.57
+    },
+    "cp_n200": {
+     "coverage": 0.983,
+     "zero_hit_while_positive": 0.123
+    }
+   }
+  },
+  "max_subarray": {
+   "m_sites": 7,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.0029879719999996723,
+   "k2": {
+    "n_homs": 18,
+    "time_s": 0.006516723000004276,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   },
+   "k3": {
+    "n_homs": 20,
+    "time_s": 0.005715678999990814,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "insertion_sort": {
+   "m_sites": 21,
+   "fom_survival": 0.09523809523809523,
+   "fom_time_s": 0.010941341999995302,
+   "k2": {
+    "n_homs": 202,
+    "time_s": 0.153541099999984,
+    "s_true": 0.009900990099009901,
+    "s_pred_P0": 0.0049504950495049506,
+    "abs_err": 0.0049504950495049506,
+    "rel_err": 0.5,
+    "masking_rate": 0.0049504950495049506,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.5,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.984,
+     "zero_hit_while_positive": 0.62
+    },
+    "cp_n200": {
+     "coverage": 0.986,
+     "zero_hit_while_positive": 0.133
+    }
+   },
+   "k3": {
+    "n_homs": 1178,
+    "time_s": 1.7194945109999935,
+    "s_true": 0.001697792869269949,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.001697792869269949,
+    "rel_err": 1.0,
+    "masking_rate": 0.001697792869269949,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.998,
+     "zero_hit_while_positive": 0.913
+    },
+    "cp_n200": {
+     "coverage": 0.995,
+     "zero_hit_while_positive": 0.7
+    }
+   }
+  },
+  "clamp": {
+   "m_sites": 6,
+   "fom_survival": 0.5,
+   "fom_time_s": 0.004462799000009454,
+   "k2": {
+    "n_homs": 12,
+    "time_s": 0.005362606000005599,
+    "s_true": 0.25,
+    "s_pred_P0": 0.25,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 1.0,
+    "n_true_survivors": 3,
+    "cp_n50": {
+     "coverage": 0.968,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 0.962,
+     "zero_hit_while_positive": 0.0
+    }
+   },
+   "k3": {
+    "n_homs": 8,
+    "time_s": 0.003995669999994789,
+    "s_true": 0.25,
+    "s_pred_P0": 0.125,
+    "abs_err": 0.125,
+    "rel_err": 0.5,
+    "masking_rate": 0.125,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.5,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.967,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 0.955,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "digit_sum": {
+   "m_sites": 13,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.06251825900000085,
+   "k2": {
+    "n_homs": 73,
+    "time_s": 0.5857305400000143,
+    "s_true": 0.0136986301369863,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0136986301369863,
+    "rel_err": 1.0,
+    "masking_rate": 0.0136986301369863,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 1,
+    "cp_n50": {
+     "coverage": 0.995,
+     "zero_hit_while_positive": 0.51
+    },
+    "cp_n200": {
+     "coverage": 0.984,
+     "zero_hit_while_positive": 0.061
+    }
+   },
+   "k3": {
+    "n_homs": 231,
+    "time_s": 2.262061669000019,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "fast_pow": {
+   "m_sites": 17,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.08565319300001306,
+   "k2": {
+    "n_homs": 130,
+    "time_s": 1.0658811870000022,
+    "s_true": 0.015384615384615385,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.015384615384615385,
+    "rel_err": 1.0,
+    "masking_rate": 0.015384615384615385,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.988,
+     "zero_hit_while_positive": 0.462
+    },
+    "cp_n200": {
+     "coverage": 0.985,
+     "zero_hit_while_positive": 0.046
+    }
+   },
+   "k3": {
+    "n_homs": 590,
+    "time_s": 6.001827243000008,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "count_inversions": {
+   "m_sites": 10,
+   "fom_survival": 0.1,
+   "fom_time_s": 0.004042451999993091,
+   "k2": {
+    "n_homs": 41,
+    "time_s": 0.01098657400001457,
+    "s_true": 0.024390243902439025,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.024390243902439025,
+    "rel_err": 1.0,
+    "masking_rate": 0.024390243902439025,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 1,
+    "cp_n50": {
+     "coverage": 0.996,
+     "zero_hit_while_positive": 0.299
+    },
+    "cp_n200": {
+     "coverage": 0.981,
+     "zero_hit_while_positive": 0.009
+    }
+   },
+   "k3": {
+    "n_homs": 88,
+    "time_s": 0.021233646000013096,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "leap_year": {
+   "m_sites": 18,
+   "fom_survival": 0.2222222222222222,
+   "fom_time_s": 0.007274575999986155,
+   "k2": {
+    "n_homs": 147,
+    "time_s": 0.03249411999999552,
+    "s_true": 0.027210884353741496,
+    "s_pred_P0": 0.027210884353741496,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.006802721088435374,
+    "anti_coupling_rate": 0.006802721088435374,
+    "survivor_recall": 0.75,
+    "n_true_survivors": 4,
+    "cp_n50": {
+     "coverage": 0.988,
+     "zero_hit_while_positive": 0.239
+    },
+    "cp_n200": {
+     "coverage": 0.982,
+     "zero_hit_while_positive": 0.003
+    }
+   },
+   "k3": {
+    "n_homs": 720,
+    "time_s": 0.14567793000000506,
+    "s_true": 0.002777777777777778,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.002777777777777778,
+    "rel_err": 1.0,
+    "masking_rate": 0.002777777777777778,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.99,
+     "zero_hit_while_positive": 0.875
+    },
+    "cp_n200": {
+     "coverage": 0.972,
+     "zero_hit_while_positive": 0.568
+    }
+   }
+  },
+  "median3": {
+   "m_sites": 6,
+   "fom_survival": 0.5,
+   "fom_time_s": 0.005338980999994192,
+   "k2": {
+    "n_homs": 12,
+    "time_s": 0.0073748549999947954,
+    "s_true": 0.25,
+    "s_pred_P0": 0.25,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 1.0,
+    "n_true_survivors": 3,
+    "cp_n50": {
+     "coverage": 0.968,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 0.962,
+     "zero_hit_while_positive": 0.0
+    }
+   },
+   "k3": {
+    "n_homs": 8,
+    "time_s": 0.0050918309999872235,
+    "s_true": 0.25,
+    "s_pred_P0": 0.125,
+    "abs_err": 0.125,
+    "rel_err": 0.5,
+    "masking_rate": 0.125,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.5,
+    "n_true_survivors": 2,
+    "cp_n50": {
+     "coverage": 0.967,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 0.955,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  },
+  "binom": {
+   "m_sites": 20,
+   "fom_survival": 0.0,
+   "fom_time_s": 0.006759899999991603,
+   "k2": {
+    "n_homs": 183,
+    "time_s": 0.0492617429999882,
+    "s_true": 0.00546448087431694,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.00546448087431694,
+    "rel_err": 1.0,
+    "masking_rate": 0.00546448087431694,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": 0.0,
+    "n_true_survivors": 1,
+    "cp_n50": {
+     "coverage": 0.992,
+     "zero_hit_while_positive": 0.769
+    },
+    "cp_n200": {
+     "coverage": 0.972,
+     "zero_hit_while_positive": 0.303
+    }
+   },
+   "k3": {
+    "n_homs": 1014,
+    "time_s": 0.27248248600000124,
+    "s_true": 0.0,
+    "s_pred_P0": 0.0,
+    "abs_err": 0.0,
+    "rel_err": 0.0,
+    "masking_rate": 0.0,
+    "anti_coupling_rate": 0.0,
+    "survivor_recall": null,
+    "n_true_survivors": 0,
+    "cp_n50": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    },
+    "cp_n200": {
+     "coverage": 1.0,
+     "zero_hit_while_positive": 0.0
+    }
+   }
+  }
+ },
+ "summary": {
+  "frac_functions_rel_err_gt_25pct_k2": 0.5,
+  "pooled_survivor_recall_k2": 0.5454545454545454,
+  "C1_supported": true,
+  "pooled_cp_coverage": 0.9873958333333333,
+  "min_cp_coverage": 0.955,
+  "C2_calibrated": true
+ }
+}
