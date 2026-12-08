@@ -209,8 +209,8 @@ td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);min-width:6.5em;color:var(--mute)}}
 </style>
 <section class="band" id="ledger"><div class="wrap">
-  <h2>Fifteen times the checker was wrong, and caught</h2>
-  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, and one in a library patch re-checked before submission. Every one was found by a falsification probe, not by inspection.</p>
+  <h2>Seventeen times the checker was wrong, and caught</h2>
+  <p>Nearly every real finding came from doubting a verifier, usually one built for this project. Eleven came up while developing the toolkit, two while recording the replays above, one while building the live demo, one in a library patch re-checked before submission, and two in the fused-oracle studies. Every one was found by a falsification probe, not by inspection.</p>
   <div class="tbl"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>The verifier's mistake</th><th>What it would have reported</th></tr></thead><tbody id="ltbody"></tbody></table></div>
 </div></section>
 
@@ -261,7 +261,9 @@ const LEDGER = [
  ["Replay harness","patched the fix onto the wrong 'return []' line","a correct AI fix recorded as failing"],
  ["Replay triage","judged equivalence on one input distribution","real gaps labelled harmless"],
  ["Live demo sandbox","ran a batch of mutants in one process; one runaway crashed it","the whole batch counted as killed"],
- ["Library patch (#616)","a fallback path no test ever ran crashed on its own input","'complete and mergeable' while broken"]];
+ ["Library patch (#616)","a fallback path no test ever ran crashed on its own input","'complete and mergeable' while broken"],
+ ["Oracle study, units check","a crash on an unhandled function counted as a catch","four detections that never happened"],
+ ["Oracle study, comparison","tolerance turned absolute for values below 1","tiny quantities passed almost anything"]];
 
 // ---------- hero: candidate field (exact, same maths as experiments/vpvnp/c3_signed.py)
 const V = [

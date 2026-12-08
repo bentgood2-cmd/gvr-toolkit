@@ -8,7 +8,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -19,7 +22,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -30,7 +36,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -41,7 +50,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -52,7 +64,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -63,7 +78,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -74,7 +92,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -85,7 +106,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -96,7 +120,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "kinetic energy",
@@ -107,7 +134,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -118,7 +148,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -129,7 +162,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -140,7 +176,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -151,7 +190,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -162,7 +204,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "gravitational PE",
@@ -173,7 +218,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -184,7 +232,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -195,7 +246,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -206,7 +260,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -217,7 +274,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -228,7 +288,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -239,7 +302,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -250,7 +316,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -261,7 +330,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -272,7 +344,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring PE",
@@ -283,7 +358,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "momentum",
@@ -294,7 +372,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "momentum",
@@ -305,7 +386,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "momentum",
@@ -316,7 +400,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "momentum",
@@ -327,7 +414,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -338,7 +428,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -349,7 +442,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -360,7 +456,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -371,7 +470,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -382,7 +484,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "pendulum period",
@@ -393,7 +498,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "pendulum period",
@@ -404,7 +512,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -415,7 +526,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -426,7 +540,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -437,7 +554,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -448,7 +568,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "pendulum period",
@@ -459,7 +582,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "pendulum period",
@@ -470,7 +596,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -481,7 +610,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "pendulum period",
@@ -492,7 +624,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -503,7 +638,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -514,7 +652,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -525,7 +666,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -536,7 +680,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -547,7 +694,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -558,7 +708,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -569,7 +722,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -580,7 +736,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -591,7 +750,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -602,7 +764,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -613,7 +778,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -624,7 +792,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -635,7 +806,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -646,7 +820,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "spring period",
@@ -657,7 +834,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -668,7 +848,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -679,7 +862,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -690,7 +876,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -701,7 +890,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -712,7 +904,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -723,7 +918,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -734,7 +932,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -745,7 +946,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -756,7 +960,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -767,7 +974,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -778,7 +988,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -789,7 +1002,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall speed",
@@ -800,7 +1016,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -811,7 +1030,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -822,7 +1044,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -833,7 +1058,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -844,7 +1072,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -855,7 +1086,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -866,7 +1100,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -877,7 +1114,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -888,7 +1128,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -899,7 +1142,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -910,7 +1156,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -921,7 +1170,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -932,7 +1184,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -943,7 +1198,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "free-fall time",
@@ -954,7 +1212,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -965,7 +1226,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -976,7 +1240,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -987,7 +1254,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -998,7 +1268,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1009,7 +1282,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "projectile range",
@@ -1020,7 +1296,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "projectile range",
@@ -1031,7 +1310,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1042,7 +1324,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1053,7 +1338,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1064,7 +1352,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1075,7 +1366,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1086,7 +1380,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1097,7 +1394,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1108,7 +1408,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1119,7 +1422,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1130,7 +1436,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile range",
@@ -1141,7 +1450,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1152,7 +1464,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1163,7 +1478,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1174,7 +1492,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1185,7 +1506,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1196,7 +1520,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1207,7 +1534,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1218,7 +1548,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1229,7 +1562,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1240,7 +1576,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1251,7 +1590,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1262,7 +1604,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1273,7 +1618,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1284,7 +1632,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1295,7 +1646,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1306,7 +1660,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1317,7 +1674,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile max height",
@@ -1328,7 +1688,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "projectile flight time",
@@ -1339,7 +1702,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1350,7 +1716,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1361,7 +1730,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1372,7 +1744,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1383,7 +1758,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1394,7 +1772,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1405,7 +1786,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1416,7 +1800,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1427,7 +1814,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1438,7 +1828,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1449,7 +1842,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1460,7 +1856,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "projectile flight time",
@@ -1471,7 +1870,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  },
  {
   "formula": "centripetal accel",
@@ -1482,7 +1884,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1493,7 +1898,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1504,7 +1912,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1515,7 +1926,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1526,7 +1940,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1537,7 +1954,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1548,7 +1968,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "centripetal accel",
@@ -1559,7 +1982,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1570,7 +1996,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1581,7 +2010,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1592,7 +2024,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1603,7 +2038,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1614,7 +2052,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1625,7 +2066,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1636,7 +2080,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1647,7 +2094,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "circular orbit speed",
@@ -1658,7 +2108,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1669,7 +2122,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1680,7 +2136,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1691,7 +2150,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1702,7 +2164,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1713,7 +2178,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1724,7 +2192,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1735,7 +2206,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1746,7 +2220,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1757,7 +2234,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1768,7 +2248,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1779,7 +2262,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1790,7 +2276,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1801,7 +2290,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1812,7 +2304,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1823,7 +2318,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "orbital period",
@@ -1834,7 +2332,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1845,7 +2346,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1856,7 +2360,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1867,7 +2374,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1878,7 +2388,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1889,7 +2402,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1900,7 +2416,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1911,7 +2430,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1922,7 +2444,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1933,7 +2458,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1944,7 +2472,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1955,7 +2486,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1966,7 +2500,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1977,7 +2514,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "escape speed",
@@ -1988,7 +2528,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "work",
@@ -1999,7 +2542,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "work",
@@ -2010,7 +2556,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "work",
@@ -2021,7 +2570,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "work",
@@ -2032,7 +2584,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "power",
@@ -2043,7 +2598,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "power",
@@ -2054,7 +2612,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "power",
@@ -2065,7 +2626,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "power",
@@ -2076,7 +2640,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2087,7 +2654,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2098,7 +2668,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2109,7 +2682,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2120,7 +2696,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2131,7 +2710,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2142,7 +2724,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2153,7 +2738,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "impulse speed change",
@@ -2164,7 +2752,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2175,7 +2766,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2186,7 +2780,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2197,7 +2794,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2208,7 +2808,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2219,7 +2822,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2230,7 +2836,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2241,7 +2850,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2252,7 +2864,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2263,7 +2878,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "distance from rest",
@@ -2274,7 +2892,10 @@
   "examples": false,
   "reference": false,
   "data": false,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "horizontal velocity",
@@ -2285,7 +2906,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "horizontal velocity",
@@ -2296,7 +2920,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "horizontal velocity",
@@ -2307,7 +2934,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "horizontal velocity",
@@ -2318,7 +2948,10 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": false,
+  "ex_sf": false,
+  "ex1_sf": false
  },
  {
   "formula": "horizontal velocity",
@@ -2329,6 +2962,9 @@
   "examples": false,
   "reference": false,
   "data": null,
-  "self": true
+  "self": true,
+  "ex1": true,
+  "ex_sf": false,
+  "ex1_sf": true
  }
 ]

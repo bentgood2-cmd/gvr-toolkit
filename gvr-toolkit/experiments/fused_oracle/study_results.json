@@ -21,6 +21,118 @@
    212
   ]
  },
+ "H6_sensitivity": {
+  "examples": [
+   1.0,
+   212
+  ],
+  "ex1": [
+   0.9575471698113207,
+   212
+  ],
+  "ex_sf": [
+   1.0,
+   212
+  ],
+  "ex1_sf": [
+   0.9575471698113207,
+   212
+  ]
+ },
+ "H6_ex1_missed": [
+  [
+   "pendulum period",
+   "2*pi/sqrt(g)",
+   "factor dropped"
+  ],
+  [
+   "pendulum period",
+   "2*pi/(sqrt(L)*sqrt(g))",
+   "factor moved num<->den"
+  ],
+  [
+   "pendulum period",
+   "2*pi*L/sqrt(g)",
+   "exponent dropped"
+  ],
+  [
+   "pendulum period",
+   "2*pi*L**(1/4)/sqrt(g)",
+   "exponent halved"
+  ],
+  [
+   "projectile range",
+   "v**2/g",
+   "factor dropped"
+  ],
+  [
+   "projectile range",
+   "v**2/(g*sin(2*theta))",
+   "factor moved num<->den"
+  ],
+  [
+   "projectile max height",
+   "v**2*cos(theta)**2/(2*g)",
+   "sin<->cos"
+  ],
+  [
+   "projectile flight time",
+   "2*v*cos(theta)/g",
+   "sin<->cos"
+  ],
+  [
+   "horizontal velocity",
+   "v*sin(theta)",
+   "sin<->cos"
+  ]
+ ],
+ "H6_ex1_sf_missed": [
+  [
+   "pendulum period",
+   "2*pi/sqrt(g)",
+   "factor dropped"
+  ],
+  [
+   "pendulum period",
+   "2*pi/(sqrt(L)*sqrt(g))",
+   "factor moved num<->den"
+  ],
+  [
+   "pendulum period",
+   "2*pi*L/sqrt(g)",
+   "exponent dropped"
+  ],
+  [
+   "pendulum period",
+   "2*pi*L**(1/4)/sqrt(g)",
+   "exponent halved"
+  ],
+  [
+   "projectile range",
+   "v**2/g",
+   "factor dropped"
+  ],
+  [
+   "projectile range",
+   "v**2/(g*sin(2*theta))",
+   "factor moved num<->den"
+  ],
+  [
+   "projectile max height",
+   "v**2*cos(theta)**2/(2*g)",
+   "sin<->cos"
+  ],
+  [
+   "projectile flight time",
+   "2*v*cos(theta)/g",
+   "sin<->cos"
+  ],
+  [
+   "horizontal velocity",
+   "v*sin(theta)",
+   "sin<->cos"
+  ]
+ ],
  "caught_sim_subset": {
   "units": [
    0.6014492753623188,

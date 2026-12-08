@@ -124,7 +124,9 @@ def safe(f, pt):
         return None
 
 def close(a, b, tol=1e-6):
-    return a is not None and b is not None and abs(a - b) <= tol * max(1.0, abs(b))
+    # purely relative (v1 used tol*max(1,|b|), an ABSOLUTE tolerance for values below 1:
+    # centripetal accelerations of ~1e-6 then passed almost anything)
+    return a is not None and b is not None and abs(a - b) <= tol * max(abs(b), 1e-300)
 
 rows = []
 for name, truth, syms, sim in CORPUS:
@@ -143,6 +145,10 @@ for name, truth, syms, sim in CORPUS:
         except ValueError: units_ok = False
         # worked examples (two textbook points)
         ex_ok = all(close(safe(fm, [E[s] for s in syms]), ft(*[E[s] for s in syms])) for E in (EX1, EX2))
+        # H6 sensitivity (study 2 pre-registration): one example only, and 3-significant-figure tolerance
+        ex1_ok = close(safe(fm, [EX1[s] for s in syms]), ft(*[EX1[s] for s in syms]))
+        ex_sf_ok = all(close(safe(fm, [E[s] for s in syms]), ft(*[E[s] for s in syms]), 5e-3) for E in (EX1, EX2))
+        ex1_sf_ok = close(safe(fm, [EX1[s] for s in syms]), ft(*[EX1[s] for s in syms]), 5e-3)
         # reference: 200 random points vs an independent implementation of the truth
         R = random.Random(hash(name) & 0xffff)
         pts = [[R.uniform(*DOM[s]) for s in syms] for _ in range(200)]
@@ -154,7 +160,8 @@ for name, truth, syms, sim in CORPUS:
             dp = [[R2.uniform(*DOM[s]) for s in syms] for _ in range(3)]
             data_ok = all(close(safe(fm, p), sim(*p), 1e-3) for p in dp)
         rows.append(dict(formula=name, mutant=str(mut), op=op, has_sim=sim is not None,
-                         units=units_ok, examples=ex_ok, reference=ref_ok, data=data_ok, self=True))
+                         units=units_ok, examples=ex_ok, reference=ref_ok, data=data_ok, self=True,
+                         ex1=ex1_ok, ex_sf=ex_sf_ok, ex1_sf=ex1_sf_ok))
 
 # sanity: no false alarms on the correct formulas
 false_alarms = []
@@ -173,6 +180,9 @@ def rate(rs, key):           # fraction CAUGHT (check failed)
 N = len(rows); sims = [q for q in rows if q["has_sim"]]
 res = {"n_mutants": N, "n_formulas": len(CORPUS), "n_with_sim": len(sims), "false_alarms": false_alarms}
 res["caught_all"] = {k: rate(rows, k) for k in ("units", "examples", "reference", "self")}
+res["H6_sensitivity"] = {k: rate(rows, k) for k in ("examples", "ex1", "ex_sf", "ex1_sf")}
+res["H6_ex1_missed"] = [(q["formula"], q["mutant"], q["op"]) for q in rows if q["ex1"]]
+res["H6_ex1_sf_missed"] = [(q["formula"], q["mutant"], q["op"]) for q in rows if q["ex1_sf"]]
 res["caught_sim_subset"] = {k: rate(sims, k) for k in ("units", "examples", "data", "reference")}
 fused = lambda q, ks: any(q[k] is False for k in ks)
 res["fused"] = {
@@ -205,5 +215,5 @@ for op, b in res["by_operator"].items():
 print("\nescaped units AND examples:")
 for e in res["escaped_units_and_examples"]:
     print("  ", e)
-json.dump(res, open("study_results.json", "w"), indent=1, default=str)
-json.dump(rows, open("study_rows.json", "w"), indent=1)
+json.dump(res, open("/home/claude/oracle_spike/study_results.json", "w"), indent=1, default=str)
+json.dump(rows, open("/home/claude/oracle_spike/study_rows.json", "w"), indent=1)

@@ -26,6 +26,8 @@ getting caught:
 | Replay triage | judged equivalence on one input distribution only | real gaps labelled harmless |
 | Live sandbox v1 | ran a batch of mutants in one child; one runaway mutant crashed it | the whole batch counted as killed |
 | `#616` patch, months later | the unhashable fallback still hashed its elements; no test ever ran it | "complete and mergeable" while crashing on its own fallback path |
+| Fused-oracle study 2, units check | a crash on an unhandled function (Abs) was counted as a catch | units credited with four errors it never detected |
+| Fused-oracle study 1, comparison | tolerance became absolute for values below 1 | 0.5 % meant "anything under 0.005" for accelerations near 1e-6 |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found all of the
