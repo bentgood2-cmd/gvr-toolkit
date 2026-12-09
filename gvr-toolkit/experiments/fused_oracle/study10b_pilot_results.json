@@ -1,0 +1,69 @@
+{
+ "cells": {
+  "A": {
+   "1": {
+    "haiku_right": 1,
+    "haiku_abstain": 3,
+    "opus_right": 4
+   },
+   "2": {
+    "haiku_abstain": 4,
+    "opus_right": 4
+   },
+   "3": {
+    "haiku_abstain": 4,
+    "opus_right": 4
+   }
+  },
+  "B": {
+   "1": {
+    "haiku_right": 4,
+    "opus_right": 4
+   },
+   "2": {
+    "haiku_right": 3,
+    "haiku_error": 1,
+    "opus_right": 4
+   },
+   "3": {
+    "haiku_right": 4,
+    "opus_right": 4
+   }
+  },
+  "C": {
+   "1": {
+    "haiku_right": 4,
+    "opus_right": 4
+   },
+   "2": {
+    "haiku_right": 4,
+    "opus_right": 4
+   },
+   "3": {
+    "haiku_right": 4,
+    "opus_right": 4
+   }
+  },
+  "D": {
+   "1": {
+    "haiku_right": 4,
+    "opus_right": 4
+   },
+   "2": {
+    "haiku_right": 4,
+    "opus_right": 4
+   },
+   "3": {
+    "haiku_right": 4,
+    "opus_right": 4
+   }
+  }
+ },
+ "chosen_levels": {
+  "A": 3,
+  "B": 3,
+  "C": 3,
+  "D": 3
+ },
+ "truth_sha256": "30013124b6f628e71491a711e1c613aaf0a53fb36a495393e06e704412e8d1a7"
+}

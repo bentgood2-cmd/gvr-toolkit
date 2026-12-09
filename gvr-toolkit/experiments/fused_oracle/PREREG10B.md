@@ -37,3 +37,9 @@ error: all inconclusive; a comparison with an empty side: inconclusive).
 ## Limitations stated in advance
 As Study 10: one model developer, synthetic items. The pilot is small (4 items per cell), so the level choice is
 coarse. Harder arithmetic and counting make slips more likely, which may favour H3's computational side.
+
+## Pilot outcome and main answer hash (added before any main run)
+Pilot: both runs valid (one Read, one Write each). Opus 48 right. Haiku 36 right, 1 error (a level-2 B item),
+11 UNKNOWN (all A items above level 1). No level reached 3 errors in any family, so the rule sets level 3 for
+A, B, C and D. Pilot truth hash matched. Main items built with `main 3 3 3 3`. Main answer hash:
+`5b85524ef93f0ac426eab70fe1ce08d4d4974b107d26eb17a6748833be56e262`.
