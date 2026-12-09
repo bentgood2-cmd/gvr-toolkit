@@ -23,9 +23,11 @@ sources, not counts. Checks that share a source of truth miss the same errors.
 | 7 | Which limits catch a dropped term? | 370 planted term omissions in 122 verified references | Hand-chosen limits caught 61 % (184 of 300), fewer than the same number drawn at random (75 %); every parameter to zero caught 98 % (294 of 300), with no false alarm on 725 correct answers. Units caught none. |
 | 8 | The same, without a reference | Blind checker models supply 374 reduced answers | Opus's answers caught 361 of 370 (97.6 %) and all 7 real errors; 18 of 725 correct answers flagged, every one from a correct but slowly converging limit. |
 | 9 | Does a second extreme fix slow convergence? | 3,000 fresh synthetic formulas | For power laws, false alarms fell from 331 to 9 in 1,000, at the cost of 4.5 % (3.3–6.0) of constant-factor errors; with logarithms it removed no false alarm and let 9 % through. Four of its six hypotheses follow from the generator's ranges, so its empirical content is that cost. |
+| 10 | Do checker models share the generator's mistakes? | 120 exact-answer items, 8 runs of Haiku, Sonnet and Opus | Every returned answer set was right on all 120; one error came from a replacement run. All five hypotheses untestable. The answer key had been readable during the runs. |
+| 10b | The same, harder, key off disk | 48-item pilot, then 120 hardest-level items, 8 runs | One error in 960 answers (Opus, 359 of 360). Haiku answered UNKNOWN to everything, Sonnet to 111 of 120. Untestable again; key access ruled out as the cause of Study 10's perfect runs. |
 | Robustness | Do 7 to 9 survive scrutiny? | Two independent audits, sensitivity runs, property tests | The audits found fourteen bugs (all fixed; no verdict changed). Varying extreme, tolerance, draws and seed left Study 7's stated and zero-limit results and Study 8's detection intact; Study 8's false alarms ranged from 6 to 42 of 725. The runs did not cover Study 7's random comparison, Haiku, or Study 9. |
 
-Across all ten studies: 60 pre-registered predictions and hypotheses, 26 supported, 14 not, and 20 untestable
+Across all twelve studies: 70 pre-registered predictions and hypotheses, 26 supported, 14 not, and 30 untestable
 because the models made too few errors. Twenty-three errors in the studies' own checking code were caught and
 corrected, none changing a verdict; fourteen of them were found by two independent audits after the first
 write-up (ledger rows 16 to 38 in [`docs/FINDINGS.md`](../../docs/FINDINGS.md)).
@@ -41,6 +43,11 @@ write-up (ledger rows 16 to 38 in [`docs/FINDINGS.md`](../../docs/FINDINGS.md)).
    a logarithmic limit needs its constant term.
 5. **Without a reference, vote by majority**, never flag any disagreement.
 6. **Distrust the checker as much as the answer**, and have someone without your assumptions audit it.
+7. **A model checker that may abstain mostly abstains.** On exact-answer questions with UNKNOWN allowed, the
+   models gave 2 confident wrong answers in about 1,900 (Studies 10, 10b): Opus worked them out, Haiku and Sonnet
+   declined. Count an abstention as no check, not a pass; the shared misconceptions seen in Studies 3, 4 and 8
+   came from physics derivations, so that is where they need measuring.
+8. **Keep the answer key off disk while models answer**, and register its hash first.
 
 ## In the toolkit
 
@@ -81,11 +88,14 @@ python verify6.py && PROBLEMS=problems6 OUT=study6 python study3.py answers6/*.j
 python study7.py                                         # study 7
 GVR_PATH=../.. python study8.py && GVR_PATH=../.. python posthoc8.py                    # study 8
 GVR_PATH=../.. python study9.py                         # study 9
+python study10b_items.py truth pilot && python analysis10b.py pilot    # study 10b pilot
+python study10b_items.py truth main && python analysis10b.py main      # study 10b
 GVR_PATH=../.. PYTHONPATH=. python sensitivity78.py     # robustness
 PYTHONPATH=. python validate_gvr_limits.py               # gvr.limits against study 7
 ```
 
-Re-running Studies 7, 8 and 9 from the committed files reproduces their results files exactly.
+Re-running Studies 7, 8, 9 and 10b from the committed files reproduces their results files exactly. Study 10 cannot
+be re-scored from the repository: only two of its runs' answer sets were stored verbatim (`answers10_raw/`).
 
 ## Files
 
@@ -100,6 +110,8 @@ Re-running Studies 7, 8 and 9 from the committed files reproduces their results 
 | 7 | `PREREG7.md` | references of studies 3, 4, 6 | (none: planted errors) | `study7.py` |
 | 8 | `PREREG8.md` | `study8_items.json`, `make_prompts8.py` | `prompts8/`, `checkers8/` | `study8.py`, `posthoc8.py` (post hoc) |
 | 9 | `PREREG9.md` | generated in `study9.py` (seed 9) | (none) | `study9.py` |
+| 10 | `PREREG10.md` | `study10_items.py`, `study10_items.json` | `prompts10/`, `answers10_raw/` | `analysis10.py` |
+| 10b | `PREREG10B.md` | `study10b_items.py` (answers written only after the runs) | `prompts10b/`, `answers10b/` | `analysis10b.py` |
 | Robustness | (post hoc) | | | `sensitivity78.py`, `validate_gvr_limits.py`, `../../tests/test_limits_properties.py` |
 
 Each scoring script writes `*_results.json` (summary and hypothesis verdicts) and, where there are rows,

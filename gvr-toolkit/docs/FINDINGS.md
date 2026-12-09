@@ -49,6 +49,7 @@ getting caught:
 | gvr.limits 0.5.1, confirm_eps (second audit) | points whose expected value is exactly 0 were never re-checked | the library's rule differed from the published post-hoc rule |
 | Fused-oracle study 9, analysis (second audit) | pre-registered intervals for H1, H5 and H6 were not computed | H3's and H6's intervals both include their thresholds, which the write-up did not say |
 | gvr.limits tests (second audit) | the suite could not see a limit never taken, a 10x looser tolerance, a wrong infinite extreme, an untested zero branch, an ignored seed, or half the confirm rule | such bugs would have shipped; 14 planted bugs now each fail the suite |
+| Fused-oracle study 10, protocol | the answer key sat readable in the folder the models' prompt was read from | eight perfect, identical answer sets could not be told apart from key access; study 10b kept the key off disk and found the same near-perfect accuracy |
 
 The discipline that held: **when a result looked too clean or too alarming, the next
 move was to doubt the verifier, not celebrate or panic.** That reflex found most of the
