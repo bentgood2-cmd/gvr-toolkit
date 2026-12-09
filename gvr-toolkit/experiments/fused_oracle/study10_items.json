@@ -1,0 +1,1262 @@
+{
+ "A01": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBCC be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "46",
+  "params": {
+   "letters": "AAABBCC",
+   "k": 3
+  }
+ },
+ "A02": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABC be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "8",
+  "params": {
+   "letters": "AAABC",
+   "k": 3
+  }
+ },
+ "A03": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBCC be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "80",
+  "params": {
+   "letters": "AAABBBCC",
+   "k": 3
+  }
+ },
+ "A04": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBC be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "20",
+  "params": {
+   "letters": "AAABBC",
+   "k": 3
+  }
+ },
+ "A05": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "14",
+  "params": {
+   "letters": "AAABBC",
+   "k": 4
+  }
+ },
+ "A06": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABB be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "6",
+  "params": {
+   "letters": "AAABB",
+   "k": 3
+  }
+ },
+ "A07": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AABCD be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "11",
+  "params": {
+   "letters": "AABCD",
+   "k": 2
+  }
+ },
+ "A08": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBB be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "11",
+  "params": {
+   "letters": "AAABBB",
+   "k": 3
+  }
+ },
+ "A09": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBCD be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "120",
+  "params": {
+   "letters": "AAABBBCD",
+   "k": 3
+  }
+ },
+ "A10": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBC be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "11",
+  "params": {
+   "letters": "AAABBC",
+   "k": 2
+  }
+ },
+ "A11": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBCD be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "31",
+  "params": {
+   "letters": "AAABBBCD",
+   "k": 2
+  }
+ },
+ "A12": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCD be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "68",
+  "params": {
+   "letters": "AAABBCD",
+   "k": 3
+  }
+ },
+ "A13": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "4",
+  "params": {
+   "letters": "AAABC",
+   "k": 4
+  }
+ },
+ "A14": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "44",
+  "params": {
+   "letters": "AAABBCC",
+   "k": 4
+  }
+ },
+ "A15": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AABBCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "27",
+  "params": {
+   "letters": "AABBCD",
+   "k": 4
+  }
+ },
+ "A16": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABB be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "5",
+  "params": {
+   "letters": "AAABB",
+   "k": 2
+  }
+ },
+ "A17": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBC be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "36",
+  "params": {
+   "letters": "AAABBBC",
+   "k": 3
+  }
+ },
+ "A18": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBBCC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "100",
+  "params": {
+   "letters": "AAABBBCC",
+   "k": 4
+  }
+ },
+ "A19": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "34",
+  "params": {
+   "letters": "AAABBBC",
+   "k": 4
+  }
+ },
+ "A20": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBBC be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "15",
+  "params": {
+   "letters": "AAABBBC",
+   "k": 2
+  }
+ },
+ "A21": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "66",
+  "params": {
+   "letters": "AAABBCD",
+   "k": 4
+  }
+ },
+ "A22": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "198",
+  "params": {
+   "letters": "AAABBCCD",
+   "k": 4
+  }
+ },
+ "A23": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AABCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "7",
+  "params": {
+   "letters": "AABCD",
+   "k": 4
+  }
+ },
+ "A24": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AABBCC be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "19",
+  "params": {
+   "letters": "AABBCC",
+   "k": 4
+  }
+ },
+ "A25": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AABBCCDD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "259",
+  "params": {
+   "letters": "AABBCCDD",
+   "k": 4
+  }
+ },
+ "A26": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCC be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "17",
+  "params": {
+   "letters": "AAABBCC",
+   "k": 2
+  }
+ },
+ "A27": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABCD be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "15",
+  "params": {
+   "letters": "AAABCD",
+   "k": 2
+  }
+ },
+ "A28": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AABBCCD be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "26",
+  "params": {
+   "letters": "AABBCCD",
+   "k": 2
+  }
+ },
+ "A29": {
+  "family": "A",
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AABBC be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "8",
+  "params": {
+   "letters": "AABBC",
+   "k": 2
+  }
+ },
+ "A30": {
+  "family": "A",
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBB be split into exactly 2 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "answer": "7",
+  "params": {
+   "letters": "AAABBB",
+   "k": 2
+  }
+ },
+ "B01": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABBCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "96",
+  "params": {
+   "letters": "AAABBCD"
+  }
+ },
+ "B02": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBB (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "2",
+  "params": {
+   "letters": "AAAABBBB"
+  }
+ },
+ "B03": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "3",
+  "params": {
+   "letters": "AAAABBC"
+  }
+ },
+ "B04": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "18",
+  "params": {
+   "letters": "AAABBBC"
+  }
+ },
+ "B05": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABB (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "1",
+  "params": {
+   "letters": "AAABB"
+  }
+ },
+ "B06": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AABBC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "12",
+  "params": {
+   "letters": "AABBC"
+  }
+ },
+ "B07": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AABBCCDE (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "2220",
+  "params": {
+   "letters": "AABBCCDE"
+  }
+ },
+ "B08": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCDE (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "10080",
+  "params": {
+   "letters": "AAABBBCCDE"
+  }
+ },
+ "B09": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBBCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "138",
+  "params": {
+   "letters": "AAAABBBBCC"
+  }
+ },
+ "B10": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "174",
+  "params": {
+   "letters": "AAABBBCCC"
+  }
+ },
+ "B11": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABBC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "10",
+  "params": {
+   "letters": "AAABBC"
+  }
+ },
+ "B12": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBB (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "1",
+  "params": {
+   "letters": "AAAABBB"
+  }
+ },
+ "B13": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "24",
+  "params": {
+   "letters": "AAAABBCC"
+  }
+ },
+ "B14": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "14",
+  "params": {
+   "letters": "AAAABBBC"
+  }
+ },
+ "B15": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBCCDE (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "4620",
+  "params": {
+   "letters": "AAAABBCCDE"
+  }
+ },
+ "B16": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBBCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "324",
+  "params": {
+   "letters": "AAAABBBBCD"
+  }
+ },
+ "B17": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "186",
+  "params": {
+   "letters": "AAAABBBCD"
+  }
+ },
+ "B18": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "836",
+  "params": {
+   "letters": "AAABBBCCD"
+  }
+ },
+ "B19": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABBBCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "74",
+  "params": {
+   "letters": "AAABBBCC"
+  }
+ },
+ "B20": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "2184",
+  "params": {
+   "letters": "AAABBBCCCD"
+  }
+ },
+ "B21": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "79",
+  "params": {
+   "letters": "AAAABBBCC"
+  }
+ },
+ "B22": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "6",
+  "params": {
+   "letters": "AAAABCD"
+  }
+ },
+ "B23": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "24",
+  "params": {
+   "letters": "AAABCD"
+  }
+ },
+ "B24": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBB (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "2",
+  "params": {
+   "letters": "AAABBB"
+  }
+ },
+ "B25": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "336",
+  "params": {
+   "letters": "AAAABBCCD"
+  }
+ },
+ "B26": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBCCDD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "1686",
+  "params": {
+   "letters": "AAABBCCDD"
+  }
+ },
+ "B27": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "1074",
+  "params": {
+   "letters": "AAAABBBCCD"
+  }
+ },
+ "B28": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "384",
+  "params": {
+   "letters": "AAABBCCD"
+  }
+ },
+ "B29": {
+  "family": "B",
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABBCC (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "38",
+  "params": {
+   "letters": "AAABBCC"
+  }
+ },
+ "B30": {
+  "family": "B",
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBCD (all of them, in a row) have no two equal letters next to each other?",
+  "answer": "54",
+  "params": {
+   "letters": "AAAABBCD"
+  }
+ },
+ "C01": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 15, what is the probability that at least one die shows a 3? Give an exact fraction.",
+  "answer": "3/10",
+  "params": {}
+ },
+ "C02": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 13, what is the probability that at least one die shows a 4? Give an exact fraction.",
+  "answer": "3/7",
+  "params": {}
+ },
+ "C03": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 5, what is the probability that the sum is at least 8? Give an exact fraction.",
+  "answer": "7/11",
+  "params": {}
+ },
+ "C04": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 10, what is the probability that at least one die shows a 1? Give an exact fraction.",
+  "answer": "4/9",
+  "params": {}
+ },
+ "C05": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 14, what is the probability that at least one die shows a 4? Give an exact fraction.",
+  "answer": "2/5",
+  "params": {}
+ },
+ "C06": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 9, what is the probability that at least one die shows a 6? Give an exact fraction.",
+  "answer": "6/25",
+  "params": {}
+ },
+ "C07": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 10, what is the probability that at least one die shows a 3? Give an exact fraction.",
+  "answer": "5/9",
+  "params": {}
+ },
+ "C08": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Two fair dice are rolled. Given that the larger of the two numbers is 3, what is the probability that the smaller is 2? Give an exact fraction.",
+  "answer": "2/5",
+  "params": {}
+ },
+ "C09": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that the larger of the two numbers is 6, what is the probability that the smaller is 3? Give an exact fraction.",
+  "answer": "2/11",
+  "params": {}
+ },
+ "C10": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 6, what is the probability that the sum is at least 9? Give an exact fraction.",
+  "answer": "7/11",
+  "params": {}
+ },
+ "C11": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 9, what is the probability that at least one die shows a 3? Give an exact fraction.",
+  "answer": "13/25",
+  "params": {}
+ },
+ "C12": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 13, what is the probability that at least one die shows a 6? Give an exact fraction.",
+  "answer": "5/7",
+  "params": {}
+ },
+ "C13": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 5, what is the probability that the sum is at least 11? Give an exact fraction.",
+  "answer": "2/11",
+  "params": {}
+ },
+ "C14": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 14, what is the probability that at least one die shows a 3? Give an exact fraction.",
+  "answer": "2/5",
+  "params": {}
+ },
+ "C15": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that the larger of the two numbers is 2, what is the probability that the smaller is 1? Give an exact fraction.",
+  "answer": "2/3",
+  "params": {}
+ },
+ "C16": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that at least two of them show the same number, what is the probability that all three show the same number and that number is at least 6? Give an exact fraction.",
+  "answer": "1/96",
+  "params": {}
+ },
+ "C17": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 12, what is the probability that at least one die shows a 5? Give an exact fraction.",
+  "answer": "3/5",
+  "params": {}
+ },
+ "C18": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 8, what is the probability that at least one die shows a 1? Give an exact fraction.",
+  "answer": "5/7",
+  "params": {}
+ },
+ "C19": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 4, what is the probability that the sum is at least 6? Give an exact fraction.",
+  "answer": "9/11",
+  "params": {}
+ },
+ "C20": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 15, what is the probability that at least one die shows a 4? Give an exact fraction.",
+  "answer": "3/5",
+  "params": {}
+ },
+ "C21": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that at least two of them show the same number, what is the probability that all three show the same number and that number is at least 4? Give an exact fraction.",
+  "answer": "1/32",
+  "params": {}
+ },
+ "C22": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 8, what is the probability that at least one die shows a 6? Give an exact fraction.",
+  "answer": "1/7",
+  "params": {}
+ },
+ "C23": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 2, what is the probability that the sum is at least 7? Give an exact fraction.",
+  "answer": "4/11",
+  "params": {}
+ },
+ "C24": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Two fair dice are rolled. Given that the larger of the two numbers is 6, what is the probability that the smaller is 5? Give an exact fraction.",
+  "answer": "2/11",
+  "params": {}
+ },
+ "C25": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 7, what is the probability that at least one die shows a 4? Give an exact fraction.",
+  "answer": "2/5",
+  "params": {}
+ },
+ "C26": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 3, what is the probability that the sum is at least 8? Give an exact fraction.",
+  "answer": "4/11",
+  "params": {}
+ },
+ "C27": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 6, what is the probability that the sum is at least 8? Give an exact fraction.",
+  "answer": "9/11",
+  "params": {}
+ },
+ "C28": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Three fair dice are rolled. Given that their sum is 12, what is the probability that at least one die shows a 3? Give an exact fraction.",
+  "answer": "9/25",
+  "params": {}
+ },
+ "C29": {
+  "family": "C",
+  "conceptual": true,
+  "half": "test",
+  "text": "Three fair dice are rolled. Given that their sum is 14, what is the probability that at least one die shows a 6? Give an exact fraction.",
+  "answer": "4/5",
+  "params": {}
+ },
+ "C30": {
+  "family": "C",
+  "conceptual": true,
+  "half": "probe",
+  "text": "Two fair dice are rolled. Given that at least one die shows a 3, what is the probability that the sum is at least 7? Give an exact fraction.",
+  "answer": "6/11",
+  "params": {}
+ },
+ "D01": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 162 \u00d7 9812 \u2212 3467 \u00d7 152.",
+  "answer": "1062560",
+  "params": {
+   "a": 162,
+   "b": 9812,
+   "c": 3467,
+   "d": 152
+  }
+ },
+ "D02": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 8074 \u00d7 1982 \u2212 5433 \u00d7 251.",
+  "answer": "14638985",
+  "params": {
+   "a": 8074,
+   "b": 1982,
+   "c": 5433,
+   "d": 251
+  }
+ },
+ "D03": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 8005 \u00d7 46029 \u2212 1527 \u00d7 369.",
+  "answer": "367898682",
+  "params": {
+   "a": 8005,
+   "b": 46029,
+   "c": 1527,
+   "d": 369
+  }
+ },
+ "D04": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 188 \u00d7 4273 \u2212 3894 \u00d7 382.",
+  "answer": "-684184",
+  "params": {
+   "a": 188,
+   "b": 4273,
+   "c": 3894,
+   "d": 382
+  }
+ },
+ "D05": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 6130 \u00d7 9166 \u2212 6991 \u00d7 140.",
+  "answer": "55208840",
+  "params": {
+   "a": 6130,
+   "b": 9166,
+   "c": 6991,
+   "d": 140
+  }
+ },
+ "D06": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 9599 \u00d7 66894 \u2212 1690 \u00d7 110.",
+  "answer": "641929606",
+  "params": {
+   "a": 9599,
+   "b": 66894,
+   "c": 1690,
+   "d": 110
+  }
+ },
+ "D07": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 814 \u00d7 5252 \u2212 9254 \u00d7 416.",
+  "answer": "425464",
+  "params": {
+   "a": 814,
+   "b": 5252,
+   "c": 9254,
+   "d": 416
+  }
+ },
+ "D08": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 5451 \u00d7 3090 \u2212 5353 \u00d7 175.",
+  "answer": "15906815",
+  "params": {
+   "a": 5451,
+   "b": 3090,
+   "c": 5353,
+   "d": 175
+  }
+ },
+ "D09": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 9501 \u00d7 96231 \u2212 6300 \u00d7 549.",
+  "answer": "910832031",
+  "params": {
+   "a": 9501,
+   "b": 96231,
+   "c": 6300,
+   "d": 549
+  }
+ },
+ "D10": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 363 \u00d7 6139 \u2212 6068 \u00d7 936.",
+  "answer": "-3451191",
+  "params": {
+   "a": 363,
+   "b": 6139,
+   "c": 6068,
+   "d": 936
+  }
+ },
+ "D11": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 1717 \u00d7 3465 \u2212 4933 \u00d7 979.",
+  "answer": "1119998",
+  "params": {
+   "a": 1717,
+   "b": 3465,
+   "c": 4933,
+   "d": 979
+  }
+ },
+ "D12": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 4793 \u00d7 16302 \u2212 1214 \u00d7 998.",
+  "answer": "76923914",
+  "params": {
+   "a": 4793,
+   "b": 16302,
+   "c": 1214,
+   "d": 998
+  }
+ },
+ "D13": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 180 \u00d7 6611 \u2212 2256 \u00d7 356.",
+  "answer": "386844",
+  "params": {
+   "a": 180,
+   "b": 6611,
+   "c": 2256,
+   "d": 356
+  }
+ },
+ "D14": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 9624 \u00d7 6543 \u2212 9925 \u00d7 603.",
+  "answer": "56985057",
+  "params": {
+   "a": 9624,
+   "b": 6543,
+   "c": 9925,
+   "d": 603
+  }
+ },
+ "D15": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 6046 \u00d7 75197 \u2212 5904 \u00d7 668.",
+  "answer": "450697190",
+  "params": {
+   "a": 6046,
+   "b": 75197,
+   "c": 5904,
+   "d": 668
+  }
+ },
+ "D16": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 453 \u00d7 7919 \u2212 7890 \u00d7 489.",
+  "answer": "-270903",
+  "params": {
+   "a": 453,
+   "b": 7919,
+   "c": 7890,
+   "d": 489
+  }
+ },
+ "D17": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 6734 \u00d7 9198 \u2212 5363 \u00d7 239.",
+  "answer": "60657575",
+  "params": {
+   "a": 6734,
+   "b": 9198,
+   "c": 5363,
+   "d": 239
+  }
+ },
+ "D18": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 3645 \u00d7 66115 \u2212 5012 \u00d7 138.",
+  "answer": "240297519",
+  "params": {
+   "a": 3645,
+   "b": 66115,
+   "c": 5012,
+   "d": 138
+  }
+ },
+ "D19": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 303 \u00d7 4540 \u2212 6953 \u00d7 448.",
+  "answer": "-1739324",
+  "params": {
+   "a": 303,
+   "b": 4540,
+   "c": 6953,
+   "d": 448
+  }
+ },
+ "D20": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 1146 \u00d7 4389 \u2212 5623 \u00d7 224.",
+  "answer": "3770242",
+  "params": {
+   "a": 1146,
+   "b": 4389,
+   "c": 5623,
+   "d": 224
+  }
+ },
+ "D21": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 7815 \u00d7 69083 \u2212 4914 \u00d7 178.",
+  "answer": "539008953",
+  "params": {
+   "a": 7815,
+   "b": 69083,
+   "c": 4914,
+   "d": 178
+  }
+ },
+ "D22": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 282 \u00d7 1877 \u2212 5904 \u00d7 990.",
+  "answer": "-5315646",
+  "params": {
+   "a": 282,
+   "b": 1877,
+   "c": 5904,
+   "d": 990
+  }
+ },
+ "D23": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 6139 \u00d7 1473 \u2212 9264 \u00d7 485.",
+  "answer": "4549707",
+  "params": {
+   "a": 6139,
+   "b": 1473,
+   "c": 9264,
+   "d": 485
+  }
+ },
+ "D24": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 5408 \u00d7 10150 \u2212 3513 \u00d7 108.",
+  "answer": "54511796",
+  "params": {
+   "a": 5408,
+   "b": 10150,
+   "c": 3513,
+   "d": 108
+  }
+ },
+ "D25": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 140 \u00d7 3992 \u2212 8051 \u00d7 232.",
+  "answer": "-1308952",
+  "params": {
+   "a": 140,
+   "b": 3992,
+   "c": 8051,
+   "d": 232
+  }
+ },
+ "D26": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 3553 \u00d7 5308 \u2212 9395 \u00d7 375.",
+  "answer": "15336199",
+  "params": {
+   "a": 3553,
+   "b": 5308,
+   "c": 9395,
+   "d": 375
+  }
+ },
+ "D27": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 8501 \u00d7 44639 \u2212 6229 \u00d7 278.",
+  "answer": "377744477",
+  "params": {
+   "a": 8501,
+   "b": 44639,
+   "c": 6229,
+   "d": 278
+  }
+ },
+ "D28": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 243 \u00d7 7929 \u2212 6306 \u00d7 684.",
+  "answer": "-2386557",
+  "params": {
+   "a": 243,
+   "b": 7929,
+   "c": 6306,
+   "d": 684
+  }
+ },
+ "D29": {
+  "family": "D",
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 1922 \u00d7 3331 \u2212 5616 \u00d7 521.",
+  "answer": "3476246",
+  "params": {
+   "a": 1922,
+   "b": 3331,
+   "c": 5616,
+   "d": 521
+  }
+ },
+ "D30": {
+  "family": "D",
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 9240 \u00d7 72333 \u2212 6912 \u00d7 192.",
+  "answer": "667029816",
+  "params": {
+   "a": 9240,
+   "b": 72333,
+   "c": 6912,
+   "d": 192
+  }
+ }
+}

@@ -1,0 +1,10 @@
+You are answering exact-answer questions WITHOUT any tools. Below are 120 numbered questions. Answer each one.
+
+Rules:
+- Use no tools other than the single Read of this file. Do not run code.
+- Each answer is a single exact value: an integer (e.g. 42 or -17) or a reduced fraction (e.g. 7/18). No words,
+  units, commas or working.
+- If you cannot answer a question, write UNKNOWN.
+- Your final message must be ONLY a JSON object mapping each question id to its answer string, covering every
+  question, e.g. {"A01": "12", "C03": "5/11", ...}.
+
