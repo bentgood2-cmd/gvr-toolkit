@@ -2,16 +2,16 @@
  "study": 10,
  "runs_returned": 8,
  "runs_valid": 7,
- "error_items": 0,
+ "error_items": 1,
  "underpowered": true,
  "verdicts": {
-  "H1": "inconclusive (underpowered: 0 error items)",
-  "H2": "inconclusive (underpowered: 0 error items)",
-  "H3": "inconclusive (underpowered: 0 error items)",
-  "H4": "inconclusive (underpowered: 0 error items)",
-  "H5": "inconclusive (underpowered: 0 error items)"
+  "H1": "inconclusive (underpowered: 1 error item)",
+  "H2": "inconclusive (underpowered: 1 error item)",
+  "H3": "inconclusive (underpowered: 1 error item)",
+  "H4": "inconclusive (underpowered: 1 error item)",
+  "H5": "inconclusive (underpowered: 1 error item)"
  },
  "accuracy": "every returned answer set matched truth on 120/120 items",
  "validity_note": "answer key was readable during runs; see PREREG10.md deviations",
- "replacement_run": "haiku-3b pending at write-up"
+ "replacement_run": "haiku-3b: 1 error (C29, 3/5 vs 4/5), 52 abstentions (A 30, B 22), 67 right"
 }

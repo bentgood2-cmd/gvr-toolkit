@@ -80,3 +80,8 @@ runs.
   in the session but not saved one by one.
 - The likely reason for zero errors, if there was no key access: with long hidden reasoning, all three models
   solved items chosen to cause errors. The item bank was too easy for this setting.
+- Replacement run haiku-3b (stored verbatim in `answers10_raw/haiku-3b.txt`) returned all 120 ids but
+  answered UNKNOWN on all 30 A items and 22 of 30 B items, got the other 8 B, 29 of 30 C and all 30 D right,
+  and made one error: C29 (sum 14, at least one 6), 3/5 against 4/5. It was interrupted by a server restart
+  and resumed, so its tool count of 0 covers only the resumed part. With haiku-3b in place of haiku-3 the
+  study has 1 error item, below the 15 the power rule needs: H1–H5 stay inconclusive.
