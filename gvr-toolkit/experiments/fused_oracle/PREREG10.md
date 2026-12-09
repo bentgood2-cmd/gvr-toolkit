@@ -65,3 +65,18 @@ All three models are Claude models; the study cannot compare model families from
 the comparison the representation argument is really about. Runs of one model differ only by sampling. The
 items are synthetic and narrow. H5's permutation test treats the 28 pairs as exchangeable although pairs share
 runs.
+
+## Deviations and outcome (2026-12-09, after the runs)
+- All eight runs returned answers. haiku-3 made two tool calls, which breaks the run rule; a replacement run
+  (haiku-3b) was started. haiku-3 did not say what its second call was when asked.
+- Every returned answer set matched the ground truth on all 120 items, and the eight sets were the same.
+  No run made an error, so 0 items carry an error and, under the power rule, H1–H5 are **inconclusive**.
+- The answer key (`study10_items.json`) sat in the same folder as the prompt, readable by the runs. One run
+  (opus-1), asked afterwards, said its only Read was the prompt file and that it did the arithmetic by
+  splitting products; the tool counts (one call for seven runs) fit that. Agent transcripts were not
+  available to check. The study cannot exclude key access for haiku-3. A rerun must keep the key off disk
+  while models answer.
+- Only haiku-1's report is stored verbatim (`answers10_raw/haiku-1.txt`); the others were read and compared
+  in the session but not saved one by one.
+- The likely reason for zero errors, if there was no key access: with long hidden reasoning, all three models
+  solved items chosen to cause errors. The item bank was too easy for this setting.
