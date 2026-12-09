@@ -1,0 +1,496 @@
+{
+ "runs": [
+  "haiku-1",
+  "haiku-2",
+  "haiku-3",
+  "opus-1",
+  "opus-2",
+  "opus-3",
+  "sonnet-1",
+  "sonnet-2"
+ ],
+ "error_items": 1,
+ "underpowered": true,
+ "hypotheses": {
+  "H1": {
+   "same": {
+    "shared": 0,
+    "gen_errors": 2,
+    "rate": 0.0
+   },
+   "cross": {
+    "shared": 0,
+    "gen_errors": 5,
+    "rate": 0.0
+   },
+   "diff": 0.0,
+   "boot": {
+    "lo95_one_sided": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "valid": 1285
+   },
+   "fisher_p": 1.0,
+   "supported": false,
+   "verdict": "inconclusive (underpowered)"
+  },
+  "H2": {
+   "cross": {
+    "shared": 0,
+    "gen_errors": 5,
+    "rate": 0.0
+   },
+   "boot": {
+    "lo95_one_sided": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "valid": 1285
+   },
+   "supported": false,
+   "verdict": "inconclusive (underpowered)"
+  },
+  "H3": {
+   "conceptual": {
+    "shared": 0,
+    "gen_errors": 7,
+    "rate": 0.0
+   },
+   "computational": {
+    "shared": 0,
+    "gen_errors": 0,
+    "rate": NaN
+   },
+   "diff": NaN,
+   "boot": {
+    "lo95_one_sided": null,
+    "ci95": null,
+    "valid": 0
+   },
+   "supported": false,
+   "verdict": "inconclusive (underpowered)"
+  },
+  "H4": {
+   "haiku_haiku": {
+    "shared": 0,
+    "gen_errors": 0,
+    "rate": NaN
+   },
+   "haiku_opus": {
+    "shared": 0,
+    "gen_errors": 0,
+    "rate": NaN
+   },
+   "diff": NaN,
+   "boot": {
+    "lo95_one_sided": null,
+    "ci95": null,
+    "valid": 0
+   },
+   "supported": false,
+   "verdict": "inconclusive (underpowered)"
+  },
+  "H5": {
+   "pairs_used": 0,
+   "pairs_dropped": 28,
+   "spearman": null,
+   "perm_p": null,
+   "supported": false,
+   "kappa_variant": {
+    "spearman": null,
+    "perm_p": null
+   },
+   "rows": [
+    {
+     "pair": "haiku-1~haiku-2",
+     "same": true,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~haiku-3",
+     "same": true,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~opus-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~opus-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~opus-3",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~sonnet-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-1~sonnet-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~haiku-3",
+     "same": true,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~opus-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~opus-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~opus-3",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~sonnet-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-2~sonnet-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-3~opus-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-3~opus-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-3~opus-3",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-3~sonnet-1",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "haiku-3~sonnet-2",
+     "same": false,
+     "agree_probe": NaN,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-1~opus-2",
+     "same": true,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-1~opus-3",
+     "same": true,
+     "agree_probe": 0.9833333333333333,
+     "kappa_probe": 0.0,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-1~sonnet-1",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-1~sonnet-2",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-2~opus-3",
+     "same": true,
+     "agree_probe": 0.9833333333333333,
+     "kappa_probe": 0.0,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-2~sonnet-1",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-2~sonnet-2",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-3~sonnet-1",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "opus-3~sonnet-2",
+     "same": false,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    },
+    {
+     "pair": "sonnet-1~sonnet-2",
+     "same": true,
+     "agree_probe": 1.0,
+     "kappa_probe": NaN,
+     "shared_test": null
+    }
+   ],
+   "verdict": "inconclusive (underpowered)"
+  }
+ },
+ "accuracy": {
+  "haiku-1": {
+   "A": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "B": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "C": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "D": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   }
+  },
+  "haiku-2": {
+   "A": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "B": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "C": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "D": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   }
+  },
+  "haiku-3": {
+   "A": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "B": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "C": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "D": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   }
+  },
+  "opus-1": {
+   "A": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "B": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "C": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "D": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   }
+  },
+  "opus-2": {
+   "A": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "B": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "C": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "D": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   }
+  },
+  "opus-3": {
+   "A": {
+    "right": 29,
+    "error": 1,
+    "abstain": 0
+   },
+   "B": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "C": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   },
+   "D": {
+    "right": 30,
+    "error": 0,
+    "abstain": 0
+   }
+  },
+  "sonnet-1": {
+   "A": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "B": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "C": {
+    "right": 9,
+    "error": 0,
+    "abstain": 21
+   },
+   "D": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   }
+  },
+  "sonnet-2": {
+   "A": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "B": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   },
+   "C": {
+    "right": 9,
+    "error": 0,
+    "abstain": 21
+   },
+   "D": {
+    "right": 0,
+    "error": 0,
+    "abstain": 30
+   }
+  }
+ },
+ "error_detail": {
+  "A10": {
+   "truth": "14498",
+   "wrong": {
+    "14066": [
+     "opus-3"
+    ]
+   }
+  }
+ },
+ "truth_sha256": "5b85524ef93f0ac426eab70fe1ce08d4d4974b107d26eb17a6748833be56e262"
+}
