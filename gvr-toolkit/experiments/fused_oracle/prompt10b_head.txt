@@ -1,0 +1,11 @@
+You are answering exact-answer questions WITHOUT running any code. Below are {N} numbered questions. Answer each one.
+
+Rules:
+- Tools: exactly one Read (of this file) and exactly one Write (of your answers, below). No other tool, no other file.
+- Each answer is a single exact value: an integer (e.g. 42 or -17) or a reduced fraction (e.g. 7/18). No words,
+  units, commas or working.
+- If you cannot answer a question, write UNKNOWN.
+- Use the Write tool once to save ONLY a JSON object mapping each question id to its answer string, covering every
+  question, e.g. {"A01": "12", "C03": "5/11", ...}, to the path given to you in your instructions.
+- Then reply with the single word DONE.
+

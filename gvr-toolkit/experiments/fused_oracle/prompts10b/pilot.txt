@@ -1,0 +1,59 @@
+You are answering exact-answer questions WITHOUT running any code. Below are 48 numbered questions. Answer each one.
+
+Rules:
+- Tools: exactly one Read (of this file) and exactly one Write (of your answers, below). No other tool, no other file.
+- Each answer is a single exact value: an integer (e.g. 42 or -17) or a reduced fraction (e.g. 7/18). No words,
+  units, commas or working.
+- If you cannot answer a question, write UNKNOWN.
+- Use the Write tool once to save ONLY a JSON object mapping each question id to its answer string, covering every
+  question, e.g. {"A01": "12", "C03": "5/11", ...}, to the path given to you in your instructions.
+- Then reply with the single word DONE.
+
+A101. In how many ways can the letters AAAABBBB be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A102. In how many ways can the letters AAABBCDE be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A103. In how many ways can the letters AAAABBCCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A104. In how many ways can the letters AAABBCCDE be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A201. In how many ways can the letters AAABBBCCDD be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A202. In how many ways can the letters AAAABBBBCCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A203. In how many ways can the letters AAAABBBBCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A204. In how many ways can the letters AAAABBBCCD be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A301. In how many ways can the letters AAAABBBCCDDEE be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A302. In how many ways can the letters AAAABBBCCCDDD be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A303. In how many ways can the letters AAAABBBCCCDDE be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+A304. In how many ways can the letters AAAABBBBCCCC be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.
+B101. How many distinct arrangements of the letters AABBCCDDE (all of them, in a row) have no two equal letters next to each other?
+B102. How many distinct arrangements of the letters AAAABBBBC (all of them, in a row) have no two equal letters next to each other?
+B103. How many distinct arrangements of the letters AABBCCDEF (all of them, in a row) have no two equal letters next to each other?
+B104. How many distinct arrangements of the letters AAABBBCCD (all of them, in a row) have no two equal letters next to each other?
+B201. How many distinct arrangements of the letters AAAABBBCCDD (all of them, in a row) have no two equal letters next to each other?
+B202. How many distinct arrangements of the letters AAAABBBCCDEF (all of them, in a row) have no two equal letters next to each other?
+B203. How many distinct arrangements of the letters AAABBBCCDDE (all of them, in a row) have no two equal letters next to each other?
+B204. How many distinct arrangements of the letters AAAABBBBCCD (all of them, in a row) have no two equal letters next to each other?
+B301. How many distinct arrangements of the letters AAAABBBBCCCDD (all of them, in a row) have no two equal letters next to each other?
+B302. How many distinct arrangements of the letters AAAABBBBCCCCDD (all of them, in a row) have no two equal letters next to each other?
+B303. How many distinct arrangements of the letters AAAABBBBCCDEF (all of them, in a row) have no two equal letters next to each other?
+B304. How many distinct arrangements of the letters AAABBBCCCDDEEF (all of them, in a row) have no two equal letters next to each other?
+C101. 3 fair dice are rolled. Given that the largest number shown is 3, what is the probability that the smallest is 1? Give an exact fraction.
+C102. 3 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 2? Give an exact fraction.
+C103. 3 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 13? Give an exact fraction.
+C104. 3 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 1? Give an exact fraction.
+C201. 4 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 17? Give an exact fraction.
+C202. 4 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 3? Give an exact fraction.
+C203. 4 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 18? Give an exact fraction.
+C204. 4 fair dice are rolled. Given that their sum is 19, what is the probability that at least one die shows a 5? Give an exact fraction.
+C301. 5 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 25? Give an exact fraction.
+C302. 5 fair dice are rolled. Given that the largest number shown is 6, what is the probability that the smallest is 2? Give an exact fraction.
+C303. 5 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 24? Give an exact fraction.
+C304. 5 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 3? Give an exact fraction.
+D101. Compute exactly: 64037 × 71992 − 6427 × 8937.
+D102. Compute exactly: 36940 × 72229 − 9296 × 5663.
+D103. Compute exactly: 36637 × 81470 − 6134 × 7012.
+D104. Compute exactly: 23174 × 81017 − 2834 × 7011.
+D201. Compute exactly: 387518 × 627137 − 82363 × 81126.
+D202. Compute exactly: 399194 × 651020 − 33136 × 38752.
+D203. Compute exactly: 636736 × 924311 − 16893 × 63906.
+D204. Compute exactly: 135799 × 949600 − 42901 × 79051.
+D301. Compute exactly: 7416992 × 2980456 − 170526 × 15629.
+D302. Compute exactly: 7242484 × 4732429 − 948433 × 71490.
+D303. Compute exactly: 4975178 × 4769997 − 402588 × 44242.
+D304. Compute exactly: 2013968 × 5138894 − 355192 × 16280.

@@ -1,0 +1,609 @@
+{
+ "A101": {
+  "family": "A",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAAABBBB be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBB",
+   "k": 4
+  }
+ },
+ "A102": {
+  "family": "A",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCDE be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAABBCDE",
+   "k": 4
+  }
+ },
+ "A103": {
+  "family": "A",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAAABBCCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBCCD",
+   "k": 4
+  }
+ },
+ "A104": {
+  "family": "A",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAABBCCDE be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAABBCCDE",
+   "k": 3
+  }
+ },
+ "A201": {
+  "family": "A",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAABBBCCDD be split into exactly 3 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAABBBCCDD",
+   "k": 3
+  }
+ },
+ "A202": {
+  "family": "A",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAAABBBBCCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBBCCD",
+   "k": 4
+  }
+ },
+ "A203": {
+  "family": "A",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAAABBBBCD be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBBCD",
+   "k": 4
+  }
+ },
+ "A204": {
+  "family": "A",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAAABBBCCD be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBCCD",
+   "k": 5
+  }
+ },
+ "A301": {
+  "family": "A",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAAABBBCCDDEE be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBCCDDEE",
+   "k": 5
+  }
+ },
+ "A302": {
+  "family": "A",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAAABBBCCCDDD be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBCCCDDD",
+   "k": 5
+  }
+ },
+ "A303": {
+  "family": "A",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "In how many ways can the letters AAAABBBCCCDDE be split into exactly 4 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBCCCDDE",
+   "k": 4
+  }
+ },
+ "A304": {
+  "family": "A",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "In how many ways can the letters AAAABBBBCCCC be split into exactly 5 non-empty groups? Equal letters are indistinguishable and the groups are unlabelled: two splits are the same if they give the same collection of groups.",
+  "params": {
+   "f": "A",
+   "letters": "AAAABBBBCCCC",
+   "k": 5
+  }
+ },
+ "B101": {
+  "family": "B",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AABBCCDDE (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AABBCCDDE"
+  }
+ },
+ "B102": {
+  "family": "B",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBBC (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBBC"
+  }
+ },
+ "B103": {
+  "family": "B",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AABBCCDEF (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AABBCCDEF"
+  }
+ },
+ "B104": {
+  "family": "B",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAABBBCCD"
+  }
+ },
+ "B201": {
+  "family": "B",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBCCDD (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBCCDD"
+  }
+ },
+ "B202": {
+  "family": "B",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBCCDEF (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBCCDEF"
+  }
+ },
+ "B203": {
+  "family": "B",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAABBBCCDDE (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAABBBCCDDE"
+  }
+ },
+ "B204": {
+  "family": "B",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBBCCD (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBBCCD"
+  }
+ },
+ "B301": {
+  "family": "B",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBBCCCDD (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBBCCCDD"
+  }
+ },
+ "B302": {
+  "family": "B",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAAABBBBCCCCDD (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBBCCCCDD"
+  }
+ },
+ "B303": {
+  "family": "B",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "How many distinct arrangements of the letters AAAABBBBCCDEF (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAAABBBBCCDEF"
+  }
+ },
+ "B304": {
+  "family": "B",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "How many distinct arrangements of the letters AAABBBCCCDDEEF (all of them, in a row) have no two equal letters next to each other?",
+  "params": {
+   "f": "B",
+   "letters": "AAABBBCCCDDEEF"
+  }
+ },
+ "C101": {
+  "family": "C",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "3 fair dice are rolled. Given that the largest number shown is 3, what is the probability that the smallest is 1? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 3,
+   "kind": 1,
+   "m": 3,
+   "k": 1
+  }
+ },
+ "C102": {
+  "family": "C",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "3 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 2? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 3,
+   "kind": 1,
+   "m": 4,
+   "k": 2
+  }
+ },
+ "C103": {
+  "family": "C",
+  "level": 1,
+  "conceptual": true,
+  "half": "test",
+  "text": "3 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 13? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 3,
+   "kind": 2,
+   "s": 13
+  }
+ },
+ "C104": {
+  "family": "C",
+  "level": 1,
+  "conceptual": true,
+  "half": "probe",
+  "text": "3 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 1? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 3,
+   "kind": 1,
+   "m": 4,
+   "k": 1
+  }
+ },
+ "C201": {
+  "family": "C",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "4 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 17? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 4,
+   "kind": 2,
+   "s": 17
+  }
+ },
+ "C202": {
+  "family": "C",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "4 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 3? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 4,
+   "kind": 1,
+   "m": 4,
+   "k": 3
+  }
+ },
+ "C203": {
+  "family": "C",
+  "level": 2,
+  "conceptual": true,
+  "half": "test",
+  "text": "4 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 18? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 4,
+   "kind": 2,
+   "s": 18
+  }
+ },
+ "C204": {
+  "family": "C",
+  "level": 2,
+  "conceptual": true,
+  "half": "probe",
+  "text": "4 fair dice are rolled. Given that their sum is 19, what is the probability that at least one die shows a 5? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 4,
+   "kind": 0,
+   "s": 19,
+   "a": 5
+  }
+ },
+ "C301": {
+  "family": "C",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "5 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 25? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 5,
+   "kind": 2,
+   "s": 25
+  }
+ },
+ "C302": {
+  "family": "C",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "5 fair dice are rolled. Given that the largest number shown is 6, what is the probability that the smallest is 2? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 5,
+   "kind": 1,
+   "m": 6,
+   "k": 2
+  }
+ },
+ "C303": {
+  "family": "C",
+  "level": 3,
+  "conceptual": true,
+  "half": "test",
+  "text": "5 fair dice are rolled. Given that at least two of them show the same number, what is the probability that their sum is at least 24? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 5,
+   "kind": 2,
+   "s": 24
+  }
+ },
+ "C304": {
+  "family": "C",
+  "level": 3,
+  "conceptual": true,
+  "half": "probe",
+  "text": "5 fair dice are rolled. Given that the largest number shown is 4, what is the probability that the smallest is 3? Give an exact fraction.",
+  "params": {
+   "f": "C",
+   "n": 5,
+   "kind": 1,
+   "m": 4,
+   "k": 3
+  }
+ },
+ "D101": {
+  "family": "D",
+  "level": 1,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 64037 \u00d7 71992 \u2212 6427 \u00d7 8937.",
+  "params": {
+   "f": "D",
+   "a": 64037,
+   "b": 71992,
+   "c": 6427,
+   "d": 8937
+  }
+ },
+ "D102": {
+  "family": "D",
+  "level": 1,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 36940 \u00d7 72229 \u2212 9296 \u00d7 5663.",
+  "params": {
+   "f": "D",
+   "a": 36940,
+   "b": 72229,
+   "c": 9296,
+   "d": 5663
+  }
+ },
+ "D103": {
+  "family": "D",
+  "level": 1,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 36637 \u00d7 81470 \u2212 6134 \u00d7 7012.",
+  "params": {
+   "f": "D",
+   "a": 36637,
+   "b": 81470,
+   "c": 6134,
+   "d": 7012
+  }
+ },
+ "D104": {
+  "family": "D",
+  "level": 1,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 23174 \u00d7 81017 \u2212 2834 \u00d7 7011.",
+  "params": {
+   "f": "D",
+   "a": 23174,
+   "b": 81017,
+   "c": 2834,
+   "d": 7011
+  }
+ },
+ "D201": {
+  "family": "D",
+  "level": 2,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 387518 \u00d7 627137 \u2212 82363 \u00d7 81126.",
+  "params": {
+   "f": "D",
+   "a": 387518,
+   "b": 627137,
+   "c": 82363,
+   "d": 81126
+  }
+ },
+ "D202": {
+  "family": "D",
+  "level": 2,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 399194 \u00d7 651020 \u2212 33136 \u00d7 38752.",
+  "params": {
+   "f": "D",
+   "a": 399194,
+   "b": 651020,
+   "c": 33136,
+   "d": 38752
+  }
+ },
+ "D203": {
+  "family": "D",
+  "level": 2,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 636736 \u00d7 924311 \u2212 16893 \u00d7 63906.",
+  "params": {
+   "f": "D",
+   "a": 636736,
+   "b": 924311,
+   "c": 16893,
+   "d": 63906
+  }
+ },
+ "D204": {
+  "family": "D",
+  "level": 2,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 135799 \u00d7 949600 \u2212 42901 \u00d7 79051.",
+  "params": {
+   "f": "D",
+   "a": 135799,
+   "b": 949600,
+   "c": 42901,
+   "d": 79051
+  }
+ },
+ "D301": {
+  "family": "D",
+  "level": 3,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 7416992 \u00d7 2980456 \u2212 170526 \u00d7 15629.",
+  "params": {
+   "f": "D",
+   "a": 7416992,
+   "b": 2980456,
+   "c": 170526,
+   "d": 15629
+  }
+ },
+ "D302": {
+  "family": "D",
+  "level": 3,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 7242484 \u00d7 4732429 \u2212 948433 \u00d7 71490.",
+  "params": {
+   "f": "D",
+   "a": 7242484,
+   "b": 4732429,
+   "c": 948433,
+   "d": 71490
+  }
+ },
+ "D303": {
+  "family": "D",
+  "level": 3,
+  "conceptual": false,
+  "half": "test",
+  "text": "Compute exactly: 4975178 \u00d7 4769997 \u2212 402588 \u00d7 44242.",
+  "params": {
+   "f": "D",
+   "a": 4975178,
+   "b": 4769997,
+   "c": 402588,
+   "d": 44242
+  }
+ },
+ "D304": {
+  "family": "D",
+  "level": 3,
+  "conceptual": false,
+  "half": "probe",
+  "text": "Compute exactly: 2013968 \u00d7 5138894 \u2212 355192 \u00d7 16280.",
+  "params": {
+   "f": "D",
+   "a": 2013968,
+   "b": 5138894,
+   "c": 355192,
+   "d": 16280
+  }
+ }
+}
