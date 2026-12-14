@@ -20,12 +20,18 @@ code("""import os
 os.environ["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"]
 !git clone -q --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4 /content/mathlib4
 !cd /content/mathlib4 && lake exe cache get 2>&1 | tail -3"""),
-md("Upload `lean-humanizer-0.5.4.zip` (from the chat), or `git clone` your repo instead."),
-code("""from google.colab import files
-up = files.upload(); zipname = next(iter(up))
-!rm -rf /content/lh && mkdir -p /content/lh && unzip -q "$zipname" -d /content/lh
+md("Get the toolkit: clone the repository (once the lean-humanizer pull request is merged into `main`), or set `USE_GITHUB = False` and upload `lean-humanizer-0.5.4.zip`."),
+code("""USE_GITHUB = True
 import glob
-TK = sorted(glob.glob("/content/lh/lean_humanizer_*"))[-1]; TQ = TK + "/stress_test/tier_q"
+from google.colab import files
+if USE_GITHUB:
+    !rm -rf /content/gvr-toolkit && git clone -q --depth 1 https://github.com/bentgood2-cmd/gvr-toolkit /content/gvr-toolkit
+    TK = "/content/gvr-toolkit/lean-humanizer"
+else:
+    up = files.upload(); zipname = next(iter(up))
+    !rm -rf /content/lh && mkdir -p /content/lh && unzip -q "$zipname" -d /content/lh
+    TK = sorted(glob.glob("/content/lh/lean_humanizer_*"))[-1]
+TQ = TK + "/stress_test/tier_q"
 print(TK)
 !cd $TK && LEAN_BIN=$(which lean) python3 tests/test_v054.py 2>&1 | tail -2"""),
 code("""# Integrity: toolkit, pre-registration and corpus must match the hashes made before the model ran.
