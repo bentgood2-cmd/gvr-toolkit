@@ -1,0 +1,20 @@
+{'stage': 0, 'step': 0, 'loss': 3.4103, 't': 1, 'latent_acc': 0.04}
+{'stage': 0, 'step': 500, 'loss': 0.0557, 't': 87}
+{'stage': 0, 'step': 1000, 'loss': 0.0004, 't': 174, 'latent_acc': 0.037}
+{'stage': 0, 'step': 1500, 'loss': 0.0003, 't': 791}
+{'stage': 0, 'step': 2000, 'loss': 0.0002, 't': 868, 'latent_acc': 0.0375}
+{'stage': 0, 'step': 2499, 'loss': 0.0002, 't': 947, 'latent_acc': 0.037}
+{'stage': 1, 'step': 0, 'loss': 2.8876, 't': 0, 'latent_acc': 0.037}
+{'stage': 1, 'step': 500, 'loss': 0.0019, 't': 117}
+{'stage': 1, 'step': 1000, 'loss': 0.0006, 't': 233, 'latent_acc': 0.0485}
+{'stage': 1, 'step': 1199, 'loss': 0.0006, 't': 282, 'latent_acc': 0.049}
+{'stage': 2, 'step': 0, 'loss': 2.3894, 't': 0, 'latent_acc': 0.049}
+{'stage': 2, 'step': 500, 'loss': 0.0174, 't': 180}
+{'stage': 2, 'step': 1000, 'loss': 0.0005, 't': 351, 'latent_acc': 0.058}
+{'stage': 2, 'step': 1199, 'loss': 0.0082, 't': 420, 'latent_acc': 0.057}
+{'stage': 3, 'step': 0, 'loss': 0.0024, 't': 0, 'latent_acc': 0.0575}
+{'stage': 3, 'step': 500, 'loss': 0.065, 't': 213}
+{'stage': 3, 'step': 1000, 'loss': 0.0026, 't': 423, 'latent_acc': 0.987}
+{'stage': 3, 'step': 1500, 'loss': 0.019, 't': 637}
+{'stage': 3, 'step': 2000, 'loss': 0.0177, 't': 847, 'latent_acc': 0.984}
+{'stage': 3, 'step': 2499, 'loss': 0.0131, 't': 1050, 'latent_acc': 0.984}

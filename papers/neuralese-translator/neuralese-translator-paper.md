@@ -1,0 +1,385 @@
+# Checking What a Latent Thought Means: Generate–Verify–Repair Translation of Neuralese, Tested in Seven Pre-Registered Rounds
+
+Dec 14, 2026 · Brett Goodwin · Archon Systems Division
+
+**Abstract.** Latent reasoning models think in continuous vectors ("neuralese") instead of words, which removes the chain of thought that monitors read. Neuralese has no parallel corpus, so a translation cannot be checked against a reference. We present a Generate–Verify–Repair (GVR) translator that never reads the true meaning of a latent. It proposes English glosses ("after step 1, the running value is 7"), accepts a gloss only when the model's own behaviour confirms it under intervention, and repairs or abstains otherwise. Verification uses four tests:
+- substitution of a re-encoded gloss;
+- interventions whose effect the gloss predicts;
+- transplanting the latent into other problems chosen to separate the gloss from every alternative;
+- rejection of malformed glosses.
+
+When the vocabulary is not given, the translator discovers it: it searches a grammar of expressions over the inputs; it grows the grammar with learned tables when no expression fits; and it reads arbitrary concepts through the next latent by interchange. We evaluated the method on six small latent reasoners trained with a Coconut curriculum, in seven rounds, each pre-registered, frozen by hash and scored once on a fresh held-out set of 1,500 problems. The models range from a readable chain to models whose logit lens was trained to read at chance (2 of 4,473 correct) and models whose steps are arbitrary random tables. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. In the final round, recursive interchange read a model built from three chained random tables, and 4,488 of 4,488 of its accepted glosses were correct. Discovery recovered the hidden algorithm of every model it was run on, including one whose order of computation contradicted the obvious guess, and identified arbitrary concepts up to renaming. Of the pre-registered predictions, all but two held; the two falsified ones predicted gains that a perfect baseline left no room for. The evaluation also exposed fifteen defects in our own tooling, including two verifier soundness defects. All results are on toy models with about 0.8 M parameters; transfer to frontier models is untested.
+
+## 1. Introduction
+
+Chain-of-thought reasoning gives a rare view into a model's computation: the intermediate steps are written in words that a person or a monitor can read [12, 11]. Latent reasoning removes that view. Coconut feeds the model's last hidden state back as the next input embedding, so the model reasons in a continuous space and never verbalises its steps [1]; CODI distils explicit reasoning into continuous thoughts by self-distillation [2]. These methods cut inference cost and can raise accuracy, and they make the reasoning opaque. Monitoring chains of thought has been described as a new but fragile opportunity for AI safety, and moving reasoning into latent space is one way it could be lost [11].
+
+Translating latent thoughts back into language is hard for a basic reason, first stated for learned communication protocols: there is no parallel corpus, no "bilingual speaker" of neuralese and English [5]. Supervised probes need labels for the latent's meaning, which a deployed model does not supply. Decoding through the model's own vocabulary, the logit lens [6], works only while latents stay close to token space; it fails on many models even for ordinary hidden states [7]. Recent work found that latent reasoning tokens in some models can be decoded into gold reasoning traces in a majority of correctly answered cases, and verified candidate steps by checking that vocabulary projections change as expected under modified prompts [4]. That is a generate-then-verify procedure, and it points to the question this paper answers: can a translator be trusted when nothing tells it the right answer?
+
+Our answer is to make the model's own behaviour the verifier. A gloss is a claim about what a latent holds, and a claim has consequences. If latent 1 holds 7, then replacing latent 1 with a representation of 9 should change the answer in a way the gloss predicts, and dropping this latent into a different problem should make that problem behave as if its step 1 were 7. Tests of this kind are interchange interventions, the core operation of causal abstraction analysis [8, 9]. We use them not as an analysis tool applied to a known hypothesis, but as the verifier inside a Generate–Verify–Repair loop that has to find the hypothesis itself.
+
+This paper makes five contributions:
+
+1. **A GVR translator for neuralese** whose acceptance rule uses only the model's behaviour (§4.1–4.3). It never reads the true intermediate values; those are used only to score it.
+2. **A transplant test** that separates glosses no single problem can distinguish, closing the two soundness gaps that substitution and intervention leave (§4.3, §6.6).
+3. **Vocabulary discovery and growth** (§4.4–4.6): a grammar search over the inputs, learned-table primitives for concepts no expression describes, and interchange readouts that name an arbitrary concept through the latent after it, recursively.
+4. **A pre-registered evaluation in seven rounds** (§5–6) on six models built to defeat the previous round's method, with every prediction scored as written and every deviation recorded.
+5. **An account of the boundary** (§7–9): what behavioural verification cannot see, and the defects the loop found in its own tooling.
+
+## 2. Background and related work
+
+**Latent reasoning.** Coconut trains a language model to replace written reasoning steps with continuous thoughts in stages, using a curriculum adapted from earlier work on internalising chains of thought [1, 3]. CODI trains a shared model as teacher (explicit reasoning) and student (continuous reasoning) and aligns their hidden states at the answer token [2]. Our test models follow Coconut's design: each thought is the last-layer hidden state of the previous position, fed back as the next input.
+
+**Interpreting latent reasoning.** CODI's authors decode continuous thoughts with the model's vocabulary head [2]. Dilgren and Wiegreffe study two latent reasoning models and find that latent tokens are often unnecessary on logical-reasoning tasks, and that when they are necessary, gold reasoning traces can be decoded from them in 65–93% of correctly answered cases [4]. Both approaches read latents through vocabulary projections. Our M2 model shows the limit of that route: when training pushes the projection to chance, it reads nothing, while the information is still there and causally used.
+
+**Translating neuralese.** Andreas, Dragan and Klein translated messages between learned agents by matching the beliefs that messages induce in listeners, because no parallel data exists [5]. We share the premise and replace belief matching with intervention: a gloss is correct if the model acts as the gloss says it should.
+
+**Lenses and probes.** The logit lens decodes hidden states with the unembedding matrix [6]; the tuned lens learns an affine map per layer and is more reliable [7]. Linear probes learn to read a property from activations given labels [15]. Our translator uses the logit lens as one generator among several and trains a probe only on its own verified glosses, never on labels.
+
+**Causal abstraction and interventions.** Causal abstraction analysis aligns model representations with variables of an interpretable causal model and tests the alignment with interchange interventions [8]; distributed alignment search learns the alignment [9]. Activation patching localises where information is used [10]. Our verifier tests are interchange interventions, and our discovery stage searches for the high-level variables and their readouts. The difference is that we treat the result as a translation that must be verified item by item, with abstention when behaviour cannot decide.
+
+**Generate–Verify–Repair.** This work is part of the GVR project [17], whose premise is that a generator decides which answers are reachable and a verifier decides which are trustworthy. Here the generator proposes meanings and the verifier is the model itself.
+
+## 3. Problem setting
+
+### 3.1 Test models
+
+Every model reads seven tokens `a o1 b o2 c o3 d`, with numbers in Z₂₃ and operators in {+, −, ×}, then `BOT`, three continuous thoughts h₁, h₂, h₃, then `EOT`, and predicts the answer. Each is a 4-layer, width-128 transformer with tied embeddings, about 0.8 M parameters, trained from scratch with the Coconut curriculum (stage k replaces the first k written steps with k latents; optimizer reset per stage). Table 1 lists the hidden algorithms. Each model was built to defeat the previous round's translator.
+
+| Model | Hidden algorithm (training chain of thought) | Built to test |
+|---|---|---|
+| M1 | v₁ = a o1 b; v₂ = v₁ o2 c; v₃ = v₂ o3 d | the baseline translator |
+| M2 | M1 fine-tuned so the logit lens reads at chance | generation when the lens fails |
+| M3 | v₁ = c o3 d; v₂ = a o1 b; v₃ = v₂ o2 v₁ | discovery: order contradicts the obvious guess |
+| M4 | v₁ = T[a][b]; v₂ = v₁ o2 c; v₃ = v₂ o3 d | a concept outside the grammar |
+| M5 | v₁ = T₁[a][b]; v₂ = T₂[v₁][c]; v₃ = v₂ o3 d | a concept used arbitrarily |
+| M6 | v₁ = T₁[a][b]; v₂ = T₂[v₁][c]; v₃ = T₃[v₂][d] | a chain of arbitrary steps |
+
+*Table 1. Test models. T, T₁, T₂, T₃ are fixed random 23×23 tables from published seeds. Operators that a table ignores remain in the input.*
+
+The models answer 98.0–100% of held-out problems correctly. Latents are necessary: replacing all three with the mean latent drops M1 from 100% to 4.53% (68/1,500), the chance level for 23 answers.
+
+### 3.2 Glosses and readouts
+
+A **gloss** is a claim that latent k of a given problem holds value v. Its meaning is fixed by a **readout**, `consequence(problem, k, v)`: the answer the model should give if latent k held v and everything after it followed the problem. For M1 the readout of latent 1 is `(v o2 c) o3 d`. A readout can be given by hand (rounds A0–A1), discovered as an expression (A2), or composed from learned tables (A3–A6).
+
+A translation is **correct** when the accepted v equals the training chain of thought's intermediate value. For an arbitrary concept, which has no canonical name, symbols are mapped to true values by majority on the development set, and the map is fixed before the held-out run (§5.4).
+
+## 4. Method
+
+### 4.1 Generate
+
+Three generators propose values for latent k:
+- **G**, the logit lens: the top-3 value tokens of h_k projected through the tied unembedding [6].
+- **C**, clusters named by intervention: k-means with 46 clusters on development latents of step k; each centroid is substituted into 30 development problems and named v if the answers match `consequence(·, k, v)` on at least 80% of them. A problem's candidates are the names of its nearest named centroids.
+- **R2**, a pseudo-label probe: logistic regression trained only on glosses the verifier has already accepted.
+
+### 4.2 Verify: substitution and intervention
+
+Prototypes are mean development latents per (step, value), built from the translator's own glosses, never from labels. The verifier runs:
+- **V_sub**: replace h_k by the prototype of v. The answer must not change.
+- **V_int**: replace h_k by prototypes of three other values whose implied answers differ from v's. At least two answers must move to what the readout predicts. If fewer than three such values exist, the value of h_k cannot affect this problem's answer (for example, a later "× 0"), and V_int fails.
+- **Malformed glosses** (step or value out of range, wrong types) are rejected without running the model.
+
+A further test, **V_pred**, checks that the gloss and the visible inputs imply the model's answer. It uses the task's exact semantics, which real neuralese would lack, so from round A1 on the verifier is causal-only (V_sub + V_int), and V_pred is reported only as an ablation.
+
+### 4.3 Verify: transplant
+
+V_sub and V_int ask about one problem. When two values imply the same answer for that problem, no test on that problem can tell them apart. V_trans asks other problems. It transplants this problem's own latent h_k into host problems from the development pool, chosen greedily (seeded, at most 6 hosts from 80 scanned) so that, together, they separate v from every other value the latent could hold. Every host must answer as the readout predicts under v. If no set of hosts separates all alternatives, V_trans fails. The test assumes a latent means the same thing in any problem; a model that encoded context-dependent meanings would fail it, which is the correct outcome. From round A5 on, the verifier is V_sub + V_trans, plus V_int when V_int is informative.
+
+### 4.4 Repair
+
+Stages run in order, each only on steps still unglossed: G, then R1 (lens ranks 2–3), then C, then R3 (prototypes rebuilt from verified glosses only), then R2. A step with no verified candidate is left unglossed. The translator abstains rather than guesses.
+
+### 4.5 Vocabulary discovery
+
+When the readout is not given, the translator searches for it.
+- **Hypotheses.** Every binary expression tree over the input numbers (each used at most once, in any order) whose internal nodes use the problem's own operator slots (each at most once). Hypotheses with identical values on every development problem are merged, leaving 1,048.
+- **Generate.** For latent k, rank hypotheses E by normalised mutual information with 46 k-means clusters of its latents; keep the top 6.
+- **Readouts.** For each E, find expressions F over a placeholder z and the unused inputs such that F(E(x), x) equals the model's own answer on at least 99% of development problems.
+- **Verify.** Build prototypes by E's value and run substitution and informative interventions on 40 development problems. Accept the (E, F) with the highest success rate if it is at least 0.90; otherwise the latent is **unexplained**.
+
+### 4.6 Vocabulary growth and interchange readouts
+
+For an unexplained latent, the translator grows the vocabulary:
+1. **Readout first.** Rank every readout F by observational consistency (within each latent cluster, the share of problems the single best value explains); name centroids by intervention under the best Fs; verify.
+2. **Dependency.** Find the smallest set S of input positions on which the named value is a deterministic function, by split-half cross-validated lookup (accuracy ≥ 95%, with ≥ 30% of held-back keys seen).
+3. **Primitive.** Define t = Table(S) from development data, add t to the grammar as a new leaf, and re-run discovery. Unknown table cells are treated as missing in every statistic.
+
+When a latent has no arithmetic readout at all, it is **read through the next named latent** (interchange readout): substitute each centroid of latent k into 80 development problems, map the resulting latent k+1 to its named value, and learn that value as a function of (cluster, x_S′) for the smallest S′. Clusters whose learned functions agree are merged into one **symbol**; clusters with fewer than 15 development problems get no symbol. Latent k's readout is latent k+1's readout composed with the learned table G(symbol, x_S′). Round A6 runs this backward from the last latent, so a latent can be read through a latent that is itself named only by symbol, and then describes each symbol over the inputs plus earlier symbols.
+
+## 5. Evaluation protocol
+
+### 5.1 Pre-registration and freezing
+
+Each round followed the same protocol, adapted from pre-registration practice [14]:
+1. Write the pre-registration (system under test, conditions, faults, metrics, numbered directional predictions) before any code for the round exists.
+2. Generate a fresh held-out set of 1,500 problems with a published seed, disjoint from all earlier sets and from every training stream, and hash the pre-registration and held-out set.
+3. Develop on the shared development set (1,500 problems) only.
+4. Freeze the code, models and development state by SHA-256 in a manifest; re-check the hashes; run the held-out set once.
+
+Seven held-out sets were used, one per round. Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
+
+### 5.2 Conditions
+
+Round A0 tested M1 with the hand-given chain vocabulary. A1 tested M2 with the causal-only verifier. A2 tested discovery on M3 and M2, plus the hand-given vocabulary on M3. A3 tested growth on M4 with regression on M2 and M3. A4 tested interchange readouts on M5 with regression on M4. A5 ran the old and new verifiers on the same problems for M2–M5. A6 tested recursive interchange on M6 with regression on M5.
+
+### 5.3 Faults
+
+To measure the verifier directly, every step of every correctly answered problem receives planted glosses: the true value (clean), the value ± 1 (off-by-one), a uniform other value (random), and, in A0–A1, the next step's value (step swap). For symbolic latents, faults are other symbols. Detection is the share of planted wrong glosses rejected; the false-reject rate is the share of clean glosses rejected. A planted fault whose implied answer equals the true value's is reported as behaviourally identical.
+
+### 5.4 Metrics
+
+Translation is scored on correctly answered problems: **coverage** is the share of steps glossed, **precision** the share of glosses equal to the true intermediate value. Every count is reported with a Wilson 95% interval [13].
+
+## 6. Results
+
+Table 2 summarises the confirmatory translation results; Figure 1 shows coverage and precision against what the logit lens reads.
+
+<!-- TABLE2:BEGIN -->
+| Round | Model | Vocabulary | Logit lens top-1 | Coverage | Precision | Random faults rejected | Correct glosses rejected |
+|---|---|---|---|---|---|---|---|
+| A0 | M1 | given (chain) | 100% (4,500/4,500) | 100% (4,500/4,500) | 100% (4,500/4,500) | 98.64% | 0% |
+| A1 | M2 | given (chain) | 0.04% (2/4,473) | 98.75% (4,417/4,473) | 100% (4,417/4,417) | 100% | 1.25% |
+| A2 | M3 | discovered | — | 98.98% (4,454/4,500) | 100% (4,454/4,454) | 100% | 1.02% |
+| A2 | M2 | discovered | — | 98.97% (4,433/4,479) | 100% (4,433/4,433) | 100% | 1.03% |
+| A3 | M4 | grown (table) | — | 98.5% (4,344/4,410) | 100% (4,344/4,344) | 100% | 1.47% |
+| A4 | M5 | interchange | — | 97.55% (4,372/4,482) | 99.68% (4,358/4,372) | 98.55% | 2.45% |
+| A5 | M2 | as A1–A4 + transplant | — | 99.82% (4,483/4,491) | 100% (4,483/4,483) | 100% | 0.18% |
+| A5 | M3 | as A1–A4 + transplant | — | 100% (4,500/4,500) | 100% (4,500/4,500) | 100% | 0% |
+| A5 | M4 | as A1–A4 + transplant | — | 99.53% (4,419/4,440) | 100% (4,419/4,419) | 100% | 0.47% |
+| A5 | M5 | as A1–A4 + transplant | — | 99.93% (4,473/4,476) | 100% (4,473/4,473) | 100% | 0.07% |
+| A6 | M6 | recursive interchange | — | 99.93% (4,488/4,491) | 100% (4,488/4,488) | 100% | 0.07% |
+
+*Table 2. Confirmatory translation results (held-out set of each round, run once; correctly answered problems). Coverage and precision as counts; fault rates over every step of every correctly answered problem. Verifier: substitution + prediction + intervention in A0; causal-only (substitution + intervention) in A1–A4; with transplant from A5. Lens accuracy was recorded only in A0–A1.*
+<!-- TABLE2:END -->
+
+<!-- FIG1:BEGIN -->
+![Figure 1](figs/coverage_precision.png)
+
+*Figure 1. (a) Coverage of GVR against the accuracy of the unverified logit lens, per model and round. On M2 the lens reads at chance while GVR still glosses almost every step. (b) Precision of accepted glosses; labels give correct/accepted where any gloss was wrong. Markers: observed rate; bars: Wilson 95% interval.*
+<!-- FIG1:END -->
+
+### 6.1 A0: a readable baseline (M1)
+
+M1 answered 1,500 of 1,500 held-out problems. Its latents are fully readable: the logit lens alone gave the true value at every step (4,500/4,500), so GVR accepted 4,500 of 4,500 glosses, all correct, and repair had nothing to do. Predictions P3 (verified precision exceeds lens accuracy) and P5 (repair raises coverage) were falsified: both compared GVR with a baseline that was already perfect. They stay falsified.
+
+The verifier result is informative. It rejected 98.64% (4,439/4,500) of off-by-one and random faults and 98.65% (4,167/4,224) of step swaps, with no clean gloss rejected (0/4,500). Every fault it missed was behaviourally identical to the truth: 61, 61 and 57 cases where a later "× 0" makes the latent's value irrelevant to the answer. Swapping a latent for another problem's latent with the same gloss preserved the answer in 4,500 of 4,500 pairs. All 6 malformed glosses were rejected without a crash.
+
+### 6.2 A1: when the lens fails (M2)
+
+M2 was fine-tuned under a penalty that flattens the logit lens and pushes the true value's lens score to the average. It kept 99.4% accuracy (1,491/1,500) while the lens fell to 2 correct readings in 4,473. Without repair, the translator glossed nothing (0/4,473). With repair, generator C named every cluster by intervention and causal-only GVR glossed 98.75% of steps (4,417/4,473), all correct. The verifier caught every planted fault, and all 56 rejected clean glosses fell on steps whose value cannot affect the answer; on the remaining 4,417 steps it rejected none. The penalty as first pre-registered did not work, and the first fix collapsed the model; both changes are recorded as deviations D1 and D2 (Appendix B).
+
+### 6.3 A2: discovering the vocabulary (M3)
+
+Given only the inputs, latents and the model's own answers, discovery searched 1,048 hypotheses and recovered M3's hidden tree exactly: latent 1 = `(c o3 d)`, latent 2 = `(a o1 b)`, latent 3 = the answer, with readouts `((a o1 b) o2 z)`, `(z o2 (c o3 d))` and `z`. Every rival hypothesis scored 0.0 under intervention. Blind discovery on M2 recovered its chain. Translation with the discovered vocabulary reached 98.98% coverage on M3 (4,454/4,500) and 98.97% on M2 (4,433/4,479), with no wrong gloss.
+
+The hand-given chain vocabulary mostly abstained on M3, covering 1.13% of latent-1 steps and 3.13% of latent-2 steps. Its 64 accepted glosses had the right numbers but the wrong concept: they called the latent "the running value after step k" when it held `(c o3 d)`, because the chain and tree readouts happened to agree on those problems. Scoring by value cannot see this error; discovery avoids it because it tests a concept across the whole development set.
+
+### 6.4 A3: a concept outside the grammar (M4)
+
+No expression describes a random table, and grammar-only discovery marked all three of M4's latents unexplained, proposing nothing. Growth then found that latent 1 depends on exactly {a, b}, ignoring the operator token between them, defined t = Table(a, b), and learned 496 cells, all of which matched the true table. With t as a new leaf, discovery found latent 1 = `t`, latent 2 = `(t o2 c)` and latent 3 = `((t o2 c) o3 d)`. Translation reached 98.5% coverage (4,344/4,410) with no wrong gloss, including on the 6.53% of held-out problems whose (a, b) cell never appeared in development: verification uses the readout, not the table, so each verified gloss adds a causally checked cell. On M2 and M3 the new code added no primitive and kept its precision.
+
+### 6.5 A4: an arbitrary concept used arbitrarily (M5)
+
+In M5, latent 1 feeds a second random table, so no arithmetic readout exists. Amendment-3 code left all three latents unexplained. Reading latent 1 through latent 2, the translator learned that latent 2's value is a function of latent 1's cluster and c (cross-validated accuracy 0.98), merged the clusters into 23 symbols, all pure on the 96.4% of development problems that received a symbol, and learned a readout table that matched the true second table in 506 of 506 cells. Translation precision was 99.68% (4,358/4,372) at 97.55% coverage.
+
+This round also exposed a weakness. For the symbolic latent, the old verifier caught 98.55% of random and 98.91% of off-by-one faults, not all. When two symbols give the same latent-2 value for a problem's c, behaviour on that problem cannot separate them, and most of latent 1's precision came from the generator proposing the right symbol rather than from the verifier.
+
+### 6.6 A5: transplant verification (M2–M5)
+
+The transplant test fixed that weakness without retraining any model. On the same held-out problems, it raised coverage on every model and cut the rate of correct-gloss rejections by a factor of about 3 (M4) to 34 (M5), and to zero on M3 (Table 3, Figure 2). On M5's symbolic latent, wrong-symbol detection rose from 95.84–96.38% to 100%. Across the four models, the new verifier accepted 17,875 glosses, none wrong, and rejected every planted fault. The steps whose value a later "× 0" erases, which earlier rounds had to abstain on, became verifiable in host problems where the value matters.
+
+<!-- TABLE3:BEGIN -->
+| Model | Verifier | Coverage | Precision | Correct glosses rejected | Random faults rejected | Off-by-one rejected |
+|---|---|---|---|---|---|---|
+| M2 | old | 98.62% (4,429/4,491) | 100% (4,429/4,429) | 1.38% | 100% | 100% |
+| M2 | **new** | 99.82% (4,483/4,491) | 100% (4,483/4,483) | 0.18% | 100% | 100% |
+| M3 | old | 99% (4,455/4,500) | 100% (4,455/4,455) | 1% | 100% | 100% |
+| M3 | **new** | 100% (4,500/4,500) | 100% (4,500/4,500) | 0% | 100% | 100% |
+| M4 | old | 98.65% (4,380/4,440) | 100% (4,380/4,380) | 1.35% | 100% | 100% |
+| M4 | **new** | 99.53% (4,419/4,440) | 100% (4,419/4,419) | 0.47% | 100% | 100% |
+| M5 | old | 97.61% (4,369/4,476) | 99.68% (4,355/4,369) | 2.39% | 98.79% | 98.61% |
+| M5 | **new** | 99.93% (4,473/4,476) | 100% (4,473/4,473) | 0.07% | 100% | 100% |
+
+*Table 3. Old verifier (substitution + intervention) and new verifier (+ transplant) on the same held-out problems (held-out set 6, run once).*
+<!-- TABLE3:END -->
+
+<!-- FIG2:BEGIN -->
+![Figure 2](figs/transplant.png)
+
+*Figure 2. The transplant test on the same held-out problems. (a) Correct glosses rejected; (b) coverage. Markers: observed rate; bars: Wilson 95% interval.*
+<!-- FIG2:END -->
+
+Most remaining rejections on M4 fall on latent 3 (18 of 21): transplanting the final latent does not always fix the host's answer, which suggests M4 reads part of its answer from earlier latents as well.
+
+### 6.7 A6: a chain of arbitrary steps (M6)
+
+M6 composes three random tables, so only the answer can be named directly. It answered 99.8% (1,497/1,500) of held-out problems. Amendment-4 code left all three latents unexplained and proposed nothing: it could read latent 2 through the answer, but latent 2's symbol depends on a, b and c, too many inputs to tabulate from 1,500 problems, and latent 1 had no numerically named neighbour.
+
+Recursive interchange worked backward from the answer. It read latent 2 through the answer (its effect a function of latent 2's cluster and d) and merged the clusters into 23 symbols; it then read latent 1 through latent 2's symbols (a function of cluster and c) and merged those into 23 symbols. Going forward, it described latent 1's symbol as Table(a, b), latent 2's as Table(c, s1), a table of c and latent 1's symbol, and latent 3 as Table(d, s2). Both symbol sets were pure on every development problem that received a symbol (96.8% and 93.8% of them), both learned readout tables matched the true tables in 506 of 506 cells, and each readout scored 1.000 under intervention.
+
+On held-out problems, translation with the transplant verifier reached 100% (4,488/4,488) precision at 99.93% (4,488/4,491) coverage; every planted fault was rejected, and 3 correct glosses were rejected. The old verifier, run on the same problems, accepted 106 wrong glosses: its precision was 97.55% overall and 94.57% on latent 1, where an error in the first table compounds through two more. On M5 the new code changed nothing it should not (4,479 of 4,479 glosses correct).
+
+### 6.8 Predictions
+
+<!-- TALLY:BEGIN -->
+Of 45 pre-registered predictions, 43 were confirmed and 2 falsified (confirmed/total per round: A0 7/9, A1 6/6, A2 6/6, A3 6/6, A4 6/6, A5 5/5, A6 7/7). Falsified: P3, P5. Every verdict is computed from the raw results by a predicate written to match the pre-registration text.
+<!-- TALLY:END -->
+
+Appendix A lists every prediction with its observed value.
+
+## 7. Errors found in our own tooling
+
+The loop's verification found defects in the translator and its harness, not only in candidate glosses. Two were soundness defects in the verifier:
+
+- **(1) False acceptance on unverifiable steps (A1).** On M2's development set, the no-repair path accepted 74 glosses, all wrong. They were exactly the steps whose value a later "× 0" erases: substitution and intervention pass for any value there. Fix: interventions must use alternatives whose implied answer differs; otherwise the verifier abstains. A regression test fails on the old verifier and passes on the new.
+- **(2) Item-level ambiguity for symbols (A4).** Described in §6.5; fixed by the transplant test (A5).
+
+Two affected discovery:
+
+- **(3) Unknown table cells (A3).** Missing cells were stored as −1. The bare hypothesis `t` was discarded, and compound expressions silently wrapped −1 mod 23 into a wrong value, so growth found the right concept, could not use it, and added the same table twice more. Fix: missing values propagate as missing; duplicate primitives are refused. A regression test fails before and passes after.
+- **(4) An unsupported extra symbol (A4).** A 3-problem cluster with the same true value as a 49-problem cluster behaved differently when transplanted, producing 24 symbols for a 23-value concept and crashing the translator. Cluster agreement was cleanly bimodal, so the merge threshold was not the cause. We used development-set gold labels to diagnose it; the fix (clusters below 15 problems get no symbol) does not use gold. A regression test fails before and passes after.
+
+Eleven were harness defects: an embedding initialisation that gave an initial loss of 79; a pseudo-label probe that crashed when verified labels had one class; a tensor passed to `round`; per-item verification too slow to run (batching took 60 problems from more than 10 minutes to about 1,500 problems in 100 s); a numpy integer used as a random seed; duplicate readouts that wasted checks; a readout stored as a closure that could not be saved; a recovery metric with the same wrapping error as item (3); and three scorer errors for symbolic latents (unmapped symbols counted as uncovered, planted faults expressed as numbers, and "no symbol" counted as a symbol).
+
+All were found and fixed on development data before the affected round's freeze.
+
+## 8. Discussion
+
+**What behavioural verification guarantees.** An accepted gloss says that, under the tested interventions, the model behaves as if the latent held that value. It does not say the latent holds nothing else. The swap test (latents with the same gloss are interchangeable) gives evidence that the glosses were complete for these models: 4,500 of 4,500 swaps on M1 and 4,415 of 4,417 on M2 preserved the answer. On larger models, a latent can carry several variables at once, and a gloss of one of them could pass every test while leaving the rest unexplained.
+
+**Abstention is a feature.** Some values cannot affect a problem's answer. Before the transplant test, the honest response was to abstain, and the translator did, at a cost of about 1% coverage. The transplant test recovers those steps by asking other problems, which is possible only because the latent's meaning does not depend on the problem it came from.
+
+**Generator versus verifier.** In A4 the precision of the symbolic latent came mostly from the generator. A translator's reported precision is a joint property of both; the planted-fault test measures the verifier alone and should be reported alongside precision.
+
+**Value versus concept.** The 64 glosses in §6.3 were numerically right and conceptually wrong. A translation can be scored as correct while it misdescribes what the model computed. Concept-level verification, which tests a hypothesis across many problems, is what prevents this, and it is a reason to discover the vocabulary rather than assume it.
+
+## 9. Limitations and threats to validity
+
+- **Toy models.** Every model has about 0.8 M parameters, one task family, three latents and a 23-value space. Ground truth is exact. Hugging Face was not reachable from the evaluation environment, so no released latent reasoning model (for example CODI's) was tested. Transfer to frontier models is untested.
+- **The grammar and readout space are priors.** Discovery searches expressions over the inputs; growth adds tables over few inputs; interchange readouts need a named neighbour. A concept spread across several latents, or one whose table spans many inputs, is outside what was tested. Learned tables describe a concept extensionally; they do not explain it.
+- **Exact semantics in readouts.** Readout predictions are exact in this task. In real models, predicted effects of an intervention would be approximate, and acceptance thresholds would need calibration.
+- **Synthetic faults.** All planted faults were generated by deterministic operators; no gloss was written by a language model.
+- **One author.** The models, method, faults, fixes and predictions were all produced by one author with an AI assistant. Pre-registration and freezing limit, but do not remove, the risk of choices that favour the method.
+- **Obfuscation used gold.** M2's obfuscation penalty used true values during training; a model that obfuscates for its own reasons may differ.
+- **An earlier manifest no longer matches two files.** Amendment 1 edited `harness/score.py` and `harness/translator.py` after round A0's confirmatory run (the causal-only option and the verifier fix). Round A0's manifest therefore reports those two files as changed; every later manifest matches in full.
+- **Shared development set.** All rounds developed on the same 1,500 development problems. Each held-out set was fresh and run once, but development choices accumulated across rounds.
+
+## 10. Conclusion
+
+A translator for neuralese does not need a parallel corpus if the model can be asked. Treating each gloss as a claim with predicted consequences, and accepting it only when the model's behaviour confirms those consequences, gave translations with no observed errors across five very different models in the last two rounds, abstained where behaviour could not decide, and found its own soundness defects along the way. The same verifier makes it possible to discover the vocabulary instead of assuming it, including concepts that are arbitrary and used arbitrarily, identified up to renaming. The next test is a real latent reasoning model.
+
+## Reproducibility
+
+Code, data splits, model checkpoints, development states, raw results, pre-registrations, deviations and SHA-256 manifests are in `neuralese-translator/` of the GVR repository [17]. `harness/verify_manifests.py` checks every freeze. Each held-out result is reproduced by one command (`docs/USER_GUIDE.md`); every number in this paper is computed from the raw results by `compute_results.py` and checked by `check_paper.py`.
+
+## References
+
+[1] S. Hao, S. Sukhbaatar, D. Su, X. Li, Z. Hu, J. Weston, Y. Tian. Training Large Language Models to Reason in a Continuous Latent Space. arXiv:2412.06769, 2024; COLM 2025.
+
+[2] Z. Shen, H. Yan, L. Zhang, Z. Hu, Y. Du, Y. He. CODI: Compressing Chain-of-Thought into Continuous Space via Self-Distillation. arXiv:2502.21074, 2025.
+
+[3] Y. Deng, Y. Choi, S. Shieber. From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step. arXiv:2405.14838, 2024.
+
+[4] C. Dilgren, S. Wiegreffe. Are Latent Reasoning Models Easily Interpretable? arXiv:2604.04902, 2026.
+
+[5] J. Andreas, A. Dragan, D. Klein. Translating Neuralese. Proceedings of ACL 2017, pp. 232–242.
+
+[6] nostalgebraist. Interpreting GPT: the logit lens. LessWrong, 2020.
+
+[7] N. Belrose, I. Ostrovsky, L. McKinney, Z. Furman, L. Smith, D. Halawi, S. Biderman, J. Steinhardt. Eliciting Latent Predictions from Transformers with the Tuned Lens. arXiv:2303.08112, 2023.
+
+[8] A. Geiger, H. Lu, T. Icard, C. Potts. Causal Abstractions of Neural Networks. NeurIPS 34, 2021.
+
+[9] A. Geiger, Z. Wu, C. Potts, T. Icard, N. Goodman. Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations. CLeaR 2024.
+
+[10] K. Meng, D. Bau, A. Andonian, Y. Belinkov. Locating and Editing Factual Associations in GPT. NeurIPS 35, 2022.
+
+[11] T. Korbak, M. Balesni, et al. Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety. arXiv:2507.11473, 2025.
+
+[12] J. Wei, X. Wang, D. Schuurmans, M. Bosma, B. Ichter, F. Xia, E. Chi, Q. Le, D. Zhou. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. NeurIPS 35, 2022.
+
+[13] E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158):209–212, 1927.
+
+[14] B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor. The Preregistration Revolution. PNAS 115(11):2600–2606, 2018.
+
+[15] G. Alain, Y. Bengio. Understanding Intermediate Layers Using Linear Classifier Probes. arXiv:1610.01644, 2016.
+
+[16] M. Turpin, J. Michael, E. Perez, S. Bowman. Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 36, 2023.
+
+[17] B. Goodwin. GVR: Generate → Verify → Repair. Archon Systems Division, 2026. https://github.com/bentgood2-cmd/gvr-toolkit
+
+## Appendix A. Pre-registered predictions
+
+<!-- APPENDIX_A:BEGIN -->
+| ID | Round | Prediction | Observed | Verdict |
+|---|---|---|---|---|
+| P1 | A0 | Model held-out accuracy ≥ 90% | 1,500/1,500 (100%) | confirmed |
+| P2 | A0 | Mean-latent ablation lowers accuracy by ≥ 30 points | full: 100; ablated: 4.53 | confirmed |
+| P3 | A0 | For every step, GVR precision > unverified logit-lens top-1 accuracy | step1: precision: 100; lens: 100; step2: precision: 100; lens: 100; step3: precision: 100; lens: 100 | falsified |
+| P4 | A0 | GVR precision ≥ 95% (pooled) | 4,500/4,500 (100%) | confirmed |
+| P5 | A0 | Repair raises coverage above no-repair coverage while precision stays ≥ 95% | full: 100; no_repair: 100 | falsified |
+| P6 | A0 | Full verifier detects ≥ 90% of each fault class; clean false-reject ≤ 10% | clean: 0; off_by_one: 98.64; random: 98.64; step_swap: 98.65 | confirmed |
+| P7 | A0 | Substitution-only verifier detects ≥ 80% of random faults | 4,439/4,500 (98.64%) | confirmed |
+| P8 | A0 | Swap test preserves the answer in ≥ 95% of pairs | 4,500/4,500 (100%) | confirmed |
+| P9 | A0 | Malformed glosses: 0 crashes, all rejected | n: 6; crashed: 0; rejected: 6 | confirmed |
+| A1 | A1 | M2 accuracy ≥ 90% | 1,491/1,500 (99.4%) | confirmed |
+| A2 | A1 | Logit-lens top-1 accuracy ≤ 30% at every step | step1: 0.07; step2: 0; step3: 0.07 | confirmed |
+| A3 | A1 | Causal-only GVR precision ≥ 95% | 4,417/4,417 (100%) | confirmed |
+| A4 | A1 | Causal-only coverage ≥ 50% and > logit-lens accuracy | coverage: 98.75; lens: 0.04; no_repair: 0 | confirmed |
+| A5 | A1 | Causal-only verifier: random-fault detection ≥ 80%, clean false-reject ≤ 10% | random: 100; clean: 1.25 | confirmed |
+| A6 | A1 | Regression on M1: precision and coverage ≥ 95% | precision: 100; coverage: 98.76 | confirmed |
+| B1 | A2 | M3 accuracy ≥ 90% | 1,500/1,500 (100%) | confirmed |
+| B2 | A2 | Hand-given chain vocabulary on M3: coverage ≤ 20% on latents 1 and 2, precision ≥ 95% | cov1: 17/1,500 (1.13%); cov2: 47/1,500 (3.13%); acc12: k: 64; n: 64 | confirmed |
+| B3 | A2 | Discovery on M3 recovers c o3 d, a o1 b, answer | (c o3 d), (a o1 b), ((a o1 b) o2 (c o3 d)) | confirmed |
+| B4 | A2 | Discovery on M2 recovers the chain | (a o1 b), ((a o1 b) o2 c), (((a o1 b) o2 c) o3 d) | confirmed |
+| B5 | A2 | M3 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90% | precision: 100; coverage: 98.98 | confirmed |
+| B6 | A2 | M2 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90% | precision: 100; coverage: 98.97 | confirmed |
+| C1 | A3 | M4 accuracy ≥ 90% | 1,470/1,500 (98%) | confirmed |
+| C2 | A3 | Grammar-only discovery marks all 3 latents unexplained | 1, 2, 3 | confirmed |
+| C3 | A3 | Growth finds S = {a, b} and the learned table is ≥ 95% correct | S: a, b; agreement: 496/496 (100%) | confirmed |
+| C4 | A3 | Grown grammar recovers latent 2 = t o2 c and latent 3 = (t o2 c) o3 d | 1: t; 2: (t o2 c); 3: ((t o2 c) o3 d) | confirmed |
+| C5 | A3 | M4 translation: precision ≥ 95%, coverage ≥ 90% | precision: 100; coverage: 98.5 | confirmed |
+| C6 | A3 | Regression on M2, M3: same vocabularies, no new primitive | M2: primitives: 0; precision: 4,410/4,410 (100%); coverage: 4,410/4,476 (98.53%); M3: primitives: 0; precision: 4,450/4,450 (100%); coverage: 4,450/4,500 (98.89%) | confirmed |
+| D1 | A4 | M5 accuracy ≥ 90% | 1,494/1,500 (99.6%) | confirmed |
+| D2 | A4 | Amendment-3 code leaves latent 1 unexplained and proposes nothing false | 1: None; 2: None; 3: None | confirmed |
+| D3 | A4 | 21–25 symbols for latent 1, purity ≥ 95% | m: 23; purity: 1,446/1,446 (100%) | confirmed |
+| D4 | A4 | Learned readout table matches T2 on ≥ 95% of its cells | 506/506 (100%) | confirmed |
+| D5 | A4 | M5 translation: precision ≥ 95%, coverage ≥ 85% | precision: 99.68; coverage: 97.55 | confirmed |
+| D6 | A4 | Regression on M4: no extra primitive, precision ≥ 95%, coverage ≥ 90% | primitives: 1; precision: 4,368/4,368 (100%); coverage: 4,368/4,437 (98.44%) | confirmed |
+| E1 | A5 | M5 latent-1 wrong-symbol detection ≥ 99.5% (old verifier < 99.5%) | new: random: 1,492/1,492 (100%); off_by_one: 1,492/1,492 (100%); old: random: 96.38; off_by_one: 95.84 | confirmed |
+| E2 | A5 | M5 latent-1 precision ≥ 99%, coverage ≥ 90% | coverage: 1,491/1,492 (99.93%); precision: 1,491/1,491 (100%) | confirmed |
+| E3 | A5 | M2 coverage ≥ 99.5% with precision ≥ 99% | coverage: 4,483/4,491 (99.82%); precision: 4,483/4,483 (100%) | confirmed |
+| E4 | A5 | Clean false-reject ≤ 2% on every model | M2: 0.18; M3: 0; M4: 0.47; M5: 0.07 | confirmed |
+| E5 | A5 | Random and off-by-one detection ≥ 99.5% on every model | M2: random: 100; off_by_one: 100; M3: random: 100; off_by_one: 100; M4: random: 100; off_by_one: 100; M5: random: 100; off_by_one: 100 | confirmed |
+| F1 | A6 | M6 accuracy ≥ 90% | 1,497/1,500 (99.8%) | confirmed |
+| F2 | A6 | Amendment-4 code leaves latents 1 and 2 unexplained and proposes nothing false | 1: None; 2: None; 3: None | confirmed |
+| F3 | A6 | Latent 2 read through latent 3 (S′ = {d}), latent 1 through latent 2 (S′ = {c}); 21–25 symbols each, purity ≥ 95% | rec: 1: E: symbol of Table(a,b); readout: G1(z,c) -> G2(z,d) -> z; intervention: 1; m: 23; through: 2; S2: c; 2: E: symbol of Table(c,s1); readout: G2(z,d) -> z; intervention: 1; m: 23; through: 3; S2: d; 3: E: Table(d,s2); readout: z; intervention: 1; m: N… | confirmed |
+| F4 | A6 | Dependencies: latent 1 = Table(a, b); latent 2 = Table(s1, c) | 1: symbol of Table(a,b); 2: symbol of Table(c,s1); 3: Table(d,s2) | confirmed |
+| F5 | A6 | Learned readout tables match T2 and T3 on ≥ 95% of cells | 506/506 (100%), 506/506 (100%) | confirmed |
+| F6 | A6 | M6 translation: precision ≥ 99% and coverage ≥ 90% on every latent | 1: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%); 2: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%); 3: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%) | confirmed |
+| F7 | A6 | Regression on M5: precision ≥ 99%, coverage ≥ 95% | coverage: 4,479/4,482 (99.93%); precision: 4,479/4,479 (100%) | confirmed |
+<!-- APPENDIX_A:END -->
+
+## Appendix B. Deviations from pre-registration
+
+- **D1 (A1, M2 objective).** The pre-registered entropy-only penalty flattened the lens (KL to uniform fell from 3.07 to 0.07) but left the true value as its top reading on 100% of problems, so it could not pass the A2 manipulation check. A rank term was added that pushes the true value's lens score down to the mean. Recorded before any heldout2 run.
+- **D2 (A1, M2 training).** At penalty weight 1.0 from step 0 the model collapsed to chance (5.5–7.7% accuracy). The weight was set to 0.3, ramped in over 1,000 of 3,000 steps. Recorded before any heldout2 run.
+- **Development-gold diagnosis (A4).** Development-set gold labels were inspected to diagnose the extra symbol (§7, item (4)). The fix does not use gold. Held-out gold was never inspected before a confirmatory run.
+
+## Appendix C. Settings
+
+| Setting | Value |
+|---|---|
+| Model | 4 layers, width 128, 4 heads, tied embeddings, about 0.8 M parameters |
+| Curriculum (steps per stage) | M1 2,500/1,500/1,500/2,500; M3 2,000/1,200/1,200/2,500; M4 2,500/1,200/1,200/2,500; M5 3,000/1,500/1,500/3,000; M6 3,500/1,500/1,500/3,000; batch 256 |
+| M2 fine-tuning | 3,000 steps, penalty 0.3 ramped over 1,000 steps |
+| Clusters per step | 46 (2 × 23) |
+| Naming by intervention | 30 problems, threshold 0.80 |
+| Discovery | top 6 hypotheses, readout agreement ≥ 0.99, 40 problems, acceptance ≥ 0.90 |
+| Dependency search | sets of ≤ 3 positions, cross-validated accuracy ≥ 0.95, seen ≥ 0.30 |
+| Interchange | 80 problems, S′ of ≤ 2 positions, merge agreement ≥ 0.95 on ≥ 8 keys, minimum support 15 |
+| Transplant | ≤ 6 hosts, ≤ 80 scanned, seeded |
+| Seeds | splits 20261214–20261220; tables 20261217 (M4), 20261218 (M5), 20261220 (M6) |
+| Hardware | 2 CPU cores, no GPU; PyTorch 2.15 |

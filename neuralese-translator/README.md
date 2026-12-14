@@ -1,0 +1,75 @@
+# neuralese-translator
+
+**Translate a latent reasoning model's continuous thoughts into English, and accept a translation only when the model's own
+behaviour confirms it.**
+
+Latent reasoning models (Coconut, CODI) think in vectors instead of words, so there is no chain of thought to read and no
+parallel corpus to learn a translation from. This is GVR applied to that problem. A generator proposes glosses such as
+"after step 1, the running value is 7". The verifier is the model itself: it substitutes a re-encoded gloss, intervenes with
+alternatives whose effect the gloss predicts, and transplants the latent into other problems chosen to separate the gloss
+from every alternative. Repair tries the next candidate, rebuilds prototypes, or abstains. The translator never reads the
+true meaning of a latent; that is used only to score it.
+
+When the vocabulary is not given, the translator discovers it: a grammar search over the inputs, learned-table primitives
+for concepts no expression describes, and interchange readouts that name an arbitrary concept through the latent after it.
+
+## Results in brief
+
+<!-- HEADLINE:BEGIN -->
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. 43 of 45 pre-registered predictions held; the 2 falsified ones predicted gains over a perfect baseline.
+<!-- HEADLINE:END -->
+
+<!-- RESULTS:BEGIN -->
+| Round | Model | Coverage | Precision | Wrong glosses caught (random) | Correct glosses rejected | Predictions held |
+|---|---|---|---|---|---|---|
+| A0 | M1 | 100% (4,500/4,500) | 100% (4,500/4,500) | 98.64% | 0% | 7/9 |
+| A1 | M2 | 98.75% (4,417/4,473) | 100% (4,417/4,417) | 100% | 1.25% | 6/6 |
+| A2 | M3 | 98.98% (4,454/4,500) | 100% (4,454/4,454) | 100% | 1.02% | 6/6 |
+| A3 | M4 | 98.5% (4,344/4,410) | 100% (4,344/4,344) | 100% | 1.47% | 6/6 |
+| A4 | M5 | 97.55% (4,372/4,482) | 99.68% (4,358/4,372) | 98.55% | 2.45% | 6/6 |
+| A5 | M2 | 99.82% (4,483/4,491) | 100% (4,483/4,483) | 100% | 0.18% | 5/5 |
+| A5 | M3 | 100% (4,500/4,500) | 100% (4,500/4,500) | 100% | 0% |  |
+| A5 | M4 | 99.53% (4,419/4,440) | 100% (4,419/4,419) | 100% | 0.47% |  |
+| A5 | M5 | 99.93% (4,473/4,476) | 100% (4,473/4,473) | 100% | 0.07% |  |
+| A6 | M6 | 99.93% (4,488/4,491) | 100% (4,488/4,488) | 100% | 0.07% | 7/7 |
+<!-- RESULTS:END -->
+
+Every round was pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set of
+1,500 problems. All results are on six toy latent reasoners (~0.8 M parameters each) trained here; no released latent
+reasoning model has been tested yet.
+
+## Quick start
+
+```bash
+pip install torch numpy scikit-learn
+cd neuralese-translator
+python3 harness/verify_manifests.py                                        # check every freeze
+python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # reproduce the final round (~3 min, CPU)
+```
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `harness/` | Model, training, translator, verifier, discovery, growth, interchange, scorers, regression tests. |
+| `data/` | Dev set and the seven held-out sets (1,500 problems each). |
+| `results/` | Model checkpoints, frozen dev states, training logs, every results file. |
+| `PREREG.md`, `PREREG_AMENDMENT_*.md` | The pre-registrations, one per round. |
+| `MANIFEST*.sha256` | SHA-256 freezes (pre-registration and confirmatory). |
+| `DEVIATIONS.md` | Deviations from pre-registration, recorded before the affected held-out run. |
+| `REPORT.md` | The running report written during the rounds. |
+| `docs/` | Architecture, method, user guide, API reference, evaluation, reproducibility. |
+| `CHANGELOG.md` | One version per round. |
+
+The paper, *Checking What a Latent Thought Means*, is in [`papers/neuralese-translator/`](../papers/neuralese-translator/)
+([Markdown](../papers/neuralese-translator/neuralese-translator-paper.md), [PDF](../papers/neuralese-translator/neuralese-translator-paper.pdf)).
+
+## Design references
+
+The latent reasoner follows the Coconut design (facebookresearch/coconut: a continuous thought is the last-layer hidden
+state of the previous position, fed back as the next input; staged curriculum). Generator G follows CODI's
+`probe_latent_token.py` (top-k decoding of latent tokens). No code from either project is included.
+
+## Licence
+
+Proprietary, all rights reserved; see [`LICENSE`](LICENSE).

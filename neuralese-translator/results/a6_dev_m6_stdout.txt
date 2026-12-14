@@ -1,0 +1,102 @@
+grammar pass over leaves abcd: 1048 distinct hypotheses
+latent 1 -> UNEXPLAINED
+latent 2 -> UNEXPLAINED
+latent 3 -> UNEXPLAINED
+round 1: latent 1 unexplained -> readout-first naming
+  latent 1: 3337 readouts; top observational: (z o3 (a o2 (b o1 c)))=0.134, ((z o2 (a o1 d)) o3 c)=0.133, (((z o2 b) o3 d) o1 c)=0.133, ((b o3 (c o1 d)) o2 z)=0.133, (((z o1 a) o2 b) o3 c)=0.132
+    F=(z o3 (a o2 (b o1 c))): only 0.00 of items in named clusters
+    F=((z o2 (a o1 d)) o3 c): only 0.00 of items in named clusters
+    F=(((z o2 b) o3 d) o1 c): only 0.00 of items in named clusters
+    F=((b o3 (c o1 d)) o2 z): only 0.00 of items in named clusters
+    F=(((z o1 a) o2 b) o3 c): only 0.00 of items in named clusters
+  latent 1: no verified readout
+round 1: latent 2 unexplained -> readout-first naming
+  latent 2: 3337 readouts; top observational: z=0.191, (d o1 z)=0.158, (d o3 z)=0.154, (d o2 z)=0.153, (z o3 d)=0.147
+    F=z: only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(d o3 z): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(z o3 d): only 0.00 of items in named clusters
+  latent 2: no verified readout
+round 1: latent 3 unexplained -> readout-first naming
+  latent 3: 3337 readouts; top observational: z=0.999, (z o1 d)=0.186, (d o2 z)=0.182, (d o1 z)=0.180, (z o2 d)=0.179
+    F=z: named 46/46 clusters, items 1.000, intervention=1.000
+    F=(z o1 d): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(z o2 d): only 0.00 of items in named clusters
+  dependency size 1: best {d} acc=0.106 seen=1.00, {c} acc=0.059 seen=1.00, {o2} acc=0.058 seen=1.00
+  dependency size 2: best {c,d} acc=0.128 seen=0.76, {o1,d} acc=0.099 seen=1.00, {o3,d} acc=0.093 seen=1.00
+  dependency size 3: best {b,c,d} acc=0.167 seen=0.06, {a,c,d} acc=0.151 seen=0.07, {c,o3,d} acc=0.126 seen=0.37
+  latent 3: no small dependency set; stays unexplained
+A4: numeric naming of unexplained latents
+  latent 1: 3337 readouts; top observational: (z o3 (a o2 (b o1 c)))=0.134, ((z o2 (a o1 d)) o3 c)=0.133, (((z o2 b) o3 d) o1 c)=0.133, ((b o3 (c o1 d)) o2 z)=0.133, (((z o1 a) o2 b) o3 c)=0.132
+    F=(z o3 (a o2 (b o1 c))): only 0.00 of items in named clusters
+    F=((z o2 (a o1 d)) o3 c): only 0.00 of items in named clusters
+    F=(((z o2 b) o3 d) o1 c): only 0.00 of items in named clusters
+    F=((b o3 (c o1 d)) o2 z): only 0.00 of items in named clusters
+    F=(((z o1 a) o2 b) o3 c): only 0.00 of items in named clusters
+  latent 1: numeric naming failed
+  latent 2: 3337 readouts; top observational: z=0.191, (d o1 z)=0.158, (d o3 z)=0.154, (d o2 z)=0.153, (z o3 d)=0.147
+    F=z: only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(d o3 z): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(z o3 d): only 0.00 of items in named clusters
+  latent 2: numeric naming failed
+  latent 3: 3337 readouts; top observational: z=0.999, (z o1 d)=0.186, (d o2 z)=0.182, (d o1 z)=0.180, (z o2 d)=0.179
+    F=z: named 46/46 clusters, items 1.000, intervention=1.000
+    F=(z o1 d): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(z o2 d): only 0.00 of items in named clusters
+  latent 3: numeric naming via readout z
+  latent 1: no small S' makes latent 3 a function of (cluster, S')
+  latent 2 read through latent 3: w = row_cluster(d) cv acc 0.996, seen 0.82
+  latent 2: 11 clusters below 15 items left without a symbol (93 items unexplained)
+  latent 2: 35 supported clusters merged into 23 symbols
+  dependency size 1: best {c} acc=0.107 seen=1.00, {a} acc=0.062 seen=1.00, {o1} acc=0.056 seen=1.00
+  dependency size 2: best {a,c} acc=0.142 seen=0.73, {a,b} acc=0.115 seen=0.74, {b,c} acc=0.114 seen=0.71
+  dependency size 3: best {a,b,c} acc=1.000 seen=0.06, {a,c,o3} acc=0.179 seen=0.35, {b,c,d} acc=0.159 seen=0.05
+  latent 2: symbol has no small input dependency
+A6: recursive interchange
+  latent 1: 3337 readouts; top observational: (z o3 (a o2 (b o1 c)))=0.134, ((z o2 (a o1 d)) o3 c)=0.133, (((z o2 b) o3 d) o1 c)=0.133, ((b o3 (c o1 d)) o2 z)=0.133, (((z o1 a) o2 b) o3 c)=0.132
+    F=(z o3 (a o2 (b o1 c))): only 0.00 of items in named clusters
+    F=((z o2 (a o1 d)) o3 c): only 0.00 of items in named clusters
+    F=(((z o2 b) o3 d) o1 c): only 0.00 of items in named clusters
+    F=((b o3 (c o1 d)) o2 z): only 0.00 of items in named clusters
+    F=(((z o1 a) o2 b) o3 c): only 0.00 of items in named clusters
+  latent 1: numeric naming failed
+  latent 2: 3337 readouts; top observational: z=0.191, (d o1 z)=0.158, (d o3 z)=0.154, (d o2 z)=0.153, (z o3 d)=0.147
+    F=z: only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(d o3 z): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(z o3 d): only 0.00 of items in named clusters
+  latent 2: numeric naming failed
+  latent 3: 3337 readouts; top observational: z=0.999, (z o1 d)=0.186, (d o2 z)=0.182, (d o1 z)=0.180, (z o2 d)=0.179
+    F=z: named 46/46 clusters, items 1.000, intervention=1.000
+    F=(z o1 d): only 0.00 of items in named clusters
+    F=(d o2 z): only 0.00 of items in named clusters
+    F=(d o1 z): only 0.00 of items in named clusters
+    F=(z o2 d): only 0.00 of items in named clusters
+  latent 3: numeric naming via readout z
+  latent 2 read through latent 3: w = row_cluster(d) cv acc 0.996, seen 0.82
+  latent 2: 11 clusters below 15 items left without a symbol (93 items unexplained)
+  latent 2: 35 supported clusters merged into 23 symbols
+  latent 1 read through latent 2: w = row_cluster(c) cv acc 0.969, seen 0.84
+  latent 1: 10 clusters below 15 items left without a symbol (48 items unexplained)
+  latent 1: 36 supported clusters merged into 23 symbols
+  latent 1 dependency size 1: {a} acc=0.131 seen=1.00, {b} acc=0.125 seen=1.00, {o3} acc=0.071 seen=1.00
+  latent 1 dependency size 2: {a,b} acc=1.000 seen=0.74, {a,o1} acc=0.119 seen=1.00, {o1,b} acc=0.107 seen=1.00
+latent 1 -> E=symbol of Table(a,b), readout=G1(z,c) -> G2(z,d) -> z, intervention=1.000 (145 trials)
+  latent 2 dependency size 1: {s1} acc=0.138 seen=1.00, {c} acc=0.107 seen=1.00, {a} acc=0.062 seen=1.00
+  latent 2 dependency size 2: {c,s1} acc=1.000 seen=0.80, {a,c} acc=0.142 seen=0.73, {o3,s1} acc=0.140 seen=1.00
+latent 2 -> E=symbol of Table(c,s1), readout=G2(z,d) -> z, intervention=1.000 (160 trials)
+  latent 3 dependency size 1: {s2} acc=0.121 seen=1.00, {d} acc=0.106 seen=1.00, {c} acc=0.059 seen=1.00
+  latent 3 dependency size 2: {d,s2} acc=1.000 seen=0.75, {c,d} acc=0.128 seen=0.76, {d,s1} acc=0.123 seen=0.77
+latent 3 -> E=Table(d,s2), readout=z, intervention=1.000 (160 trials)
+new {'latent1': (1496, 1496, 1496, 1496), 'latent2': (1496, 1496, 1496, 1496), 'latent3': (1490, 1496, 1490, 1490), 'all': (4482, 4488, 4482, 4482)}
+  faults {'clean': (6, 4488, {1: (0, 1496), 2: (0, 1496), 3: (6, 1496)}), 'off_by_one': (4488, 4488, {1: (1496, 1496), 2: (1496, 1496), 3: (1496, 1496)}), 'random': (4488, 4488, {1: (1496, 1496), 2: (1496, 1496), 3: (1496, 1496)})}
+old {'latent1': (1365, 1496, 1301, 1365), 'latent2': (1438, 1496, 1415, 1438), 'latent3': (1496, 1496, 1496, 1496), 'all': (4299, 4488, 4212, 4299)}
+  faults {'clean': (189, 4488, {1: (131, 1496), 2: (58, 1496), 3: (0, 1496)}), 'off_by_one': (4323, 4488, {1: (1384, 1496), 2: (1443, 1496), 3: (1496, 1496)}), 'random': (4338, 4488, {1: (1403, 1496), 2: (1439, 1496), 3: (1496, 1496)})}

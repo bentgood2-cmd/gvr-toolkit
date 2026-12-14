@@ -1,0 +1,433 @@
+{
+ "config": {
+  "split": "dev",
+  "model": "results/model_tree.pt",
+  "task": "tree",
+  "mode": "discover",
+  "tag": "m3"
+ },
+ "model_accuracy": {
+  "k": 1500,
+  "n": 1500,
+  "p": 1.0,
+  "ci95": [
+   0.9974,
+   1.0
+  ]
+ },
+ "vocabulary": [
+  {
+   "latent": 1,
+   "chosen": {
+    "E": "(c o3 d)",
+    "F": "((a o1 b) o2 z)",
+    "nmi": 0.9262,
+    "intervention": 1.0,
+    "trials": 154
+   },
+   "candidates": [
+    {
+     "E": "(c o3 d)",
+     "nmi": 0.9262,
+     "F": "((a o1 b) o2 z)",
+     "intervention": 1.0,
+     "trials": 154,
+     "n_readouts": 1
+    },
+    {
+     "E": "(d o3 c)",
+     "nmi": 0.7581,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(c o2 d)",
+     "nmi": 0.271,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(c o1 d)",
+     "nmi": 0.2702,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(d o1 c)",
+     "nmi": 0.2293,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(d o2 c)",
+     "nmi": 0.2288,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    }
+   ]
+  },
+  {
+   "latent": 2,
+   "chosen": {
+    "E": "(a o1 b)",
+    "F": "(z o2 (c o3 d))",
+    "nmi": 0.9197,
+    "intervention": 1.0,
+    "trials": 157
+   },
+   "candidates": [
+    {
+     "E": "(a o1 b)",
+     "nmi": 0.9197,
+     "F": "(z o2 (c o3 d))",
+     "intervention": 1.0,
+     "trials": 157,
+     "n_readouts": 1
+    },
+    {
+     "E": "(b o1 a)",
+     "nmi": 0.7556,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(a o2 b)",
+     "nmi": 0.2746,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(a o3 b)",
+     "nmi": 0.2691,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(b o2 a)",
+     "nmi": 0.2395,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "(b o3 a)",
+     "nmi": 0.2278,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    }
+   ]
+  },
+  {
+   "latent": 3,
+   "chosen": {
+    "E": "((a o1 b) o2 (c o3 d))",
+    "F": "z",
+    "nmi": 0.9196,
+    "intervention": 1.0,
+    "trials": 160
+   },
+   "candidates": [
+    {
+     "E": "((a o1 b) o2 (c o3 d))",
+     "nmi": 0.9196,
+     "F": "z",
+     "intervention": 1.0,
+     "trials": 160,
+     "n_readouts": 1
+    },
+    {
+     "E": "((c o3 d) o2 (a o1 b))",
+     "nmi": 0.7532,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "((b o1 a) o2 (c o3 d))",
+     "nmi": 0.602,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "((a o1 b) o2 (d o3 c))",
+     "nmi": 0.5933,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "((c o3 d) o2 (b o1 a))",
+     "nmi": 0.5483,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    },
+    {
+     "E": "((d o3 c) o2 (a o1 b))",
+     "nmi": 0.5389,
+     "F": null,
+     "intervention": 0.0,
+     "trials": 0,
+     "n_readouts": 0
+    }
+   ]
+  }
+ ],
+ "recovered_true_intermediate": [
+  true,
+  true,
+  true
+ ],
+ "translation_correct_items": {
+  "latent1": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1466,
+    "n": 1500,
+    "p": 0.9773,
+    "ci95": [
+     0.9685,
+     0.9837
+    ]
+   },
+   "precision": {
+    "k": 1466,
+    "n": 1466,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "latent2": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1462,
+    "n": 1500,
+    "p": 0.9747,
+    "ci95": [
+     0.9654,
+     0.9815
+    ]
+   },
+   "precision": {
+    "k": 1462,
+    "n": 1462,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "latent3": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all": {
+   "coverage": {
+    "k": 4428,
+    "n": 4500,
+    "p": 0.984,
+    "ci95": [
+     0.9799,
+     0.9873
+    ]
+   },
+   "precision": {
+    "k": 4428,
+    "n": 4428,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "accepted_by_stage": {
+  "G": 4428,
+  "abstain": 72
+ },
+ "verifier_faults": {
+  "clean": {
+   "k": 72,
+   "n": 4500,
+   "p": 0.016,
+   "ci95": [
+    0.0127,
+    0.0201
+   ],
+   "metric": "false_reject"
+  },
+  "off_by_one": {
+   "k": 4500,
+   "n": 4500,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ],
+   "metric": "detection"
+  },
+  "random": {
+   "k": 4500,
+   "n": 4500,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ],
+   "metric": "detection"
+  }
+ },
+ "examples": [
+  {
+   "problem": "a=2 o1=- b=10 o2=+ c=1 o3=+ d=5",
+   "glosses": [
+    "latent 1: (c o3 d) = 6",
+    "latent 2: (a o1 b) = 15",
+    "latent 3: ((a o1 b) o2 (c o3 d)) = 21"
+   ],
+   "gold": [
+    6,
+    15,
+    21
+   ],
+   "answer": 21
+  },
+  {
+   "problem": "a=21 o1=+ b=9 o2=* c=1 o3=* d=17",
+   "glosses": [
+    "latent 1: (c o3 d) = 17",
+    "latent 2: (a o1 b) = 7",
+    "latent 3: ((a o1 b) o2 (c o3 d)) = 4"
+   ],
+   "gold": [
+    17,
+    7,
+    4
+   ],
+   "answer": 4
+  },
+  {
+   "problem": "a=0 o1=+ b=3 o2=* c=19 o3=* d=18",
+   "glosses": [
+    "latent 1: (c o3 d) = 20",
+    "latent 2: (a o1 b) = 3",
+    "latent 3: ((a o1 b) o2 (c o3 d)) = 14"
+   ],
+   "gold": [
+    20,
+    3,
+    14
+   ],
+   "answer": 14
+  },
+  {
+   "problem": "a=1 o1=* b=13 o2=+ c=2 o3=+ d=3",
+   "glosses": [
+    "latent 1: (c o3 d) = 5",
+    "latent 2: (a o1 b) = 13",
+    "latent 3: ((a o1 b) o2 (c o3 d)) = 18"
+   ],
+   "gold": [
+    5,
+    13,
+    18
+   ],
+   "answer": 18
+  }
+ ],
+ "discovery_log": [
+  "hypothesis space: 1048 distinct expressions (after merging extensional duplicates on dev)",
+  "  latent 1: E=(c o3 d)               NMI=0.926 readouts=1 best F=((a o1 b) o2 z)        intervention=1.000",
+  "  latent 1: E=(d o3 c)               NMI=0.758 readouts=0 best F=-                      intervention=0.000",
+  "  latent 1: E=(c o2 d)               NMI=0.271 readouts=0 best F=-                      intervention=0.000",
+  "  latent 1: E=(c o1 d)               NMI=0.270 readouts=0 best F=-                      intervention=0.000",
+  "  latent 1: E=(d o1 c)               NMI=0.229 readouts=0 best F=-                      intervention=0.000",
+  "  latent 1: E=(d o2 c)               NMI=0.229 readouts=0 best F=-                      intervention=0.000",
+  "latent 1 -> E=(c o3 d), F=((a o1 b) o2 z)",
+  "  latent 2: E=(a o1 b)               NMI=0.920 readouts=1 best F=(z o2 (c o3 d))        intervention=1.000",
+  "  latent 2: E=(b o1 a)               NMI=0.756 readouts=0 best F=-                      intervention=0.000",
+  "  latent 2: E=(a o2 b)               NMI=0.275 readouts=0 best F=-                      intervention=0.000",
+  "  latent 2: E=(a o3 b)               NMI=0.269 readouts=0 best F=-                      intervention=0.000",
+  "  latent 2: E=(b o2 a)               NMI=0.239 readouts=0 best F=-                      intervention=0.000",
+  "  latent 2: E=(b o3 a)               NMI=0.228 readouts=0 best F=-                      intervention=0.000",
+  "latent 2 -> E=(a o1 b), F=(z o2 (c o3 d))",
+  "  latent 3: E=((a o1 b) o2 (c o3 d)) NMI=0.920 readouts=1 best F=z                      intervention=1.000",
+  "  latent 3: E=((c o3 d) o2 (a o1 b)) NMI=0.753 readouts=0 best F=-                      intervention=0.000",
+  "  latent 3: E=((b o1 a) o2 (c o3 d)) NMI=0.602 readouts=0 best F=-                      intervention=0.000",
+  "  latent 3: E=((a o1 b) o2 (d o3 c)) NMI=0.593 readouts=0 best F=-                      intervention=0.000",
+  "  latent 3: E=((c o3 d) o2 (b o1 a)) NMI=0.548 readouts=0 best F=-                      intervention=0.000",
+  "  latent 3: E=((d o3 c) o2 (a o1 b)) NMI=0.539 readouts=0 best F=-                      intervention=0.000",
+  "latent 3 -> E=((a o1 b) o2 (c o3 d)), F=z"
+ ],
+ "wall_seconds": 60.9
+}

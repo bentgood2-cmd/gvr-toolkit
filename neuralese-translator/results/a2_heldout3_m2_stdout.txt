@@ -1,0 +1,6 @@
+{"model_accuracy": {"k": 1493, "n": 1500, "p": 0.9953, "ci95": [0.9904, 0.9977]}, "recovered_true_intermediate": [true, true, true], "accepted_by_stage": {"C": 4452, "abstain": 46, "R2": 2}, "wall_seconds": 84.8}
+latent1 {'lens_top1_acc': (1, 1493), 'coverage': (1463, 1493), 'precision': (1463, 1463)}
+latent2 {'lens_top1_acc': (0, 1493), 'coverage': (1477, 1493), 'precision': (1477, 1477)}
+latent3 {'lens_top1_acc': (0, 1493), 'coverage': (1493, 1493), 'precision': (1493, 1493)}
+all {'coverage': (4433, 4479), 'precision': (4433, 4433)}
+{'clean': (46, 4479), 'off_by_one': (4479, 4479), 'random': (4479, 4479)}

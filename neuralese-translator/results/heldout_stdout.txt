@@ -1,0 +1,449 @@
+{
+ "model_accuracy": {
+  "k": 1500,
+  "n": 1500,
+  "p": 1.0,
+  "ci95": [
+   0.9974,
+   1.0
+  ]
+ },
+ "ablate_mean_latent_accuracy": {
+  "k": 68,
+  "n": 1500,
+  "p": 0.0453,
+  "ci95": [
+   0.0359,
+   0.0571
+  ]
+ },
+ "ablate_zero_latent_accuracy": {
+  "k": 68,
+  "n": 1500,
+  "p": 0.0453,
+  "ci95": [
+   0.0359,
+   0.0571
+  ]
+ },
+ "translation_correct_items": {
+  "step1": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "step2": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "step3": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all_steps": {
+   "lens_top1_acc": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "translation_correct_items_no_repair": {
+  "step1": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "step2": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "step3": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all_steps": {
+   "lens_top1_acc": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "translation_incorrect_items_exploratory": null,
+ "accepted_by_stage": {
+  "G": 4500
+ },
+ "verifier_calls": {
+  "full": 4500,
+  "no_repair": 4500
+ },
+ "verifier_faults": {
+  "full": {
+   "clean": {
+    "k": 0,
+    "n": 4500,
+    "p": 0.0,
+    "ci95": [
+     -0.0,
+     0.0009
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0
+   },
+   "off_by_one": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+     0.9894
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 61
+   },
+   "random": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+     0.9894
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 61
+   },
+   "step_swap": {
+    "k": 4167,
+    "n": 4224,
+    "p": 0.9865,
+    "ci95": [
+     0.9826,
+     0.9896
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 57
+   }
+  },
+  "sub_only": {
+   "clean": {
+    "k": 0,
+    "n": 4500,
+    "p": 0.0,
+    "ci95": [
+     -0.0,
+     0.0009
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0
+   },
+   "off_by_one": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+     0.9894
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 61
+   },
+   "random": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+     0.9894
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 61
+   },
+   "step_swap": {
+    "k": 4167,
+    "n": 4224,
+    "p": 0.9865,
+    "ci95": [
+     0.9826,
+     0.9896
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 57
+   }
+  },
+  "pred_only": {
+   "clean": {
+    "k": 0,
+    "n": 4500,
+    "p": 0.0,
+    "ci95": [
+     -0.0,
+     0.0009
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0
+   },
+   "off_by_one": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+     0.9894
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 61
+   },
+   "random": {
+    "k": 4439,
+    "n": 4500,
+    "p": 0.9864,
+    "ci95": [
+     0.9826,
+   

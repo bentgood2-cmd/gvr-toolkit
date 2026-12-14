@@ -1,0 +1,2833 @@
+{
+ "rounds": {
+  "A0": {
+   "model": "M1",
+   "split": "heldout",
+   "accuracy": {
+    "k": 1500,
+    "n": 1500,
+    "pct": 100.0,
+    "ci": [
+     99.74,
+     100.0
+    ]
+   },
+   "ablate_mean": {
+    "k": 68,
+    "n": 1500,
+    "pct": 4.53,
+    "ci": [
+     3.59,
+     5.71
+    ]
+   },
+   "ablate_zero": {
+    "k": 68,
+    "n": 1500,
+    "pct": 4.53,
+    "ci": [
+     3.59,
+     5.71
+    ]
+   },
+   "lens": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "coverage": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "precision": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "coverage_norepair": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "faults": {
+    "clean": {
+     "k": 0,
+     "n": 4500,
+     "pct": 0.0,
+     "ci": [
+      -0.0,
+      0.09
+     ]
+    },
+    "off_by_one": {
+     "k": 4439,
+     "n": 4500,
+     "pct": 98.64,
+     "ci": [
+      98.26,
+      98.94
+     ]
+    },
+    "random": {
+     "k": 4439,
+     "n": 4500,
+     "pct": 98.64,
+     "ci": [
+      98.26,
+      98.94
+     ]
+    },
+    "step_swap": {
+     "k": 4167,
+     "n": 4224,
+     "pct": 98.65,
+     "ci": [
+      98.26,
+      98.96
+     ]
+    }
+   },
+   "faults_sub_only": {
+    "clean": {
+     "k": 0,
+     "n": 4500,
+     "pct": 0.0,
+     "ci": [
+      -0.0,
+      0.09
+     ]
+    },
+    "off_by_one": {
+     "k": 4439,
+     "n": 4500,
+     "pct": 98.64,
+     "ci": [
+      98.26,
+      98.94
+     ]
+    },
+    "random": {
+     "k": 4439,
+     "n": 4500,
+     "pct": 98.64,
+     "ci": [
+      98.26,
+      98.94
+     ]
+    },
+    "step_swap": {
+     "k": 4167,
+     "n": 4224,
+     "pct": 98.65,
+     "ci": [
+      98.26,
+      98.96
+     ]
+    }
+   },
+   "identical": {
+    "clean": 0,
+    "off_by_one": 61,
+    "random": 61,
+    "step_swap": 57
+   },
+   "swap": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "malformed": {
+    "n": 6,
+    "crashed": 0,
+    "rejected": 6
+   }
+  },
+  "A1": {
+   "model": "M2",
+   "split": "heldout2",
+   "accuracy": {
+    "k": 1491,
+    "n": 1500,
+    "pct": 99.4,
+    "ci": [
+     98.86,
+     99.68
+    ]
+   },
+   "ablate_mean": {
+    "k": 63,
+    "n": 1500,
+    "pct": 4.2,
+    "ci": [
+     3.3,
+     5.34
+    ]
+   },
+   "lens": {
+    "step1": {
+     "k": 1,
+     "n": 1491,
+     "pct": 0.07,
+     "ci": [
+      0.01,
+      0.38
+     ]
+    },
+    "step2": {
+     "k": 0,
+     "n": 1491,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.26
+     ]
+    },
+    "step3": {
+     "k": 1,
+     "n": 1491,
+     "pct": 0.07,
+     "ci": [
+      0.01,
+      0.38
+     ]
+    }
+   },
+   "lens_all": {
+    "k": 2,
+    "n": 4473,
+    "pct": 0.04,
+    "ci": [
+     0.01,
+     0.16
+    ]
+   },
+   "coverage": {
+    "k": 4417,
+    "n": 4473,
+    "pct": 98.75,
+    "ci": [
+     98.38,
+     99.03
+    ]
+   },
+   "precision": {
+    "k": 4417,
+    "n": 4417,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "coverage_norepair": {
+    "k": 0,
+    "n": 4473,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.09
+    ]
+   },
+   "faults": {
+    "clean": {
+     "k": 56,
+     "n": 4473,
+     "pct": 1.25,
+     "ci": [
+      0.97,
+      1.62
+     ]
+    },
+    "off_by_one": {
+     "k": 4473,
+     "n": 4473,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "random": {
+     "k": 4473,
+     "n": 4473,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "step_swap": {
+     "k": 4200,
+     "n": 4200,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   },
+   "faults_identifiable": {
+    "clean": {
+     "k": 0,
+     "n": 4417,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.09
+     ]
+    },
+    "off_by_one": {
+     "k": 4417,
+     "n": 4417,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "random": {
+     "k": 4417,
+     "n": 4417,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "step_swap": {
+     "k": 4147,
+     "n": 4147,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   },
+   "unidentifiable": 56,
+   "swap": {
+    "k": 4415,
+    "n": 4417,
+    "pct": 99.95,
+    "ci": [
+     99.84,
+     99.99
+    ]
+   },
+   "accepted_by_stage": {
+    "C": 4439,
+    "abstain": 59,
+    "R3": 2
+   },
+   "m1_regression": {
+    "accuracy": {
+     "k": 1500,
+     "n": 1500,
+     "pct": 100.0,
+     "ci": [
+      99.74,
+      100.0
+     ]
+    },
+    "coverage": {
+     "k": 4444,
+     "n": 4500,
+     "pct": 98.76,
+     "ci": [
+      98.39,
+      99.04
+     ]
+    },
+    "precision": {
+     "k": 4444,
+     "n": 4444,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   }
+  },
+  "A2": {
+   "split": "heldout3",
+   "hypotheses": 1048,
+   "m3": {
+    "accuracy": {
+     "k": 1500,
+     "n": 1500,
+     "pct": 100.0,
+     "ci": [
+      99.74,
+      100.0
+     ]
+    },
+    "vocabulary": [
+     "(c o3 d)",
+     "(a o1 b)",
+     "((a o1 b) o2 (c o3 d))"
+    ],
+    "readouts": [
+     "((a o1 b) o2 z)",
+     "(z o2 (c o3 d))",
+     "z"
+    ],
+    "coverage": {
+     "k": 4454,
+     "n": 4500,
+     "pct": 98.98,
+     "ci": [
+      98.64,
+      99.23
+     ]
+    },
+    "precision": {
+     "k": 4454,
+     "n": 4454,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "faults": {
+     "clean": {
+      "k": 46,
+      "n": 4500,
+      "pct": 1.02,
+      "ci": [
+       0.77,
+       1.36
+      ]
+     },
+     "off_by_one": {
+      "k": 4500,
+      "n": 4500,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "random": {
+      "k": 4500,
+      "n": 4500,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     }
+    },
+    "rival_max_intervention": 0.0
+   },
+   "m2": {
+    "accuracy": {
+     "k": 1493,
+     "n": 1500,
+     "pct": 99.53,
+     "ci": [
+      99.04,
+      99.77
+     ]
+    },
+    "vocabulary": [
+     "(a o1 b)",
+     "((a o1 b) o2 c)",
+     "(((a o1 b) o2 c) o3 d)"
+    ],
+    "coverage": {
+     "k": 4433,
+     "n": 4479,
+     "pct": 98.97,
+     "ci": [
+      98.63,
+      99.23
+     ]
+    },
+    "precision": {
+     "k": 4433,
+     "n": 4433,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "faults": {
+     "clean": {
+      "k": 46,
+      "n": 4479,
+      "pct": 1.03,
+      "ci": [
+       0.77,
+       1.37
+      ]
+     },
+     "off_by_one": {
+      "k": 4479,
+      "n": 4479,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "random": {
+      "k": 4479,
+      "n": 4479,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     }
+    }
+   },
+   "m3_given": {
+    "cov1": {
+     "k": 17,
+     "n": 1500,
+     "pct": 1.13,
+     "ci": [
+      0.71,
+      1.81
+     ]
+    },
+    "cov2": {
+     "k": 47,
+     "n": 1500,
+     "pct": 3.13,
+     "ci": [
+      2.36,
+      4.14
+     ]
+    },
+    "acc12": {
+     "k": 64,
+     "n": 64
+    }
+   }
+  },
+  "A3": {
+   "split": "heldout4",
+   "accuracy": {
+    "k": 1470,
+    "n": 1500,
+    "pct": 98.0,
+    "ci": [
+     97.16,
+     98.6
+    ]
+   },
+   "grammar_only_unexplained": [
+    1,
+    2,
+    3
+   ],
+   "primitive": {
+    "name": "t",
+    "S": [
+     "a",
+     "b"
+    ],
+    "cells": 496,
+    "from_latent": 1,
+    "readout": "((z o2 c) o3 d)",
+    "dep_acc": 1.0,
+    "dep_seen": 0.745
+   },
+   "table_agreement": {
+    "k": 496,
+    "n": 496,
+    "pct": 100.0,
+    "ci": [
+     99.23,
+     100.0
+    ]
+   },
+   "vocabulary": {
+    "1": "t",
+    "2": "(t o2 c)",
+    "3": "((t o2 c) o3 d)"
+   },
+   "readouts": {
+    "1": "((z o2 c) o3 d)",
+    "2": "(z o3 d)",
+    "3": "z"
+   },
+   "coverage": {
+    "k": 4344,
+    "n": 4410,
+    "pct": 98.5,
+    "ci": [
+     98.1,
+     98.82
+    ]
+   },
+   "precision": {
+    "k": 4344,
+    "n": 4344,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "unseen_cell_frac": 6.53,
+   "faults": {
+    "clean": {
+     "k": 65,
+     "n": 4410,
+     "pct": 1.47,
+     "ci": [
+      1.16,
+      1.87
+     ]
+    },
+    "off_by_one": {
+     "k": 4410,
+     "n": 4410,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "random": {
+     "k": 4410,
+     "n": 4410,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   },
+   "regression": {
+    "M2": {
+     "primitives": 0,
+     "precision": {
+      "k": 4410,
+      "n": 4410,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "coverage": {
+      "k": 4410,
+      "n": 4476,
+      "pct": 98.53,
+      "ci": [
+       98.13,
+       98.84
+      ]
+     }
+    },
+    "M3": {
+     "primitives": 0,
+     "precision": {
+      "k": 4450,
+      "n": 4450,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "coverage": {
+      "k": 4450,
+      "n": 4500,
+      "pct": 98.89,
+      "ci": [
+       98.54,
+       99.16
+      ]
+     }
+    }
+   }
+  },
+  "A4": {
+   "split": "heldout5",
+   "accuracy": {
+    "k": 1494,
+    "n": 1500,
+    "pct": 99.6,
+    "ci": [
+     99.13,
+     99.82
+    ]
+   },
+   "a3_final": {
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "interchange": {
+    "latent": 1,
+    "through": 2,
+    "S": [
+     "a",
+     "b"
+    ],
+    "S2": [
+     "c"
+    ],
+    "m": 23,
+    "cv_acc": 0.9829,
+    "dep_acc": 1.0
+   },
+   "symbols": 23,
+   "purity": {
+    "k": 1446,
+    "n": 1446,
+    "pct": 100.0,
+    "ci": [
+     99.74,
+     100.0
+    ]
+   },
+   "with_symbol": {
+    "k": 1446,
+    "n": 1500,
+    "pct": 96.4,
+    "ci": [
+     95.33,
+     97.23
+    ]
+   },
+   "readout_table": {
+    "k": 506,
+    "n": 506,
+    "pct": 100.0,
+    "ci": [
+     99.25,
+     100.0
+    ]
+   },
+   "coverage": {
+    "k": 4372,
+    "n": 4482,
+    "pct": 97.55,
+    "ci": [
+     97.05,
+     97.96
+    ]
+   },
+   "precision": {
+    "k": 4358,
+    "n": 4372,
+    "pct": 99.68,
+    "ci": [
+     99.46,
+     99.81
+    ]
+   },
+   "latent1": {
+    "coverage": {
+     "k": 1408,
+     "n": 1494,
+     "pct": 94.24,
+     "ci": [
+      92.95,
+      95.32
+     ]
+    },
+    "precision": {
+     "k": 1394,
+     "n": 1408,
+     "pct": 99.01,
+     "ci": [
+      98.34,
+      99.41
+     ]
+    }
+   },
+   "faults": {
+    "clean": {
+     "k": 110,
+     "n": 4482,
+     "pct": 2.45,
+     "ci": [
+      2.04,
+      2.95
+     ]
+    },
+    "off_by_one": {
+     "k": 4433,
+     "n": 4482,
+     "pct": 98.91,
+     "ci": [
+      98.56,
+      99.17
+     ]
+    },
+    "random": {
+     "k": 4417,
+     "n": 4482,
+     "pct": 98.55,
+     "ci": [
+      98.16,
+      98.86
+     ]
+    }
+   },
+   "regression_m4": {
+    "primitives": 1,
+    "precision": {
+     "k": 4368,
+     "n": 4368,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "coverage": {
+     "k": 4368,
+     "n": 4437,
+     "pct": 98.44,
+     "ci": [
+      98.04,
+      98.77
+     ]
+    }
+   }
+  },
+  "A5": {
+   "split": "heldout6",
+   "models": {
+    "M2": {
+     "accuracy": {
+      "k": 1497,
+      "n": 1500,
+      "pct": 99.8,
+      "ci": [
+       99.41,
+       99.93
+      ]
+     },
+     "new": {
+      "coverage": {
+       "k": 4483,
+       "n": 4491,
+       "pct": 99.82,
+       "ci": [
+        99.65,
+        99.91
+       ]
+      },
+      "precision": {
+       "k": 4483,
+       "n": 4483,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1494,
+        "n": 1497,
+        "pct": 99.8,
+        "ci": [
+         99.41,
+         99.93
+        ]
+       },
+       "precision": {
+        "k": 1494,
+        "n": 1494,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 8,
+        "n": 4491,
+        "pct": 0.18,
+        "ci": [
+         0.09,
+         0.35
+        ]
+       },
+       "off_by_one": {
+        "k": 4491,
+        "n": 4491,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4491,
+        "n": 4491,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 3,
+        "n": 1497,
+        "pct": 0.2,
+        "ci": [
+         0.07,
+         0.59
+        ]
+       },
+       "off_by_one": {
+        "k": 1497,
+        "n": 1497,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1497,
+        "n": 1497,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 3,
+       "2": 5,
+       "3": 0
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4429,
+       "n": 4491,
+       "pct": 98.62,
+       "ci": [
+        98.23,
+        98.92
+       ]
+      },
+      "precision": {
+       "k": 4429,
+       "n": 4429,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1456,
+        "n": 1497,
+        "pct": 97.26,
+        "ci": [
+         96.31,
+         97.97
+        ]
+       },
+       "precision": {
+        "k": 1456,
+        "n": 1456,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 62,
+        "n": 4491,
+        "pct": 1.38,
+        "ci": [
+         1.08,
+         1.77
+        ]
+       },
+       "off_by_one": {
+        "k": 4491,
+        "n": 4491,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4491,
+        "n": 4491,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 41,
+        "n": 1497,
+        "pct": 2.74,
+        "ci": [
+         2.03,
+         3.69
+        ]
+       },
+       "off_by_one": {
+        "k": 1497,
+        "n": 1497,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1497,
+        "n": 1497,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 41,
+       "2": 21,
+       "3": 0
+      }
+     }
+    },
+    "M3": {
+     "accuracy": {
+      "k": 1500,
+      "n": 1500,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     },
+     "new": {
+      "coverage": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "precision": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "precision": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 0,
+        "n": 4500,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         0.09
+        ]
+       },
+       "off_by_one": {
+        "k": 4500,
+        "n": 4500,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4500,
+        "n": 4500,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 0,
+        "n": 1500,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         0.26
+        ]
+       },
+       "off_by_one": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 0,
+       "2": 0,
+       "3": 0
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4455,
+       "n": 4500,
+       "pct": 99.0,
+       "ci": [
+        98.66,
+        99.25
+       ]
+      },
+      "precision": {
+       "k": 4455,
+       "n": 4455,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1475,
+        "n": 1500,
+        "pct": 98.33,
+        "ci": [
+         97.55,
+         98.87
+        ]
+       },
+       "precision": {
+        "k": 1475,
+        "n": 1475,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 45,
+        "n": 4500,
+        "pct": 1.0,
+        "ci": [
+         0.75,
+         1.34
+        ]
+       },
+       "off_by_one": {
+        "k": 4500,
+        "n": 4500,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4500,
+        "n": 4500,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 25,
+        "n": 1500,
+        "pct": 1.67,
+        "ci": [
+         1.13,
+         2.45
+        ]
+       },
+       "off_by_one": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1500,
+        "n": 1500,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 25,
+       "2": 20,
+       "3": 0
+      }
+     }
+    },
+    "M4": {
+     "accuracy": {
+      "k": 1480,
+      "n": 1500,
+      "pct": 98.67,
+      "ci": [
+       97.95,
+       99.14
+      ]
+     },
+     "new": {
+      "coverage": {
+       "k": 4419,
+       "n": 4440,
+       "pct": 99.53,
+       "ci": [
+        99.28,
+        99.69
+       ]
+      },
+      "precision": {
+       "k": 4419,
+       "n": 4419,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1479,
+        "n": 1480,
+        "pct": 99.93,
+        "ci": [
+         99.62,
+         99.99
+        ]
+       },
+       "precision": {
+        "k": 1479,
+        "n": 1479,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 21,
+        "n": 4440,
+        "pct": 0.47,
+        "ci": [
+         0.31,
+         0.72
+        ]
+       },
+       "off_by_one": {
+        "k": 4440,
+        "n": 4440,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4440,
+        "n": 4440,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 1,
+        "n": 1480,
+        "pct": 0.07,
+        "ci": [
+         0.01,
+         0.38
+        ]
+       },
+       "off_by_one": {
+        "k": 1480,
+        "n": 1480,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1480,
+        "n": 1480,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 1,
+       "2": 2,
+       "3": 18
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4380,
+       "n": 4440,
+       "pct": 98.65,
+       "ci": [
+        98.26,
+        98.95
+       ]
+      },
+      "precision": {
+       "k": 4380,
+       "n": 4380,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1441,
+        "n": 1480,
+        "pct": 97.36,
+        "ci": [
+         96.42,
+         98.07
+        ]
+       },
+       "precision": {
+        "k": 1441,
+        "n": 1441,
+        "pct": 100.0,
+        "ci": [
+         99.73,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 60,
+        "n": 4440,
+        "pct": 1.35,
+        "ci": [
+         1.05,
+         1.74
+        ]
+       },
+       "off_by_one": {
+        "k": 4440,
+        "n": 4440,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4440,
+        "n": 4440,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 39,
+        "n": 1480,
+        "pct": 2.64,
+        "ci": [
+         1.93,
+         3.58
+        ]
+       },
+       "off_by_one": {
+        "k": 1480,
+        "n": 1480,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1480,
+        "n": 1480,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 39,
+       "2": 21,
+       "3": 0
+      }
+     }
+    },
+    "M5": {
+     "accuracy": {
+      "k": 1492,
+      "n": 1500,
+      "pct": 99.47,
+      "ci": [
+       98.95,
+       99.73
+      ]
+     },
+     "new": {
+      "coverage": {
+       "k": 4473,
+       "n": 4476,
+       "pct": 99.93,
+       "ci": [
+        99.8,
+        99.98
+       ]
+      },
+      "precision": {
+       "k": 4473,
+       "n": 4473,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1491,
+        "n": 1492,
+        "pct": 99.93,
+        "ci": [
+         99.62,
+         99.99
+        ]
+       },
+       "precision": {
+        "k": 1491,
+        "n": 1491,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 3,
+        "n": 4476,
+        "pct": 0.07,
+        "ci": [
+         0.02,
+         0.2
+        ]
+       },
+       "off_by_one": {
+        "k": 4476,
+        "n": 4476,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 4476,
+        "n": 4476,
+        "pct": 100.0,
+        "ci": [
+         99.91,
+         100.0
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 1,
+        "n": 1492,
+        "pct": 0.07,
+        "ci": [
+         0.01,
+         0.38
+        ]
+       },
+       "off_by_one": {
+        "k": 1492,
+        "n": 1492,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       },
+       "random": {
+        "k": 1492,
+        "n": 1492,
+        "pct": 100.0,
+        "ci": [
+         99.74,
+         100.0
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 1,
+       "2": 1,
+       "3": 1
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4369,
+       "n": 4476,
+       "pct": 97.61,
+       "ci": [
+        97.12,
+        98.02
+       ]
+      },
+      "precision": {
+       "k": 4355,
+       "n": 4369,
+       "pct": 99.68,
+       "ci": [
+        99.46,
+        99.81
+       ]
+      },
+      "latent1": {
+       "coverage": {
+        "k": 1406,
+        "n": 1492,
+        "pct": 94.24,
+        "ci": [
+         92.94,
+         95.31
+        ]
+       },
+       "precision": {
+        "k": 1392,
+        "n": 1406,
+        "pct": 99.0,
+        "ci": [
+         98.34,
+         99.41
+        ]
+       }
+      },
+      "faults": {
+       "clean": {
+        "k": 107,
+        "n": 4476,
+        "pct": 2.39,
+        "ci": [
+         1.98,
+         2.88
+        ]
+       },
+       "off_by_one": {
+        "k": 4414,
+        "n": 4476,
+        "pct": 98.61,
+        "ci": [
+         98.23,
+         98.92
+        ]
+       },
+       "random": {
+        "k": 4422,
+        "n": 4476,
+        "pct": 98.79,
+        "ci": [
+         98.43,
+         99.07
+        ]
+       }
+      },
+      "faults_latent1": {
+       "clean": {
+        "k": 86,
+        "n": 1492,
+        "pct": 5.76,
+        "ci": [
+         4.69,
+         7.06
+        ]
+       },
+       "off_by_one": {
+        "k": 1430,
+        "n": 1492,
+        "pct": 95.84,
+        "ci": [
+         94.71,
+         96.74
+        ]
+       },
+       "random": {
+        "k": 1438,
+        "n": 1492,
+        "pct": 96.38,
+        "ci": [
+         95.31,
+         97.22
+        ]
+       }
+      },
+      "clean_by_latent": {
+       "1": 86,
+       "2": 21,
+       "3": 0
+      }
+     }
+    }
+   },
+   "accepted_new_total": 17875,
+   "wrong_new_total": 0
+  },
+  "A6": {
+   "split": "heldout7",
+   "accuracy": {
+    "k": 1497,
+    "n": 1500,
+    "pct": 99.8,
+    "ci": [
+     99.41,
+     99.93
+    ]
+   },
+   "a4_final": {
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "recursive": {
+    "1": {
+     "E": "symbol of Table(a,b)",
+     "readout": "G1(z,c) -> G2(z,d) -> z",
+     "intervention": 1.0,
+     "m": 23,
+     "through": 2,
+     "S2": [
+      "c"
+     ]
+    },
+    "2": {
+     "E": "symbol of Table(c,s1)",
+     "readout": "G2(z,d) -> z",
+     "intervention": 1.0,
+     "m": 23,
+     "through": 3,
+     "S2": [
+      "d"
+     ]
+    },
+    "3": {
+     "E": "Table(d,s2)",
+     "readout": "z",
+     "intervention": 1.0,
+     "m": null,
+     "through": null,
+     "S2": null
+    }
+   },
+   "symbols": {
+    "1": {
+     "m": 23,
+     "items_with_symbol": {
+      "k": 1452,
+      "n": 1500,
+      "p": 0.968,
+      "ci95": [
+       0.9578,
+       0.9758
+      ]
+     },
+     "purity": {
+      "k": 1452,
+      "n": 1452,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    },
+    "2": {
+     "m": 23,
+     "items_with_symbol": {
+      "k": 1407,
+      "n": 1500,
+      "p": 0.938,
+      "ci95": [
+       0.9246,
+       0.9491
+      ]
+     },
+     "purity": {
+      "k": 1407,
+      "n": 1407,
+      "p": 1.0,
+      "ci95": [
+       0.9973,
+       1.0
+      ]
+     }
+    }
+   },
+   "readout_tables": {
+    "1": {
+     "k": 506,
+     "n": 506,
+     "p": 1.0,
+     "ci95": [
+      0.9925,
+      1.0
+     ]
+    },
+    "2": {
+     "k": 506,
+     "n": 506,
+     "p": 1.0,
+     "ci95": [
+      0.9925,
+      1.0
+     ]
+    }
+   },
+   "per_latent": {
+    "1": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "2": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "3": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    }
+   },
+   "coverage": {
+    "k": 4488,
+    "n": 4491,
+    "pct": 99.93,
+    "ci": [
+     99.8,
+     99.98
+    ]
+   },
+   "precision": {
+    "k": 4488,
+    "n": 4488,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   },
+   "faults": {
+    "clean": {
+     "k": 3,
+     "n": 4491,
+     "pct": 0.07,
+     "ci": [
+      0.02,
+      0.2
+     ]
+    },
+    "off_by_one": {
+     "k": 4491,
+     "n": 4491,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "random": {
+     "k": 4491,
+     "n": 4491,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   },
+   "regression_m5": {
+    "coverage": {
+     "k": 4479,
+     "n": 4482,
+     "pct": 99.93,
+     "ci": [
+      99.8,
+      99.98
+     ]
+    },
+    "precision": {
+     "k": 4479,
+     "n": 4479,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   },
+   "old": {
+    "precision": {
+     "k": 4212,
+     "n": 4318,
+     "pct": 97.55,
+     "ci": [
+      97.04,
+      97.97
+     ]
+    },
+    "coverage": {
+     "k": 4318,
+     "n": 4491,
+     "pct": 96.15,
+     "ci": [
+      95.54,
+      96.67
+     ]
+    },
+    "latent1_precision": {
+     "k": 1306,
+     "n": 1381,
+     "pct": 94.57,
+     "ci": [
+      93.25,
+      95.65
+     ]
+    }
+   }
+  }
+ },
+ "training": {
+  "M1": {
+   "final_monitor_acc": 1.0,
+   "steps": 20
+  },
+  "M2": {
+   "final_monitor_acc": 0.993,
+   "steps": 13
+  },
+  "M3": {
+   "final_monitor_acc": 1.0,
+   "steps": 19
+  },
+  "M4": {
+   "final_monitor_acc": 0.984,
+   "steps": 20
+  },
+  "M5": {
+   "final_monitor_acc": 0.996,
+   "steps": 22
+  },
+  "M6": {
+   "final_monitor_acc": 0.996,
+   "steps": 23
+  }
+ },
+ "predictions": [
+  {
+   "id": "P1",
+   "round": "A0",
+   "text": "Model held-out accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1500,
+    "n": 1500,
+    "pct": 100.0,
+    "ci": [
+     99.74,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "P2",
+   "round": "A0",
+   "text": "Mean-latent ablation lowers accuracy by ≥ 30 points",
+   "verdict": "confirmed",
+   "observed": {
+    "full": 100.0,
+    "ablated": 4.53
+   }
+  },
+  {
+   "id": "P3",
+   "round": "A0",
+   "text": "For every step, GVR precision > unverified logit-lens top-1 accuracy",
+   "verdict": "falsified",
+   "observed": {
+    "step1": {
+     "precision": 100.0,
+     "lens": 100.0
+    },
+    "step2": {
+     "precision": 100.0,
+     "lens": 100.0
+    },
+    "step3": {
+     "precision": 100.0,
+     "lens": 100.0
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "round": "A0",
+   "text": "GVR precision ≥ 95% (pooled)",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "round": "A0",
+   "text": "Repair raises coverage above no-repair coverage while precision stays ≥ 95%",
+   "verdict": "falsified",
+   "observed": {
+    "full": 100.0,
+    "no_repair": 100.0
+   }
+  },
+  {
+   "id": "P6",
+   "round": "A0",
+   "text": "Full verifier detects ≥ 90% of each fault class; clean false-reject ≤ 10%",
+   "verdict": "confirmed",
+   "observed": {
+    "clean": 0.0,
+    "off_by_one": 98.64,
+    "random": 98.64,
+    "step_swap": 98.65
+   }
+  },
+  {
+   "id": "P7",
+   "round": "A0",
+   "text": "Substitution-only verifier detects ≥ 80% of random faults",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 4439,
+    "n": 4500,
+    "pct": 98.64,
+    "ci": [
+     98.26,
+     98.94
+    ]
+   }
+  },
+  {
+   "id": "P8",
+   "round": "A0",
+   "text": "Swap test preserves the answer in ≥ 95% of pairs",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 4500,
+    "n": 4500,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "P9",
+   "round": "A0",
+   "text": "Malformed glosses: 0 crashes, all rejected",
+   "verdict": "confirmed",
+   "observed": {
+    "n": 6,
+    "crashed": 0,
+    "rejected": 6
+   }
+  },
+  {
+   "id": "A1",
+   "round": "A1",
+   "text": "M2 accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1491,
+    "n": 1500,
+    "pct": 99.4,
+    "ci": [
+     98.86,
+     99.68
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "round": "A1",
+   "text": "Logit-lens top-1 accuracy ≤ 30% at every step",
+   "verdict": "confirmed",
+   "observed": {
+    "step1": 0.07,
+    "step2": 0.0,
+    "step3": 0.07
+   }
+  },
+  {
+   "id": "A3",
+   "round": "A1",
+   "text": "Causal-only GVR precision ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 4417,
+    "n": 4417,
+    "pct": 100.0,
+    "ci": [
+     99.91,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "A4",
+   "round": "A1",
+   "text": "Causal-only coverage ≥ 50% and > logit-lens accuracy",
+   "verdict": "confirmed",
+   "observed": {
+    "coverage": 98.75,
+    "lens": 0.04,
+    "no_repair": 0.0
+   }
+  },
+  {
+   "id": "A5",
+   "round": "A1",
+   "text": "Causal-only verifier: random-fault detection ≥ 80%, clean false-reject ≤ 10%",
+   "verdict": "confirmed",
+   "observed": {
+    "random": 100.0,
+    "clean": 1.25
+   }
+  },
+  {
+   "id": "A6",
+   "round": "A1",
+   "text": "Regression on M1: precision and coverage ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "precision": 100.0,
+    "coverage": 98.76
+   }
+  },
+  {
+   "id": "B1",
+   "round": "A2",
+   "text": "M3 accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1500,
+    "n": 1500,
+    "pct": 100.0,
+    "ci": [
+     99.74,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "B2",
+   "round": "A2",
+   "text": "Hand-given chain vocabulary on M3: coverage ≤ 20% on latents 1 and 2, precision ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "cov1": {
+     "k": 17,
+     "n": 1500,
+     "pct": 1.13,
+     "ci": [
+      0.71,
+      1.81
+     ]
+    },
+    "cov2": {
+     "k": 47,
+     "n": 1500,
+     "pct": 3.13,
+     "ci": [
+      2.36,
+      4.14
+     ]
+    },
+    "acc12": {
+     "k": 64,
+     "n": 64
+    }
+   }
+  },
+  {
+   "id": "B3",
+   "round": "A2",
+   "text": "Discovery on M3 recovers c o3 d, a o1 b, answer",
+   "verdict": "confirmed",
+   "observed": [
+    "(c o3 d)",
+    "(a o1 b)",
+    "((a o1 b) o2 (c o3 d))"
+   ]
+  },
+  {
+   "id": "B4",
+   "round": "A2",
+   "text": "Discovery on M2 recovers the chain",
+   "verdict": "confirmed",
+   "observed": [
+    "(a o1 b)",
+    "((a o1 b) o2 c)",
+    "(((a o1 b) o2 c) o3 d)"
+   ]
+  },
+  {
+   "id": "B5",
+   "round": "A2",
+   "text": "M3 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "precision": 100.0,
+    "coverage": 98.98
+   }
+  },
+  {
+   "id": "B6",
+   "round": "A2",
+   "text": "M2 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "precision": 100.0,
+    "coverage": 98.97
+   }
+  },
+  {
+   "id": "C1",
+   "round": "A3",
+   "text": "M4 accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1470,
+    "n": 1500,
+    "pct": 98.0,
+    "ci": [
+     97.16,
+     98.6
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "round": "A3",
+   "text": "Grammar-only discovery marks all 3 latents unexplained",
+   "verdict": "confirmed",
+   "observed": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "C3",
+   "round": "A3",
+   "text": "Growth finds S = {a, b} and the learned table is ≥ 95% correct",
+   "verdict": "confirmed",
+   "observed": {
+    "S": [
+     "a",
+     "b"
+    ],
+    "agreement": {
+     "k": 496,
+     "n": 496,
+     "pct": 100.0,
+     "ci": [
+      99.23,
+      100.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "round": "A3",
+   "text": "Grown grammar recovers latent 2 = t o2 c and latent 3 = (t o2 c) o3 d",
+   "verdict": "confirmed",
+   "observed": {
+    "1": "t",
+    "2": "(t o2 c)",
+    "3": "((t o2 c) o3 d)"
+   }
+  },
+  {
+   "id": "C5",
+   "round": "A3",
+   "text": "M4 translation: precision ≥ 95%, coverage ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "precision": 100.0,
+    "coverage": 98.5
+   }
+  },
+  {
+   "id": "C6",
+   "round": "A3",
+   "text": "Regression on M2, M3: same vocabularies, no new primitive",
+   "verdict": "confirmed",
+   "observed": {
+    "M2": {
+     "primitives": 0,
+     "precision": {
+      "k": 4410,
+      "n": 4410,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "coverage": {
+      "k": 4410,
+      "n": 4476,
+      "pct": 98.53,
+      "ci": [
+       98.13,
+       98.84
+      ]
+     }
+    },
+    "M3": {
+     "primitives": 0,
+     "precision": {
+      "k": 4450,
+      "n": 4450,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "coverage": {
+      "k": 4450,
+      "n": 4500,
+      "pct": 98.89,
+      "ci": [
+       98.54,
+       99.16
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "D1",
+   "round": "A4",
+   "text": "M5 accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1494,
+    "n": 1500,
+    "pct": 99.6,
+    "ci": [
+     99.13,
+     99.82
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "round": "A4",
+   "text": "Amendment-3 code leaves latent 1 unexplained and proposes nothing false",
+   "verdict": "confirmed",
+   "observed": {
+    "1": null,
+    "2": null,
+    "3": null
+   }
+  },
+  {
+   "id": "D3",
+   "round": "A4",
+   "text": "21–25 symbols for latent 1, purity ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "m": 23,
+    "purity": {
+     "k": 1446,
+     "n": 1446,
+     "pct": 100.0,
+     "ci": [
+      99.74,
+      100.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "D4",
+   "round": "A4",
+   "text": "Learned readout table matches T2 on ≥ 95% of its cells",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 506,
+    "n": 506,
+    "pct": 100.0,
+    "ci": [
+     99.25,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "D5",
+   "round": "A4",
+   "text": "M5 translation: precision ≥ 95%, coverage ≥ 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "precision": 99.68,
+    "coverage": 97.55
+   }
+  },
+  {
+   "id": "D6",
+   "round": "A4",
+   "text": "Regression on M4: no extra primitive, precision ≥ 95%, coverage ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "primitives": 1,
+    "precision": {
+     "k": 4368,
+     "n": 4368,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "coverage": {
+     "k": 4368,
+     "n": 4437,
+     "pct": 98.44,
+     "ci": [
+      98.04,
+      98.77
+     ]
+    }
+   }
+  },
+  {
+   "id": "E1",
+   "round": "A5",
+   "text": "M5 latent-1 wrong-symbol detection ≥ 99.5% (old verifier < 99.5%)",
+   "verdict": "confirmed",
+   "observed": {
+    "new": {
+     "random": {
+      "k": 1492,
+      "n": 1492,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     },
+     "off_by_one": {
+      "k": 1492,
+      "n": 1492,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "old": {
+     "random": 96.38,
+     "off_by_one": 95.84
+    }
+   }
+  },
+  {
+   "id": "E2",
+   "round": "A5",
+   "text": "M5 latent-1 precision ≥ 99%, coverage ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "coverage": {
+     "k": 1491,
+     "n": 1492,
+     "pct": 99.93,
+     "ci": [
+      99.62,
+      99.99
+     ]
+    },
+    "precision": {
+     "k": 1491,
+     "n": 1491,
+     "pct": 100.0,
+     "ci": [
+      99.74,
+      100.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "E3",
+   "round": "A5",
+   "text": "M2 coverage ≥ 99.5% with precision ≥ 99%",
+   "verdict": "confirmed",
+   "observed": {
+    "coverage": {
+     "k": 4483,
+     "n": 4491,
+     "pct": 99.82,
+     "ci": [
+      99.65,
+      99.91
+     ]
+    },
+    "precision": {
+     "k": 4483,
+     "n": 4483,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "E4",
+   "round": "A5",
+   "text": "Clean false-reject ≤ 2% on every model",
+   "verdict": "confirmed",
+   "observed": {
+    "M2": 0.18,
+    "M3": 0.0,
+    "M4": 0.47,
+    "M5": 0.07
+   }
+  },
+  {
+   "id": "E5",
+   "round": "A5",
+   "text": "Random and off-by-one detection ≥ 99.5% on every model",
+   "verdict": "confirmed",
+   "observed": {
+    "M2": {
+     "random": 100.0,
+     "off_by_one": 100.0
+    },
+    "M3": {
+     "random": 100.0,
+     "off_by_one": 100.0
+    },
+    "M4": {
+     "random": 100.0,
+     "off_by_one": 100.0
+    },
+    "M5": {
+     "random": 100.0,
+     "off_by_one": 100.0
+    }
+   }
+  },
+  {
+   "id": "F1",
+   "round": "A6",
+   "text": "M6 accuracy ≥ 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1497,
+    "n": 1500,
+    "pct": 99.8,
+    "ci": [
+     99.41,
+     99.93
+    ]
+   }
+  },
+  {
+   "id": "F2",
+   "round": "A6",
+   "text": "Amendment-4 code leaves latents 1 and 2 unexplained and proposes nothing false",
+   "verdict": "confirmed",
+   "observed": {
+    "1": null,
+    "2": null,
+    "3": null
+   }
+  },
+  {
+   "id": "F3",
+   "round": "A6",
+   "text": "Latent 2 read through latent 3 (S′ = {d}), latent 1 through latent 2 (S′ = {c}); 21–25 symbols each, purity ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "rec": {
+     "1": {
+      "E": "symbol of Table(a,b)",
+      "readout": "G1(z,c) -> G2(z,d) -> z",
+      "intervention": 1.0,
+      "m": 23,
+      "through": 2,
+      "S2": [
+       "c"
+      ]
+     },
+     "2": {
+      "E": "symbol of Table(c,s1)",
+      "readout": "G2(z,d) -> z",
+      "intervention": 1.0,
+      "m": 23,
+      "through": 3,
+      "S2": [
+       "d"
+      ]
+     },
+     "3": {
+      "E": "Table(d,s2)",
+      "readout": "z",
+      "intervention": 1.0,
+      "m": null,
+      "through": null,
+      "S2": null
+     }
+    },
+    "s1": {
+     "m": 23,
+     "purity": {
+      "k": 1452,
+      "n": 1452,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "s2": {
+     "m": 23,
+     "purity": {
+      "k": 1407,
+      "n": 1407,
+      "pct": 100.0,
+      "ci": [
+       99.73,
+       100.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "F4",
+   "round": "A6",
+   "text": "Dependencies: latent 1 = Table(a, b); latent 2 = Table(s1, c)",
+   "verdict": "confirmed",
+   "observed": {
+    "1": "symbol of Table(a,b)",
+    "2": "symbol of Table(c,s1)",
+    "3": "Table(d,s2)"
+   }
+  },
+  {
+   "id": "F5",
+   "round": "A6",
+   "text": "Learned readout tables match T2 and T3 on ≥ 95% of cells",
+   "verdict": "confirmed",
+   "observed": [
+    {
+     "k": 506,
+     "n": 506,
+     "pct": 100.0,
+     "ci": [
+      99.25,
+      100.0
+     ]
+    },
+    {
+     "k": 506,
+     "n": 506,
+     "pct": 100.0,
+     "ci": [
+      99.25,
+      100.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "round": "A6",
+   "text": "M6 translation: precision ≥ 99% and coverage ≥ 90% on every latent",
+   "verdict": "confirmed",
+   "observed": {
+    "1": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "2": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    },
+    "3": {
+     "coverage": {
+      "k": 1496,
+      "n": 1497,
+      "pct": 99.93,
+      "ci": [
+       99.62,
+       99.99
+      ]
+     },
+     "precision": {
+      "k": 1496,
+      "n": 1496,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "F7",
+   "round": "A6",
+   "text": "Regression on M5: precision ≥ 99%, coverage ≥ 95%",
+   "verdict": "confirmed",
+   "observed": {
+    "coverage": {
+     "k": 4479,
+     "n": 4482,
+     "pct": 99.93,
+     "ci": [
+      99.8,
+      99.98
+     ]
+    },
+    "precision": {
+     "k": 4479,
+     "n": 4479,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    }
+   }
+  }
+ ],
+ "tally": {
+  "total": 45,
+  "confirmed": 43,
+  "falsified": 2
+ }
+}

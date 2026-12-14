@@ -13,6 +13,8 @@ which remains under its own licence.
 Tools that lean-humanizer runs but does not include (Lean 4, Lake, `leanexport`/lean4export, `nanoda_bin`,
 Ollama and the qwen2.5-coder model) are used under their own licences.
 
-Python packages installed as dependencies (numpy, scipy, and optionally anthropic,
+Python packages installed as dependencies (numpy, scipy, torch, scikit-learn, and optionally anthropic,
 fastapi, uvicorn, matplotlib, markdown, pytest) are not redistributed here and are
 used under their own licences.
+
+The neuralese-translator's latent reasoners follow the design of Coconut (facebookresearch/coconut, MIT) and its logit-lens generator follows CODI's `probe_latent_token.py` (zhenyi4/codi). Both were read as references; no code or weights from either project are included.
