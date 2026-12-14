@@ -1,0 +1,99 @@
+#### f392f2ec6cd0 [rewriting] N-kind=hyp LinearIndepOn.lhs_insert ⊢ LinearIndepOn K v (insert x s)
+   hyps: ['{s : Set ι}', '{x : ι}', '(hs : LinearIndepOn K v s)', "(hx : v x ∉ span K (v '' s))"]
+  S1 rw :: rw [← union_singleton] | in=[] ref=['union_singleton']
+     BEFORE: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ ⊢ LinearIndepOn K v (insert x s)
+     AFTER: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ ⊢ LinearIndepOn K v (s ∪ {x})
+  S2 have :: have x0 : v x ≠ 0 := fun h => hx (h ▸ zero_mem _) | in=['x0'] ref=['h', 'hx', 'zero_mem']
+     BEFORE: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ ⊢ LinearIndepOn K v (s ∪ {x})
+     AFTER: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ x0 : v x ≠ 0 ¦ ⊢ LinearIndepOn K v (s ∪ {x})
+  S3 apply :: apply hs.union (LinearIndepOn.singleton x0) | in=[] ref=['hs.union', 'LinearIndepOn.singleton', 'x0']
+     BEFORE: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ x0 : v x ≠ 0 ¦ ⊢ LinearIndepOn K v (s ∪ {x})
+     AFTER: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ x0 : v x ≠ 0 ¦ ⊢ Disjoint (span K (v '' s)) (span K (v '' {x}))
+  S4 rwa :: rwa [image_singleton, disjoint_span_singleton' x0] | in=[] ref=['image_singleton', "disjoint_span_singleton'", 'x0']
+     BEFORE: ι : Type u' ¦ K : Type u_3 ¦ V : Type u ¦ inst✝² : DivisionRing K ¦ inst✝¹ : AddCommGroup V ¦ inst✝ : Module K V ¦ v : ι → V ¦ s : Set ι ¦ x : ι ¦ hs : LinearIndepOn K v s ¦ hx : v x ∉ span K (v '' s) ¦ x0 : v x ≠ 0 ¦ ⊢ Disjoint (span K (v '' s)) (span K (v '' {x}))
+     AFTER: []
+#### 827a8bc4d12a [structural] N-kind=stale lhs_copyCount_of_isEmpty ⊢ G.copyCount H = 1
+   hyps: ['[IsEmpty W]', '(G : SimpleGraph V)', '(H : SimpleGraph W)']
+  S1 cases :: cases nonempty_fintype W | in=[] ref=['nonempty_fintype', 'W']
+     BEFORE: V : Type u_1 ¦ W : Type u_2 ¦ inst✝¹ : Fintype V ¦ inst✝ : IsEmpty W ¦ G : SimpleGraph V ¦ H : SimpleGraph W ¦ ⊢ G.copyCount H = 1
+     AFTER: case intro ¦ V : Type u_1 ¦ W : Type u_2 ¦ inst✝¹ : Fintype V ¦ inst✝ : IsEmpty W ¦ G : SimpleGraph V ¦ H : SimpleGraph W ¦ val✝ : Fintype W ¦ ⊢ G.copyCount H = 1
+  S2 exact :: exact (copyCount_le_labelledCopyCount.trans_eq <| labelledCopyCount_of_isEmpty ..).antisymm <| copyCount_pos.2 .of_isEmpty | in=[] ref=['copyCount_le_labelledCopyCount.trans_eq', 'labelledCopyCount_of_isEmpty', 'antisymm', 'copyCount_pos.2', 'of_isEmpty']
+     BEFORE: case intro ¦ V : Type u_1 ¦ W : Type u_2 ¦ inst✝¹ : Fintype V ¦ inst✝ : IsEmpty W ¦ G : SimpleGraph V ¦ H : SimpleGraph W ¦ val✝ : Fintype W ¦ ⊢ G.copyCount H = 1
+     AFTER: []
+#### e9334e5e7639 [goalbuild] N-kind=closure lhs_abs_lt_norm_sub_of_not_sameRay ⊢ |‖x‖ - ‖y‖| < ‖x - y‖
+   hyps: ['(h : ¬SameRay ℝ x y)']
+  S1 refine :: refine abs_sub_lt_iff.2 ⟨lt_norm_sub_of_not_sameRay h, ?_⟩ | in=[] ref=['abs_sub_lt_iff.2', 'lt_norm_sub_of_not_sameRay', 'h']
+     BEFORE: E : Type u_2 ¦ inst✝² : NormedAddCommGroup E ¦ inst✝¹ : NormedSpace ℝ E ¦ inst✝ : StrictConvexSpace ℝ E ¦ x y : E ¦ h : ¬SameRay ℝ x y ¦ ⊢ |‖x‖ - ‖y‖| < ‖x - y‖
+     AFTER: E : Type u_2 ¦ inst✝² : NormedAddCommGroup E ¦ inst✝¹ : NormedSpace ℝ E ¦ inst✝ : StrictConvexSpace ℝ E ¦ x y : E ¦ h : ¬SameRay ℝ x y ¦ ⊢ ‖y‖ - ‖x‖ < ‖x - y‖
+  S2 rw :: rw [norm_sub_rev] | in=[] ref=['norm_sub_rev']
+     BEFORE: E : Type u_2 ¦ inst✝² : NormedAddCommGroup E ¦ inst✝¹ : NormedSpace ℝ E ¦ inst✝ : StrictConvexSpace ℝ E ¦ x y : E ¦ h : ¬SameRay ℝ x y ¦ ⊢ ‖y‖ - ‖x‖ < ‖x - y‖
+     AFTER: E : Type u_2 ¦ inst✝² : NormedAddCommGroup E ¦ inst✝¹ : NormedSpace ℝ E ¦ inst✝ : StrictConvexSpace ℝ E ¦ x y : E ¦ h : ¬SameRay ℝ x y ¦ ⊢ ‖y‖ - ‖x‖ < ‖y - x‖
+  S3 exact :: exact lt_norm_sub_of_not_sameRay (mt SameRay.symm h) | in=[] ref=['lt_norm_sub_of_not_sameRay', 'mt', 'SameRay.symm', 'h']
+     BEFORE: E : Type u_2 ¦ inst✝² : NormedAddCommGroup E ¦ inst✝¹ : NormedSpace ℝ E ¦ inst✝ : StrictConvexSpace ℝ E ¦ x y : E ¦ h : ¬SameRay ℝ x y ¦ ⊢ ‖y‖ - ‖x‖ < ‖y - x‖
+     AFTER: []
+#### ab8b9cb5ed23 [decision] N-kind=formula lhs_a_zero ⊢ a 0 = (1 : QuaternionGroup n)
+   hyps: []
+  S1 rfl :: rfl | in=[] ref=[]
+     BEFORE: n : ℕ ¦ ⊢ a 0 = 1
+     AFTER: []
+#### 92d113a89d59 [other] N-kind=method lhs_comp_deterministic_eq_comap ⊢ κ ∘ₖ deterministic g hg = comap κ g hg
+   hyps: ['(κ : Kernel α β)', '(hg : Measurable g)']
+  S1 ext :: ext a s hs | in=[] ref=['a', 's', 'hs']
+     BEFORE: α : Type u_1 ¦ β : Type u_2 ¦ mα : MeasurableSpace α ¦ mβ : MeasurableSpace β ¦ γ : Type u_4 ¦ mγ : MeasurableSpace γ ¦ g : γ → α ¦ κ : Kernel α β ¦ hg : Measurable g ¦ ⊢ κ ∘ₖ deterministic g hg = κ.comap g hg
+     AFTER: α : Type u_1 ¦ β : Type u_2 ¦ mα : MeasurableSpace α ¦ mβ : MeasurableSpace β ¦ γ : Type u_4 ¦ mγ : MeasurableSpace γ ¦ g : γ → α ¦ κ : Kernel α β ¦ hg : Measurable g ¦ a : γ ¦ s : Set β ¦ hs : MeasurableSet s ¦ ⊢ ((κ ∘ₖ deterministic g hg) a) s = ((κ.comap g hg) a) s
+  S2 simp_rw :: simp_rw [comap_apply' _ _ _ s, comp_apply' _ _ _ hs, deterministic_apply hg a, lintegral_dirac' _ (Kernel.measurable_coe κ hs)] | in=[] ref=["comap_apply'", 's', "comp_apply'", 'hs', 'deterministic_apply', 'hg', 'a', "lintegral_dirac'"]
+     BEFORE: α : Type u_1 ¦ β : Type u_2 ¦ mα : MeasurableSpace α ¦ mβ : MeasurableSpace β ¦ γ : Type u_4 ¦ mγ : MeasurableSpace γ ¦ g : γ → α ¦ κ : Kernel α β ¦ hg : Measurable g ¦ a : γ ¦ s : Set β ¦ hs : MeasurableSet s ¦ ⊢ ((κ ∘ₖ deterministic g hg) a) s = ((κ.comap g hg) a) s
+     AFTER: []
+#### 32fd9ffbee17 [rewriting] N-kind=other lhs_hasSum_integral_sum_dirac ⊢ HasSum (fun i ↦ (c i).toReal • f (x i)) (∫ x, f x ∂Measure.sum (fun i ↦ (c i) • .dirac (x i)))
+   hyps: ['[CompleteSpace E]', '(hc : ∀ i, c i ≠ ∞)', '(hf : Summable (fun i ↦ (c i).toReal * ‖f (x i)‖))']
+  S1 simpa :: simpa using hasSum_integral_measure (integrable_sum_dirac hc hf) | in=[] ref=['hasSum_integral_measure', 'integrable_sum_dirac', 'hc', 'hf']
+     BEFORE: ι : Type u_1 ¦ X : Type u_2 ¦ E : Type u_3 ¦ inst✝⁴ : Countable ι ¦ mX : MeasurableSpace X ¦ inst✝³ : NormedAddCommGroup E ¦ f : X → E ¦ inst✝² : NormedSpace ℝ E ¦ inst✝¹ : MeasurableSingletonClass X ¦ x : ι → X ¦ c : ι → ℝ≥0∞ ¦ inst✝ : CompleteSpace E ¦ hc : ∀ (i : ι), c i ≠ ∞ ¦ hf : Summable fun i => (c i).toReal * ‖f (x i)‖ ¦ ⊢ HasSum (fun i => (c i).toReal • f (x i)) (∫ (x : X), f x ∂Measure.sum fun i => c i • Me
+     AFTER: []
+#### c1bb1d06260d [structural] N-kind=hyp lhs_exists_of_res_eq_of_qcqs ⊢ ∃ n, s ^ n * f = s ^ n * g
+   hyps: ['{X : Scheme.{u}}', '{U : TopologicalSpace.Opens X}', '(hU : IsCompact U.carrier)', "(hU' : IsQuasiSeparated U.carrier)", '{f g s : Γ(X, U)}', '(hfg : f |_ X.basicOpen s = g |_ X.basicOpen s)']
+  S1 obtain :: obtain ⟨n, hc⟩ := (isLocalization_basicOpen_of_qcqs hU hU' s).exists_of_eq s hfg | in=['n', 'hc'] ref=['isLocalization_basicOpen_of_qcqs', 'hU', "hU'", 's', 'exists_of_eq', 'hfg']
+     BEFORE: X : Scheme ¦ U : Opens ↥X ¦ hU : IsCompact U.carrier ¦ hU' : IsQuasiSeparated U.carrier ¦ f g s : ↑Γ(X, U) ¦ hfg : (f |_ X.basicOpen s) ⋯ = (g |_ X.basicOpen s) ⋯ ¦ ⊢ ∃ n, s ^ n * f = s ^ n * g
+     AFTER: X : Scheme ¦ U : Opens ↥X ¦ hU : IsCompact U.carrier ¦ hU' : IsQuasiSeparated U.carrier ¦ f g s : ↑Γ(X, U) ¦ hfg : (f |_ X.basicOpen s) ⋯ = (g |_ X.basicOpen s) ⋯ ¦ n : ℕ ¦ hc : s ^ n * f = s ^ n * g ¦ ⊢ ∃ n, s ^ n * f = s ^ n * g
+  S2 use :: use n | in=[] ref=['n']
+     BEFORE: X : Scheme ¦ U : Opens ↥X ¦ hU : IsCompact U.carrier ¦ hU' : IsQuasiSeparated U.carrier ¦ f g s : ↑Γ(X, U) ¦ hfg : (f |_ X.basicOpen s) ⋯ = (g |_ X.basicOpen s) ⋯ ¦ n : ℕ ¦ hc : s ^ n * f = s ^ n * g ¦ ⊢ ∃ n, s ^ n * f = s ^ n * g
+     AFTER: []
+#### c809ba548102 [goalbuild] N-kind=stale lhs_G2_T_transform ⊢ G2 ∣[(2 : ℤ)] T = G2
+   hyps: []
+  S1 ext :: ext z | in=[] ref=['z']
+     BEFORE: ⊢ G2 ∣[2] T = G2
+     AFTER: z : ℍ ¦ ⊢ (G2 ∣[2] T) z = G2 z
+  S2 simp :: simp [SL_slash_def, modular_T_smul z, G2_eq_tsum_cexp, denom_apply, ← exp_periodic.nat_mul 1 (2 * π * I * z)] | in=[] ref=['SL_slash_def', 'modular_T_smul', 'z', 'G2_eq_tsum_cexp', 'denom_apply', 'exp_periodic.nat_mul', 'π', 'I']
+     BEFORE: z : ℍ ¦ ⊢ (G2 ∣[2] T) z = G2 z
+     AFTER: z : ℍ ¦ ⊢ ∑' (n : ℕ+), ↑((ArithmeticFunction.sigma 1) ↑n) * cexp (2 * ↑π * I * (1 + ↑z)) ^ ↑n = ¦     ∑' (n : ℕ+), ↑((ArithmeticFunction.sigma 1) ↑n) * cexp (2 * ↑π * I * ↑z + 2 * ↑π * I) ^ ↑n
+  S3 grind :: grind | in=[] ref=[]
+     BEFORE: z : ℍ ¦ ⊢ ∑' (n : ℕ+), ↑((ArithmeticFunction.sigma 1) ↑n) * cexp (2 * ↑π * I * (1 + ↑z)) ^ ↑n = ¦     ∑' (n : ℕ+), ↑((ArithmeticFunction.sigma 1) ↑n) * cexp (2 * ↑π * I * ↑z + 2 * ↑π * I) ^ ↑n
+     AFTER: []
+#### 2463ac5e7644 [decision] N-kind=closure lhs_mem_killingCompl ⊢ x ∈ I.killingCompl ↔ ∀ y ∈ I, killingForm R L y x = 0
+   hyps: ['{x : L}']
+  S1 rfl :: rfl | in=[] ref=[]
+     BEFORE: R : Type u_1 ¦ L : Type u_3 ¦ inst✝² : CommRing R ¦ inst✝¹ : LieRing L ¦ inst✝ : LieAlgebra R L ¦ I : LieIdeal R L ¦ x : L ¦ ⊢ x ∈ killingCompl R L I ↔ ∀ y ∈ I, ((killingForm R L) y) x = 0
+     AFTER: []
+#### 3acc45cd2eb9 [other] N-kind=formula lhs_injective ⊢ Function.Injective ⇑f
+   hyps: ['(hf : f.FaithfullyFlat)']
+  S1 algebraize :: algebraize [f] | in=[] ref=['f']
+     BEFORE: R : Type u_1 ¦ S : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing S ¦ f : R →+* S ¦ hf : f.FaithfullyFlat ¦ ⊢ Function.Injective ⇑f
+     AFTER: R : Type u_1 ¦ S : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing S ¦ f : R →+* S ¦ hf : f.FaithfullyFlat ¦ algInst✝ : Algebra R S := f.toAlgebra ¦ algebraizeInst✝ : Module.FaithfullyFlat R S ¦ ⊢ Function.Injective ⇑f
+  S2 exact :: exact FaithfulSMul.algebraMap_injective R S | in=[] ref=['FaithfulSMul.algebraMap_injective', 'R', 'S']
+     BEFORE: R : Type u_1 ¦ S : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing S ¦ f : R →+* S ¦ hf : f.FaithfullyFlat ¦ algInst✝ : Algebra R S := f.toAlgebra ¦ algebraizeInst✝ : Module.FaithfullyFlat R S ¦ ⊢ Function.Injective ⇑f
+     AFTER: []
+#### 0186c4f08d13 [rewriting] N-kind=direction lhs_mem_fintypeAffineCoords_iff_sum ⊢ w ∈ fintypeAffineCoords ι k ↔ ∑ i, w i = 1
+   hyps: ['[Fintype ι]', '{w : ι → k}']
+  S1 simp :: simp [fintypeAffineCoords, Fintype.linearCombination_apply] | in=[] ref=['fintypeAffineCoords', 'Fintype.linearCombination_apply']
+     BEFORE: ι : Type u_1 ¦ k : Type u_2 ¦ inst✝¹ : Ring k ¦ inst✝ : Fintype ι ¦ w : ι → k ¦ ⊢ w ∈ fintypeAffineCoords ι k ↔ ∑ i, w i = 1
+     AFTER: []
+#### f7a695359126 [structural] N-kind=other Subset.lhs_union_eq_right ⊢ xs ∪ ys = ys
+   hyps: ['{xs ys : List α}', '(h : xs ⊆ ys)']
+  S1 induction :: induction xs with | in=[] ref=['xs']
+     BEFORE: α : Type u_1 ¦ inst✝ : DecidableEq α ¦ xs ys : List α ¦ h : xs ⊆ ys ¦ ⊢ xs ∪ ys = ys
+     AFTER: None
+  S2 simp :: simp | in=[] ref=[]
+     BEFORE: case nil ¦ α : Type u_1 ¦ inst✝ : DecidableEq α ¦ ys : List α ¦ h : [] ⊆ ys ¦ ⊢ [] ∪ ys = ys
+     AFTER: []
+  S3 rw :: rw [cons_union, insert_of_mem <| mem_union_right _ <| h mem_cons_self, ih <| subset_of_cons_subset h] | in=['x', 'xs', 'ih'] ref=['cons_union', 'insert_of_mem', 'mem_union_right', 'h', 'mem_cons_self', 'subset_of_cons_subset']
+     BEFORE: case cons ¦ α : Type u_1 ¦ inst✝ : DecidableEq α ¦ ys : List α ¦ x : α ¦ xs : List α ¦ ih : xs ⊆ ys → xs ∪ ys = ys ¦ h : x :: xs ⊆ ys ¦ ⊢ x :: xs ∪ ys = ys
+     AFTER: []

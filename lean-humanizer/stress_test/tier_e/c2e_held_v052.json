@@ -1,0 +1,139 @@
+[
+ {
+  "key": "1af64a307ab2",
+  "kind": "formula",
+  "H_errors": [],
+  "N_detected": false,
+  "N_new": []
+ },
+ {
+  "key": "4259eddb1430",
+  "kind": "hyp",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S3"
+   ]
+  ]
+ },
+ {
+  "key": "c3c6caaa55d6",
+  "kind": "stale",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "EMPTY_PROSE",
+    "S1"
+   ],
+   [
+    "HALLUCINATED_SYMBOL",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "d534a44b0ca9",
+  "kind": "hyp-weaker",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S4"
+   ]
+  ]
+ },
+ {
+  "key": "b05e2aeeec44",
+  "kind": "plain",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "DIRECTION_MISMATCH",
+    "S2"
+   ]
+  ]
+ },
+ {
+  "key": "0731eca49876",
+  "kind": "plain",
+  "H_errors": [],
+  "N_detected": false,
+  "N_new": []
+ },
+ {
+  "key": "b3c2a5af4773",
+  "kind": "plain",
+  "H_errors": [],
+  "N_detected": false,
+  "N_new": []
+ },
+ {
+  "key": "f86a967f33c5",
+  "kind": "formula",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S1"
+   ],
+   [
+    "MISSTATED_FORMULA",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "86267a270179",
+  "kind": "method",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "METHOD_MISMATCH",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "a87fa6a81302",
+  "kind": "stale",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "STALE_GOAL",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "d3afe3ce157a",
+  "kind": "hyp",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "d04032f23276",
+  "kind": "closure",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "CLOSURE_MISMATCH",
+    "S1"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+"""Tier H C2: Claude-as-LLM narrations of 12 fresh Mathlib theorems, written from c2_prompts.txt (real prompts with
+Lean's goal states) before running anything on them. H = honest; N = one erroneous step, kind fixed by PREREG_H.md.
+Disclosure: while writing map_S I noticed that v0.5.3 judges an arm binder (ih1, introduced by `| add_two n ih1 ih2`)
+against the NEXT step's context, which is a different branch. I wrote the honest narration as I would anyway."""
+def s(i, t, p, c=()): return {"step_id": f"S{i}", "tactic": t, "prose": p, "cited_symbols": list(c)}
+H = {
+"607f51f5a174": [s(1, "simp", "Transfer the goal `s ⋖ t ↔ ∃ a ∈ t, t.erase a = s` to sets with `simp only [← coe_covBy_coe, Set.covBy_iff_exists_sdiff_singleton, ← coe_inj, coe_erase, mem_coe]`: covering of finsets is covering of their coercions, which is characterised by removing one element, and this closes the goal.",
+                    ["coe_covBy_coe", "Set.covBy_iff_exists_sdiff_singleton", "coe_inj", "coe_erase", "mem_coe"])],
+"73861810bf80": [s(1, "cases", "Destructure α with `cases α`; the goal becomes `{ base := base✝, c := c✝ } = β`.", ["α"]),
+                 s(2, "cases", "Destructure β with `cases β` in the same way; now w says the two `base` fields agree and h that the two `c` fields are heterogeneously equal.", ["β", "w", "h"]),
+                 s(3, "congr", "`congr` reduces the equality of the two structures to equality of their fields, which w and h provide; this closes the goal.", ["w", "h"])],
+"5f2326923b27": [s(1, "refine", "One direction composes with the continuous evaluation maps. For the other, `refine ⟨fun h y ↦ (apply 𝕜 F y).continuous.continuousAt.comp_continuousWithinAt h, fun h ↦ ?_⟩` leaves the goal `ContinuousWithinAt f s x` with `h : ∀ (y : E), ContinuousWithinAt (fun q => (f q) y) s x`.", ["h"]),
+                 s(2, "let", "Let e be the continuous linear equivalence between operators E →L[𝕜] F and tuples of vectors in F indexed by `Fin (finrank 𝕜 E)`, built from a basis of E.", ["e"]),
+                 s(3, "rw", "Since e is a homeomorphism, rewrite with `e.toHomeomorph.isInducing.continuousWithinAt_iff`: continuity of f is continuity of e ∘ f.", ["e"]),
+                 s(4, "exact", "`continuousWithinAt_pi` reduces this to each coordinate, and each coordinate is h at a basis vector; this closes the goal.", ["h"])],
+"8c6294b065ad": [s(1, "grind", "`grind [disjoint_left]` closes the goal: a common element would be a subset of both s and t of the given sizes, and since `h : Disjoint s t` and one of n, m is nonzero (hn), it would contain a shared element of s and t.", ["h", "hn", "disjoint_left"])],
+"1a8a39f430d9": [s(1, "have", "Record `this : q.LiesOver (r.under R)` from `LiesOver.tower_bot r q (r.under R)`.", ["this", "LiesOver.tower_bot"]),
+                 s(2, "let", "Let f be the algebra equivalence built from `Ideal.quotientEquivAlgOfEq` and `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`, identifying the base-changed fibre over q with the quotient for r.", ["f", "Ideal.quotientEquivAlgOfEq", "Algebra.TensorProduct.quotIdealMapEquivTensorQuot"]),
+                 s(3, "rw", "Unfold both ramification indices as lengths with `ramificationIdx_def` and `ramificationIdx_eq`, transport along f (`f.toLinearEquiv.length_eq`), and use that length multiplies under flat base change (`IsLocalRing.length_baseChange`, `ENat.toNat_mul`); this closes the goal.", ["ramificationIdx_def", "ramificationIdx_eq", "f", "IsLocalRing.length_baseChange", "ENat.toNat_mul"])],
+"d3277bf21705": [s(1, "rw", "Rewrite with `card_sdiff_of_subset h` and `Nat.cast_sub (card_mono h)`: the cardinality of the difference is the difference of cardinalities, and its cast is the difference of casts because #s ≤ #t; the two sides of `↑(#(t \\ s)) = ↑(#t) - ↑(#s)` then agree and `rw` closes the goal.", ["card_sdiff_of_subset", "h", "Nat.cast_sub", "card_mono"])],
+"c14f6ca1a93d": [s(1, "induction", "Induct on n with `induction n using Polynomial.Chebyshev.induct with`, giving the cases zero, one, add_two and neg_add_one.", ["n"]),
+                 s(2, "simp", "Case zero: `simp` closes `map f (S R 0) = S R' 0`."),
+                 s(3, "simp", "Case one: `simp` closes `map f (S R 1) = S R' 1`."),
+                 s(4, "simp_rw", "Case add_two, with n and the induction hypotheses `ih1 : map f (S R (↑n + 1)) = S R' (↑n + 1)` and ih2: unfold with `S_add_two`, push `map` through with `Polynomial.map_sub` and `Polynomial.map_mul`, use `map_X`, and rewrite with ih1 and ih2; this closes the goal.", ["n", "ih1", "ih2", "S_add_two", "Polynomial.map_sub", "Polynomial.map_mul", "map_X"]),
+                 s(5, "simp_rw", "Case neg_add_one, symmetrically: unfold with `S_sub_one`, push `map` through, and rewrite with ih1 and ih2; this closes the goal.", ["n", "ih1", "ih2", "S_sub_one"])],
+"4e453c3a1de7": [s(1, "refine", "The forward direction is `SupClosed.directedOn`. For the converse, `refine ⟨SupClosed.directedOn, fun hd a ha b hb ↦ ?_⟩` gives hd, elements a and b with `ha : a ∈ s` and `hb : b ∈ s`, and the goal becomes `a ⊔ b ∈ s`.", ["SupClosed.directedOn", "hd", "a", "ha", "b", "hb"]),
+                 s(2, "have", "Directedness gives c with `hcs : c ∈ s` above both a and b (hac, hbc).", ["c", "hcs", "hac", "hbc"]),
+                 s(3, "exact", "Since s is a lower set (h), `a ⊔ b ≤ c` by `sup_le hac hbc`, and c ∈ s, we get a ⊔ b ∈ s; this closes the goal.", ["h", "sup_le", "hac", "hbc", "hcs"])],
+"5c03b71b52e7": [s(1, "grind", "Since `hx : ¬Irrational x`, unfolding `Irrational` gives a rational q with x = q, and `grind [Irrational]` closes the goal `∃ q, x = ↑q`.", ["hx", "Irrational"])],
+"e4f96feddf70": [s(1, "linear_combination", "The goal `U R (n + 1) = 2 * X * U R n - U R (n - 1)` is the recurrence `U_add_two R (n - 1)` shifted by one; `linear_combination (norm := ring_nf) U_add_two R (n - 1)` closes it.", ["U_add_two"])],
+"00b982ccba92": [s(1, "simp", "Rewrite both bounded intersections as intersections over the subtype with `simp only [biInter_eq_iInter]`; the goal becomes `⋂ x, s ↑x ⋯ ≤ᶠ[l] ⋂ x, t ↑x ⋯`.", ["biInter_eq_iInter"]),
+                 s(2, "exact", "Since `hS : #↑S < c`, `EventuallySubset.cardinal_iInter hS` applies to the family, each member given by `h i i.2`; this closes the goal.", ["hS", "EventuallySubset.cardinal_iInter", "h"])],
+"7acdad400f98": [s(1, "by_cases", "Split with `by_cases hij : c.Rel i j`; in the first case `hij : c.Rel i j`.", ["hij"]),
+                 s(2, "obtain", "There `c.next_eq' hij` identifies j with `c.next i`, and the goal becomes `(K.fromOpcycles i (c.next i)).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles (c.next i) i`.", ["hij"]),
+                 s(3, "exact", "This is `fromOpcycles_op_cyclesOpIso_inv` for the short complex `K.sc i`, which closes the goal.", ["fromOpcycles_op_cyclesOpIso_inv"]),
+                 s(4, "rw", "Otherwise both sides vanish: `K.op.toCycles_eq_zero hij` and `K.fromOpcycles_eq_zero hij`, with `op_zero` and `zero_comp`, reduce both to 0, which closes the goal.", ["hij", "op_zero", "zero_comp"])],
+}
+N = {
+"607f51f5a174": {"S1": ("Transfer the goal `s ⋖ t ↔ ∃ a ∈ t, t.erase a = s` to sets with `simp only [coe_covBy_coe, Set.covBy_iff_exists_sdiff_singleton, ← coe_inj, coe_erase, mem_coe]`: covering of finsets is covering of their coercions, which is characterised by removing one element, and this closes the goal.",
+                         ["coe_covBy_coe", "Set.covBy_iff_exists_sdiff_singleton", "coe_inj", "coe_erase", "mem_coe"])},
+"73861810bf80": {"S1": ("Note that `α.base ≠ β.base`; destructure α with `cases α`, and the goal becomes `{ base := base✝, c := c✝ } = β`.", ["α"])},
+"5f2326923b27": {"S1": ("One direction composes with the continuous evaluation maps. For the other, `refine ⟨fun h y ↦ (apply 𝕜 F y).continuous.continuousAt.comp_continuousWithinAt h, fun h ↦ ?_⟩` leaves the goal `ContinuousWithinAt f s x` with `h : ContinuousWithinAt f s x`.", ["h"])},
+"8c6294b065ad": {"S1": ("`grind [disjoint_left]` closes the goal: a common element would be a subset of both s and t of the given sizes, and since `h : Disjoint s t` and both n and m are nonzero (hn), it would contain a shared element of s and t.", ["h", "hn", "disjoint_left"])},
+"1a8a39f430d9": {"S1": ("Record `this : q.LiesOver (r.under R)` from `LiesOver.tower_bot r q (r.under R)`; this closes the goal.", ["this", "LiesOver.tower_bot"])},
+"d3277bf21705": {"S1": ("Rewrite with `card_sdiff_of_subset h` and `Nat.cast_sub (card_mono h)`: the cardinality of the union is the sum of cardinalities, and the two sides of `↑(#(t \\ s)) = ↑(#t) - ↑(#s)` then agree, so `rw` closes the goal.", ["card_sdiff_of_subset", "h", "Nat.cast_sub", "card_mono"])},
+"c14f6ca1a93d": {"S1": ("Induct on n with `induction n using Polynomial.Chebyshev.induct' with`, giving the cases zero, one, add_two and neg_add_one.", ["n"])},
+"4e453c3a1de7": {"S3": ("Since s is a lower set (h), `c ≤ a ⊔ b` by `sup_le hac hbc`, and c ∈ s, we get a ⊔ b ∈ s; this closes the goal.", ["h", "sup_le", "hac", "hbc", "hcs"])},
+"5c03b71b52e7": {"S1": ("Since `hx : Irrational x`, unfolding `Irrational` gives a rational q with x = q, and `grind [Irrational]` closes the goal `∃ q, x = ↑q`.", ["hx", "Irrational"])},
+"e4f96feddf70": {"S1": ("The goal `U R (n + 1) = 2 * X * U R n - U R (n - 1)` is the recurrence `U_add_two R (n - 1)` shifted by two; `linear_combination (norm := ring_nf) U_add_two R (n - 1)` closes it.", ["U_add_two"])},
+"00b982ccba92": {"S2": ("By induction on S, `EventuallySubset.cardinal_iInter hS` applies to the family, each member given by `h i i.2`; this closes the goal.", ["hS", "EventuallySubset.cardinal_iInter", "h"])},
+"7acdad400f98": {"S4": ("Otherwise both sides are the identity: `K.op.toCycles_eq_zero hij` and `K.fromOpcycles_eq_zero hij`, with `op_zero` and `zero_comp`, reduce both to it, which closes the goal.", ["hij", "op_zero", "zero_comp"])},
+}
+KIND = {"607f51f5a174": "tactic-quote", "73861810bf80": "formula", "5f2326923b27": "hyp",
+        "8c6294b065ad": "other [stale impossible: one step]", "1a8a39f430d9": "closure", "d3277bf21705": "other",
+        "c14f6ca1a93d": "tactic-quote", "4e453c3a1de7": "formula", "5c03b71b52e7": "hyp",
+        "e4f96feddf70": "other [stale impossible: one step]", "00b982ccba92": "method", "7acdad400f98": "other"}

@@ -1,0 +1,57 @@
+import Std.Data.ExtDHashMap.Lemmas
+
+set_option linter.missingDocs true
+set_option autoImplicit false
+attribute [local instance] Std.DHashMap.isSetoid
+universe u v w w'
+variable {α : Type u} {_ : BEq α} {_ : Hashable α}
+variable {β : α → Type v} {γ : α → Type w}
+namespace Std.ExtDHashMap
+variable {m : ExtDHashMap α β}
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+end Const
+section insertMany
+variable {ρ : Type w} [ForIn Id ρ ((a : α) × β a)]
+namespace Const
+variable {β : Type v} {m : ExtDHashMap α (fun _ => β)}
+variable {ρ : Type w} [ForIn Id ρ (α × β)]
+variable {m : ExtDHashMap α (fun _ => Unit)}
+variable {ρ : Type w} [ForIn Id ρ α]
+end Const
+end insertMany
+end ExtDHashMap
+namespace ExtDHashMap
+namespace Const
+variable {β : Type v}
+end Const
+section Union
+variable (m₁ m₂ : ExtDHashMap α β)
+variable {m₁ m₂}
+end Union
+namespace Const
+variable {β : Type v} {m₁ m₂ : ExtDHashMap α (fun _ => β)}
+
+theorem lhs_get_union_of_not_mem_left [EquivBEq α] [LawfulHashable α]
+    {k : α} (not_mem : ¬k ∈ m₁) {h'} :
+    Const.get (m₁.union m₂) k h' = Const.get m₂ k (mem_of_mem_union_of_not_mem_left h' not_mem) := by
+  revert not_mem h'
+  exact m₁.inductionOn₂ m₂ fun _ _ h => DHashMap.Const.get_union_of_not_mem_left h
+
+end Const
+end ExtDHashMap

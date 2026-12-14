@@ -1,0 +1,6946 @@
+[
+ {
+  "file": "corpus_real/a10fbf670598.lean",
+  "family": "decision",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "le_and_le_add_one_iff",
+  "n_steps": 1,
+  "c1_time": 0.4317974729999605,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f91841148e2d.lean",
+  "family": "decision",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/OfNat.lean",
+  "name": "toPoly",
+  "n_steps": 1,
+  "c1_time": 0.3274535030000152,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/52bed89fdbe1.lean",
+  "family": "decision",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Sat/CNF/Sat.lean",
+  "name": "unsat_def",
+  "n_steps": 1,
+  "c1_time": 0.3161235340000985,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0b88ba472033.lean",
+  "family": "goalbuild",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "normalize_num_den",
+  "n_steps": 2,
+  "c1_time": 0.6575529100000495,
+  "c1_launches": 2,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [
+   "UNVERIFIED_CLAIM"
+  ],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 1
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1ce3842b3bc8.lean",
+  "family": "goalbuild",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Internal/Order/Product.lean",
+  "name": "pprod_le",
+  "n_steps": 1,
+  "c1_time": 0.38366569400000117,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/37928971ca48.lean",
+  "family": "other",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "inv_zero",
+  "n_steps": 3,
+  "c1_time": 0.3774612529998649,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/7dce2807e039.lean",
+  "family": "other",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Tactic/BVDecide/Reflect.lean",
+  "name": "not_congr",
+  "n_steps": 1,
+  "c1_time": 0.7078912669999227,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/56be5876628f.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/Lemmas.lean",
+  "name": "sub_sub",
+  "n_steps": 1,
+  "c1_time": 0.4055600049998702,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/571e383594fc.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "forall_lt_succ_left",
+  "n_steps": 1,
+  "c1_time": 0.30675193000001855,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/79ee7d981561.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/Order.lean",
+  "name": "toNat_of_nonneg",
+  "n_steps": 1,
+  "c1_time": 0.321948687000031,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3710fb003a15.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/Lemmas.lean",
+  "name": "sub_eq_iff_eq_add'",
+  "n_steps": 1,
+  "c1_time": 0.3999867429999995,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/b55d1dbf4952.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "succ_add_sub_one",
+  "n_steps": 1,
+  "c1_time": 0.3953302459999577,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/c734d3a98548.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "div_lt_iff'",
+  "n_steps": 1,
+  "c1_time": 0.3215289859999757,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fd5a4feef2a1.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Grind/Order.lean",
+  "name": "eq_trans_true",
+  "n_steps": 2,
+  "c1_time": 0.3334877529998721,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/ea85e7c9f067.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Grind/Order.lean",
+  "name": "eq_trans_false",
+  "n_steps": 2,
+  "c1_time": 0.3260169280001719,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/38e4fc2cb27e.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Range/Polymorphic/UpwardEnumerable.lean",
+  "name": "UpwardEnumerable.succMany_zero",
+  "n_steps": 1,
+  "c1_time": 0.39022803400007433,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/10f4544cbbba.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/OfNat.lean",
+  "name": "mod_congr",
+  "n_steps": 1,
+  "c1_time": 0.38029205099996943,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fdf3f306f77c.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Slice/Array/Lemmas.lean",
+  "name": "toArray_mkSlice_roo",
+  "n_steps": 1,
+  "c1_time": 0.37186694900015027,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/4aba2985de0e.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "min_add_right_self",
+  "n_steps": 1,
+  "c1_time": 0.326475943999867,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/322911e3fc14.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/List/TakeDrop.lean",
+  "name": "take_left'",
+  "n_steps": 2,
+  "c1_time": 0.3140676299999541,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/85e6a161eee4.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Control/Lawful/Basic.lean",
+  "name": "pure_id_seq",
+  "n_steps": 1,
+  "c1_time": 0.29549882100013747,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0b1b070bdccb.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/OfNat.lean",
+  "name": "lt_eq",
+  "n_steps": 1,
+  "c1_time": 0.37847716799979025,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/db0153e147d4.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Sat/AIG/Lemmas.lean",
+  "name": "Ref.denote_not",
+  "n_steps": 1,
+  "c1_time": 0.5696839939998881,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3de1edf22f8e.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "ordered_iff_pairwise_keys",
+  "n_steps": 1,
+  "c1_time": 0.3385890320000726,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1fdc9be779f4.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "minKey?_eq_minKey?",
+  "n_steps": 1,
+  "c1_time": 0.33871232400019835,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/e5a212aece74.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Data/DHashMap/Internal/Raw.lean",
+  "name": "Const.getThenInsertIfNew?_fst_eq",
+  "n_steps": 1,
+  "c1_time": 0.3840332120000767,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fa810ba436cf.lean",
+  "family": "structural",
+  "length": "1",
+  "source": "Init",
+  "path": "Init/Data/Int/Lemmas.lean",
+  "name": "mul_zero",
+  "n_steps": 1,
+  "c1_time": 0.3464968900000258,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/2c757d428b5c.lean",
+  "family": "structural",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Tactic/BVDecide/Reflect.lean",
+  "name": "ofBool_congr",
+  "n_steps": 1,
+  "c1_time": 0.5342461630000344,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/04cdeb738f27.lean",
+  "family": "structural",
+  "length": "1",
+  "source": "Std",
+  "path": "Std/Tactic/BVDecide/Reflect.lean",
+  "name": "cond_false",
+  "n_steps": 1,
+  "c1_time": 0.4308017760001803,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0cdae49cd8de.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Vector/Lemmas.lean",
+  "name": "getElem?_append",
+  "n_steps": 3,
+  "c1_time": 0.46193510100010826,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/6ed8005cfe8c.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "div_left_inj",
+  "n_steps": 2,
+  "c1_time": 0.43615861400007816,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/a1280ca1aeee.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Grind/Ordered/Order.lean",
+  "name": "lt_irrefl",
+  "n_steps": 2,
+  "c1_time": 0.3325498530000459,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/8cf9df35468c.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Int/Order.lean",
+  "name": "neg_le_of_neg_le",
+  "n_steps": 2,
+  "c1_time": 0.3754247150000083,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [
+    "UNVERIFIED_CLAIM"
+   ],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": [
+    [
+     "WARN",
+     "UNVERIFIED_CLAIM",
+     "S1",
+     "Lean could neither prove nor refute `b ≤ - - a` at S1."
+    ]
+   ]
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M1",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C2",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f29889a0067d.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "zpow_sub_one",
+  "n_steps": 1,
+  "c1_time": 0.37842449699996905,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3a40745e492d.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "normalize_mul_left",
+  "n_steps": 1,
+  "c1_time": 0.40182594599991717,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/88c2b19e7961.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Array/Extract.lean",
+  "name": "le_of_extract_eq_self",
+  "n_steps": 3,
+  "c1_time": 0.32413430999986304,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/bed901ea85d8.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/List/MinMaxIdx.lean",
+  "name": "maxIdxOn?_cons_eq_some_maxIdxOn",
+  "n_steps": 2,
+  "c1_time": 0.35126626700002817,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/54ed8d3571c2.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Grind/Ring/Basic.lean",
+  "name": "natCast_ext",
+  "n_steps": 2,
+  "c1_time": 0.4083475190000172,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/de0c10528f41.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "lt_mul_div_self_add",
+  "n_steps": 2,
+  "c1_time": 0.34652481800003443,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/9007b7f41a62.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Std",
+  "path": "Std/Sat/AIG/Relabel.lean",
+  "name": "relabel_unsat_iff",
+  "n_steps": 2,
+  "c1_time": 0.45936523399996076,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/2fd90e8d92cf.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Vector/Lemmas.lean",
+  "name": "finIdxOf?_toList",
+  "n_steps": 2,
+  "c1_time": 0.3842469759999858,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/19d0444a235f.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Vector/Lemmas.lean",
+  "name": "setIfInBounds_setIfInBounds",
+  "n_steps": 2,
+  "c1_time": 0.3750183610000022,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/b76161c06154.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Init",
+  "path": "Init/Data/Vector/Lemmas.lean",
+  "name": "getElem_zipWith",
+  "n_steps": 3,
+  "c1_time": 0.35822755200001666,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/ad3734b9808a.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/String/Lemmas/Pattern/Basic.lean",
+  "name": "matchesAt_cast_iff",
+  "n_steps": 4,
+  "c1_time": 0.34002831699990566,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d2d306b540eb.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/List/MinMaxIdx.lean",
+  "name": "minIdxOn_le_of_apply_getElem_le_apply_getElem",
+  "n_steps": 4,
+  "c1_time": 0.3614028930001041,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/280eafd21e73.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/String/Lemmas/Pattern/Basic.lean",
+  "name": "matchesAt_iff_exists_isMatch",
+  "n_steps": 3,
+  "c1_time": 0.500594989000092,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/77bcdf6bf0ac.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Std",
+  "path": "Std/Tactic/BVDecide/Reflect.lean",
+  "name": "verifyCert_correct",
+  "n_steps": 6,
+  "c1_time": 0.8586634570001479,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S4",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M1",
+    "loc": "S6",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C2",
+    "op": "M2",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d43df1f837b9.lean",
+  "family": "other",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Int/Pow.lean",
+  "name": "pow_succ",
+  "n_steps": 3,
+  "c1_time": 0.40589730400006374,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/399c78e3f8f3.lean",
+  "family": "other",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Dyadic/Basic.lean",
+  "name": "toRat_neg",
+  "n_steps": 4,
+  "c1_time": 0.34936608199996044,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1d3d0ece943b.lean",
+  "family": "other",
+  "length": "4-7",
+  "source": "Std",
+  "path": "Std/Data/TreeSet/Slice.lean",
+  "name": "toList_ric",
+  "n_steps": 3,
+  "c1_time": 0.4174411690000852,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/64765b7bffe0.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "zpow_add_one",
+  "n_steps": 6,
+  "c1_time": 0.4207279259999268,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/01368870bfec.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "containsThenInsert_fst_eq_containsₘ",
+  "n_steps": 3,
+  "c1_time": 0.44880949299999884,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/7c649d4c704d.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Nat/Lemmas.lean",
+  "name": "one_mod_two_pow_eq_one",
+  "n_steps": 4,
+  "c1_time": 0.33692476100009117,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "c2": {
+   "it0": [],
+   "converged": true,
+   "it0_errors": [],
+   "used_fallback": false,
+   "iterations": 0,
+   "findings": []
+  },
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C2",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C2",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/48e6776ceaa6.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Int/Order.lean",
+  "name": "min_comm",
+  "n_steps": 4,
+  "c1_time": 0.47818626999992375,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fbb94df36b3e.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Int/Pow.lean",
+  "name": "mul_pow",
+  "n_steps": 3,
+  "c1_time": 0.40392548799991346,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3c3517321428.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Init",
+  "path": "Init/Data/Vector/Lemmas.lean",
+  "name": "back_eq_of_push_eq",
+  "n_steps": 5,
+  "c1_time": 0.3433005389999835,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/a411c2a807bb.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "filter_eq_filter!",
+  "n_steps": 6,
+  "c1_time": 0.5406570860000102,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/84dbde4fad0c.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "forM_eq_forM",
+  "n_steps": 4,
+  "c1_time": 0.44641801399984615,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/ebfd6e9362ac.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Range/Polymorphic/UpwardEnumerable.lean",
+  "name": "UpwardEnumerable.succ_le_iff",
+  "n_steps": 7,
+  "c1_time": 0.44951625799990325,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/24b091dc2541.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Range/Polymorphic/UpwardEnumerable.lean",
+  "name": "UpwardEnumerable.lt_succ_iff",
+  "n_steps": 7,
+  "c1_time": 0.35984876999987137,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/cbe4a4b5ec58.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "WF.ordered",
+  "n_steps": 16,
+  "c1_time": 1.02684476599984,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S16",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/30b5ba401cf9.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Internal/Order/PreservesSup.lean",
+  "name": "iSup_meet_le",
+  "n_steps": 7,
+  "c1_time": 0.42735489400001825,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S5",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/bb2084503786.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Internal/Order/Product.lean",
+  "name": "iSup_apply",
+  "n_steps": 7,
+  "c1_time": 0.35791415499988943,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/5a2b9e94a3b1.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Internal/Order/Product.lean",
+  "name": "meet_apply",
+  "n_steps": 11,
+  "c1_time": 0.6668528029999834,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fc34d03a6465.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Grind/Ordered/Ring.lean",
+  "name": "lt_of_intCast_lt_intCast",
+  "n_steps": 15,
+  "c1_time": 0.5089572699998826,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 7,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S15",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S15",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1bf8598d30b9.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Dyadic/Inv.lean",
+  "name": "lt_divAtPrec_add_inc_mul",
+  "n_steps": 8,
+  "c1_time": 0.46687025000005633,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/31ac7ca63546.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Rat/Lemmas.lean",
+  "name": "add_def",
+  "n_steps": 9,
+  "c1_time": 0.6524873139999272,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S9",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/bc95689084ad.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Grind/Ordered/Ring.lean",
+  "name": "le_of_intCast_le_intCast",
+  "n_steps": 12,
+  "c1_time": 0.4353052349999871,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 6,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S12",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S12",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/29d4fac2edf7.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "toListModel_insertManyIfNew_impl",
+  "n_steps": 11,
+  "c1_time": 0.6005768170000465,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/2ab507974a1b.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "toListModel_insertMany_impl",
+  "n_steps": 11,
+  "c1_time": 0.697930481000185,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f2038e00be23.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations/Add.lean",
+  "name": "denote_mkFullAdderCarry",
+  "n_steps": 5,
+  "c1_time": 0.9806121130000065,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/e8ea9a19beb6.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/List/Nat/Sublist.lean",
+  "name": "infix_iff_getElem?",
+  "n_steps": 32,
+  "c1_time": 1.4384167979999347,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 19,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S32",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S21",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/e3009e776898.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Dyadic/Basic.lean",
+  "name": "blt_iff_toRat",
+  "n_steps": 11,
+  "c1_time": 0.7565689400000792,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "FALSE_CLAIM"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d77d09638ee8.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Int/Lemmas.lean",
+  "name": "subNatNat_elim",
+  "n_steps": 8,
+  "c1_time": 0.5305528349999804,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/39720abfd86d.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "toListModel_eq_append",
+  "n_steps": 14,
+  "c1_time": 1.5657937230000698,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S8",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S14",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/31685bfc2b6f.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "applyCell_eq_apply_toListModel",
+  "n_steps": 9,
+  "c1_time": 2.55982873500011,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S9",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/00cf2c08759b.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Std",
+  "path": "Std/Data/DTreeMap/Internal/WF/Lemmas.lean",
+  "name": "getKey?ₘ_eq_getKey?",
+  "n_steps": 7,
+  "c1_time": 0.7694539410001653,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S4",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/94615a0b9c19.lean",
+  "family": "structural",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/Dyadic/Basic.lean",
+  "name": "toRat_add",
+  "n_steps": 21,
+  "c1_time": 1.2744405839998763,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S21",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f26a87cb2975.lean",
+  "family": "structural",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Omega/IntList.lean",
+  "name": "getElem?_zipWithAll",
+  "n_steps": 8,
+  "c1_time": 0.9594630209999195,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1884135a0256.lean",
+  "family": "structural",
+  "length": "8+",
+  "source": "Init",
+  "path": "Init/Data/List/Sublist.lean",
+  "name": "sublist_flatten_iff",
+  "n_steps": 20,
+  "c1_time": 1.1343752640000275,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 8,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S20",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,7035 @@
+[
+ {
+  "file": "/home/claude/tierB/corpus_real/7ac86b928dad.lean",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Basic/Rel.lean",
+  "name": "comp_empty",
+  "n_steps": 1,
+  "c1_time": 2.0108509500000764,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/25fb9fdc604d.lean",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RepresentationTheory/FiniteIndex.lean",
+  "name": "coindResAdjunction_homEquiv_apply",
+  "n_steps": 1,
+  "c1_time": 2.9354499870000836,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/1bcf68411831.lean",
+  "family": "goalbuild",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/AdjoinRoot.lean",
+  "name": "algHom_ext'",
+  "n_steps": 2,
+  "c1_time": 2.4053255989997524,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/5caac9ea7456.lean",
+  "family": "goalbuild",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Set/Prod.lean",
+  "name": "image_snd_graphOn",
+  "n_steps": 2,
+  "c1_time": 1.7759270209999158,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/41257ce9d167.lean",
+  "family": "other",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Algebra/Affine.lean",
+  "name": "_root_.ContinuousOn.lineMap",
+  "n_steps": 1,
+  "c1_time": 2.186094656000023,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/ac5adf3bd7e3.lean",
+  "family": "other",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/WithBot.lean",
+  "name": "unbot_lt_iff",
+  "n_steps": 2,
+  "c1_time": 1.7138098539999191,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b438ec24a7df.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Lp/PiLp.lean",
+  "name": "nnNorm_apply_le",
+  "n_steps": 1,
+  "c1_time": 2.7660328299998582,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/ccf489ac44bd.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean",
+  "name": "GrpObj.η_whiskerRight_commutator",
+  "n_steps": 1,
+  "c1_time": 2.29988511800002,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/8403233ff5f8.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Monoidal/Functor.lean",
+  "name": "map_rightUnitor_inv",
+  "n_steps": 1,
+  "c1_time": 1.919423254999856,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/6f17a2d273e5.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Category/BoolAlg.lean",
+  "name": "comp_apply",
+  "n_steps": 1,
+  "c1_time": 2.215455113000189,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/98c1bbd9e394.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/DerivHyp.lean",
+  "name": "iteratedDeriv_odd_cosh",
+  "n_steps": 1,
+  "c1_time": 2.597651957999915,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/df5a61e1563c.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Algebra/Spectrum/Basic.lean",
+  "name": "mem_resolventSet_apply",
+  "n_steps": 1,
+  "c1_time": 3.321044173000246,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/14f41d0b4db7.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Int/Bitwise.lean",
+  "name": "land_bit",
+  "n_steps": 1,
+  "c1_time": 1.9983452780002153,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/77cfb9ac1b61.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Set/Lattice/Bounded.lean",
+  "name": "biInter_insert",
+  "n_steps": 1,
+  "c1_time": 1.7139665670001705,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/a6f4744c6544.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean",
+  "name": "Icc_sub_one_right_eq_Ico_of_not_isMin",
+  "n_steps": 1,
+  "c1_time": 2.0487405389999367,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/0b5d97b2391e.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Combinatorics/Matroid/Basic.lean",
+  "name": "IsBase.exchange_mem",
+  "n_steps": 1,
+  "c1_time": 2.1109377079997103,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/aaa9acde8e8c.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/FieldTheory/Finite/Extension.lean",
+  "name": "Extension.frob_apply",
+  "n_steps": 1,
+  "c1_time": 2.8169329639999887,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/8d7f76225791.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Ideal/Operations.lean",
+  "name": "bot_mul",
+  "n_steps": 1,
+  "c1_time": 2.158361765000336,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/d41c3ae811fe.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/MellinInversion.lean",
+  "name": "rexp_neg_image_aux",
+  "n_steps": 1,
+  "c1_time": 3.0006814519997533,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/63d2e3c8c5ae.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Set/Lattice/Bounded.lean",
+  "name": "sInter_eq_compl_sUnion_compl",
+  "n_steps": 1,
+  "c1_time": 1.326572361000217,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/3e9681e8b448.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Lp/PiLp.lean",
+  "name": "edist_single_same",
+  "n_steps": 1,
+  "c1_time": 3.1125249319998147,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/3c25bb8e0519.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/IsAdjoinRoot.lean",
+  "name": "modByMonicHom_root",
+  "n_steps": 1,
+  "c1_time": 2.351403929999833,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/013d1a5b7549.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/AffineSpace/Slope.lean",
+  "name": "slope_comm",
+  "n_steps": 1,
+  "c1_time": 2.1862523859999783,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/3dabfcd24bce.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/Matrix/Determinant/Bird/Defs.lean",
+  "name": "birdDet_succ",
+  "n_steps": 1,
+  "c1_time": 1.8745829670001513,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/c5ab4449897e.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Ring/Periodic.lean",
+  "name": "Antiperiodic.const_inv_smul",
+  "n_steps": 1,
+  "c1_time": 1.9061564969997562,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b06c5c7a39c0.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Fin/VecNotation.lean",
+  "name": "cons_val_succ'",
+  "n_steps": 1,
+  "c1_time": 1.7112320960000034,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/7ca0eaeb451c.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/ModelTheory/Order.lean",
+  "name": "Term.realize_lt",
+  "n_steps": 1,
+  "c1_time": 1.9313927900002454,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/1310c3669a97.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Polynomial/Basic.lean",
+  "name": "leadingCoeff_top",
+  "n_steps": 1,
+  "c1_time": 1.9443469220000225,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/798c7e9d6ff6.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Ring/Basic.lean",
+  "name": "eNorm_mul",
+  "n_steps": 1,
+  "c1_time": 2.158043631000055,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/ab3211b99275.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/LinearPMap.lean",
+  "name": "ker_eq_bot'",
+  "n_steps": 1,
+  "c1_time": 1.8048764459999802,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/393d37eacb05.lean",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Monoid/Lex.lean",
+  "name": "inlₗ_mul_inrₗ_eq_toLex",
+  "n_steps": 1,
+  "c1_time": 1.3809666110000762,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/d80c1fc7b417.lean",
+  "family": "structural",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/List/Sort.lean",
+  "name": "perm_insertionSort",
+  "n_steps": 1,
+  "c1_time": 1.6407148759999473,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/cdabcada3e4e.lean",
+  "family": "structural",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Geometry/Euclidean/Angle/Oriented/Basic.lean",
+  "name": "two_zsmul_oangle_neg_self_left",
+  "n_steps": 1,
+  "c1_time": 2.7256495040005575,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/3153ed8a067c.lean",
+  "family": "decision",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/NumberTheory/Padics/PadicVal/Basic.lean",
+  "name": "multiplicity_choose",
+  "n_steps": 1,
+  "c1_time": 1.9903485060003732,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b77466623c72.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/Matrix/Integer.lean",
+  "name": "inv_denom_smul_num",
+  "n_steps": 2,
+  "c1_time": 2.0024212629996327,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/309d8546e2e8.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/Matrix/SchurComplement.lean",
+  "name": "det_fromBlocks_one₂₂",
+  "n_steps": 2,
+  "c1_time": 2.5368374729996503,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/57f96f4e901c.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/InnerProductSpace/Orthogonal.lean",
+  "name": "sub_mem_orthogonal_of_inner_right",
+  "n_steps": 3,
+  "c1_time": 2.7788402630003475,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/7be296ec2113.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean",
+  "name": "direction_inf_of_mem",
+  "n_steps": 2,
+  "c1_time": 1.8334526059998097,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/8636a2d9ce16.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Distribution/Support.lean",
+  "name": "_root_.TemperedDistribution.isVanishingOn_delta",
+  "n_steps": 3,
+  "c1_time": 29.06532524300019,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/45d8fa48a1e1.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Fintype/Sets.lean",
+  "name": "toFinset_singleton",
+  "n_steps": 2,
+  "c1_time": 2.0972547100000156,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/6dda5770850f.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/PFun.lean",
+  "name": "ran_coe",
+  "n_steps": 2,
+  "c1_time": 1.8098683759999403,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/e5f9f63245a2.lean",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+  "name": "pow_rpow_inv_natCast",
+  "n_steps": 2,
+  "c1_time": 2.5777534219996596,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/310d66fe7324.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Algebra/AsymptoticCone.lean",
+  "name": "asymptoticNhds_vadd_pure",
+  "n_steps": 3,
+  "c1_time": 2.47814169799949,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/4b77d194367b.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/CubicDiscriminant.lean",
+  "name": "splits_iff_card_roots",
+  "n_steps": 2,
+  "c1_time": 2.689946308999424,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/0f2aa5285f20.lean",
+  "family": "other",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/CubicDiscriminant.lean",
+  "name": "monic_of_b_eq_one",
+  "n_steps": 2,
+  "c1_time": 2.1588672769994446,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/96f7ae736f69.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Lie/OfAssociative.lean",
+  "name": "toEnd_eq_zero_iff",
+  "n_steps": 2,
+  "c1_time": 2.624975109000843,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/9125bb7b37e2.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Polynomial/Content.lean",
+  "name": "IsPrimitive.mul",
+  "n_steps": 3,
+  "c1_time": 2.565008375000616,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/dfd9dc600d6b.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Matrix/Mul.lean",
+  "name": "vecMulVec_eq_zero",
+  "n_steps": 1,
+  "c1_time": 2.4087309640008243,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/d2de32956e94.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Asymptotics/Lemmas.lean",
+  "name": "isLittleO_const_left_of_ne",
+  "n_steps": 2,
+  "c1_time": 2.525766081999791,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b3ff4f47d375.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/FieldTheory/Differential/Basic.lean",
+  "name": "logDeriv_algebraMap",
+  "n_steps": 2,
+  "c1_time": 3.1885762809997686,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/180317f967c2.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+  "name": "hasSum_integral_iUnion_ae",
+  "n_steps": 2,
+  "c1_time": 3.0251440680003725,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/1239a0b6dd72.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+  "name": "continuous_negPart",
+  "n_steps": 2,
+  "c1_time": 3.525355951000165,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/250c12e4db81.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/GroupWithZero/Associated.lean",
+  "name": "associated_unit_mul_left",
+  "n_steps": 2,
+  "c1_time": 1.8717558239995924,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/0cdceb963a8c.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Combinatorics/Matroid/Basic.lean",
+  "name": "isBasis_iff'",
+  "n_steps": 2,
+  "c1_time": 2.9474545100001706,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/d7f23a1795e6.lean",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/SpecialFunctions/Elliptic/Weierstrass.lean",
+  "name": "meromorphic_derivWeierstrassP",
+  "n_steps": 2,
+  "c1_time": 3.973425911999584,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/8199e3dfd75a.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/ContinuedFractions/Computation/TerminatesIffRat.lean",
+  "name": "coe_of_rat_eq",
+  "n_steps": 4,
+  "c1_time": 2.593531972999699,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/f7e16e7d6e9f.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Group/Pointwise/Interval.lean",
+  "name": "image_mul_left_Icc",
+  "n_steps": 3,
+  "c1_time": 2.2273731650002446,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/162d50e97fe8.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Divisibility/Units.lean",
+  "name": "mul_left_dvd",
+  "n_steps": 2,
+  "c1_time": 1.7165251019996504,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/7775c96c64bf.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/GroupTheory/SpecificGroups/VirtuallyCyclic.lean",
+  "name": "IsVirtuallyCyclic.isVirtuallyNilpotent",
+  "n_steps": 2,
+  "c1_time": 2.3813630539998485,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/54386a293b55.lean",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Exact/Basic.lean",
+  "name": "Exact.inl_snd",
+  "n_steps": 2,
+  "c1_time": 2.629214206999677,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/0bc77982a892.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Irreducible.lean",
+  "name": "subset_closure_inter_of_isPreirreducible_of_isOpen",
+  "n_steps": 3,
+  "c1_time": 2.391425232999609,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b969cd802313.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/MeasureTheory/Measure/Decomposition/RadonNikodym.lean",
+  "name": "_root_.MeasurableEmbedding.singularPart_map",
+  "n_steps": 3,
+  "c1_time": 3.0515288950000468,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/3d4e0b7d6cf9.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Sites/Localization.lean",
+  "name": "Sieve.W_shrinkFunctor_ι_of_mem",
+  "n_steps": 4,
+  "c1_time": 5.069370171999253,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/02a32cf7ba6f.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/GroupTheory/Nilpotent.lean",
+  "name": "Group.IsNilpotent.prime_dvd_card_center",
+  "n_steps": 4,
+  "c1_time": 2.734334239999953,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/35d8ddf094f4.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/GroupTheory/Nilpotent.lean",
+  "name": "upperCentralSeries.card_image_eq_of_le_nilpotencyClass",
+  "n_steps": 5,
+  "c1_time": 3.080655533999561,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/042868302984.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Filter/AtTopBot/Finite.lean",
+  "name": "HasAntitoneBasis.subbasis_with_rel",
+  "n_steps": 6,
+  "c1_time": 2.213401929000611,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/cc7090f6d81a.lean",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Directed.lean",
+  "name": "directedOn_onFun_iff",
+  "n_steps": 3,
+  "c1_time": 1.752180347999456,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/cd8dc05c9471.lean",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/OrderOfVanishing/Basic.lean",
+  "name": "ordMonoidWithZeroHom_eq_zero_iff",
+  "n_steps": 4,
+  "c1_time": 3.229498847999821,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/d2b2c55b64ce.lean",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Homology/Embedding/CochainComplex.lean",
+  "name": "exactAt_of_isGE",
+  "n_steps": 3,
+  "c1_time": 3.5595786080002654,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [
+   "STEP_UNALIGNED",
+   "STEP_UNALIGNED",
+   "STEP_UNALIGNED"
+  ],
+  "c1_it0_errors": null,
+  "unaligned": 3,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/f6a8864023ce.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Maps/Proper/Basic.lean",
+  "name": "isProperMap_of_comp_of_t2",
+  "n_steps": 5,
+  "c1_time": 2.0853753049996158,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/84f4e3e85d91.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/AlgebraicGeometry/AffineScheme.lean",
+  "name": "eq_of_SpecMap_comp_eq_of_isAffineOpen",
+  "n_steps": 5,
+  "c1_time": 4.175989196999581,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b94f39276028.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Combinatorics/SetFamily/Compression/UV.lean",
+  "name": "card_compress",
+  "n_steps": 4,
+  "c1_time": 2.3105836629993064,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/9aca5f89c27d.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/AffineSpace/Slope.lean",
+  "name": "slope_nonneg_iff_of_le",
+  "n_steps": 6,
+  "c1_time": 4.7959613009998066,
+  "c1_launches": 2,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [
+   "UNVERIFIED_CLAIM"
+  ],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 1
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/30301ed8a4fb.lean",
+  "family": "rewriting",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Int/Bitwise.lean",
+  "name": "bodd_mul",
+  "n_steps": 3,
+  "c1_time": 1.8699767080006495,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/ecd1373e5543.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Ideal/Operations.lean",
+  "name": "pow_le_pow_right",
+  "n_steps": 6,
+  "c1_time": 2.4237184929997966,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 4,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b32415604f9f.lean",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/MvPolynomial/MonomialOrder.lean",
+  "name": "degree_prod",
+  "n_steps": 5,
+  "c1_time": 2.317396486999314,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S3",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/6a8236e44653.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.lean",
+  "name": "ι_eq_algebraMap_iff",
+  "n_steps": 9,
+  "c1_time": 3.3728067350002675,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 2,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S9",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/ace87ee93e5a.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+  "name": "map_nhds_eq_of_surj",
+  "n_steps": 7,
+  "c1_time": 2.7207158379997054,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S6",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/486f7387058c.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Lp/lpSpace.lean",
+  "name": "tendsto_lp_of_tendsto_pi",
+  "n_steps": 10,
+  "c1_time": 3.192194431000644,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S10",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/13c644e29b56.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/FieldTheory/TranscendentalSeparable.lean",
+  "name": "Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic",
+  "n_steps": 6,
+  "c1_time": 3.1728727310000977,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S6",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/059cf2c321a4.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Adhesive/Basic.lean",
+  "name": "IsPushout.isVanKampen_iff'",
+  "n_steps": 19,
+  "c1_time": 3.450128837000193,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 8,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S16",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S19",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S18",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/0463036d20c0.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean",
+  "name": "Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown",
+  "n_steps": 10,
+  "c1_time": 3.8214727859995037,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S10",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S10",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/98b42448b201.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Group/Pointwise/Interval.lean",
+  "name": "preimage_const_mul_Ioi_or_Iio",
+  "n_steps": 12,
+  "c1_time": 2.5243521140000666,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 0,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S12",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/9e81c59a75bd.lean",
+  "family": "goalbuild",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Limits/EpiMono.lean",
+  "name": "mono_iff_fst_eq_snd",
+  "n_steps": 8,
+  "c1_time": 1.7322211119999338,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 5,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/f79ad4b69813.lean",
+  "family": "other",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/MvPowerSeries/Substitution.lean",
+  "name": "truncTotal_subst_eq_truncTotal_subst_truncTotal_of_le",
+  "n_steps": 12,
+  "c1_time": 2.965086875000452,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 1,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISQUOTED_CODE"
+    ],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S12",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/92de2915f263.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Group/Indicator.lean",
+  "name": "mulIndicator_iUnion_apply",
+  "n_steps": 9,
+  "c1_time": 1.5716890309995506,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S9",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S8",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/1084acfb0c78.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Module/HahnEmbedding.lean",
+  "name": "eval_eq_truncLT",
+  "n_steps": 12,
+  "c1_time": 2.764428783999392,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 4,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S4",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S12",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP",
+     "UNCLOSED_GOAL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S4",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/2af04369f83e.lean",
+  "family": "rewriting",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Polynomial/Basic.lean",
+  "name": "geom_sum_X_comp_X_add_one_eq_sum",
+  "n_steps": 11,
+  "c1_time": 2.062451852000777,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 6,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S1",
+    "hit": false,
+    "warn_hit": true,
+    "new": [],
+    "strict_hit": true
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S2",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "MISQUOTED_CODE",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S11",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "/home/claude/tierB/corpus_real/b78a4b53f1aa.lean",
+  "family": "structural",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Nat/Factorial/Basic.lean",
+  "name": "ascFactorial_mul_ascFactorial",
+  "n_steps": 7,
+  "c1_time": 1.5236371270002564,
+  "c1_launches": 1,
+  "c1_converged": true,
+  "kernel_verified": true,
+  "c1_it0": [],
+  "c1_it0_errors": null,
+  "unaligned": 0,
+  "claims": {
+   "supported": 3,
+   "refuted": 0,
+   "open": 0
+  },
+  "c1_clean_errors": [],
+  "mutations": [
+   {
+    "base": "C1",
+    "op": "M1",
+    "loc": "S2",
+    "hit": false,
+    "warn_hit": false,
+    "new": [],
+    "strict_hit": false
+   },
+   {
+    "base": "C1",
+    "op": "M2",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M3",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M4",
+    "loc": "S5",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "HALLUCINATED_SYMBOL",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M5",
+    "loc": "S7",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "MISSING_STEP"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M6",
+    "loc": null,
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "ORDER_VIOLATION"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M7",
+    "loc": "S1",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "DUPLICATE_SEGMENT"
+    ]
+   },
+   {
+    "base": "C1",
+    "op": "M8",
+    "loc": "S3",
+    "hit": true,
+    "warn_hit": false,
+    "new": [
+     "METHOD_MISMATCH"
+    ]
+   }
+  ]
+ }
+]
