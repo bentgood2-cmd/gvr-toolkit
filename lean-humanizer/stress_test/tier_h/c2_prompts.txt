@@ -1,0 +1,111 @@
+#### 607f51f5a174 [rewriting] N-kind=tactic-quote lhs_covBy_iff_exists_erase ⊢ s ⋖ t ↔ ∃ a ∈ t, t.erase a = s
+   hyps: []
+  S1 simp :: simp only [← coe_covBy_coe, Set.covBy_iff_exists_sdiff_singleton, ← coe_inj, coe_erase, mem_coe] | in=[] ref=['coe_covBy_coe', 'Set.covBy_iff_exists_sdiff_singleton', 'coe_inj', 'coe_erase', 'mem_coe']
+     BEFORE: α : Type u_1 ¦ s t : Finset α ¦ inst✝ : DecidableEq α ¦ ⊢ s ⋖ t ↔ ∃ a ∈ t, t.erase a = s
+     AFTER: []
+#### 73861810bf80 [structural] N-kind=formula lhs_hext ⊢ α = β
+   hyps: ['{X Y : PresheafedSpace C}', '(α β : Hom X Y)', '(w : α.base = β.base)', '(h : α.c ≍ β.c)']
+  S1 cases :: cases α | in=[] ref=['α']
+     BEFORE: C : Type u_1 ¦ inst✝ : Category.{v_1, u_1} C ¦ X Y : PresheafedSpace C ¦ α β : X.Hom Y ¦ w : α.base = β.base ¦ h : α.c ≍ β.c ¦ ⊢ α = β
+     AFTER: case mk ¦ C : Type u_1 ¦ inst✝ : Category.{v_1, u_1} C ¦ X Y : PresheafedSpace C ¦ β : X.Hom Y ¦ base✝ : ↑X ⟶ ↑Y ¦ c✝ : Y.presheaf ⟶ (Presheaf.pushforward C base✝).obj X.presheaf ¦ w : { base := base✝, c := c✝ }.base = β.base ¦ h : { base := base✝, c := c✝ }.c ≍ β.c ¦ ⊢ { base := base✝, c := c✝ } = β
+  S2 cases :: cases β | in=[] ref=['β']
+     BEFORE: case mk ¦ C : Type u_1 ¦ inst✝ : Category.{v_1, u_1} C ¦ X Y : PresheafedSpace C ¦ β : X.Hom Y ¦ base✝ : ↑X ⟶ ↑Y ¦ c✝ : Y.presheaf ⟶ (Presheaf.pushforward C base✝).obj X.presheaf ¦ w : { base := base✝, c := c✝ }.base = β.base ¦ h : { base := base✝, c := c✝ }.c ≍ β.c ¦ ⊢ { base := base✝, c := c✝ } = β
+     AFTER: case mk.mk ¦ C : Type u_1 ¦ inst✝ : Category.{v_1, u_1} C ¦ X Y : PresheafedSpace C ¦ base✝¹ : ↑X ⟶ ↑Y ¦ c✝¹ : Y.presheaf ⟶ (Presheaf.pushforward C base✝¹).obj X.presheaf ¦ base✝ : ↑X ⟶ ↑Y ¦ c✝ : Y.presheaf ⟶ (Presheaf.pushforward C base✝).obj X.presheaf ¦ w : { base := base✝¹, c := c✝¹ }.base = { base := base✝, c := c✝ }.base ¦ h : { base := base✝¹, c := c✝
+  S3 congr :: congr | in=[] ref=[]
+     BEFORE: case mk.mk ¦ C : Type u_1 ¦ inst✝ : Category.{v_1, u_1} C ¦ X Y : PresheafedSpace C ¦ base✝¹ : ↑X ⟶ ↑Y ¦ c✝¹ : Y.presheaf ⟶ (Presheaf.pushforward C base✝¹).obj X.presheaf ¦ base✝ : ↑X ⟶ ↑Y ¦ c✝ : Y.presheaf ⟶ (Presheaf.pushforward C base✝).obj X.presheaf ¦ w : { base := base✝¹, c := c✝¹ }.base = { base := base✝, c := c✝ }.base ¦ h : { base := base✝¹, c := c✝¹ }.c ≍ { base := base✝, c := c✝ }.c ¦ ⊢ { base := base✝¹, c
+     AFTER: []
+#### 5f2326923b27 [goalbuild] N-kind=hyp lhs_continuousWithinAt_clm_apply ⊢ ContinuousWithinAt f s x ↔ ∀ y, ContinuousWithinAt (fun q ↦ f q y) s x
+   hyps: ['{X : Type*}', '[TopologicalSpace X]', '[FiniteDimensional 𝕜 E]', '{f : X → E →L[𝕜] F}', '{s : Set X}', '{x : X}']
+  S1 refine :: refine ⟨fun h y ↦ (apply 𝕜 F y).continuous.continuousAt.comp_continuousWithinAt h, fun h ↦ ?_⟩ | in=[] ref=['h', 'y', '𝕜', 'F', 'continuous.continuousAt.comp_continuousWithinAt']
+     BEFORE: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ ⊢ ContinuousWithinAt f s x ↔ ∀ (y : E), ContinuousWithinAt (fun q => (f q) y) s x
+     AFTER: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), Continu
+  S2 let :: let e : (E →L[𝕜] F) ≃L[𝕜] Fin (finrank 𝕜 E) → F := ((ContinuousLinearEquiv.ofFinrankEq (finrank_fin_fun 𝕜).symm).arrowCongr (1 : F ≃L[𝕜] F)).trans (ContinuousLinearEquiv.piRing _) | in=['e'] ref=['ContinuousLinearEquiv.ofFinrankEq', 'finrank_fin_fun', '𝕜', 'symm', 'arrowCongr', 'F', 'L', 'trans']
+     BEFORE: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), ContinuousWithinAt (fun q => (f q) y) s x ¦ ⊢ ContinuousWithinAt f 
+     AFTER: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), Continu
+  S3 rw :: rw [e.toHomeomorph.isInducing.continuousWithinAt_iff] | in=[] ref=['e.toHomeomorph.isInducing.continuousWithinAt_iff']
+     BEFORE: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), ContinuousWithinAt (fun q => (f q) y) s x ¦ e : (E →L[𝕜] F) ≃L[𝕜] F
+     AFTER: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), Continu
+  S4 exact :: exact continuousWithinAt_pi.mpr fun i ↦ h _ | in=[] ref=['continuousWithinAt_pi.mpr', 'i', 'h']
+     BEFORE: 𝕜 : Type u ¦ inst✝⁷ : NontriviallyNormedField 𝕜 ¦ E : Type v ¦ inst✝⁶ : NormedAddCommGroup E ¦ inst✝⁵ : NormedSpace 𝕜 E ¦ F : Type w ¦ inst✝⁴ : NormedAddCommGroup F ¦ inst✝³ : NormedSpace 𝕜 F ¦ inst✝² : CompleteSpace 𝕜 ¦ X : Type u_1 ¦ inst✝¹ : TopologicalSpace X ¦ inst✝ : FiniteDimensional 𝕜 E ¦ f : X → E →L[𝕜] F ¦ s : Set X ¦ x : X ¦ h : ∀ (y : E), ContinuousWithinAt (fun q => (f q) y) s x ¦ e : (E →L[𝕜] F) ≃L[𝕜] F
+     AFTER: []
+#### 8c6294b065ad [decision] N-kind=stale _root_.Disjoint.lhs_powersetCard_powersetCard_finset ⊢ Disjoint (powersetCard n s) (powersetCard m t)
+   hyps: ['{s t : Finset α}', '(h : Disjoint s t)', '{m : ℕ}', '(hn : n ≠ 0 ∨ m ≠ 0)']
+  S1 grind :: grind [disjoint_left] | in=[] ref=['disjoint_left']
+     BEFORE: α : Type u_1 ¦ n : ℕ ¦ s t : Finset α ¦ h : Disjoint s t ¦ m : ℕ ¦ hn : n ≠ 0 ∨ m ≠ 0 ¦ ⊢ Disjoint (powersetCard n s) (powersetCard m t)
+     AFTER: []
+#### 1a8a39f430d9 [other] N-kind=closure lhs_ramificationIdx_tower_p ⊢ r.ramificationIdx R = q.ramificationIdx R * r.ramificationIdx S
+   hyps: ['[q.IsPrime]', '[r.IsPrime]', '[r.LiesOver q]', '[Algebra (Localization.AtPrime q) (Localization.AtPrime r)]', '[IsScalarTower S (Localization.AtPrime q) (Localization.AtPrime r)]', '[Module.Flat (Localization.AtPrime q) (Localization.AtPrime r)]']
+  S1 have :: have : q.LiesOver (r.under R) := LiesOver.tower_bot r q (r.under R) | in=['this'] ref=['LiesOver.tower_bot', 'r', 'q', 'r.under', 'R']
+     BEFORE: R : Type u_1 ¦ S : Type u_2 ¦ T : Type u_3 ¦ inst✝¹² : CommRing R ¦ inst✝¹¹ : CommRing S ¦ inst✝¹⁰ : CommRing T ¦ inst✝⁹ : Algebra R S ¦ inst✝⁸ : Algebra R T ¦ inst✝⁷ : Algebra S T ¦ inst✝⁶ : IsScalarTower R S T ¦ q : Ideal S ¦ r : Ideal T ¦ inst✝⁵ : q.IsPrime ¦ inst✝⁴ : r.IsPrime ¦ inst✝³ : r.LiesOver q ¦ inst✝² : Algebra (Localization.AtPrime q) (Localization.AtPrime r) ¦ inst✝¹ : IsScalarTower S (Localization.AtPr
+     AFTER: R : Type u_1 ¦ S : Type u_2 ¦ T : Type u_3 ¦ inst✝¹² : CommRing R ¦ inst✝¹¹ : CommRing S ¦ inst✝¹⁰ : CommRing T ¦ inst✝⁹ : Algebra R S ¦ inst✝⁸ : Algebra R T ¦ inst✝⁷ : Algebra S T ¦ inst✝⁶ : IsScalarTower R S T ¦ q : Ideal S ¦ r : Ideal T ¦ inst✝⁵ : q.IsPrime ¦ inst✝⁴ : r.IsPrime ¦ inst✝³ : r.LiesOver q ¦ inst✝² : Algebra (Localization.AtPrime q) (Localizat
+  S2 let :: let f := (Ideal.quotientEquivAlgOfEq (Localization.AtPrime r) (by rw [map_map, ← IsScalarTower.algebraMap_eq])).trans (Algebra.TensorProduct.quotIdealMapEquivTensorQuot (Localization.AtPrime r) ((r.un | in=['f'] ref=['Ideal.quotientEquivAlgOfEq', 'Localization.AtPrime', 'r', 'map_map', 'IsScalarTower.algebraMap_eq', 'trans', 'Algebra.TensorProduct.quotIdealMapEquivTensorQuot', 'r.under']
+     BEFORE: R : Type u_1 ¦ S : Type u_2 ¦ T : Type u_3 ¦ inst✝¹² : CommRing R ¦ inst✝¹¹ : CommRing S ¦ inst✝¹⁰ : CommRing T ¦ inst✝⁹ : Algebra R S ¦ inst✝⁸ : Algebra R T ¦ inst✝⁷ : Algebra S T ¦ inst✝⁶ : IsScalarTower R S T ¦ q : Ideal S ¦ r : Ideal T ¦ inst✝⁵ : q.IsPrime ¦ inst✝⁴ : r.IsPrime ¦ inst✝³ : r.LiesOver q ¦ inst✝² : Algebra (Localization.AtPrime q) (Localization.AtPrime r) ¦ inst✝¹ : IsScalarTower S (Localization.AtPr
+     AFTER: R : Type u_1 ¦ S : Type u_2 ¦ T : Type u_3 ¦ inst✝¹² : CommRing R ¦ inst✝¹¹ : CommRing S ¦ inst✝¹⁰ : CommRing T ¦ inst✝⁹ : Algebra R S ¦ inst✝⁸ : Algebra R T ¦ inst✝⁷ : Algebra S T ¦ inst✝⁶ : IsScalarTower R S T ¦ q : Ideal S ¦ r : Ideal T ¦ inst✝⁵ : q.IsPrime ¦ inst✝⁴ : r.IsPrime ¦ inst✝³ : r.LiesOver q ¦ inst✝² : Algebra (Localization.AtPrime q) (Localizat
+  S3 rw :: rw [ramificationIdx_def, ramificationIdx_eq (r.under R), ramificationIdx_eq q, f.toLinearEquiv.length_eq, IsLocalRing.length_baseChange, ENat.toNat_mul, ← Localization.AtPrime.map_eq_maximalIdeal, map | in=[] ref=['ramificationIdx_def', 'ramificationIdx_eq', 'r.under', 'R', 'q', 'f.toLinearEquiv.length_eq', 'IsLocalRing.length_baseChange', 'ENat.toNat_mul']
+     BEFORE: R : Type u_1 ¦ S : Type u_2 ¦ T : Type u_3 ¦ inst✝¹² : CommRing R ¦ inst✝¹¹ : CommRing S ¦ inst✝¹⁰ : CommRing T ¦ inst✝⁹ : Algebra R S ¦ inst✝⁸ : Algebra R T ¦ inst✝⁷ : Algebra S T ¦ inst✝⁶ : IsScalarTower R S T ¦ q : Ideal S ¦ r : Ideal T ¦ inst✝⁵ : q.IsPrime ¦ inst✝⁴ : r.IsPrime ¦ inst✝³ : r.LiesOver q ¦ inst✝² : Algebra (Localization.AtPrime q) (Localization.AtPrime r) ¦ inst✝¹ : IsScalarTower S (Localization.AtPr
+     AFTER: []
+#### d3277bf21705 [rewriting] N-kind=other lhs_cast_card_sdiff ⊢ (#(t \ s) : R) = #t - #s
+   hyps: ['(h : s ⊆ t)']
+  S1 rw :: rw [card_sdiff_of_subset h, Nat.cast_sub (card_mono h)] | in=[] ref=['card_sdiff_of_subset', 'h', 'Nat.cast_sub', 'card_mono']
+     BEFORE: α : Type u_1 ¦ R : Type u_2 ¦ s t : Finset α ¦ inst✝¹ : DecidableEq α ¦ inst✝ : AddGroupWithOne R ¦ h : s ⊆ t ¦ ⊢ ↑(#(t \ s)) = ↑(#t) - ↑(#s)
+     AFTER: []
+#### c14f6ca1a93d [structural] N-kind=tactic-quote lhs_map_S ⊢ map f (S R n) = S R' n
+   hyps: ["(f : R →+* R')", '(n : ℤ)']
+  S1 induction :: induction n using Polynomial.Chebyshev.induct with | in=[] ref=['n']
+     BEFORE: R : Type u_1 ¦ R' : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing R' ¦ f : R →+* R' ¦ n : ℤ ¦ ⊢ map f (S R n) = S R' n
+     AFTER: None
+  S2 simp :: simp | in=[] ref=[]
+     BEFORE: case zero ¦ R : Type u_1 ¦ R' : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing R' ¦ f : R →+* R' ¦ ⊢ map f (S R 0) = S R' 0
+     AFTER: []
+  S3 simp :: simp | in=[] ref=['one']
+     BEFORE: case one ¦ R : Type u_1 ¦ R' : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing R' ¦ f : R →+* R' ¦ ⊢ map f (S R 1) = S R' 1
+     AFTER: []
+  S4 simp_rw :: simp_rw [S_add_two, Polynomial.map_sub, Polynomial.map_mul, map_X, ih1, ih2] | in=['n', 'ih1', 'ih2'] ref=['add_two', 'S_add_two', 'Polynomial.map_sub', 'Polynomial.map_mul', 'map_X']
+     BEFORE: case add_two ¦ R : Type u_1 ¦ R' : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing R' ¦ f : R →+* R' ¦ n : ℕ ¦ ih1 : map f (S R (↑n + 1)) = S R' (↑n + 1) ¦ ih2 : map f (S R ↑n) = S R' ↑n ¦ ⊢ map f (S R (↑n + 2)) = S R' (↑n + 2)
+     AFTER: []
+  S5 simp_rw :: simp_rw [S_sub_one, Polynomial.map_sub, Polynomial.map_mul, map_X, ih1, ih2] | in=['n', 'ih1', 'ih2'] ref=['neg_add_one', 'S_sub_one', 'Polynomial.map_sub', 'Polynomial.map_mul', 'map_X']
+     BEFORE: case neg_add_one ¦ R : Type u_1 ¦ R' : Type u_2 ¦ inst✝¹ : CommRing R ¦ inst✝ : CommRing R' ¦ f : R →+* R' ¦ n : ℕ ¦ ih1 : map f (S R (-↑n)) = S R' (-↑n) ¦ ih2 : map f (S R (-↑n + 1)) = S R' (-↑n + 1) ¦ ⊢ map f (S R (-↑n - 1)) = S R' (-↑n - 1)
+     AFTER: []
+#### 4e453c3a1de7 [goalbuild] N-kind=formula IsLowerSet.lhs_supClosed_iff_directedOn ⊢ SupClosed s ↔ DirectedOn (· ≤ ·) s
+   hyps: ['(h : IsLowerSet s)']
+  S1 refine :: refine ⟨SupClosed.directedOn, fun hd a ha b hb ↦ ?_⟩ | in=[] ref=['SupClosed.directedOn', 'hd', 'a', 'ha', 'b', 'hb']
+     BEFORE: α : Type u_3 ¦ inst✝ : SemilatticeSup α ¦ s : Set α ¦ h : IsLowerSet s ¦ ⊢ SupClosed s ↔ DirectedOn (fun x1 x2 => x1 ≤ x2) s
+     AFTER: α : Type u_3 ¦ inst✝ : SemilatticeSup α ¦ s : Set α ¦ h : IsLowerSet s ¦ hd : DirectedOn (fun x1 x2 => x1 ≤ x2) s ¦ a : α ¦ ha : a ∈ s ¦ b : α ¦ hb : b ∈ s ¦ ⊢ a ⊔ b ∈ s
+  S2 have :: have ⟨c, hcs, hac, hbc⟩ := hd a ha b hb | in=['c', 'hcs', 'hac', 'hbc'] ref=['hd', 'a', 'ha', 'b', 'hb']
+     BEFORE: α : Type u_3 ¦ inst✝ : SemilatticeSup α ¦ s : Set α ¦ h : IsLowerSet s ¦ hd : DirectedOn (fun x1 x2 => x1 ≤ x2) s ¦ a : α ¦ ha : a ∈ s ¦ b : α ¦ hb : b ∈ s ¦ ⊢ a ⊔ b ∈ s
+     AFTER: α : Type u_3 ¦ inst✝ : SemilatticeSup α ¦ s : Set α ¦ h : IsLowerSet s ¦ hd : DirectedOn (fun x1 x2 => x1 ≤ x2) s ¦ a : α ¦ ha : a ∈ s ¦ b : α ¦ hb : b ∈ s ¦ c : α ¦ hcs : c ∈ s ¦ hac : (fun x1 x2 => x1 ≤ x2) a c ¦ hbc : (fun x1 x2 => x1 ≤ x2) b c ¦ ⊢ a ⊔ b ∈ s
+  S3 exact :: exact h (sup_le hac hbc) hcs | in=[] ref=['h', 'sup_le', 'hac', 'hbc', 'hcs']
+     BEFORE: α : Type u_3 ¦ inst✝ : SemilatticeSup α ¦ s : Set α ¦ h : IsLowerSet s ¦ hd : DirectedOn (fun x1 x2 => x1 ≤ x2) s ¦ a : α ¦ ha : a ∈ s ¦ b : α ¦ hb : b ∈ s ¦ c : α ¦ hcs : c ∈ s ¦ hac : (fun x1 x2 => x1 ≤ x2) a c ¦ hbc : (fun x1 x2 => x1 ≤ x2) b c ¦ ⊢ a ⊔ b ∈ s
+     AFTER: []
+#### 5c03b71b52e7 [decision] N-kind=hyp lhs_exists_rat_of_not_irrational ⊢ ∃ (q : ℚ), x = q
+   hyps: ['{x : ℝ}', '(hx : ¬ Irrational x)']
+  S1 grind :: grind [Irrational] | in=[] ref=['Irrational']
+     BEFORE: x : ℝ ¦ hx : ¬Irrational x ¦ ⊢ ∃ q, x = ↑q
+     AFTER: []
+#### e4f96feddf70 [other] N-kind=stale lhs_U_add_one ⊢ U R (n + 1) = 2 * X * U R n - U R (n - 1)
+   hyps: ['(n : ℤ)']
+  S1 linear_combination :: linear_combination (norm := ring_nf) U_add_two R (n - 1) | in=[] ref=['norm', 'ring_nf', 'U_add_two', 'R', 'n']
+     BEFORE: R : Type u_1 ¦ inst✝ : CommRing R ¦ n : ℤ ¦ ⊢ U R (n + 1) = 2 * X * U R n - U R (n - 1)
+     AFTER: []
+#### 00b982ccba92 [rewriting] N-kind=method EventuallySubset.lhs_cardinal_bInter ⊢ ⋂ i ∈ S, s i ‹_› ≤ᶠ[l] ⋂ i ∈ S, t i ‹_›
+   hyps: ['{S : Set ι}', '(hS : #S < c)', '{s t : ∀ i ∈ S, Set α}', '(h : ∀ i hi, s i hi ≤ᶠ[l] t i hi)']
+  S1 simp :: simp only [biInter_eq_iInter] | in=[] ref=['biInter_eq_iInter']
+     BEFORE: ι α : Type u ¦ c : Cardinal.{u} ¦ l : Filter α ¦ inst✝ : CardinalInterFilter l c ¦ S : Set ι ¦ hS : #↑S < c ¦ s t : (i : ι) → i ∈ S → Set α ¦ h : ∀ (i : ι) (hi : i ∈ S), s i hi ≤ᶠ[l] t i hi ¦ ⊢ ⋂ i, ⋂ (h : i ∈ S), s i h ≤ᶠ[l] ⋂ i, ⋂ (h : i ∈ S), t i h
+     AFTER: ι α : Type u ¦ c : Cardinal.{u} ¦ l : Filter α ¦ inst✝ : CardinalInterFilter l c ¦ S : Set ι ¦ hS : #↑S < c ¦ s t : (i : ι) → i ∈ S → Set α ¦ h : ∀ (i : ι) (hi : i ∈ S), s i hi ≤ᶠ[l] t i hi ¦ ⊢ ⋂ x, s ↑x ⋯ ≤ᶠ[l] ⋂ x, t ↑x ⋯
+  S2 exact :: exact EventuallySubset.cardinal_iInter hS fun i => h i i.2 | in=[] ref=['EventuallySubset.cardinal_iInter', 'hS', 'i', 'h', 'i.2']
+     BEFORE: ι α : Type u ¦ c : Cardinal.{u} ¦ l : Filter α ¦ inst✝ : CardinalInterFilter l c ¦ S : Set ι ¦ hS : #↑S < c ¦ s t : (i : ι) → i ∈ S → Set α ¦ h : ∀ (i : ι) (hi : i ∈ S), s i hi ≤ᶠ[l] t i hi ¦ ⊢ ⋂ x, s ↑x ⋯ ≤ᶠ[l] ⋂ x, t ↑x ⋯
+     AFTER: []
+#### 7acdad400f98 [structural] N-kind=other lhs_fromOpcycles_op_cyclesOpIso_inv ⊢ (K.fromOpcycles i j).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles j i
+   hyps: []
+  S1 by_cases :: by_cases hij : c.Rel i j | in=['hij'] ref=['c.Rel', 'i', 'j']
+     BEFORE: ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ j : ι ¦ ⊢ (K.fromOpcycles i j).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles j i
+     AFTER: case pos ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ j : ι ¦ hij : c.Rel i j ¦ ⊢ (K.fromOpcycles i j).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles j i || case neg ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦
+  S2 obtain :: obtain rfl := c.next_eq' hij | in=[] ref=["c.next_eq'", 'hij']
+     BEFORE: case pos ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ j : ι ¦ hij : c.Rel i j ¦ ⊢ (K.fromOpcycles i j).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles j i
+     AFTER: case pos ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ hij : c.Rel i (c.next i) ¦ ⊢ (K.fromOpcycles i (c.next i)).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles (c.next i) i
+  S3 exact :: exact (K.sc i).fromOpcycles_op_cyclesOpIso_inv | in=[] ref=['K.sc', 'i', 'fromOpcycles_op_cyclesOpIso_inv']
+     BEFORE: case pos ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ hij : c.Rel i (c.next i) ¦ ⊢ (K.fromOpcycles i (c.next i)).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles (c.next i) i
+     AFTER: []
+  S4 rw :: rw [K.op.toCycles_eq_zero hij, K.fromOpcycles_eq_zero hij, op_zero, zero_comp] | in=[] ref=['K.op.toCycles_eq_zero', 'hij', 'K.fromOpcycles_eq_zero', 'op_zero', 'zero_comp']
+     BEFORE: case neg ¦ ι : Type u_1 ¦ V : Type u_2 ¦ inst✝² : Category.{v_1, u_2} V ¦ c : ComplexShape ι ¦ inst✝¹ : HasZeroMorphisms V ¦ K : HomologicalComplex V c ¦ i : ι ¦ inst✝ : K.HasHomology i ¦ j : ι ¦ hij : ¬c.Rel i j ¦ ⊢ (K.fromOpcycles i j).op ≫ (K.cyclesOpIso i).inv = K.op.toCycles j i
+     AFTER: []

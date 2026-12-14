@@ -1,0 +1,73 @@
+[
+ {
+  "key": "d0e775ca4c25",
+  "kind": "hyp",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "7441846eb25c",
+  "kind": "closure",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "CLOSURE_MISMATCH",
+    "S4"
+   ]
+  ]
+ },
+ {
+  "key": "e25febf8c9c9",
+  "kind": "hyp",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "HYP_MISDESCRIBED",
+    "S4"
+   ],
+   [
+    "MISSTATED_FORMULA",
+    "S4"
+   ]
+  ]
+ },
+ {
+  "key": "5cb57e8a0e98",
+  "kind": "stale",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "STALE_GOAL",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "fb9eac5d2d07",
+  "kind": "plain",
+  "H_errors": [],
+  "N_detected": true,
+  "N_new": [
+   [
+    "DIRECTION_MISMATCH",
+    "S1"
+   ]
+  ]
+ },
+ {
+  "key": "33b6edf65ac3",
+  "kind": "plain-count",
+  "H_errors": [],
+  "N_detected": false,
+  "N_new": []
+ }
+]

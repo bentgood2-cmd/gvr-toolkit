@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lean-humanizer"
+version = "0.5.4"
+description = "Generate-Verify-Repair (GVR) formal Lean 4 proof verifier and humanizer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary. Copyright (c) 2026 Brett Goodwin. All rights reserved." }
+authors = [{ name = "Brett Goodwin" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: Other/Proprietary License",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Intended Audience :: Science/Research",
+]
+dependencies = []
+
+[project.scripts]
+lean-humanizer = "lean_humanizer.cli:main"
+
+[tool.setuptools.package-data]
+lean_humanizer = ["lean/*.lean"]

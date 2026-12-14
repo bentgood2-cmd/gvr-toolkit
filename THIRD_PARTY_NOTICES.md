@@ -6,7 +6,12 @@ which remains under its own licence.
 | Material | Where | Licence |
 |---|---|---|
 | QuixBugs benchmark programs and test cases (Copyright 2017-2019 James Koppel) | `gvr-live/quixbugs/`, and the programs recorded in `site/` | MIT. Full text in `gvr-live/quixbugs/LICENSE` |
+| Theorem statements and proofs excerpted from Mathlib (Copyright the Mathlib contributors) | `lean-humanizer/stress_test/*/corpus_real/`, `lean-humanizer/stress_test/*/population.json*`, theorem names and goal states in the result files | Apache License 2.0. Full text in `lean-humanizer/third_party_licenses/Mathlib-LICENSE-Apache-2.0.txt`. Excerpted files are renamed (`lhs_` prefix) and wrapped with the imports needed to compile alone. |
+| Theorems excerpted from the Lean 4 core library (Init, Std; Copyright Microsoft Corporation and the Lean FRO) | `lean-humanizer/stress_test/tier_a_core/` | Apache License 2.0. Full text in `lean-humanizer/third_party_licenses/Lean4-LICENSE-Apache-2.0.txt` |
 | Patches to the `more-itertools` library | `gvr-toolkit/experiments/set_partitions_distinct.patch`, `gvr-toolkit/experiments/exactly_n.patch` | These modify `more-itertools`, which is MIT-licensed. A patch submitted upstream is contributed under that project's licence. |
+
+Tools that lean-humanizer runs but does not include (Lean 4, Lake, `leanexport`/lean4export, `nanoda_bin`,
+Ollama and the qwen2.5-coder model) are used under their own licences.
 
 Python packages installed as dependencies (numpy, scipy, and optionally anthropic,
 fastapi, uvicorn, matplotlib, markdown, pytest) are not redistributed here and are
