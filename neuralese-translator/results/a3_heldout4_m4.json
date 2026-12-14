@@ -1,0 +1,309 @@
+{
+ "config": {
+  "split": "heldout4",
+  "model": "results/model_table.pt",
+  "task": "table",
+  "mode": "grow",
+  "tag": "m4"
+ },
+ "model_accuracy": {
+  "k": 1470,
+  "n": 1500,
+  "p": 0.98,
+  "ci95": [
+   0.9716,
+   0.986
+  ]
+ },
+ "vocabulary": {
+  "1": {
+   "E": "t",
+   "F": "((z o2 c) o3 d)",
+   "nmi": 0.9281,
+   "intervention": 1.0,
+   "trials": 160
+  },
+  "2": {
+   "E": "(t o2 c)",
+   "F": "(z o3 d)",
+   "nmi": 0.9378,
+   "intervention": 1.0,
+   "trials": 157
+  },
+  "3": {
+   "E": "((t o2 c) o3 d)",
+   "F": "z",
+   "nmi": 0.9244,
+   "intervention": 1.0,
+   "trials": 160
+  }
+ },
+ "primitives": [
+  {
+   "name": "t",
+   "S": [
+    "a",
+    "b"
+   ],
+   "cells": 496,
+   "from_latent": 1,
+   "readout": "((z o2 c) o3 d)",
+   "dep_acc": 1.0,
+   "dep_seen": 0.745
+  }
+ ],
+ "C3_table_agreement": {
+  "k": 496,
+  "n": 496,
+  "p": 1.0,
+  "ci95": [
+   0.9923,
+   1.0
+  ]
+ },
+ "recovered_true_intermediate": [
+  {
+   "match_on_known": {
+    "k": 1402,
+    "n": 1402,
+    "p": 1.0,
+    "ci95": [
+     0.9973,
+     1.0
+    ]
+   },
+   "known_frac": 0.9347
+  },
+  {
+   "match_on_known": {
+    "k": 1402,
+    "n": 1402,
+    "p": 1.0,
+    "ci95": [
+     0.9973,
+     1.0
+    ]
+   },
+   "known_frac": 0.9347
+  },
+  {
+   "match_on_known": {
+    "k": 1402,
+    "n": 1402,
+    "p": 1.0,
+    "ci95": [
+     0.9973,
+     1.0
+    ]
+   },
+   "known_frac": 0.9347
+  }
+ ],
+ "translation_correct_items": {
+  "latent1": {
+   "lens_top1_acc": {
+    "k": 1468,
+    "n": 1470,
+    "p": 0.9986,
+    "ci95": [
+     0.9951,
+     0.9996
+    ]
+   },
+   "coverage": {
+    "k": 1427,
+    "n": 1470,
+    "p": 0.9707,
+    "ci95": [
+     0.9608,
+     0.9782
+    ]
+   },
+   "precision": {
+    "k": 1427,
+    "n": 1427,
+    "p": 1.0,
+    "ci95": [
+     0.9973,
+     1.0
+    ]
+   }
+  },
+  "latent2": {
+   "lens_top1_acc": {
+    "k": 1469,
+    "n": 1470,
+    "p": 0.9993,
+    "ci95": [
+     0.9962,
+     0.9999
+    ]
+   },
+   "coverage": {
+    "k": 1448,
+    "n": 1470,
+    "p": 0.985,
+    "ci95": [
+     0.9774,
+     0.9901
+    ]
+   },
+   "precision": {
+    "k": 1448,
+    "n": 1448,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "latent3": {
+   "lens_top1_acc": {
+    "k": 1469,
+    "n": 1470,
+    "p": 0.9993,
+    "ci95": [
+     0.9962,
+     0.9999
+    ]
+   },
+   "coverage": {
+    "k": 1469,
+    "n": 1470,
+    "p": 0.9993,
+    "ci95": [
+     0.9962,
+     0.9999
+    ]
+   },
+   "precision": {
+    "k": 1469,
+    "n": 1469,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all": {
+   "coverage": {
+    "k": 4344,
+    "n": 4410,
+    "p": 0.985,
+    "ci95": [
+     0.981,
+     0.9882
+    ]
+   },
+   "precision": {
+    "k": 4344,
+    "n": 4344,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "accepted_by_stage": {
+  "G": 4347,
+  "abstain": 143,
+  "R1": 4,
+  "R2": 6
+ },
+ "verifier_faults": {
+  "clean": {
+   "k": 65,
+   "n": 4410,
+   "p": 0.0147,
+   "ci95": [
+    0.0116,
+    0.0187
+   ],
+   "metric": "false_reject"
+  },
+  "off_by_one": {
+   "k": 4410,
+   "n": 4410,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ],
+   "metric": "detection"
+  },
+  "random": {
+   "k": 4410,
+   "n": 4410,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ],
+   "metric": "detection"
+  }
+ },
+ "examples": [
+  {
+   "problem": "a=2 o1=* b=10 o2=- c=1 o3=- d=12",
+   "glosses": [
+    "latent 1: t = 19",
+    "latent 2: (t o2 c) = 18",
+    "latent 3: ((t o2 c) o3 d) = 6"
+   ],
+   "gold": [
+    19,
+    18,
+    6
+   ],
+   "answer": 6
+  },
+  {
+   "problem": "a=5 o1=* b=1 o2=- c=1 o3=+ d=11",
+   "glosses": [
+    "latent 1: t = 10",
+    "latent 2: (t o2 c) = 9",
+    "latent 3: ((t o2 c) o3 d) = 20"
+   ],
+   "gold": [
+    10,
+    9,
+    20
+   ],
+   "answer": 20
+  },
+  {
+   "problem": "a=15 o1=- b=16 o2=* c=8 o3=* d=7",
+   "glosses": [
+    "latent 1: t = 0",
+    "latent 2: (t o2 c) = 0",
+    "latent 3: ((t o2 c) o3 d) = 0"
+   ],
+   "gold": [
+    0,
+    0,
+    0
+   ],
+   "answer": 0
+  },
+  {
+   "problem": "a=22 o1=* b=3 o2=- c=14 o3=+ d=8",
+   "glosses": [
+    "latent 1: t = 9",
+    "latent 2: (t o2 c) = 18",
+    "latent 3: ((t o2 c) o3 d) = 3"
+   ],
+   "gold": [
+    9,
+    18,
+    3
+   ],
+   "answer": 3
+  }
+ ],
+ "discovery_log": [],
+ "wall_seconds": 46.7
+}

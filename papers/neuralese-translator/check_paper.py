@@ -1,0 +1,150 @@
+"""Check every reported number in the paper (and the docs' headline numbers) against results.json.
+
+Run compute_results.py and build_paper.py first. Exit 1 on any mismatch. Each check builds the expected text from the
+computed results and requires it to occur in the document; numbers are never copied into this file by hand.
+Modelled on papers/lean-humanizer/check_paper.py.
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+ND = os.environ.get('NEURALESE_DIR', os.path.join(REPO, 'neuralese-translator'))
+R = json.load(open(os.path.join(HERE, 'results.json')))
+RD = R['rounds']
+paper = open(os.path.join(HERE, 'neuralese-translator-paper.md'), encoding='utf-8').read()
+docs = {f: open(os.path.join(ND, *f.split('/')), encoding='utf-8').read() for f in ('README.md', 'docs/EVALUATION.md')
+        if os.path.exists(os.path.join(ND, *f.split('/')))}
+fails, n = [], 0
+
+
+def need(text, options, where='paper', label=''):
+    global n
+    n += 1
+    options = [options] if isinstance(options, str) else options
+    if not any(o in text for o in options):
+        fails.append(f'{where}: {label or options[0]!r} not found (expected one of {options[:3]})')
+
+
+def c(x):  # thousands separator
+    return f'{x:,}'
+
+
+def p(v, d=2):
+    x = v['pct'] if isinstance(v, dict) else v
+    return f'{x:.{d}f}'.rstrip('0').rstrip('.') if x not in (0, 100) else f'{int(x)}'
+
+
+def kn(v, sep='/'):
+    return f"{c(v['k'])}{sep}{c(v['n'])}"
+
+
+a0, a1, a2, a3, a4, a5 = (RD[k] for k in ('A0', 'A1', 'A2', 'A3', 'A4', 'A5'))
+M5 = a5['models']
+
+# ---- abstract ----
+need(paper, f"{c(a5['accepted_new_total'])} of {c(a5['accepted_new_total'])} accepted glosses", label='abstract A5 total')
+assert a5['wrong_new_total'] == 0 or fails.append('A5 wrong total is not 0; abstract says none wrong')
+need(paper, f"{a1['lens_all']['k']} of {c(a1['lens_all']['n'])} correct", label='abstract lens')
+cl = [M5[m]['new']['faults']['clean'] for m in M5]
+need(paper, f"{p(min(cl, key=lambda v: v['pct']))}–{p(max(cl, key=lambda v: v['pct']))}% of correct glosses were rejected", label='abstract FR range')
+need(paper, f"{c(a2['hypotheses'])} hypotheses", label='hypotheses')
+fals = R['tally']['falsified']
+need(paper, {0: 'all held', 1: 'all but one held', 2: 'all but two held', 3: 'all but three held'}.get(fals, f'{fals} were falsified'), label='abstract tally')
+every_rejected = all(M5[m]['new']['faults'][f]['k'] == M5[m]['new']['faults'][f]['n'] for m in M5 for f in ('random', 'off_by_one'))
+if every_rejected:
+    need(paper, 'every planted wrong gloss was rejected', label='abstract all faults')
+
+# ---- A0 ----
+need(paper, f"{p(a0['ablate_mean'])}% ({kn(a0['ablate_mean'])})", label='A0 ablation')
+need(paper, f"{p(a0['faults']['random'])}% ({kn(a0['faults']['random'])})", label='A0 random/off detection')
+need(paper, f"{p(a0['faults']['step_swap'])}% ({kn(a0['faults']['step_swap'])})", label='A0 step swap')
+need(paper, f"({kn(a0['faults']['clean'])})", label='A0 clean')
+idn = a0['identical']
+need(paper, f"{idn['off_by_one']}, {idn['random']} and {idn['step_swap']} cases", label='A0 identical')
+need(paper, f"{kn(a0['swap'], ' of ')} pairs", label='A0 swap')
+need(paper, f"All {a0['malformed']['n']} malformed glosses were rejected", label='A0 malformed')
+assert a0['malformed']['crashed'] == 0
+
+# ---- A1 ----
+need(paper, f"{p(a1['accuracy'])}% accuracy ({kn(a1['accuracy'])})", label='A1 accuracy')
+need(paper, f"({kn(a1['coverage_norepair'])})", label='A1 no repair')
+need(paper, f"{p(a1['coverage'])}% of steps ({kn(a1['coverage'])})", label='A1 coverage')
+assert a1['precision']['k'] == a1['precision']['n']
+need(paper, f"all {a1['faults']['clean']['k']} rejected clean glosses", label='A1 clean rejected')
+assert a1['faults_identifiable']['clean']['k'] == 0
+need(paper, f"remaining {c(a1['faults_identifiable']['clean']['n'])} steps", label='A1 identifiable')
+
+# ---- A2 ----
+for v in a2['m3']['vocabulary'][:2] + a2['m3']['readouts']:
+    need(paper, f'`{v}`', label=f'A2 vocab {v}')
+need(paper, f"scored {a2['m3']['rival_max_intervention']:.1f} under intervention", label='A2 rivals')
+need(paper, f"{p(a2['m3']['coverage'])}% coverage on M3 ({kn(a2['m3']['coverage'])})", label='A2 M3')
+need(paper, f"{p(a2['m2']['coverage'])}% on M2 ({kn(a2['m2']['coverage'])})", label='A2 M2')
+need(paper, f"covering {p(a2['m3_given']['cov1'])}% of latent-1 steps and {p(a2['m3_given']['cov2'])}% of latent-2", label='A2 given cov')
+need(paper, f"Its {a2['m3_given']['acc12']['k']} accepted glosses", label='A2 given n')
+
+# ---- A3 ----
+pr = a3['primitive']
+need(paper, f"learned {pr['cells']} cells", label='A3 cells'); assert a3['table_agreement']['k'] == a3['table_agreement']['n']
+for k in ('1', '2', '3'):
+    need(paper, f"`{a3['vocabulary'][k]}`", label=f'A3 vocab {k}')
+need(paper, f"{p(a3['coverage'])}% coverage ({kn(a3['coverage'])})", label='A3 coverage')
+need(paper, f"{p(a3['unseen_cell_frac'])}% of held-out problems", label='A3 unseen')
+
+# ---- A4 ----
+need(paper, f"into {a4['symbols']} symbols", label='A4 symbols')
+need(paper, f"{p(a4['with_symbol'], 1)}% of development problems", label='A4 with symbol')
+need(paper, f"{kn(a4['readout_table'], ' of ')} cells", label='A4 readout table')
+need(paper, f"{p(a4['precision'])}% ({kn(a4['precision'])}) at {p(a4['coverage'])}% coverage", label='A4 translation')
+need(paper, f"{p(a4['faults']['random'])}% of random and {p(a4['faults']['off_by_one'])}% of off-by-one", label='A4 faults')
+need(paper, f"cross-validated accuracy {round(a4['interchange']['cv_acc'], 2)}", label='A4 cv')
+
+# ---- A5 ----
+o5 = M5['M5']['old']['faults_latent1']
+lo, hi = sorted([o5['random']['pct'], o5['off_by_one']['pct']])
+need(paper, f"rose from {p(lo)}–{p(hi)}% to 100%", label='A5 M5 latent-1 detection')
+need(paper, f"accepted {c(a5['accepted_new_total'])} glosses, none wrong", label='A5 total')
+ratio = {m: M5[m]['old']['faults']['clean']['pct'] / M5[m]['new']['faults']['clean']['pct'] for m in M5 if M5[m]['new']['faults']['clean']['k']}
+need(paper, f"about {round(ratio['M4'])} (M4) to {round(ratio['M5'])} (M5)", label='A5 ratios')
+assert M5['M3']['new']['faults']['clean']['k'] == 0
+m4c = M5['M4']['new']
+need(paper, f"({m4c['clean_by_latent']['3']} of {m4c['faults']['clean']['k']})", label='A5 M4 latent 3')
+
+# ---- A6 ----
+if 'A6' in RD:
+    a6 = RD['A6']
+    need(paper, f"{p(a6['accuracy'])}% ({kn(a6['accuracy'])})", label='A6 accuracy')
+    need(paper, f"{p(a6['precision'])}% ({kn(a6['precision'])})", label='A6 precision')
+    need(paper, f"{p(a6['coverage'])}% ({kn(a6['coverage'])})", label='A6 coverage')
+    need(paper, f"{a6['faults']['clean']['k']} correct glosses were rejected", label='A6 clean')
+    assert all(a6['faults'][f]['k'] == a6['faults'][f]['n'] for f in ('random', 'off_by_one'))
+    o = a6['old']['precision']
+    need(paper, f"accepted {o['n'] - o['k']} wrong glosses: its precision was {p(o)}% overall and {p(a6['old']['latent1_precision'])}% on latent 1", label='A6 old')
+    s1, s2 = a6['symbols']['1'], a6['symbols']['2']
+    need(paper, f"merged the clusters into {s1['m']} symbols", label='A6 m2'); need(paper, f"merged those into {s2['m']} symbols", label='A6 m1')
+    need(paper, f"({round(100 * s1['items_with_symbol']['p'], 1)}% and {round(100 * s2['items_with_symbol']['p'], 1)}% of them)", label='A6 with symbol')
+    rt = a6['readout_tables']
+    assert rt['1']['k'] == rt['1']['n'] == rt['2']['k'] == rt['2']['n']
+    need(paper, f"matched the true tables in {rt['1']['k']} of {rt['1']['n']} cells", label='A6 tables')
+    rg = a6['regression_m5']['precision']
+    need(paper, f"({kn(rg, ' of ')} glosses correct)", label='A6 M5 regression')
+
+# ---- model accuracy range (§3.1) ----
+accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
+need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')
+need(paper, f"{kn(a0['swap'], ' of ')} swaps on M1 and {kn(a1['swap'], ' of ')} on M2", label='§8 swaps')
+
+# ---- tally block is generated; check it agrees ----
+need(paper, f"Of {R['tally']['total']} pre-registered predictions, {R['tally']['confirmed']} were confirmed", label='tally')
+
+# ---- docs headline numbers ----
+for name, text in docs.items():
+    need(text, f"{c(a5['accepted_new_total'])} of {c(a5['accepted_new_total'])}", where=name, label='A5 total')
+    need(text, f"{R['tally']['confirmed']} of {R['tally']['total']}", where=name, label='tally')
+
+print(f'{n} checks, {len(fails)} failures')
+for f in fails:
+    print('  FAIL', f)
+sys.exit(1 if fails else 0)

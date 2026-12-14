@@ -1,0 +1,257 @@
+"""Fill the generated blocks of neuralese-translator-paper.md from results.json, then render an A4 PDF (Chrome headless).
+
+Generated blocks sit between <!-- KEY:BEGIN --> and <!-- KEY:END --> markers (or a bare <!-- KEY --> before the first run),
+so tables and the prediction appendix are never typed by hand and rebuilding is idempotent.
+Run compute_results.py and make_figures.py first. Modelled on papers/lean-humanizer/build_paper.py.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import markdown
+
+HERE = Path(__file__).resolve().parent
+R = json.load(open(HERE / "results.json"))
+RD = R["rounds"]
+MD = HERE / "neuralese-translator-paper.md"
+
+
+def pct(v, d=2):
+    return "—" if v is None else (f"{v['pct']:.{d}f}".rstrip("0").rstrip(".") if v["pct"] not in (0, 100) else f"{int(v['pct'])}")
+
+
+def kn(v):
+    return f"{v['k']:,}/{v['n']:,}"
+
+
+def cell(v):
+    return "—" if v is None else f"{pct(v)}% ({kn(v)})"
+
+
+def table2():
+    rows = [("A0", "M1", "given (chain)", RD["A0"]["lens"], RD["A0"]["coverage"], RD["A0"]["precision"], RD["A0"]["faults"]["random"], RD["A0"]["faults"]["clean"]),
+            ("A1", "M2", "given (chain)", RD["A1"]["lens_all"], RD["A1"]["coverage"], RD["A1"]["precision"], RD["A1"]["faults"]["random"], RD["A1"]["faults"]["clean"]),
+            ("A2", "M3", "discovered", None, RD["A2"]["m3"]["coverage"], RD["A2"]["m3"]["precision"], RD["A2"]["m3"]["faults"]["random"], RD["A2"]["m3"]["faults"]["clean"]),
+            ("A2", "M2", "discovered", None, RD["A2"]["m2"]["coverage"], RD["A2"]["m2"]["precision"], RD["A2"]["m2"]["faults"]["random"], RD["A2"]["m2"]["faults"]["clean"]),
+            ("A3", "M4", "grown (table)", None, RD["A3"]["coverage"], RD["A3"]["precision"], RD["A3"]["faults"]["random"], RD["A3"]["faults"]["clean"]),
+            ("A4", "M5", "interchange", None, RD["A4"]["coverage"], RD["A4"]["precision"], RD["A4"]["faults"]["random"], RD["A4"]["faults"]["clean"])]
+    for m in ("M2", "M3", "M4", "M5"):
+        x = RD["A5"]["models"][m]["new"]
+        rows.append(("A5", m, "as A1–A4 + transplant", None, x["coverage"], x["precision"], x["faults"]["random"], x["faults"]["clean"]))
+    if "A6" in RD:
+        a = RD["A6"]
+        rows.append(("A6", "M6", "recursive interchange", None, a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
+    out = ["| Round | Model | Vocabulary | Logit lens top-1 | Coverage | Precision | Random faults rejected | Correct glosses rejected |",
+           "|---|---|---|---|---|---|---|---|"]
+    for rd, m, voc, lens, cov, prec, rnd, cln in rows:
+        out.append(f"| {rd} | {m} | {voc} | {cell(lens)} | {cell(cov)} | {cell(prec)} | {pct(rnd)}% | {pct(cln)}% |")
+    out.append("")
+    out.append("*Table 2. Confirmatory translation results (held-out set of each round, run once; correctly answered problems). "
+               "Coverage and precision as counts; fault rates over every step of every correctly answered problem. "
+               "Verifier: substitution + prediction + intervention in A0; causal-only (substitution + intervention) in A1–A4; "
+               "with transplant from A5. Lens accuracy was recorded only in A0–A1.*")
+    return "\n".join(out)
+
+
+def table3():
+    M = RD["A5"]["models"]
+    out = ["| Model | Verifier | Coverage | Precision | Correct glosses rejected | Random faults rejected | Off-by-one rejected |",
+           "|---|---|---|---|---|---|---|"]
+    for m in ("M2", "M3", "M4", "M5"):
+        for v, name in (("old", "old"), ("new", "**new**")):
+            x = M[m][v]
+            out.append(f"| {m} | {name} | {cell(x['coverage'])} | {cell(x['precision'])} | {pct(x['faults']['clean'])}% | "
+                       f"{pct(x['faults']['random'])}% | {pct(x['faults']['off_by_one'])}% |")
+    out.append("")
+    out.append("*Table 3. Old verifier (substitution + intervention) and new verifier (+ transplant) on the same held-out problems "
+               "(held-out set 6, run once).*")
+    return "\n".join(out)
+
+
+FIG1 = ("![Figure 1](figs/coverage_precision.png)\n\n"
+        "*Figure 1. (a) Coverage of GVR against the accuracy of the unverified logit lens, per model and round. On M2 the lens "
+        "reads at chance while GVR still glosses almost every step. (b) Precision of accepted glosses; labels give correct/accepted "
+        "where any gloss was wrong. Markers: observed rate; bars: Wilson 95% interval.*")
+FIG2 = ("![Figure 2](figs/transplant.png)\n\n"
+        "*Figure 2. The transplant test on the same held-out problems. (a) Correct glosses rejected; (b) coverage. "
+        "Markers: observed rate; bars: Wilson 95% interval.*")
+
+
+def tally():
+    t = R["tally"]
+    by = {}
+    for p in R["predictions"]:
+        by.setdefault(p["round"], [0, 0])[0 if p["verdict"] == "confirmed" else 1] += 1
+    parts = ", ".join(f"{rd} {c}/{c + f}" for rd, (c, f) in by.items())
+    fals = [p["id"] for p in R["predictions"] if p["verdict"] == "falsified"]
+    return (f"Of {t['total']} pre-registered predictions, {t['confirmed']} were confirmed and {t['falsified']} falsified "
+            f"(confirmed/total per round: {parts}). Falsified: {', '.join(fals) or 'none'}. "
+            "Every verdict is computed from the raw results by a predicate written to match the pre-registration text.")
+
+
+def short(o):
+    if isinstance(o, dict) and {"k", "n", "pct"} <= set(o):
+        return f"{kn(o)} ({pct(o)}%)"
+    if isinstance(o, dict):
+        return "; ".join(f"{k}: {short(v)}" for k, v in o.items())
+    if isinstance(o, list):
+        return ", ".join(short(v) for v in o)
+    if isinstance(o, float):
+        return f"{o:g}"
+    return str(o).replace("|", "/")
+
+
+def appendix_a():
+    out = ["| ID | Round | Prediction | Observed | Verdict |", "|---|---|---|---|---|"]
+    for p in R["predictions"]:
+        obs = short(p["observed"])
+        if len(obs) > 260:
+            obs = obs[:257] + "…"
+        out.append(f"| {p['id']} | {p['round']} | {p['text']} | {obs} | {p['verdict']} |")
+    return "\n".join(out)
+
+
+BLOCKS = dict(TABLE2=table2, TABLE3=table3, FIG1=lambda: FIG1, FIG2=lambda: FIG2, TALLY=tally, APPENDIX_A=appendix_a)
+
+
+def fill(src):
+    for key, fn in BLOCKS.items():
+        block = f"<!-- {key}:BEGIN -->\n{fn()}\n<!-- {key}:END -->"
+        if f"<!-- {key}:BEGIN -->" in src:
+            src = re.sub(rf"<!-- {key}:BEGIN -->.*?<!-- {key}:END -->", lambda _: block, src, flags=re.S)
+        else:
+            src = src.replace(f"<!-- {key} -->", block)
+    return src
+
+
+src = fill(open(MD, encoding="utf-8").read())
+open(MD, "w", encoding="utf-8").write(src)
+
+
+# ---------- generated blocks in the project docs ----------
+def headline():
+    a5 = RD["A5"]; t = R["tally"]
+    fr = [a5["models"][m]["new"]["faults"]["clean"]["pct"] for m in a5["models"]]
+    s = (f"With the final verifier, {a5['accepted_new_total']:,} of {a5['accepted_new_total']:,} accepted glosses on four models were "
+         f"correct, every planted wrong gloss was rejected, and {min(fr):g}–{max(fr):g}% of correct glosses were rejected. ")
+    if "A6" in RD:
+        a6 = RD["A6"]
+        s += (f"On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached "
+              f"{pct(a6['precision'])}% precision at {pct(a6['coverage'])}% coverage. ")
+    s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones predicted gains over a perfect baseline."
+    return s
+
+
+def rounds_table():
+    by = {}
+    for p_ in R["predictions"]:
+        by.setdefault(p_["round"], [0, 0])[0] += p_["verdict"] == "confirmed"; by[p_["round"]][1] += 1
+    rows = [("A0", "M1", RD["A0"]["coverage"], RD["A0"]["precision"], RD["A0"]["faults"]["random"], RD["A0"]["faults"]["clean"]),
+            ("A1", "M2", RD["A1"]["coverage"], RD["A1"]["precision"], RD["A1"]["faults"]["random"], RD["A1"]["faults"]["clean"]),
+            ("A2", "M3", RD["A2"]["m3"]["coverage"], RD["A2"]["m3"]["precision"], RD["A2"]["m3"]["faults"]["random"], RD["A2"]["m3"]["faults"]["clean"]),
+            ("A3", "M4", RD["A3"]["coverage"], RD["A3"]["precision"], RD["A3"]["faults"]["random"], RD["A3"]["faults"]["clean"]),
+            ("A4", "M5", RD["A4"]["coverage"], RD["A4"]["precision"], RD["A4"]["faults"]["random"], RD["A4"]["faults"]["clean"])]
+    for m in ("M2", "M3", "M4", "M5"):
+        x = RD["A5"]["models"][m]["new"]; rows.append(("A5", m, x["coverage"], x["precision"], x["faults"]["random"], x["faults"]["clean"]))
+    if "A6" in RD:
+        a = RD["A6"]; rows.append(("A6", "M6", a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
+    out = ["| Round | Model | Coverage | Precision | Wrong glosses caught (random) | Correct glosses rejected | Predictions held |",
+           "|---|---|---|---|---|---|---|"]
+    seen = set()
+    for rd, m, cov, prec, rnd, cln in rows:
+        ph = f"{by[rd][0]}/{by[rd][1]}" if rd in by and rd not in seen else ""
+        seen.add(rd)
+        out.append(f"| {rd} | {m} | {cell(cov)} | {cell(prec)} | {pct(rnd)}% | {pct(cln)}% | {ph} |")
+    return "\n".join(out)
+
+
+ND = Path(os.environ.get("NEURALESE_DIR", HERE.parent.parent / "neuralese-translator"))
+for path, blocks in ((ND / "README.md", dict(HEADLINE=headline, RESULTS=rounds_table)),
+                     (ND / "docs" / "EVALUATION.md", dict(HEADLINE=headline, ROUNDS=rounds_table))):
+    if path.exists():
+        t_ = open(path, encoding="utf-8").read()
+        for key, fn in blocks.items():
+            t_ = re.sub(rf"<!-- {key}:BEGIN -->.*?<!-- {key}:END -->", lambda _: f"<!-- {key}:BEGIN -->\n{fn()}\n<!-- {key}:END -->", t_, flags=re.S)
+        open(path, "w", encoding="utf-8").write(t_)
+        print("filled", path)
+
+# ---------- render ----------
+BUILD = HERE / "build"
+os.makedirs(BUILD / "figs", exist_ok=True)
+for f in os.listdir(HERE / "figs"):
+    shutil.copy(HERE / "figs" / f, BUILD / "figs" / f)
+body_src = re.sub(r"<!--.*?-->", "", src, flags=re.S)
+header, body = body_src.split("## 1. Introduction", 1)
+body = "## 1. Introduction" + body
+lines = header.strip().splitlines()
+title = lines[0].lstrip("# ").strip()
+dateline = lines[2].strip()
+abstract_md = header.split("**Abstract.**", 1)[1].strip()
+LIST_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s")
+
+
+def normalize_lists(text):
+    out, fenced, prev = [], False, ""
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        if not fenced and line.strip():
+            n = len(line) - len(line.lstrip(" "))
+            if 1 <= n <= 3:
+                line = "    " + line.lstrip(" ")
+            if LIST_RE.match(line) and prev.strip() and not LIST_RE.match(prev) and not prev.startswith("    "):
+                out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
+md = markdown.Markdown(extensions=["tables", "fenced_code"])
+abstract_html = md.convert("**Abstract.** " + normalize_lists(abstract_md)); md.reset()
+body_html = md.convert(normalize_lists(body))
+body_html = re.sub(r"<p><em>((?:Table|Figure) \d+\..*?)</em></p>", r'<p class="cap"><em>\1</em></p>', body_html, flags=re.S)
+body_html = re.sub(r'<p><img alt="(Figure \d+)" src="([^"]+)" /></p>', r'<figure><img src="\2" style="max-width:100%"></figure>', body_html)
+body_html = body_html.replace("<h2>References</h2>", '<h2>References</h2><div class="refs">')
+body_html = body_html.replace("<h2>Appendix A.", '</div><h2>Appendix A.', 1)
+
+CSS = """
+@page{size:A4;margin:19mm 17mm}
+*{box-sizing:border-box}
+body{font:10.4pt/1.48 Georgia,'Times New Roman',serif;color:#1a1a1a;margin:0;text-align:justify;hyphens:auto}
+h1.title{font-size:17pt;text-align:center;line-height:1.25;margin:0 0 .45em}
+.byline{text-align:center;font-size:10.5pt;margin-bottom:.3em;color:#333}
+.abstract{font-size:9.5pt;margin:1em 1.6em 1.4em;color:#222;line-height:1.45}
+.abstract p{margin:.3em 0}
+h2{font-size:12pt;margin:1.35em 0 .4em;font-weight:bold;page-break-after:avoid}
+h3{font-size:10.4pt;margin:1em 0 .3em;font-weight:bold;font-style:italic;page-break-after:avoid}
+p{margin:.45em 0}
+ol,ul{margin:.35em 0 .45em 1.2em;padding-left:.6em}
+li{margin:.12em 0}
+a{color:#333;text-decoration:none}
+code{font:8.4pt 'DejaVu Sans Mono',Consolas,monospace;background:#f3f1ec;padding:.05em .25em;border-radius:3px}
+table{border-collapse:collapse;margin:.8em auto .3em;font-size:8pt;page-break-inside:avoid;text-align:left}
+th,td{border-bottom:1px solid #ddd;padding:3px 6px;vertical-align:top;hyphens:none;text-align:left}
+td:last-child,th:last-child{white-space:nowrap}
+th{border-bottom:1.5px solid #555;font-weight:bold}
+table code{font-size:7.4pt}
+p.cap{font-size:8.6pt;color:#333;text-align:justify;margin:.2em 0 .9em}
+.refs p{text-align:left;font-size:9pt;margin:.3em 0;padding-left:1.6em;text-indent:-1.6em;word-break:break-word}
+figure{margin:1.1em 0 .2em;text-align:center;page-break-inside:avoid}
+"""
+html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>
+<style>{CSS}</style></head><body>
+<h1 class="title">{title}</h1>
+<div class="byline">{dateline}</div>
+<div class="abstract">{abstract_html}</div>
+{body_html}
+</body></html>"""
+out_html = BUILD / "neuralese-translator-paper.html"
+open(out_html, "w", encoding="utf-8").write(html)
+chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+pdf = HERE / "neuralese-translator-paper.pdf"
+subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True, timeout=180)
+print("wrote", pdf, pdf.stat().st_size, "bytes")

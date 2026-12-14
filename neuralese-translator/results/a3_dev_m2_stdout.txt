@@ -1,0 +1,35 @@
+hypothesis space: 1048 distinct expressions (after merging extensional duplicates on dev)
+  latent 1: E=(a o1 b)               NMI=0.918 readouts=1 best F=((z o2 c) o3 d)        intervention=0.993
+  latent 1: E=(b o1 a)               NMI=0.753 readouts=0 best F=-                      intervention=0.000
+  latent 1: E=(a o2 b)               NMI=0.275 readouts=0 best F=-                      intervention=0.000
+  latent 1: E=(a o3 b)               NMI=0.271 readouts=0 best F=-                      intervention=0.000
+  latent 1: E=(b o2 a)               NMI=0.236 readouts=0 best F=-                      intervention=0.000
+  latent 1: E=(b o3 a)               NMI=0.227 readouts=0 best F=-                      intervention=0.000
+latent 1 -> E=(a o1 b), F=((z o2 c) o3 d)
+  latent 2: E=((a o1 b) o2 c)        NMI=0.918 readouts=1 best F=(z o3 d)               intervention=1.000
+  latent 2: E=(c o2 (a o1 b))        NMI=0.753 readouts=0 best F=-                      intervention=0.000
+  latent 2: E=((b o1 a) o2 c)        NMI=0.600 readouts=0 best F=-                      intervention=0.000
+  latent 2: E=(c o2 (b o1 a))        NMI=0.538 readouts=0 best F=-                      intervention=0.000
+  latent 2: E=((a o2 c) o1 b)        NMI=0.441 readouts=0 best F=-                      intervention=0.000
+  latent 2: E=(b o1 (a o2 c))        NMI=0.357 readouts=0 best F=-                      intervention=0.000
+latent 2 -> E=((a o1 b) o2 c), F=(z o3 d)
+  latent 3: E=(((a o1 b) o2 c) o3 d) NMI=0.916 readouts=1 best F=z                      intervention=1.000
+  latent 3: E=(d o3 ((a o1 b) o2 c)) NMI=0.745 readouts=0 best F=-                      intervention=0.000
+  latent 3: E=((c o2 (a o1 b)) o3 d) NMI=0.590 readouts=0 best F=-                      intervention=0.000
+  latent 3: E=(((b o1 a) o2 c) o3 d) NMI=0.564 readouts=0 best F=-                      intervention=0.000
+  latent 3: E=(d o3 (c o2 (a o1 b))) NMI=0.521 readouts=0 best F=-                      intervention=0.000
+  latent 3: E=(d o3 ((b o1 a) o2 c)) NMI=0.479 readouts=0 best F=-                      intervention=0.000
+latent 3 -> E=(((a o1 b) o2 c) o3 d), F=z
+grammar pass over leaves abcd: 1048 distinct hypotheses
+  latent 1: E=(a o1 b)                 NMI=0.918 F=((z o2 c) o3 d)        intervention=0.993
+latent 1 -> E=(a o1 b), F=((z o2 c) o3 d)
+  latent 2: E=((a o1 b) o2 c)          NMI=0.918 F=(z o3 d)               intervention=1.000
+latent 2 -> E=((a o1 b) o2 c), F=(z o3 d)
+  latent 3: E=(((a o1 b) o2 c) o3 d)   NMI=0.916 F=z                      intervention=1.000
+latent 3 -> E=(((a o1 b) o2 c) o3 d), F=z
+{"model_accuracy": {"k": 1494, "n": 1500, "p": 0.996, "ci95": [0.9913, 0.9982]}, "grammar_only_unexplained": [], "primitives": [], "vocabulary": {"1": {"E": "(a o1 b)", "F": "((z o2 c) o3 d)", "nmi": 0.9182, "intervention": 0.9934, "trials": 151}, "2": {"E": "((a o1 b) o2 c)", "F": "(z o3 d)", "nmi": 0.9184, "intervention": 1.0, "trials": 160}, "3": {"E": "(((a o1 b) o2 c) o3 d)", "F": "z", "nmi": 0.9156, "intervention": 1.0, "trials": 160}}, "recovered_true_intermediate": [{"match_on_known": {"k": 1500, "n": 1500, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 1.0}, {"match_on_known": {"k": 1500, "n": 1500, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 1.0}, {"match_on_known": {"k": 1500, "n": 1500, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 1.0}], "accepted_by_stage": {"C": 4425, "abstain": 75}, "wall_seconds": 103.4}
+latent1 {'lens_top1_acc': (2, 1494), 'coverage': (1446, 1494), 'precision': (1446, 1446)}
+latent2 {'lens_top1_acc': (0, 1494), 'coverage': (1468, 1494), 'precision': (1468, 1468)}
+latent3 {'lens_top1_acc': (0, 1494), 'coverage': (1494, 1494), 'precision': (1494, 1494)}
+all {'coverage': (4408, 4482), 'precision': (4408, 4408)}
+{'clean': (74, 4482), 'off_by_one': (4482, 4482), 'random': (4482, 4482)}

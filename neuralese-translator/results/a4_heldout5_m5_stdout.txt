@@ -1,0 +1,6 @@
+{"model_accuracy": {"k": 1494, "n": 1500, "p": 0.996, "ci95": [0.9913, 0.9982]}, "primitives": [{"name": "t", "kind": "compose", "S": ["a", "b", "c"], "from_latent": 1}], "vocabulary": {"1": {"E": "symbol of Table(a,b)", "F": "(z o3 d) with z := G(z, c)", "nmi": null, "intervention": 1.0, "trials": 157}, "2": {"E": "t", "F": "(z o3 d)", "nmi": 0.9251, "intervention": 1.0, "trials": 160}, "3": {"E": "(t o3 d)", "F": "z", "nmi": 0.9356, "intervention": 1.0, "trials": 160}}, "recovered_true_intermediate": [null, {"match_on_known": {"k": 1278, "n": 1278, "p": 1.0, "ci95": [0.997, 1.0]}, "known_frac": 0.852}, {"match_on_known": {"k": 1278, "n": 1278, "p": 1.0, "ci95": [0.997, 1.0]}, "known_frac": 0.852}], "accepted_by_stage": {"C": 1400, "G": 2977, "abstain": 121, "R1": 2}, "wall_seconds": 52.7}
+latent1 {'lens_top1_acc': (1494, 1494), 'coverage': (1408, 1494), 'precision': (1394, 1408)}
+latent2 {'lens_top1_acc': (1494, 1494), 'coverage': (1470, 1494), 'precision': (1470, 1470)}
+latent3 {'lens_top1_acc': (1494, 1494), 'coverage': (1494, 1494), 'precision': (1494, 1494)}
+all {'coverage': (4372, 4482), 'precision': (4358, 4372)}
+{'clean': (110, 4482), 'off_by_one': (4433, 4482), 'random': (4417, 4482)}

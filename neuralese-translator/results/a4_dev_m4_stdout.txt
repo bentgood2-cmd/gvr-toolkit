@@ -1,0 +1,27 @@
+grammar pass over leaves abcd: 1048 distinct hypotheses
+latent 1 -> UNEXPLAINED
+latent 2 -> UNEXPLAINED
+latent 3 -> UNEXPLAINED
+round 1: latent 1 unexplained -> readout-first naming
+  latent 1: 3337 readouts; top observational: ((z o2 c) o3 d)=0.989, ((c o2 z) o3 d)=0.687, (d o3 (z o2 c))=0.671, ((z o3 d) o2 c)=0.601, (d o3 (c o2 z))=0.475
+    F=((z o2 c) o3 d): named 40/46 clusters, items 0.984, intervention=1.000
+    F=((c o2 z) o3 d): only 0.00 of items in named clusters
+    F=(d o3 (z o2 c)): only 0.00 of items in named clusters
+    F=((z o3 d) o2 c): only 0.00 of items in named clusters
+    F=(d o3 (c o2 z)): only 0.00 of items in named clusters
+  dependency size 1: best {b} acc=0.129 seen=1.00, {a} acc=0.124 seen=1.00, {o2} acc=0.062 seen=1.00
+  dependency size 2: best {a,b} acc=1.000 seen=0.74, {b,o3} acc=0.128 seen=1.00, {o1,b} acc=0.115 seen=1.00
+  NEW PRIMITIVE t = Table(a,b) [496 cells, cv acc 1.000, seen 0.74] from latent 1
+grammar pass over leaves abcdt: 4385 distinct hypotheses
+  latent 1: E=t                        NMI=0.928 F=((z o2 c) o3 d)        intervention=1.000
+latent 1 -> E=t, F=((z o2 c) o3 d)
+  latent 2: E=(t o2 c)                 NMI=0.938 F=(z o3 d)               intervention=1.000
+latent 2 -> E=(t o2 c), F=(z o3 d)
+  latent 3: E=((t o2 c) o3 d)          NMI=0.924 F=z                      intervention=1.000
+latent 3 -> E=((t o2 c) o3 d), F=z
+{"model_accuracy": {"k": 1480, "n": 1500, "p": 0.9867, "ci95": [0.9795, 0.9914]}, "grow_report": {"a3": {"grammar_only": {"1": null, "2": null, "3": null}, "rounds": [{"1": {"E": "t", "F": "((z o2 c) o3 d)"}, "2": {"E": "(t o2 c)", "F": "(z o3 d)"}, "3": {"E": "((t o2 c) o3 d)", "F": "z"}}], "final": {"1": {"E": "t", "F": "((z o2 c) o3 d)"}, "2": {"E": "(t o2 c)", "F": "(z o3 d)"}, "3": {"E": "((t o2 c) o3 d)", "F": "z"}}}, "interchange": null}, "primitives": [{"name": "t", "kind": "table", "S": ["a", "b"], "from_latent": 1}], "vocabulary": {"1": {"E": "t", "F": "((z o2 c) o3 d)", "nmi": 0.9281, "intervention": 1.0, "trials": 160}, "2": {"E": "(t o2 c)", "F": "(z o3 d)", "nmi": 0.9378, "intervention": 1.0, "trials": 157}, "3": {"E": "((t o2 c) o3 d)", "F": "z", "nmi": 0.9244, "intervention": 1.0, "trials": 160}}, "recovered_true_intermediate": [{"match_on_known": {"k": 1476, "n": 1476, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 0.984}, {"match_on_known": {"k": 1476, "n": 1476, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 0.984}, {"match_on_known": {"k": 1476, "n": 1476, "p": 1.0, "ci95": [0.9974, 1.0]}, "known_frac": 0.984}], "accepted_by_stage": {"G": 4360, "C": 6, "abstain": 129, "R1": 3, "R2": 2}, "wall_seconds": 91.7}
+latent1 {'lens_top1_acc': (1476, 1480), 'coverage': (1431, 1480), 'precision': (1431, 1431)}
+latent2 {'lens_top1_acc': (1476, 1480), 'coverage': (1452, 1480), 'precision': (1452, 1452)}
+latent3 {'lens_top1_acc': (1477, 1480), 'coverage': (1477, 1480), 'precision': (1477, 1477)}
+all {'coverage': (4360, 4440), 'precision': (4360, 4360)}
+{'clean': (75, 4440), 'off_by_one': (4440, 4440), 'random': (4440, 4440)}

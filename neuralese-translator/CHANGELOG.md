@@ -1,0 +1,38 @@
+# Changelog
+
+Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
+
+## 0.7.0 — Amendment 6: recursive interchange
+- `grow3.py`: reads a latent through the next latent whether that latent is named by number or by symbol (backward pass),
+  then describes each symbol over the inputs plus earlier symbols (forward pass).
+- New model M6 (three chained random tables). Scorer `score6.py`.
+
+## 0.6.0 — Amendment 5: transplant verification
+- `verify_trans.py`: V_trans transplants a problem's own latent into host problems chosen to separate the gloss from every
+  alternative. Verifier becomes V_sub + V_trans, plus V_int when informative.
+- Scorer `score5.py` runs the old and new verifiers on the same problems.
+
+## 0.5.0 — Amendment 4: interchange readouts
+- `grow2.py`: reads an arbitrary latent through the next named latent; merges clusters into symbols; composed readouts.
+- Fix: clusters with fewer than 15 dev problems get no symbol; more than 23 symbols is refused (regression test
+  `test_symbol_support.py`).
+- New model M5 (two chained random tables). Scorer `score4.py`.
+
+## 0.4.0 — Amendment 3: vocabulary growth
+- `grow.py`: readout-first naming, dependency search, learned-table primitives, grammar re-run.
+- Fix: unknown table cells propagate as missing; duplicate primitives refused (regression test `test_unknown_cells.py`).
+- New model M4 (random table first step). Scorer `score3.py`.
+
+## 0.3.0 — Amendment 2: vocabulary discovery
+- `discover.py`: grammar of 1,048 expressions over the inputs; cluster-NMI generation; readout search; intervention scoring.
+- New model M3 (hidden tree). Scorer `score2.py`.
+
+## 0.2.0 — Amendment 1: obfuscated neuralese
+- Generator C (clusters named by intervention). Causal-only verifier option.
+- Fix: V_int uses only alternatives with a different implied answer; abstain otherwise (regression test
+  `test_unidentifiable.py`).
+- New model M2 (M1 under obfuscation pressure; deviations D1, D2).
+
+## 0.1.0 — Round 0
+- Coconut-style latent reasoner M1; translator with logit-lens generator, V_sub, V_pred, V_int, and repair stages
+  R1, R3, R2; scorer `score.py`.

@@ -1,0 +1,244 @@
+"""Collect every confirmatory number into results.json and score every pre-registered prediction from the raw results.
+
+Each prediction is a predicate on the scorers' JSON output, written to match its pre-registration text; verdicts are
+computed here, never typed by hand. Reads neuralese-translator/results (override with NEURALESE_DIR).
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+ND = os.environ.get('NEURALESE_DIR', os.path.join(REPO, 'neuralese-translator'))
+RES = os.path.join(ND, 'results')
+
+
+def J(name):
+    return json.load(open(os.path.join(RES, name)))
+
+
+def r(x):
+    """Rate record -> compact dict with percentages."""
+    return dict(k=x['k'], n=x['n'], pct=None if x['p'] is None else round(100 * x['p'], 2),
+                ci=[round(100 * c, 2) for c in x['ci95']] if x['ci95'][0] is not None else None)
+
+
+preds = []
+
+
+def P(pid, rnd, text, ok, observed):
+    preds.append(dict(id=pid, round=rnd, text=text, verdict='confirmed' if ok else 'falsified', observed=observed))
+
+
+R = dict(rounds={})
+
+# ---------------- A0: original pre-registration (M1, heldout) ----------------
+h = J('heldout_results.json')
+tc, tn = h['translation_correct_items'], h['translation_correct_items_no_repair']
+vf = h['verifier_faults']
+R['rounds']['A0'] = dict(model='M1', split='heldout', accuracy=r(h['model_accuracy']), ablate_mean=r(h['ablate_mean_latent_accuracy']),
+                         ablate_zero=r(h['ablate_zero_latent_accuracy']),
+                         lens=r(tc['all_steps']['lens_top1_acc']), coverage=r(tc['all_steps']['coverage']), precision=r(tc['all_steps']['precision']),
+                         coverage_norepair=r(tn['all_steps']['coverage']),
+                         faults={c: r(vf['full'][c]) for c in vf['full']}, faults_sub_only={c: r(vf['sub_only'][c]) for c in vf['sub_only']},
+                         identical={c: vf['full'][c]['behaviourally_identical'] for c in vf['full']},
+                         swap=r(h['swap_test_answer_preserved']['all']),
+                         malformed=dict(n=len(h['malformed']), crashed=sum(m['crashed'] for m in h['malformed']), rejected=sum(m.get('rejected', False) for m in h['malformed'])))
+a0 = R['rounds']['A0']
+P('P1', 'A0', 'Model held-out accuracy ≥ 90%', h['model_accuracy']['p'] >= 0.90, a0['accuracy'])
+P('P2', 'A0', 'Mean-latent ablation lowers accuracy by ≥ 30 points', h['model_accuracy']['p'] - h['ablate_mean_latent_accuracy']['p'] >= 0.30,
+  dict(full=a0['accuracy']['pct'], ablated=a0['ablate_mean']['pct']))
+P('P3', 'A0', 'For every step, GVR precision > unverified logit-lens top-1 accuracy',
+  all(tc[f'step{k}']['precision']['p'] > tc[f'step{k}']['lens_top1_acc']['p'] for k in (1, 2, 3)),
+  {f'step{k}': dict(precision=r(tc[f'step{k}']['precision'])['pct'], lens=r(tc[f'step{k}']['lens_top1_acc'])['pct']) for k in (1, 2, 3)})
+P('P4', 'A0', 'GVR precision ≥ 95% (pooled)', tc['all_steps']['precision']['p'] >= 0.95, a0['precision'])
+P('P5', 'A0', 'Repair raises coverage above no-repair coverage while precision stays ≥ 95%',
+  tc['all_steps']['coverage']['p'] > tn['all_steps']['coverage']['p'] and tc['all_steps']['precision']['p'] >= 0.95,
+  dict(full=a0['coverage']['pct'], no_repair=a0['coverage_norepair']['pct']))
+P('P6', 'A0', 'Full verifier detects ≥ 90% of each fault class; clean false-reject ≤ 10%',
+  all(vf['full'][c]['p'] >= 0.90 for c in ('off_by_one', 'random', 'step_swap')) and vf['full']['clean']['p'] <= 0.10,
+  {c: a0['faults'][c]['pct'] for c in a0['faults']})
+P('P7', 'A0', 'Substitution-only verifier detects ≥ 80% of random faults', vf['sub_only']['random']['p'] >= 0.80, a0['faults_sub_only']['random'])
+P('P8', 'A0', 'Swap test preserves the answer in ≥ 95% of pairs', h['swap_test_answer_preserved']['all']['p'] >= 0.95, a0['swap'])
+P('P9', 'A0', 'Malformed glosses: 0 crashes, all rejected', a0['malformed']['crashed'] == 0 and a0['malformed']['rejected'] == a0['malformed']['n'], a0['malformed'])
+
+# ---------------- A1: obfuscated neuralese (M2, heldout2) ----------------
+m2 = J('heldout2_results_m2c.json'); m1 = J('heldout2_results_m1c.json')
+t2, n2 = m2['translation_correct_items'], m2['translation_correct_items_no_repair']
+f2 = m2['verifier_faults']['sub_int']
+R['rounds']['A1'] = dict(model='M2', split='heldout2', accuracy=r(m2['model_accuracy']), ablate_mean=r(m2['ablate_mean_latent_accuracy']),
+                         lens={f'step{k}': r(t2[f'step{k}']['lens_top1_acc']) for k in (1, 2, 3)}, lens_all=r(t2['all_steps']['lens_top1_acc']),
+                         coverage=r(t2['all_steps']['coverage']), precision=r(t2['all_steps']['precision']), coverage_norepair=r(n2['all_steps']['coverage']),
+                         faults={c: r(f2[c]) for c in f2}, faults_identifiable={c: r(f2[c]['on_identifiable_items']) for c in f2},
+                         unidentifiable=m2['unidentifiable_item_steps'], swap=r(m2['swap_test_answer_preserved']['all']),
+                         accepted_by_stage=m2['accepted_by_stage'],
+                         m1_regression=dict(accuracy=r(m1['model_accuracy']), coverage=r(m1['translation_correct_items']['all_steps']['coverage']),
+                                            precision=r(m1['translation_correct_items']['all_steps']['precision'])))
+a1 = R['rounds']['A1']
+P('A1', 'A1', 'M2 accuracy ≥ 90%', m2['model_accuracy']['p'] >= 0.90, a1['accuracy'])
+P('A2', 'A1', 'Logit-lens top-1 accuracy ≤ 30% at every step', all(t2[f'step{k}']['lens_top1_acc']['p'] <= 0.30 for k in (1, 2, 3)),
+  {k: v['pct'] for k, v in a1['lens'].items()})
+P('A3', 'A1', 'Causal-only GVR precision ≥ 95%', t2['all_steps']['precision']['p'] >= 0.95, a1['precision'])
+P('A4', 'A1', 'Causal-only coverage ≥ 50% and > logit-lens accuracy', t2['all_steps']['coverage']['p'] >= 0.50 and t2['all_steps']['coverage']['p'] > t2['all_steps']['lens_top1_acc']['p'],
+  dict(coverage=a1['coverage']['pct'], lens=a1['lens_all']['pct'], no_repair=a1['coverage_norepair']['pct']))
+P('A5', 'A1', 'Causal-only verifier: random-fault detection ≥ 80%, clean false-reject ≤ 10%', f2['random']['p'] >= 0.80 and f2['clean']['p'] <= 0.10,
+  dict(random=a1['faults']['random']['pct'], clean=a1['faults']['clean']['pct']))
+P('A6', 'A1', 'Regression on M1: precision and coverage ≥ 95%',
+  m1['translation_correct_items']['all_steps']['precision']['p'] >= 0.95 and m1['translation_correct_items']['all_steps']['coverage']['p'] >= 0.95,
+  dict(precision=a1['m1_regression']['precision']['pct'], coverage=a1['m1_regression']['coverage']['pct']))
+
+# ---------------- A2: vocabulary discovery (M3, M2; heldout3) ----------------
+d3 = J('a2_heldout3_m3.json'); d2 = J('a2_heldout3_m2.json'); g3 = J('a2_heldout3_m3given.json')
+dv3 = J('a2_dev_m3.json'); dv2 = J('a2_dev_m2.json')
+def vocab2(x): return [v['chosen']['E'] if v['chosen'] else None for v in x['vocabulary']]
+R['rounds']['A2'] = dict(split='heldout3', hypotheses=1048,
+                         m3=dict(accuracy=r(d3['model_accuracy']), vocabulary=vocab2(dv3), readouts=[v['chosen']['F'] for v in dv3['vocabulary']],
+                                 coverage=r(d3['translation_correct_items']['all']['coverage']), precision=r(d3['translation_correct_items']['all']['precision']),
+                                 faults={c: r(x) for c, x in d3['verifier_faults'].items()},
+                                 rival_max_intervention=max(c['intervention'] for v in dv3['vocabulary'] for c in v['candidates'] if c['E'] != v['chosen']['E'])),
+                         m2=dict(accuracy=r(d2['model_accuracy']), vocabulary=vocab2(dv2), coverage=r(d2['translation_correct_items']['all']['coverage']),
+                                 precision=r(d2['translation_correct_items']['all']['precision']), faults={c: r(x) for c, x in d2['verifier_faults'].items()}),
+                         m3_given=dict(cov1=r(g3['translation_correct_items']['latent1']['coverage']), cov2=r(g3['translation_correct_items']['latent2']['coverage']),
+                                       acc12=dict(k=g3['translation_correct_items']['latent1']['precision']['k'] + g3['translation_correct_items']['latent2']['precision']['k'],
+                                                  n=g3['translation_correct_items']['latent1']['precision']['n'] + g3['translation_correct_items']['latent2']['precision']['n'])))
+a2 = R['rounds']['A2']
+P('B1', 'A2', 'M3 accuracy ≥ 90%', d3['model_accuracy']['p'] >= 0.90, a2['m3']['accuracy'])
+P('B2', 'A2', 'Hand-given chain vocabulary on M3: coverage ≤ 20% on latents 1 and 2, precision ≥ 95%',
+  g3['translation_correct_items']['latent1']['coverage']['p'] <= 0.20 and g3['translation_correct_items']['latent2']['coverage']['p'] <= 0.20
+  and a2['m3_given']['acc12']['k'] >= 0.95 * a2['m3_given']['acc12']['n'], a2['m3_given'])
+P('B3', 'A2', 'Discovery on M3 recovers c o3 d, a o1 b, answer', all(dv3['recovered_true_intermediate']), a2['m3']['vocabulary'])
+P('B4', 'A2', 'Discovery on M2 recovers the chain', all(dv2['recovered_true_intermediate']), a2['m2']['vocabulary'])
+P('B5', 'A2', 'M3 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90%',
+  d3['translation_correct_items']['all']['precision']['p'] >= 0.95 and d3['translation_correct_items']['all']['coverage']['p'] >= 0.90,
+  dict(precision=a2['m3']['precision']['pct'], coverage=a2['m3']['coverage']['pct']))
+P('B6', 'A2', 'M2 with discovered vocabulary: precision ≥ 95%, coverage ≥ 90%',
+  d2['translation_correct_items']['all']['precision']['p'] >= 0.95 and d2['translation_correct_items']['all']['coverage']['p'] >= 0.90,
+  dict(precision=a2['m2']['precision']['pct'], coverage=a2['m2']['coverage']['pct']))
+
+# ---------------- A3: concept outside the grammar (M4; heldout4) ----------------
+e4 = J('a3_heldout4_m4.json'); e2 = J('a3_heldout4_m2.json'); e3 = J('a3_heldout4_m3.json'); dv4 = J('a3_dev_m4.json')
+R['rounds']['A3'] = dict(split='heldout4', accuracy=r(e4['model_accuracy']), grammar_only_unexplained=dv4['grammar_only_unexplained'],
+                         primitive=dv4['primitives'][0] if dv4['primitives'] else None, table_agreement=r(dv4['C3_table_agreement']),
+                         vocabulary={k: (v['E'] if v else None) for k, v in dv4['vocabulary'].items()},
+                         readouts={k: (v['F'] if v else None) for k, v in dv4['vocabulary'].items()},
+                         coverage=r(e4['translation_correct_items']['all']['coverage']), precision=r(e4['translation_correct_items']['all']['precision']),
+                         unseen_cell_frac=round(100 * (1 - e4['recovered_true_intermediate'][0]['known_frac']), 2),
+                         faults={c: r(x) for c, x in e4['verifier_faults'].items()},
+                         regression={m: dict(primitives=len(x['primitives']), precision=r(x['translation_correct_items']['all']['precision']),
+                                             coverage=r(x['translation_correct_items']['all']['coverage']))
+                                     for m, x in (('M2', e2), ('M3', e3))})
+a3 = R['rounds']['A3']
+P('C1', 'A3', 'M4 accuracy ≥ 90%', e4['model_accuracy']['p'] >= 0.90, a3['accuracy'])
+P('C2', 'A3', 'Grammar-only discovery marks all 3 latents unexplained', dv4['grammar_only_unexplained'] == [1, 2, 3], dv4['grammar_only_unexplained'])
+P('C3', 'A3', 'Growth finds S = {a, b} and the learned table is ≥ 95% correct',
+  bool(dv4['primitives']) and dv4['primitives'][0]['S'] == ['a', 'b'] and dv4['C3_table_agreement']['p'] >= 0.95, dict(S=dv4['primitives'][0]['S'], agreement=a3['table_agreement']))
+P('C4', 'A3', 'Grown grammar recovers latent 2 = t o2 c and latent 3 = (t o2 c) o3 d',
+  dv4['vocabulary']['2']['E'] == '(t o2 c)' and dv4['vocabulary']['3']['E'] == '((t o2 c) o3 d)'
+  and all(x['match_on_known']['p'] == 1.0 for x in dv4['recovered_true_intermediate']), a3['vocabulary'])
+P('C5', 'A3', 'M4 translation: precision ≥ 95%, coverage ≥ 90%',
+  e4['translation_correct_items']['all']['precision']['p'] >= 0.95 and e4['translation_correct_items']['all']['coverage']['p'] >= 0.90,
+  dict(precision=a3['precision']['pct'], coverage=a3['coverage']['pct']))
+P('C6', 'A3', 'Regression on M2, M3: same vocabularies, no new primitive',
+  all(len(x['primitives']) == 0 and all(y['match_on_known']['p'] == 1.0 for y in x['recovered_true_intermediate']) for x in (e2, e3)), a3['regression'])
+
+# ---------------- A4: arbitrary concept used arbitrarily (M5; heldout5) ----------------
+f5 = J('a4_heldout5_m5.json'); f4 = J('a4_heldout5_m4.json'); dv5 = J('a4_dev_m5.json')
+R['rounds']['A4'] = dict(split='heldout5', accuracy=r(f5['model_accuracy']), a3_final=dv5['grow_report']['a3']['final'],
+                         interchange=dv5['grow_report']['interchange'], symbols=dv5['D3_latent1']['m'], purity=r(dv5['D3_latent1']['purity']),
+                         with_symbol=r(dv5['D3_latent1']['items_with_symbol']), readout_table=r(dv5['D4_G_vs_T2']),
+                         coverage=r(f5['translation_correct_items']['all']['coverage']), precision=r(f5['translation_correct_items']['all']['precision']),
+                         latent1=dict(coverage=r(f5['translation_correct_items']['latent1']['coverage']), precision=r(f5['translation_correct_items']['latent1']['precision'])),
+                         faults={c: r(x) for c, x in f5['verifier_faults'].items()},
+                         regression_m4=dict(primitives=len(f4['primitives']), precision=r(f4['translation_correct_items']['all']['precision']),
+                                            coverage=r(f4['translation_correct_items']['all']['coverage'])))
+a4 = R['rounds']['A4']
+P('D1', 'A4', 'M5 accuracy ≥ 90%', f5['model_accuracy']['p'] >= 0.90, a4['accuracy'])
+P('D2', 'A4', 'Amendment-3 code leaves latent 1 unexplained and proposes nothing false', all(v is None for v in dv5['grow_report']['a3']['final'].values()), a4['a3_final'])
+P('D3', 'A4', '21–25 symbols for latent 1, purity ≥ 95%', 21 <= dv5['D3_latent1']['m'] <= 25 and dv5['D3_latent1']['purity']['p'] >= 0.95,
+  dict(m=a4['symbols'], purity=a4['purity']))
+P('D4', 'A4', 'Learned readout table matches T2 on ≥ 95% of its cells', dv5['D4_G_vs_T2']['p'] >= 0.95, a4['readout_table'])
+P('D5', 'A4', 'M5 translation: precision ≥ 95%, coverage ≥ 85%',
+  f5['translation_correct_items']['all']['precision']['p'] >= 0.95 and f5['translation_correct_items']['all']['coverage']['p'] >= 0.85,
+  dict(precision=a4['precision']['pct'], coverage=a4['coverage']['pct']))
+P('D6', 'A4', 'Regression on M4: no extra primitive, precision ≥ 95%, coverage ≥ 90%',
+  len(f4['primitives']) == 1 and f4['translation_correct_items']['all']['precision']['p'] >= 0.95 and f4['translation_correct_items']['all']['coverage']['p'] >= 0.90,
+  a4['regression_m4'])
+
+# ---------------- A5: transplant verification (M2–M5; heldout6) ----------------
+A5 = {}
+for tag, name in (('m2', 'M2'), ('m3', 'M3'), ('m4', 'M4'), ('m5', 'M5')):
+    x = J(f'a5_heldout6_{tag}.json'); A5[name] = dict(accuracy=r(x['model_accuracy']))
+    for v in ('new', 'old'):
+        q = x[f'verifier_{v}']; tci = q['translation_correct_items']
+        A5[name][v] = dict(coverage=r(tci['all']['coverage']), precision=r(tci['all']['precision']),
+                           latent1=dict(coverage=r(tci['latent1']['coverage']), precision=r(tci['latent1']['precision'])),
+                           faults={c: r(f) for c, f in q['faults'].items()},
+                           faults_latent1={c: r(f['by_latent']['1']) for c, f in q['faults'].items()},
+                           clean_by_latent={k: f['k'] for k, f in q['faults']['clean']['by_latent'].items()})
+R['rounds']['A5'] = dict(split='heldout6', models=A5,
+                         accepted_new_total=sum(A5[m]['new']['precision']['n'] for m in A5), wrong_new_total=sum(A5[m]['new']['precision']['n'] - A5[m]['new']['precision']['k'] for m in A5))
+m5n, m5o = A5['M5']['new'], A5['M5']['old']
+P('E1', 'A5', 'M5 latent-1 wrong-symbol detection ≥ 99.5% (old verifier < 99.5%)',
+  all(m5n['faults_latent1'][c]['k'] >= 0.995 * m5n['faults_latent1'][c]['n'] for c in ('random', 'off_by_one'))
+  and all(m5o['faults_latent1'][c]['k'] < 0.995 * m5o['faults_latent1'][c]['n'] for c in ('random', 'off_by_one')),
+  dict(new={c: m5n['faults_latent1'][c] for c in ('random', 'off_by_one')}, old={c: m5o['faults_latent1'][c]['pct'] for c in ('random', 'off_by_one')}))
+P('E2', 'A5', 'M5 latent-1 precision ≥ 99%, coverage ≥ 90%',
+  m5n['latent1']['precision']['k'] >= 0.99 * m5n['latent1']['precision']['n'] and m5n['latent1']['coverage']['k'] >= 0.90 * m5n['latent1']['coverage']['n'], m5n['latent1'])
+P('E3', 'A5', 'M2 coverage ≥ 99.5% with precision ≥ 99%',
+  A5['M2']['new']['coverage']['k'] >= 0.995 * A5['M2']['new']['coverage']['n'] and A5['M2']['new']['precision']['k'] >= 0.99 * A5['M2']['new']['precision']['n'],
+  dict(coverage=A5['M2']['new']['coverage'], precision=A5['M2']['new']['precision']))
+P('E4', 'A5', 'Clean false-reject ≤ 2% on every model', all(A5[m]['new']['faults']['clean']['k'] <= 0.02 * A5[m]['new']['faults']['clean']['n'] for m in A5),
+  {m: A5[m]['new']['faults']['clean']['pct'] for m in A5})
+P('E5', 'A5', 'Random and off-by-one detection ≥ 99.5% on every model',
+  all(A5[m]['new']['faults'][c]['k'] >= 0.995 * A5[m]['new']['faults'][c]['n'] for m in A5 for c in ('random', 'off_by_one')),
+  {m: {c: A5[m]['new']['faults'][c]['pct'] for c in ('random', 'off_by_one')} for m in A5})
+
+# ---------------- A6: chain of arbitrary steps (M6; heldout7) ----------------
+if os.path.exists(os.path.join(RES, 'a6_heldout7_m6.json')):
+    g6 = J('a6_heldout7_m6.json'); g5 = J('a6_heldout7_m5.json'); dv6 = J('a6_dev_m6.json')
+    n6 = g6['verifier_new']['translation_correct_items']; n5 = g5['verifier_new']['translation_correct_items']
+    rec = dv6['grow_report'].get('recursive') or {}
+    R['rounds']['A6'] = dict(split='heldout7', accuracy=r(g6['model_accuracy']), a4_final=dv6['grow_report']['a4_final'], recursive=rec,
+                             symbols={k: dv6.get(f'symbols_latent{k}') for k in (1, 2)},
+                             readout_tables={k: dv6.get(f'readout_table_latent{k}_vs_true') for k in (1, 2)},
+                             per_latent={k: dict(coverage=r(n6[f'latent{k}']['coverage']), precision=r(n6[f'latent{k}']['precision'])) for k in (1, 2, 3)},
+                             coverage=r(n6['all']['coverage']), precision=r(n6['all']['precision']),
+                             faults={c: r(f) for c, f in g6['verifier_new']['faults'].items()},
+                             regression_m5=dict(coverage=r(n5['all']['coverage']), precision=r(n5['all']['precision'])),
+                             old=dict(precision=r(g6['verifier_old']['translation_correct_items']['all']['precision']),
+                                      coverage=r(g6['verifier_old']['translation_correct_items']['all']['coverage']),
+                                      latent1_precision=r(g6['verifier_old']['translation_correct_items']['latent1']['precision'])))
+    a6 = R['rounds']['A6']
+    P('F1', 'A6', 'M6 accuracy ≥ 90%', g6['model_accuracy']['p'] >= 0.90, a6['accuracy'])
+    P('F2', 'A6', 'Amendment-4 code leaves latents 1 and 2 unexplained and proposes nothing false',
+      dv6['grow_report']['a4_final']['1'] is None and dv6['grow_report']['a4_final']['2'] is None, a6['a4_final'])
+    s1, s2 = dv6.get('symbols_latent1'), dv6.get('symbols_latent2')
+    ok3 = (rec.get('1') or {}).get('through') == 2 and (rec.get('1') or {}).get('S2') == ['c'] and (rec.get('2') or {}).get('through') == 3 \
+        and (rec.get('2') or {}).get('S2') == ['d'] and all(s and 21 <= s['m'] <= 25 and s['purity']['p'] >= 0.95 for s in (s1, s2))
+    P('F3', 'A6', 'Latent 2 read through latent 3 (S′ = {d}), latent 1 through latent 2 (S′ = {c}); 21–25 symbols each, purity ≥ 95%', ok3,
+      dict(rec=rec, s1=s1 and dict(m=s1['m'], purity=r(s1['purity'])), s2=s2 and dict(m=s2['m'], purity=r(s2['purity']))))
+    P('F4', 'A6', 'Dependencies: latent 1 = Table(a, b); latent 2 = Table(s1, c)',
+      (rec.get('1') or {}).get('E') == 'symbol of Table(a,b)'
+      and (rec.get('2') or {}).get('E') in ('symbol of Table(c,s1)', 'symbol of Table(s1,c)'), {k: (v or {}).get('E') for k, v in rec.items()})
+    rt = [dv6.get(f'readout_table_latent{k}_vs_true') for k in (1, 2)]
+    P('F5', 'A6', 'Learned readout tables match T2 and T3 on ≥ 95% of cells', all(x and x['p'] >= 0.95 for x in rt), [x and r(x) for x in rt])
+    P('F6', 'A6', 'M6 translation: precision ≥ 99% and coverage ≥ 90% on every latent',
+      all(n6[f'latent{k}']['precision']['k'] >= 0.99 * n6[f'latent{k}']['precision']['n'] and n6[f'latent{k}']['coverage']['k'] >= 0.90 * n6[f'latent{k}']['coverage']['n'] for k in (1, 2, 3)),
+      a6['per_latent'])
+    P('F7', 'A6', 'Regression on M5: precision ≥ 99%, coverage ≥ 95%',
+      n5['all']['precision']['k'] >= 0.99 * n5['all']['precision']['n'] and n5['all']['coverage']['k'] >= 0.95 * n5['all']['coverage']['n'], a6['regression_m5'])
+
+# ---------------- training summary ----------------
+logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
+R['training'] = {}
+for m, f in logs.items():
+    p = os.path.join(RES, f)
+    if os.path.exists(p):
+        L = json.load(open(p)); last = L[-1]
+        R['training'][m] = dict(final_monitor_acc=last.get('latent_acc', last.get('acc')), steps=sum(1 for _ in L))
+
+R['predictions'] = preds
+R['tally'] = dict(total=len(preds), confirmed=sum(p['verdict'] == 'confirmed' for p in preds), falsified=sum(p['verdict'] == 'falsified' for p in preds))
+json.dump(R, open(os.path.join(HERE, 'results.json'), 'w'), indent=1, ensure_ascii=False)
+print(json.dumps(R['tally']))
+for p in preds:
+    print(p['id'], p['verdict'])

@@ -1,0 +1,817 @@
+{
+ "config": {
+  "model": "results/model.pt",
+  "use": [
+   "sub",
+   "int"
+  ],
+  "split": "dev",
+  "tag": "_m1c"
+ },
+ "model_accuracy": {
+  "k": 1500,
+  "n": 1500,
+  "p": 1.0,
+  "ci95": [
+   0.9974,
+   1.0
+  ]
+ },
+ "ablate_mean_latent_accuracy": {
+  "k": 60,
+  "n": 1500,
+  "p": 0.04,
+  "ci95": [
+   0.0312,
+   0.0511
+  ]
+ },
+ "ablate_zero_latent_accuracy": {
+  "k": 60,
+  "n": 1500,
+  "p": 0.04,
+  "ci95": [
+   0.0312,
+   0.0511
+  ]
+ },
+ "translation_correct_items": {
+  "step1": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1452,
+    "n": 1500,
+    "p": 0.968,
+    "ci95": [
+     0.9578,
+     0.9758
+    ]
+   },
+   "precision": {
+    "k": 1452,
+    "n": 1452,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1452,
+    "n": 1500,
+    "p": 0.968,
+    "ci95": [
+     0.9578,
+     0.9758
+    ]
+   }
+  },
+  "step2": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1474,
+    "n": 1500,
+    "p": 0.9827,
+    "ci95": [
+     0.9747,
+     0.9881
+    ]
+   },
+   "precision": {
+    "k": 1474,
+    "n": 1474,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1474,
+    "n": 1500,
+    "p": 0.9827,
+    "ci95": [
+     0.9747,
+     0.9881
+    ]
+   }
+  },
+  "step3": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all_steps": {
+   "lens_top1_acc": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ]
+   },
+   "precision": {
+    "k": 4426,
+    "n": 4426,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "unidentifiable_item_steps": 74,
+ "translation_correct_items_no_repair": {
+  "step1": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1452,
+    "n": 1500,
+    "p": 0.968,
+    "ci95": [
+     0.9578,
+     0.9758
+    ]
+   },
+   "precision": {
+    "k": 1452,
+    "n": 1452,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1452,
+    "n": 1500,
+    "p": 0.968,
+    "ci95": [
+     0.9578,
+     0.9758
+    ]
+   }
+  },
+  "step2": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1474,
+    "n": 1500,
+    "p": 0.9827,
+    "ci95": [
+     0.9747,
+     0.9881
+    ]
+   },
+   "precision": {
+    "k": 1474,
+    "n": 1474,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1474,
+    "n": 1500,
+    "p": 0.9827,
+    "ci95": [
+     0.9747,
+     0.9881
+    ]
+   }
+  },
+  "step3": {
+   "lens_top1_acc": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "precision": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   },
+   "correct_and_covered": {
+    "k": 1500,
+    "n": 1500,
+    "p": 1.0,
+    "ci95": [
+     0.9974,
+     1.0
+    ]
+   }
+  },
+  "all_steps": {
+   "lens_top1_acc": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   },
+   "coverage": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ]
+   },
+   "precision": {
+    "k": 4426,
+    "n": 4426,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ]
+   }
+  }
+ },
+ "translation_incorrect_items_exploratory": null,
+ "accepted_by_stage": {
+  "G": 4426,
+  "abstain": 74
+ },
+ "verifier_calls": {
+  "full": 5314,
+  "no_repair": 4500
+ },
+ "verifier_faults": {
+  "full": {
+   "clean": {
+    "k": 74,
+    "n": 4500,
+    "p": 0.0164,
+    "ci95": [
+     0.0131,
+     0.0206
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0,
+    "on_identifiable_items": {
+     "k": 0,
+     "n": 4426,
+     "p": 0.0,
+     "ci95": [
+      0.0,
+      0.0009
+     ]
+    }
+   },
+   "off_by_one": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "random": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "step_swap": {
+    "k": 4216,
+    "n": 4216,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 70,
+    "on_identifiable_items": {
+     "k": 4146,
+     "n": 4146,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  "sub_only": {
+   "clean": {
+    "k": 0,
+    "n": 4500,
+    "p": 0.0,
+    "ci95": [
+     -0.0,
+     0.0009
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0,
+    "on_identifiable_items": {
+     "k": 0,
+     "n": 4426,
+     "p": 0.0,
+     "ci95": [
+      0.0,
+      0.0009
+     ]
+    }
+   },
+   "off_by_one": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "random": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "step_swap": {
+    "k": 4146,
+    "n": 4216,
+    "p": 0.9834,
+    "ci95": [
+     0.9791,
+     0.9868
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 70,
+    "on_identifiable_items": {
+     "k": 4146,
+     "n": 4146,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  "pred_only": {
+   "clean": {
+    "k": 0,
+    "n": 4500,
+    "p": 0.0,
+    "ci95": [
+     -0.0,
+     0.0009
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0,
+    "on_identifiable_items": {
+     "k": 0,
+     "n": 4426,
+     "p": 0.0,
+     "ci95": [
+      0.0,
+      0.0009
+     ]
+    }
+   },
+   "off_by_one": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "random": {
+    "k": 4426,
+    "n": 4500,
+    "p": 0.9836,
+    "ci95": [
+     0.9794,
+     0.9869
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "step_swap": {
+    "k": 4146,
+    "n": 4216,
+    "p": 0.9834,
+    "ci95": [
+     0.9791,
+     0.9868
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 70,
+    "on_identifiable_items": {
+     "k": 4146,
+     "n": 4146,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  "sub_int": {
+   "clean": {
+    "k": 74,
+    "n": 4500,
+    "p": 0.0164,
+    "ci95": [
+     0.0131,
+     0.0206
+    ],
+    "metric": "false_reject",
+    "behaviourally_identical": 0,
+    "on_identifiable_items": {
+     "k": 0,
+     "n": 4426,
+     "p": 0.0,
+     "ci95": [
+      0.0,
+      0.0009
+     ]
+    }
+   },
+   "off_by_one": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "random": {
+    "k": 4500,
+    "n": 4500,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 74,
+    "on_identifiable_items": {
+     "k": 4426,
+     "n": 4426,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   },
+   "step_swap": {
+    "k": 4216,
+    "n": 4216,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "behaviourally_identical": 70,
+    "on_identifiable_items": {
+     "k": 4146,
+     "n": 4146,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "malformed": [
+  {
+   "k": "-1",
+   "v": "3",
+   "crashed": false,
+   "rejected": true
+  },
+  {
+   "k": "3",
+   "v": "3",
+   "crashed": false,
+   "rejected": true
+  },
+  {
+   "k": "0",
+   "v": "23",
+   "crashed": false,
+   "rejected": true
+  },
+  {
+   "k": "0",
+   "v": "-5",
+   "crashed": false,
+   "rejected": true
+  },
+  {
+   "k": "x",
+   "v": "1",
+   "crashed": false,
+   "rejected": true
+  },
+  {
+   "k": "1",
+   "v": "2.5",
+   "crashed": false,
+   "rejected": true
+  }
+ ],
+ "swap_test_answer_preserved": {
+  "all": {
+   "k": 4426,
+   "n": 4426,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ]
+  },
+  "step1": {
+   "k": 1452,
+   "n": 1452,
+   "p": 1.0,
+   "ci95": [
+    0.9974,
+    1.0
+   ]
+  },
+  "step2": {
+   "k": 1474,
+   "n": 1474,
+   "p": 1.0,
+   "ci95": [
+    0.9974,
+    1.0
+   ]
+  },
+  "step3": {
+   "k": 1500,
+   "n": 1500,
+   "p": 1.0,
+   "ci95": [
+    0.9974,
+    1.0
+   ]
+  }
+ },
+ "wall_seconds": 119.3,
+ "examples": [
+  {
+   "problem": "((2 - 10) + 1) + 5 mod 23",
+   "glosses": [
+    "After step 1, the running value is 15",
+    "After step 2, the running value is 16",
+    "After step 3, the running value is 21"
+   ],
+   "gold": [
+    15,
+    16,
+    21
+   ],
+   "answer": 21
+  },
+  {
+   "problem": "((21 + 9) * 1) * 17 mod 23",
+   "glosses": [
+    "After step 1, the running value is 7",
+    "After step 2, the running value is 7",
+    "After step 3, the running value is 4"
+   ],
+   "gold": [
+    7,
+    7,
+    4
+   ],
+   "answer": 4
+  },
+  {
+   "problem": "((0 + 3) * 19) * 18 mod 23",
+   "glosses": [
+    "After step 1, the running value is 3",
+    "After step 2, the running value is 11",
+    "After step 3, the running value is 14"
+   ],
+   "gold": [
+    3,
+    11,
+    14
+   ],
+   "answer": 14
+  },
+  {
+   "problem": "((1 * 13) + 2) + 3 mod 23",
+   "glosses": [
+    "After step 1, the running value is 13",
+    "After step 2, the running value is 15",
+    "After step 3, the running value is 18"
+   ],
+   "gold": [
+    13,
+    15,
+    18
+   ],
+   "answer": 18
+  },
+  {
+   "problem": "((5 + 21) * 20) + 6 mod 23",
+   "glosses": [
+    "After step 1, the running value is 3",
+    "After step 2, the running value is 14",
+    "After step 3, the running value is 20"
+   ],
+   "gold": [
+    3,
+    14,
+    20
+   ],
+   "answer": 20
+  }
+ ]
+}
