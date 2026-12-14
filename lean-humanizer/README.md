@@ -54,6 +54,18 @@ PYTHONPATH=src python3 -m lean_humanizer.cli MyProof.lean --check-lean --llm-end
 Requirements: Python ≥ 3.10; Lean 4 (tested with 4.36.0). For the second kernel you also need `leanexport` and
 `nanoda_bin` on PATH or next to `lean`; without them it is skipped (`--second-kernel required` makes that an error).
 
+## Documentation
+[`docs/`](docs/README.md) covers:
+- installation and the CLI ([USER_GUIDE](docs/USER_GUIDE.md));
+- every finding code ([VERIFICATION_CODES](docs/VERIFICATION_CODES.md));
+- the oracles ([ORACLE](docs/ORACLE.md));
+- internals ([ARCHITECTURE](docs/ARCHITECTURE.md));
+- the Python API ([API_REFERENCE](docs/API_REFERENCE.md));
+- Lake, LLM and CI use ([INTEGRATION_GUIDE](docs/INTEGRATION_GUIDE.md));
+- the evaluation protocol ([EVALUATION](docs/EVALUATION.md)).
+
+The paper is `papers/lean-humanizer/lean-humanizer-paper.pdf` at the repository root.
+
 ## Tests
 ```bash
 LEAN_BIN=$(which lean) python3 tests/test_gvr_suite.py      # and every tests/test_*.py
