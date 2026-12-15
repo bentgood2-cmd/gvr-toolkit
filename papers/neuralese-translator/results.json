@@ -2283,6 +2283,160 @@
     "4": 91,
     "5": 51
    }
+  },
+  "A8": {
+   "split": "heldout",
+   "n": 150,
+   "base_accuracy": {
+    "k": 75,
+    "n": 150,
+    "pct": 50.0,
+    "ci": [
+     42.1,
+     57.9
+    ]
+   },
+   "base_correct_with_program": 71,
+   "twin_found": {
+    "k": 46,
+    "n": 71,
+    "pct": 64.79,
+    "ci": [
+     53.18,
+     74.88
+    ]
+   },
+   "twin_correct_given_found": {
+    "k": 37,
+    "n": 46,
+    "pct": 80.43,
+    "ci": [
+     66.83,
+     89.35
+    ]
+   },
+   "valid_twin": {
+    "k": 37,
+    "n": 71,
+    "pct": 52.11,
+    "ci": [
+     40.69,
+     63.32
+    ]
+   },
+   "t_all_equals_twin": {
+    "k": 30,
+    "n": 37,
+    "pct": 81.08,
+    "ci": [
+     65.79,
+     90.52
+    ]
+   },
+   "t_all_equals_base": {
+    "k": 6,
+    "n": 37,
+    "pct": 16.22,
+    "ci": [
+     7.65,
+     31.14
+    ]
+   },
+   "t_all_twin_given_changed": {
+    "k": 30,
+    "n": 31,
+    "pct": 96.77,
+    "ci": [
+     83.81,
+     99.43
+    ]
+   },
+   "glosses": 93,
+   "glosses_skipped": 19,
+   "t_carriers": {
+    "implied": {
+     "k": 73,
+     "n": 93,
+     "pct": 78.49,
+     "ci": [
+      69.1,
+      85.63
+     ]
+    },
+    "changed": {
+     "k": 76,
+     "n": 93,
+     "pct": 81.72,
+     "ci": [
+      72.66,
+      88.26
+     ]
+    }
+   },
+   "t_single": {
+    "implied": {
+     "k": 20,
+     "n": 93,
+     "pct": 21.51,
+     "ci": [
+      14.37,
+      30.9
+     ]
+    },
+    "changed": {
+     "k": 23,
+     "n": 93,
+     "pct": 24.73,
+     "ci": [
+      17.08,
+      34.39
+     ]
+    }
+   },
+   "d_carriers": {
+    "implied": {
+     "k": 54,
+     "n": 90,
+     "pct": 60.0,
+     "ci": [
+      49.67,
+      69.51
+     ]
+    },
+    "changed": {
+     "k": 62,
+     "n": 90,
+     "pct": 68.89,
+     "ci": [
+      58.72,
+      77.51
+     ]
+    }
+   },
+   "paired": {
+    "n": 90,
+    "twin": {
+     "k": 72,
+     "n": 90,
+     "pct": 80.0,
+     "ci": [
+      70.59,
+      86.96
+     ]
+    },
+    "donor": {
+     "k": 54,
+     "n": 90,
+     "pct": 60.0,
+     "ci": [
+      49.67,
+      69.51
+     ]
+    },
+    "only_twin": 21,
+    "only_donor": 3,
+    "mcnemar_p": 0.000277
+   }
   }
  },
  "training": {
@@ -3313,11 +3467,112 @@
      ]
     }
    }
+  },
+  {
+   "id": "H1",
+   "round": "A8",
+   "text": "T-all equals the twin answer on ≥ 50% of twin pairs",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 30,
+    "n": 37,
+    "pct": 81.08,
+    "ci": [
+     65.79,
+     90.52
+    ]
+   }
+  },
+  {
+   "id": "H2",
+   "round": "A8",
+   "text": "T-carriers reaches the implied answer more often than D-carriers (paired)",
+   "verdict": "confirmed",
+   "observed": {
+    "n": 90,
+    "twin": {
+     "k": 72,
+     "n": 90,
+     "pct": 80.0,
+     "ci": [
+      70.59,
+      86.96
+     ]
+    },
+    "donor": {
+     "k": 54,
+     "n": 90,
+     "pct": 60.0,
+     "ci": [
+      49.67,
+      69.51
+     ]
+    },
+    "only_twin": 21,
+    "only_donor": 3,
+    "mcnemar_p": 0.000277
+   }
+  },
+  {
+   "id": "H3",
+   "round": "A8",
+   "text": "T-single reaches the implied answer less often than T-carriers",
+   "verdict": "confirmed",
+   "observed": {
+    "single": {
+     "k": 20,
+     "n": 93,
+     "pct": 21.51,
+     "ci": [
+      14.37,
+      30.9
+     ]
+    },
+    "carriers": {
+     "k": 73,
+     "n": 93,
+     "pct": 78.49,
+     "ci": [
+      69.1,
+      85.63
+     ]
+    }
+   }
+  },
+  {
+   "id": "H4",
+   "round": "A8",
+   "text": "Among T-all patches that change the answer, ≥ 70% give exactly the twin answer",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 30,
+    "n": 31,
+    "pct": 96.77,
+    "ci": [
+     83.81,
+     99.43
+    ]
+   }
+  },
+  {
+   "id": "H5",
+   "round": "A8",
+   "text": "≥ 90% of correct base problems yield a valid twin CODI answers correctly",
+   "verdict": "falsified",
+   "observed": {
+    "k": 37,
+    "n": 71,
+    "pct": 52.11,
+    "ci": [
+     40.69,
+     63.32
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 54,
-  "confirmed": 52,
-  "falsified": 2
+  "total": 59,
+  "confirmed": 56,
+  "falsified": 3
  }
 }

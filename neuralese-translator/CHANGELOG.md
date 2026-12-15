@@ -2,6 +2,11 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.9.0 — Amendment 8: twin interchange on CODI
+- `codi/audit8.py`: builds a minimally edited twin of each GSM8k problem (one unambiguous number changed) and patches the
+  twin's latents into the base run (all six, all carriers, single) against foreign donors at the same positions.
+- Fix before freeze: twins only change numbers that appear once in the question and once as a program input.
+
 ## 0.8.0 — Amendment 7: a released latent reasoning model
 - `codi/`: CPU runner reproducing zhenyi4/codi inference for CODI-Llama-3.2-1B (LoRA merged), donor bank, causal faithfulness
   audit (single and carrier substitution, wrong-value faults, ablations) on 200 held-out GSM8k test problems.

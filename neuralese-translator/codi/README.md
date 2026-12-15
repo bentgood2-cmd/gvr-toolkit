@@ -1,6 +1,6 @@
-# Amendment 7: a released latent reasoning model (CODI-Llama-3.2-1B)
+# Amendments 7–8: a released latent reasoning model (CODI-Llama-3.2-1B)
 
-This folder holds the eighth round: the first test on a latent reasoning model that was not trained here.
+This folder holds rounds A7 and A8: the first tests on a latent reasoning model that was not trained here.
 
 ## Model
 
@@ -43,6 +43,9 @@ python3 merge.py                              # writes merged_bf16.safetensors, 
 python3 audit.py bank
 python3 run_heldout_resumable.py
 python3 analyze_a7.py heldout
+# 3. A8 twin interchange (~20 min)
+python3 audit8.py heldout8
+python3 analyze_a8.py heldout
 ```
 
 Paths in the scripts point to `/home/claude/codi_real`, `/home/claude/codi_ckpt` and `/home/claude/llama_base`; edit `HERE`
@@ -51,4 +54,27 @@ SHA-256 is in `MANIFEST_A7.sha256`, and `merge.py` regenerates them from the has
 
 ## Results
 
-<!-- A7RESULTS -->
+All numbers are on correctly answered problems; files in `results/`. Every prediction's verdict is computed by
+`analyze_a7.py` / `analyze_a8.py` from predicates matching the pre-registration.
+
+**A7 (200 held-out problems).** Accuracy 61.5% (123/200). A thought read a reference
+intermediate in 88.62% of correct problems (329 glosses). With latents from other problems,
+0/329 glosses passed when one thought was swapped and 30/329
+(9.12%) when every thought showing the value was. Zeroing all six thoughts changed the answer on
+54.47% of problems; zeroing one on 3.25–10.57%. Predictions G1–G9: all held.
+
+**A8 (150 held-out problems, disjoint from A7's).** 37 problems had a valid twin (93 glosses).
+Patching the twin's latents into the base run:
+
+| Patch | Reached the predicted answer |
+|---|---|
+| All six thoughts | 81.08% (30/37) equal the twin's answer |
+| Every thought showing the value | 78.49% (73/93) |
+| One thought | 21.51% (20/93) |
+| Same thoughts, foreign donors reading the twin's value | 60.0% (54/90) |
+
+Paired on 90 glosses: twin 80.0% vs donor 60.0%, exact McNemar p = 0.000277.
+Predictions H1–H4 held; H5 (≥ 90% of problems yield a usable twin) was falsified at 52.11%.
+
+**Reading.** CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that
+depends on the problem, so a latent moved to another problem mostly loses its meaning.

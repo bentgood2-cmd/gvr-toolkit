@@ -1,4 +1,4 @@
-# Checking What a Latent Thought Means: Generate–Verify–Repair Translation of Neuralese, Tested in Eight Pre-Registered Rounds
+# Checking What a Latent Thought Means: Generate–Verify–Repair Translation of Neuralese, Tested in Nine Pre-Registered Rounds
 
 Dec 15, 2026 · Brett Goodwin · Archon Systems Division
 
@@ -8,7 +8,7 @@ Dec 15, 2026 · Brett Goodwin · Archon Systems Division
 - transplanting the latent into other problems chosen to separate the gloss from every alternative;
 - rejection of malformed glosses.
 
-When the vocabulary is not given, the translator discovers it: it searches a grammar of expressions over the inputs; it grows the grammar with learned tables when no expression fits; and it reads arbitrary concepts through the next latent by interchange. We evaluated the method on six small latent reasoners trained with a Coconut curriculum, in seven rounds, each pre-registered, frozen by hash and scored once on a fresh held-out set of 1,500 problems, and audited a released latent reasoning model in an eighth. The models range from a readable chain to models whose logit lens was trained to read at chance (2 of 4,473 correct) and models whose steps are arbitrary random tables. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. In the final round, recursive interchange read a model built from three chained random tables, and 4,488 of 4,488 of its accepted glosses were correct. Discovery recovered the hidden algorithm of every model it was run on, including one whose order of computation contradicted the obvious guess, and identified arbitrary concepts up to renaming. Of the pre-registered predictions, all but two held; the two falsified ones predicted gains that a perfect baseline left no room for. On the released CODI-Llama-3.2-1B, a thought's logit lens read one of the reference solution's intermediate values in 88.62% of correctly answered GSM8k problems, yet none of 329 such readings passed causal verification when that one thought was swapped, and 9.12% passed when every thought showing the value was swapped: what CODI's thoughts appear to say is mostly not what its answer depends on. The evaluation also exposed nineteen defects in our own tooling, including two verifier soundness defects. The translation results are on toy models with about 0.8 M parameters; the released model was audited, not translated.
+When the vocabulary is not given, the translator discovers it: it searches a grammar of expressions over the inputs; it grows the grammar with learned tables when no expression fits; and it reads arbitrary concepts through the next latent by interchange. We evaluated the method on six small latent reasoners trained with a Coconut curriculum, in seven rounds, each pre-registered, frozen by hash and scored once on a fresh held-out set of 1,500 problems, and audited a released latent reasoning model in two more. The models range from a readable chain to models whose logit lens was trained to read at chance (2 of 4,473 correct) and models whose steps are arbitrary random tables. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. In the final round, recursive interchange read a model built from three chained random tables, and 4,488 of 4,488 of its accepted glosses were correct. Discovery recovered the hidden algorithm of every model it was run on, including one whose order of computation contradicted the obvious guess, and identified arbitrary concepts up to renaming. Of 59 pre-registered predictions, 56 held: two falsified ones predicted gains over a perfect baseline, and one predicted more usable test problems than the data allowed. On the released CODI-Llama-3.2-1B, a thought's logit lens read one of the reference solution's intermediate values in 88.62% of correctly answered GSM8k problems. Latents copied from other problems almost never moved the answer as the reference solution predicts (none of 329 readings with one thought swapped, 9.12% with every thought showing the value swapped), but latents from a minimally edited twin of the same problem did so for 78.49% of readings when every thought showing the value was replaced, and 21.51% when one was: CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that depends on the problem. The evaluation also exposed twenty defects in our own tooling, including two verifier soundness defects. The translation results are on toy models with about 0.8 M parameters; the released model was audited, not translated.
 
 ## 1. Introduction
 
@@ -24,7 +24,7 @@ This paper makes six contributions:
 2. **A transplant test** that separates glosses no single problem can distinguish, closing the two soundness gaps that substitution and intervention leave (§4.3, §6.6).
 3. **Vocabulary discovery and growth** (§4.4–4.6): a grammar search over the inputs, learned-table primitives for concepts no expression describes, and interchange readouts that name an arbitrary concept through the latent after it, recursively.
 4. **A pre-registered evaluation in seven rounds** (§5–6) on six models built to defeat the previous round's method, with every prediction scored as written and every deviation recorded.
-5. **A causal faithfulness audit of a released latent reasoning model** (§6.9): CODI-Llama-3.2-1B on GSM8k.
+5. **A causal faithfulness audit of a released latent reasoning model** (§6.9–6.10): CODI-Llama-3.2-1B on GSM8k, with a twin-interchange follow-up that separates redundancy and context from non-use.
 6. **An account of the boundary** (§7–9): what behavioural verification cannot see, and the defects the loop found in its own tooling.
 
 ## 2. Background and related work
@@ -119,11 +119,11 @@ Each round followed the same protocol, adapted from pre-registration practice [1
 3. Develop on the shared development set (1,500 problems) only.
 4. Freeze the code, models and development state by SHA-256 in a manifest; re-check the hashes; run the held-out set once.
 
-Eight held-out sets were used, one per round (seven synthetic, one sampled from GSM8k test). Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
+Nine held-out sets were used, one per round (seven synthetic, two sampled from disjoint parts of the GSM8k test set). Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
 
 ### 5.2 Conditions
 
-Round A0 tested M1 with the hand-given chain vocabulary. A1 tested M2 with the causal-only verifier. A2 tested discovery on M3 and M2, plus the hand-given vocabulary on M3. A3 tested growth on M4 with regression on M2 and M3. A4 tested interchange readouts on M5 with regression on M4. A5 ran the old and new verifiers on the same problems for M2–M5. A6 tested recursive interchange on M6 with regression on M5. A7 audited the released CODI-Llama-3.2-1B on GSM8k (§6.9).
+Round A0 tested M1 with the hand-given chain vocabulary. A1 tested M2 with the causal-only verifier. A2 tested discovery on M3 and M2, plus the hand-given vocabulary on M3. A3 tested growth on M4 with regression on M2 and M3. A4 tested interchange readouts on M5 with regression on M4. A5 ran the old and new verifiers on the same problems for M2–M5. A6 tested recursive interchange on M6 with regression on M5. A7 audited the released CODI-Llama-3.2-1B on GSM8k (§6.9); A8 tested why its single-thought swaps failed (§6.10).
 
 ### 5.3 Faults
 
@@ -235,14 +235,31 @@ CODI answered 61.5% (123/200) of the held-out problems, and in 88.62% (109/123) 
 
 *Table 4. Causal faithfulness audit of CODI-Llama-3.2-1B on 200 held-out GSM8k problems (run once). A same-value donor changed the answer in 5.17% (17/329) of single substitutions.*
 
-Three findings follow. First, CODI's thoughts matter collectively: zeroing all six changed the answer on 54.47% (67/123) of correctly answered problems and transplanting all six from another problem on 82.11% (101/123), while zeroing any one changed it on only 3.25–10.57%. Second, the value a thought appears to hold is mostly not what the answer depends on. A donor reading a different value moved the answer more often than one reading the same value, so the readings carry some causal signal, but the answer almost never moved to where the reference program says it should: no single-thought gloss passed, and only 9.12% passed when every thought showing the value was swapped. Third, the verifier stayed conservative on this model: it rejected every wrong-value fault in the single condition and 97.87% in the carriers condition, where 7 wrong glosses passed against 30 right ones.
+Three findings follow. First, CODI's thoughts matter collectively: zeroing all six changed the answer on 54.47% (67/123) of correctly answered problems and transplanting all six from another problem on 82.11% (101/123), while zeroing any one changed it on only 3.25–10.57%. Second, foreign latents do not carry a value into a new problem: a donor reading a different value moved the answer more often than one reading the same value, so the readings carry causal signal, but the answer almost never moved to where the reference program says it should. No single-thought gloss passed, and only 9.12% passed when every thought showing the value was swapped. Round A8 (§6.10) shows that this is not because the values go unused. Third, the verifier stayed conservative on this model: it rejected every wrong-value fault in the single condition and 97.87% in the carriers condition, where 7 wrong glosses passed against 30 right ones.
 
-Two cautions limit the reading. A donor latent may carry information about its own problem beyond the number, so a failed test can mean context-dependent encoding rather than non-use; and CODI may reach the answer by a valid path other than the reference solution's. A failed gloss therefore means that the model's behaviour does not match this gloss, not that the value is unused. All nine pre-registered predictions of this round held (Appendix A); the predictions, an addendum written after a 30-problem development audit, and a run log recording one environment interruption before any result was written are published with the code.
+Two cautions limit the reading. A donor latent may carry information about its own problem beyond the number, so a failed test can mean context-dependent encoding rather than non-use; and CODI may reach the answer by a valid path other than the reference solution's. A failed gloss therefore means that the model's behaviour does not match this gloss, not that the value is unused; §6.10 tests these two cautions directly. All nine pre-registered predictions of this round held (Appendix A); the predictions, an addendum written after a 30-problem development audit, and a run log recording one environment interruption before any result was written are published with the code.
 
-### 6.10 Predictions
+### 6.10 A8: why single-thought swaps fail on CODI
+
+A7 left two explanations. If CODI encodes a value in a way that depends on the problem, a latent from a *minimally different twin of the same problem* should succeed where a foreign donor failed. If instead the answer is recomputed from the question tokens, which stay in the cache, even twin latents should not move it as the program predicts. Round A8 tested this on 150 new held-out GSM8k problems, disjoint from A7's. A twin changes one number in the question that feeds the first reference step, chosen so that the number is unambiguous (it appears once in the question and once as a program input) and every re-executed step stays a positive integer; it is used only if CODI answers it correctly. Twin latents were then patched into the base problem's run, whose question stays in the cache.
+
+| Patch into the base run | Answer equal to the predicted answer |
+|---|---|
+| All six thoughts from the twin | 81.08% (30/37) equal the twin's answer |
+| Every thought showing the value, from the twin | 78.49% (73/93) |
+| One thought, from the twin | 21.51% (20/93) |
+| Every thought showing the value, from foreign donors reading the twin's value | 60% (54/90) |
+
+*Table 5. Twin interchange on CODI-Llama-3.2-1B (150 held-out GSM8k problems, run once; 37 problems with a valid twin, 93 glosses).*
+
+The thoughts mediate the answer: patching all six twin thoughts gave exactly the twin's answer on 81.08% of pairs, and when this patch changed the answer at all, it gave the twin's answer in 96.77% (30/31). Values are stored redundantly: swapping every thought showing the value reached the predicted answer 78.49% of the time, one thought only 21.51%. And the encoding depends on the problem: on the 90 glosses where both could be run, twin latents reached the predicted answer in 80% against 60% for foreign donors at the same positions (21 glosses where only the twin succeeded, 3 where only the donor did; exact McNemar p = 0.000277). So bypass does not explain the A7 failures: CODI mostly uses the values its thoughts show, although in 16.22% (6/37) of pairs the all-thoughts patch left the base answer unchanged. A7's low pass rates came from redundancy and context, and, for the donors, from alternatives of arbitrary size: A8's donors read the twin's value, close to the original, which is a likely reason they did much better here than in A7, a comparison that was not pre-registered.
+
+One prediction failed: only 52.11% (37/71) of correctly answered base problems yielded a usable twin, against the predicted 90%. 64.79% had an unambiguous number to change, and CODI answered 80.43% of those twins correctly. The twin results therefore describe the problems where a clean one-number edit exists.
+
+### 6.11 Predictions
 
 <!-- TALLY:BEGIN -->
-Of 54 pre-registered predictions, 52 were confirmed and 2 falsified (confirmed/total per round: A0 7/9, A1 6/6, A2 6/6, A3 6/6, A4 6/6, A5 5/5, A6 7/7, A7 9/9). Falsified: P3, P5. Every verdict is computed from the raw results by a predicate written to match the pre-registration text.
+Of 59 pre-registered predictions, 56 were confirmed and 3 falsified (confirmed/total per round: A0 7/9, A1 6/6, A2 6/6, A3 6/6, A4 6/6, A5 5/5, A6 7/7, A7 9/9, A8 4/5). Falsified: P3, P5, H5. Every verdict is computed from the raw results by a predicate written to match the pre-registration text.
 <!-- TALLY:END -->
 
 Appendix A lists every prediction with its observed value.
@@ -259,7 +276,7 @@ Two affected discovery:
 - **(3) Unknown table cells (A3).** Missing cells were stored as −1. The bare hypothesis `t` was discarded, and compound expressions silently wrapped −1 mod 23 into a wrong value, so growth found the right concept, could not use it, and added the same table twice more. Fix: missing values propagate as missing; duplicate primitives are refused. A regression test fails before and passes after.
 - **(4) An unsupported extra symbol (A4).** A 3-problem cluster with the same true value as a 49-problem cluster behaved differently when transplanted, producing 24 symbols for a 23-value concept and crashing the translator. Cluster agreement was cleanly bimodal, so the merge threshold was not the cause. We used development-set gold labels to diagnose it; the fix (clusters below 15 problems get no symbol) does not use gold. A regression test fails before and passes after.
 
-Four were in the CODI harness (A7), all found before its freeze: the rotary-embedding buffer left on the meta device; checkpoint keys of an unused training head collapsing to an empty name; an answer extractor that differed from CODI's reference; and a logit lens applied after CODI's projection, where it reads nothing, instead of before it. Eleven were harness defects of the earlier rounds: an embedding initialisation that gave an initial loss of 79; a pseudo-label probe that crashed when verified labels had one class; a tensor passed to `round`; per-item verification too slow to run (batching took 60 problems from more than 10 minutes to about 1,500 problems in 100 s); a numpy integer used as a random seed; duplicate readouts that wasted checks; a readout stored as a closure that could not be saved; a recovery metric with the same wrapping error as item (3); and three scorer errors for symbolic latents (unmapped symbols counted as uncovered, planted faults expressed as numbers, and "no symbol" counted as a symbol).
+Five were in the CODI harness, all found before the affected freeze. In A8, twins changed a number that the reference program used twice for different quantities (for example 4 pages and "/4" days) and re-executed both, giving wrong predictions; twins now change only numbers that appear once in the question and once as a program input. In A7: the rotary-embedding buffer left on the meta device; checkpoint keys of an unused training head collapsing to an empty name; an answer extractor that differed from CODI's reference; and a logit lens applied after CODI's projection, where it reads nothing, instead of before it. Eleven were harness defects of the earlier rounds: an embedding initialisation that gave an initial loss of 79; a pseudo-label probe that crashed when verified labels had one class; a tensor passed to `round`; per-item verification too slow to run (batching took 60 problems from more than 10 minutes to about 1,500 problems in 100 s); a numpy integer used as a random seed; duplicate readouts that wasted checks; a readout stored as a closure that could not be saved; a recovery metric with the same wrapping error as item (3); and three scorer errors for symbolic latents (unmapped symbols counted as uncovered, planted faults expressed as numbers, and "no symbol" counted as a symbol).
 
 All were found and fixed on development data before the affected round's freeze.
 
@@ -271,11 +288,13 @@ All were found and fixed on development data before the affected round's freeze.
 
 **Generator versus verifier.** In A4 the precision of the symbolic latent came mostly from the generator. A translator's reported precision is a joint property of both; the planted-fault test measures the verifier alone and should be reported alongside precision.
 
+**Decoding is not translation, and latents do not travel.** On CODI, a thought's lens reading matched a reference value in most problems, and twin interchange showed that the value is used. But the same latent placed in another problem lost most of its meaning, and no single thought carried a value alone. A translator for real models has to verify inside the problem it explains.
+
 **Value versus concept.** The 64 glosses in §6.3 were numerically right and conceptually wrong. A translation can be scored as correct while it misdescribes what the model computed. Concept-level verification, which tests a hypothesis across many problems, is what prevents this, and it is a reason to discover the vocabulary rather than assume it.
 
 ## 9. Limitations and threats to validity
 
-- **Toy models for translation.** Every translated model has about 0.8 M parameters, one task family, three latents and a 23-value space, with exact ground truth. The released model (CODI-Llama-3.2-1B) was audited for causal faithfulness against reference programs, not translated, because natural problems have no exact readout semantics. Transfer to frontier models is untested.
+- **Toy models for translation.** Every translated model has about 0.8 M parameters, one task family, three latents and a 23-value space, with exact ground truth. The released model (CODI-Llama-3.2-1B) was audited for causal faithfulness against reference programs, not translated, because natural problems have no exact readout semantics; the twin test covers only the 52% of problems with a clean one-number edit. Transfer to frontier models is untested.
 - **The grammar and readout space are priors.** Discovery searches expressions over the inputs; growth adds tables over few inputs; interchange readouts need a named neighbour. A concept spread across several latents, or one whose table spans many inputs, is outside what was tested. Learned tables describe a concept extensionally; they do not explain it.
 - **Exact semantics in readouts.** Readout predictions are exact in this task. In real models, predicted effects of an intervention would be approximate, and acceptance thresholds would need calibration.
 - **Synthetic faults.** All planted faults were generated by deterministic operators; no gloss was written by a language model.
@@ -286,11 +305,11 @@ All were found and fixed on development data before the affected round's freeze.
 
 ## 10. Conclusion
 
-A translator for neuralese does not need a parallel corpus if the model can be asked. Treating each gloss as a claim with predicted consequences, and accepting it only when the model's behaviour confirms those consequences, gave translations with no observed errors across five very different models in the last two rounds, abstained where behaviour could not decide, and found its own soundness defects along the way. The same verifier makes it possible to discover the vocabulary instead of assuming it, including concepts that are arbitrary and used arbitrarily, identified up to renaming. On a released latent reasoning model, it showed that readable intermediate values are mostly not the values the answer depends on, which is exactly the gap between decoding a latent and translating it. Closing that gap on real models needs readouts that do not depend on a reference solution.
+A translator for neuralese does not need a parallel corpus if the model can be asked. Treating each gloss as a claim with predicted consequences, and accepting it only when the model's behaviour confirms those consequences, gave translations with no observed errors across five very different models in the last two rounds, abstained where behaviour could not decide, and found its own soundness defects along the way. The same verifier makes it possible to discover the vocabulary instead of assuming it, including concepts that are arbitrary and used arbitrarily, identified up to renaming. On a released latent reasoning model, the same tests separated three things that decoding alone cannot: CODI uses the values its thoughts show, it stores each across several thoughts, and its encoding depends on the problem, so a latent cannot simply be moved to another problem and keep its meaning. Translating real models will need readouts that do not depend on a reference solution, and verification by interventions within a problem rather than across problems.
 
 ## Reproducibility
 
-Code, data splits, model checkpoints, development states, raw results, pre-registrations, deviations and SHA-256 manifests are in `neuralese-translator/` of the GVR repository [17]. `harness/verify_manifests.py` checks every freeze. The CODI audit is in `neuralese-translator/codi/`. Each held-out result is reproduced by one command (`docs/USER_GUIDE.md`); every number in this paper is computed from the raw results by `compute_results.py` and checked by `check_paper.py`.
+Code, data splits, model checkpoints, development states, raw results, pre-registrations, deviations and SHA-256 manifests are in `neuralese-translator/` of the GVR repository [17]. `harness/verify_manifests.py` checks every freeze. The CODI rounds (A7, A8) are in `neuralese-translator/codi/`. Each held-out result is reproduced by one command (`docs/USER_GUIDE.md`); every number in this paper is computed from the raw results by `compute_results.py` and checked by `check_paper.py`.
 
 ## References
 
@@ -389,6 +408,11 @@ Code, data splits, model checkpoints, development states, raw results, pre-regis
 | G7 | A7 | Zeroing all six latents changes the answer on ≥ 30% of problems | 67/123 (54.47%) | confirmed |
 | G8 | A7 | Zeroing any single latent changes the answer on < 25% of problems, every position | 5.69, 10.57, 9.76, 8.94, 8.94, 3.25 | confirmed |
 | G9 | A7 | Different-value donor changes the answer more often than same-value donor (single) | alt: 187/987 (18.95%); same: 17/329 (5.17%) | confirmed |
+| H1 | A8 | T-all equals the twin answer on ≥ 50% of twin pairs | 30/37 (81.08%) | confirmed |
+| H2 | A8 | T-carriers reaches the implied answer more often than D-carriers (paired) | n: 90; twin: 72/90 (80%); donor: 54/90 (60%); only_twin: 21; only_donor: 3; mcnemar_p: 0.000277 | confirmed |
+| H3 | A8 | T-single reaches the implied answer less often than T-carriers | single: 20/93 (21.51%); carriers: 73/93 (78.49%) | confirmed |
+| H4 | A8 | Among T-all patches that change the answer, ≥ 70% give exactly the twin answer | 30/31 (96.77%) | confirmed |
+| H5 | A8 | ≥ 90% of correct base problems yield a valid twin CODI answers correctly | 37/71 (52.11%) | falsified |
 <!-- APPENDIX_A:END -->
 
 ## Appendix B. Deviations from pre-registration
@@ -412,4 +436,5 @@ Code, data splits, model checkpoints, development states, raw results, pre-regis
 | Transplant | ≤ 6 hosts, ≤ 80 scanned, seeded |
 | Seeds | splits 20261214–20261220; tables 20261217 (M4), 20261218 (M5), 20261220 (M6) |
 | CODI audit (A7) | zen-E/CODI-llama3.2-1b-Instruct, LoRA merged (scale 32/128), bf16; 6 latent iterations, greedy; donors from 300 dev problems; 3 alternatives; held-out 200 problems, seed 20261221 |
+| CODI twins (A8) | one unambiguous operand of reference step 0, deltas (+1, +2, +3, −1, +4, +5, −2, +10), all steps positive integers; held-out 150 problems, seed 20261222 |
 | Hardware | 2 CPU cores, no GPU; PyTorch 2.15 |

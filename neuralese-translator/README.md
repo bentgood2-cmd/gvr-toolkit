@@ -16,7 +16,7 @@ for concepts no expression describes, and interchange readouts that name an arbi
 ## Results in brief
 
 <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. 52 of 54 pre-registered predictions held; the 2 falsified ones predicted gains over a perfect baseline.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. 56 of 59 pre-registered predictions held; the 3 falsified ones predicted gains over a perfect baseline.
 <!-- HEADLINE:END -->
 
 <!-- RESULTS:BEGIN -->
@@ -58,7 +58,7 @@ python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # re
 | `MANIFEST*.sha256` | SHA-256 freezes (pre-registration and confirmatory). |
 | `DEVIATIONS.md` | Deviations from pre-registration, recorded before the affected held-out run. |
 | `REPORT.md` | The running report written during the rounds. |
-| `codi/` | Round A7: the causal faithfulness audit of the released CODI-Llama-3.2-1B on GSM8k. |
+| `codi/` | Rounds A7–A8: the causal faithfulness audit and twin-interchange test of the released CODI-Llama-3.2-1B on GSM8k. |
 | `docs/` | Architecture, method, user guide, API reference, evaluation, reproducibility. |
 | `CHANGELOG.md` | One version per round. |
 

@@ -50,8 +50,7 @@ need(paper, f"{a1['lens_all']['k']} of {c(a1['lens_all']['n'])} correct", label=
 cl = [M5[m]['new']['faults']['clean'] for m in M5]
 need(paper, f"{p(min(cl, key=lambda v: v['pct']))}–{p(max(cl, key=lambda v: v['pct']))}% of correct glosses were rejected", label='abstract FR range')
 need(paper, f"{c(a2['hypotheses'])} hypotheses", label='hypotheses')
-fals = R['tally']['falsified']
-need(paper, {0: 'all held', 1: 'all but one held', 2: 'all but two held', 3: 'all but three held'}.get(fals, f'{fals} were falsified'), label='abstract tally')
+need(paper, f"Of {R['tally']['total']} pre-registered predictions, {R['tally']['confirmed']} held", label='abstract tally')
 every_rejected = all(M5[m]['new']['faults'][f]['k'] == M5[m]['new']['faults'][f]['n'] for m in M5 for f in ('random', 'off_by_one'))
 if every_rejected:
     need(paper, 'every planted wrong gloss was rejected', label='abstract all faults')
@@ -138,8 +137,7 @@ if 'A7' in RD:
     need(paper, f"{p(a7['decodable_among_correct'])}% ({kn(a7['decodable_among_correct'])})", label='A7 decodable')
     need(paper, f"{p(a7['decodable_among_correct'])}% of correctly answered GSM8k problems", label='abstract A7 decodable')
     need(paper, f"{a7['glosses']} glosses on {a7['problems_with_glosses']} problems", label='A7 glosses')
-    need(paper, f"none of {a7['glosses']} such readings", label='abstract A7 none'); assert a7['single']['ok']['k'] == 0
-    need(paper, f"{p(a7['carriers_res']['ok'])}% passed when every thought", label='abstract A7 carriers')
+    need(paper, f"none of {a7['glosses']} readings with one thought swapped, {p(a7['carriers_res']['ok'])}% with every thought", label='abstract A7'); assert a7['single']['ok']['k'] == 0
     need(paper, f"| {kn(a7['single']['ok'])} (0%) | {p(a7['change_alt_donor'])}% ({kn(a7['change_alt_donor'])}) | {p(a7['exact_implied_alt_donor'])}% ({kn(a7['exact_implied_alt_donor'])}) | {p(a7['fault_single']['rejected'])}% ({kn(a7['fault_single']['rejected'])}) |", label='Table 4 single')
     need(paper, f"| {kn(a7['carriers_res']['ok'])} ({p(a7['carriers_res']['ok'])}%) | {p(a7['carriers_change_alt_donor'])}% ({kn(a7['carriers_change_alt_donor'])}) | {p(a7['carriers_exact_implied_alt_donor'])}% ({kn(a7['carriers_exact_implied_alt_donor'])}) | {p(a7['fault_carriers']['rejected'])}% ({kn(a7['fault_carriers']['rejected'])}) |", label='Table 4 carriers')
     need(paper, f"{p(a7['change_same_donor'])}% ({kn(a7['change_same_donor'])})", label='A7 same donor')
@@ -153,6 +151,24 @@ if 'A7' in RD:
     a7p = [x for x in R['predictions'] if x['round'] == 'A7']
     if all(x['verdict'] == 'confirmed' for x in a7p):
         need(paper, f"All {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][len(a7p)]} pre-registered predictions of this round held", label='A7 tally')
+
+# ---- A8: twin interchange ----
+if 'A8' in RD:
+    a8 = RD['A8']
+    need(paper, f"did so for {p(a8['t_carriers']['implied'])}% of readings when every thought showing the value was replaced, and {p(a8['t_single']['implied'])}% when one was", label='abstract A8')
+    need(paper, f"| {p(a8['t_all_equals_twin'])}% ({kn(a8['t_all_equals_twin'])}) equal the twin's answer |", label='Table 5 all')
+    need(paper, f"| {p(a8['t_carriers']['implied'])}% ({kn(a8['t_carriers']['implied'])}) |", label='Table 5 carriers')
+    need(paper, f"| {p(a8['t_single']['implied'])}% ({kn(a8['t_single']['implied'])}) |", label='Table 5 single')
+    need(paper, f"| {p(a8['d_carriers']['implied'])}% ({kn(a8['d_carriers']['implied'])}) |", label='Table 5 donors')
+    need(paper, f"{a8['valid_twin']['k']} problems with a valid twin, {a8['glosses']} glosses", label='Table 5 caption')
+    need(paper, f"gave the twin's answer in {p(a8['t_all_twin_given_changed'])}% ({kn(a8['t_all_twin_given_changed'])})", label='A8 H4')
+    pr = a8['paired']
+    need(paper, f"on the {pr['n']} glosses where both could be run, twin latents reached the predicted answer in {p(pr['twin'])}% against {p(pr['donor'])}%", label='A8 paired')
+    need(paper, f"({pr['only_twin']} glosses where only the twin succeeded, {pr['only_donor']} where only the donor did; exact McNemar p = {pr['mcnemar_p']})", label='A8 mcnemar')
+    need(paper, f"only {p(a8['valid_twin'])}% ({kn(a8['valid_twin'])}) of correctly answered base problems", label='A8 H5')
+    need(paper, f"{p(a8['twin_found'])}% had an unambiguous number to change, and CODI answered {p(a8['twin_correct_given_found'])}% of those twins", label='A8 twin found')
+    need(paper, f"on {a8['n']} new held-out GSM8k problems", label='A8 n')
+    need(paper, f"in {p(a8['t_all_equals_base'])}% ({kn(a8['t_all_equals_base'])}) of pairs the all-thoughts patch left the base answer unchanged", label='A8 bypass')
 
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])

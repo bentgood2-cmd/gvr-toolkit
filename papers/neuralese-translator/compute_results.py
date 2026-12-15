@@ -239,6 +239,14 @@ if os.path.exists(a7p):
     for p in X['predictions']:          # verdicts computed by codi/analyze_a7.py from predicates matching the pre-registration
         preds.append(dict(id=p['id'], round='A7', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A8: twin interchange on CODI ----------------
+a8p = os.path.join(ND, 'codi', 'results', 'a8_heldout_results.json')
+if os.path.exists(a8p):
+    X = json.load(open(a8p))
+    R['rounds']['A8'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a8.py
+        preds.append(dict(id=p['id'], round='A8', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

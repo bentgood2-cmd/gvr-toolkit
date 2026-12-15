@@ -146,6 +146,11 @@ def headline():
         s += (f"On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in {pct(a7['decodable_among_correct'])}% of "
               f"correctly answered problems, but {a7['single']['ok']['k']} of {a7['glosses']} such readings passed causal verification when one thought "
               f"was swapped and {pct(a7['carriers_res']['ok'])}% when every thought showing the value was swapped. ")
+    if "A8" in RD:
+        a8 = RD["A8"]
+        s += (f"Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for "
+              f"{pct(a8['t_carriers']['implied'])}% of readings (all carriers) and {pct(a8['t_single']['implied'])}% (one thought): CODI uses those values, "
+              f"stores them redundantly, and encodes them in a problem-dependent way. ")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones predicted gains over a perfect baseline."
     return s
 

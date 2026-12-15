@@ -74,7 +74,9 @@ each scorer run takes 2–5 minutes.
 `codi/MANIFEST_A7.sha256` adds the addendum, audit code, donor bank and the merged weights. The merged weights (3 GB) and
 the projection are not included; `merge.py` regenerates them from the hashed checkpoint. Paths in the CODI scripts are
 absolute (`/home/claude/...`) as frozen; edit `HERE` to run elsewhere. The first held-out run was interrupted before
-writing any result and restarted on the same code (`codi/RUNLOG_A7.md`).
+writing any result and restarted on the same code (`codi/RUNLOG_A7.md`). A8 (`codi/MANIFEST_A8_pre.sha256`,
+`codi/MANIFEST_A8.sha256`) reuses A7's frozen runner and weights and adds `audit8.py`; its held-out run completed without
+interruption.
 
 ## What is not included
 

@@ -1,11 +1,11 @@
 # Evaluation
 
-Eight rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
-1,500 synthetic problems in A0–A6, 200 GSM8k test problems in A7. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
+Nine rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
+1,500 synthetic problems in A0–A6; 200 and 150 GSM8k test problems (disjoint) in A7 and A8. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
 the raw results by `papers/neuralese-translator/compute_results.py`.
 
 **Headline.** <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. 52 of 54 pre-registered predictions held; the 2 falsified ones predicted gains over a perfect baseline.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. 56 of 59 pre-registered predictions held; the 3 falsified ones predicted gains over a perfect baseline.
 <!-- HEADLINE:END -->
 
 ## Rounds
@@ -20,6 +20,7 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A5 | `PREREG_AMENDMENT_5.md` | Does transplant verification close the remaining soundness gaps? | M2–M5 | `heldout6.json` |
 | A6 | `PREREG_AMENDMENT_6.md` | Can it read a chain of arbitrary steps? | M6 (M5 regression) | `heldout7.json` |
 | A7 | `codi/PREREG_AMENDMENT_7.md` (+ addendum) | On a released latent model, are readable intermediate values causally used? | CODI-Llama-3.2-1B | `codi/splits.json` (GSM8k test) |
+| A8 | `codi/PREREG_AMENDMENT_8.md` | Why do single-thought swaps fail: context, redundancy, or bypass? | CODI-Llama-3.2-1B | `codi/splits_a8.json` (GSM8k test) |
 
 ## Results by round
 
@@ -38,16 +39,22 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A6 | M6 | 99.93% (4,488/4,491) | 100% (4,488/4,488) | 100% | 0.07% | 7/7 |
 <!-- ROUNDS:END -->
 
-## A7: the released model
+## A7–A8: the released model
 
-See [`../codi/README.md`](../codi/README.md) and §6.9 of the paper. The audit uses each problem's reference solution as
-the readout, so it tests causal faithfulness of readable values, not translation of unknown content.
+See [`../codi/README.md`](../codi/README.md) and §6.9–6.10 of the paper. Both rounds use each problem's reference solution
+as the readout, so they test causal faithfulness of readable values, not translation of unknown content. A7 found that
+latents copied from other problems rarely carry their value; A8 found that latents from a minimally edited twin of the
+same problem do (78% with every carrier thought swapped), so CODI uses its values but stores them redundantly and encodes
+them per problem.
 
 ## Falsified predictions
 
 P3 and P5 (round A0) predicted that verification would raise precision above the logit lens and that repair would raise
 coverage. On M1 the lens was already 100% correct, so neither could happen. They stay falsified; round A1 built the model
 (M2) on which repair is needed.
+
+H5 (round A8) predicted that at least 90% of correctly answered GSM8k problems would yield a usable twin; 52% did. The
+twin results describe the problems where a clean one-number edit exists.
 
 ## Deviations
 
@@ -61,7 +68,7 @@ Each was recorded in `DEVIATIONS.md` or the paper before the affected held-out r
 
 ## Defects found in our own tooling
 
-Nineteen, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
+Twenty, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
 
 1. **False acceptance on unverifiable steps (A1).** Where a later "× 0" erases a step's value, substitution and intervention
    pass for any value; 74 of 74 glosses accepted on M2 dev by the no-repair path were wrong. Fix: informative
@@ -69,7 +76,7 @@ Nineteen, each fixed on dev data before the affected round's freeze. The two ver
 2. **Item-level ambiguity for symbols (A4).** Two symbols with the same next-step value for a problem cannot be separated on
    that problem. Fixed by the transplant test (A5).
 
-Two in discovery (unknown table cells; an unsupported extra symbol), four in the CODI harness and eleven in the earlier harness. The full list is in §7 of
+Two in discovery (unknown table cells; an unsupported extra symbol), five in the CODI harness and eleven in the earlier harness. The full list is in §7 of
 the paper.
 
 ## Threats to validity
