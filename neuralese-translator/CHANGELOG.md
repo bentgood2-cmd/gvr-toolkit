@@ -2,6 +2,12 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.13.0 — Amendment 12: route validity and a replication
+- `codi/route.py`, `codi/route_score.py`: route-validity judge (completion of ≤ 3 operands over question values, reference literals and
+  reference intermediates; no undo), read against a control of twin-refuted candidates. `codi/run_a12.py` runs the frozen A11 translator.
+- Held-out: Tier C concept precision 44/44, 65/65 units identified, decoys 61/61;
+  misses route-valid 2/2 vs control 29.58%. M1, M3–M7 confirmed; M2 falsified (too few misses).
+
 ## 0.12.0 — Amendment 11: occurrence-level twins and operand coverage
 - `codi/audit11.py`: each occurrence of a number is its own operand and is edited on its own; no self-cancelling nodes; top 15;
   every operand of a Tier R gloss needs an informative change twin.

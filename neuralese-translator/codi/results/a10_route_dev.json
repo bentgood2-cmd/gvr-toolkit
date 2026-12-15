@@ -1,0 +1,9692 @@
+[
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(30 - 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(24\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "((3 * 3) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(12\u00b0 + (3 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(60\u00b0 - (3 + 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(2\u00b0 + (5 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(2\u00b0 - (5 - 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(30 - (5 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "(2\u00b0 + (30 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 312,
+"value": 27.0,
+"expr": "((2\u00b0 - 5) + 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "(24\u00b0 * 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "(24\u00b0 / 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "((5 * 5) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "((8 - 5) * 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "((8 + 8) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "(12\u00b0 * (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 334,
+"value": 24.0,
+"expr": "(24\u00b0 * (1 * 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "(2\u00b0 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "((12 + 12) / 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "((4 + 4) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "(2\u00b0 / (4 / 12))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "((4 - 2\u00b0) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 6.0,
+"expr": "(12 / (4 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "(2\u00b0 + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "((4 * 4) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "((4 - 2\u00b0) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "((4 / 2\u00b0) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "((12 + 4) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "((12 - 2\u00b0) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "(12 - (2\u00b0 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 377,
+"value": 14.0,
+"expr": "(4 - (2\u00b0 - 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 380,
+"value": 5.0,
+"expr": "(2\u00b0 + (10 - 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 380,
+"value": 5.0,
+"expr": "(7\u00b0 + (10 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 380,
+"value": 5.0,
+"expr": "((2\u00b0 + 10) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "(2 * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "(24\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 + 2) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 + 2) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 * 2) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 * 2) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 * 3) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "((2 * 3) + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 12.0,
+"expr": "(8 / (2 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "(3 * 8)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "(12\u00b0 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((2 + 2) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((2 * 2) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((2 + 6) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((2 * 6) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "(8 / (2 / 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((2 * 8) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "(6 / (2 / 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 387,
+"value": 24.0,
+"expr": "((3 * 6) + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "(90 - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "(90 / (1 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "((1 / 3) * 90)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "((1 * 90) / 3)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "(90 / (3 / 1))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "(1 / (3 / 90))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "((90 / 1) / 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "((90 / 3) * 1)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 398,
+"value": 30.0,
+"expr": "((90 / 3) / 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "((1 + 3) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "((12 * 3) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "(24\u00b0 * (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "(60\u00b0 - (1 * 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "(24\u00b0 * (3 - 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 398,
+"value": 48.0,
+"expr": "(60\u00b0 - (12 / 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(5 * 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(30 + 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(60\u00b0 - (5 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(60\u00b0 + (5 - 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(12\u00b0 - (7 - 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "((7 - 2\u00b0) * 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "((7 - 2\u00b0) + 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(30 - (7 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "(60\u00b0 - (30 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 35.0,
+"expr": "((30 + 7) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((5 + 7) + 30)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((5 * 7) + 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "(30 / (5 / 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "(7 / (5 / 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((7 / 5) * 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((7 * 7) - 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((30 + 5) + 7)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((30 / 5) * 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 399,
+"value": 42.0,
+"expr": "((30 + 7) + 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "(100\u00b0 + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "((7\u00b0 * 20) - 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "(12\u00b0 * (20 / 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "(12\u00b0 / (2\u00b0 / 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "(20 / (2\u00b0 / 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "((12\u00b0 * 20) / 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 120.0,
+"expr": "((12\u00b0 / 2\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(24\u00b0 * (20 + 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(24\u00b0 * (2\u00b0 * 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "((2\u00b0 * 24\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(2\u00b0 * (24\u00b0 * 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "((24\u00b0 + 24\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(12\u00b0 * (60\u00b0 + 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(24\u00b0 * (60\u00b0 - 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "((60\u00b0 - 12\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 411,
+"value": 960.0,
+"expr": "(12\u00b0 * (100\u00b0 - 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "7",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 + 7) - 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 - 7) + 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "(7 - (7 - 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 * 7) / 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 / 7) * 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "(7 / (7 / 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 - 10) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 / 10) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 7.0,
+"expr": "((7 - 60) + 60)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(2\u00b0 + (7 + 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "((2\u00b0 + 7) + 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(2\u00b0 * (10 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(24\u00b0 - (10 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(2\u00b0 - (10 - 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(2\u00b0 + (2\u00b0 * 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "(24\u00b0 + (2\u00b0 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 461,
+"value": 16.0,
+"expr": "((2\u00b0 + 24\u00b0) - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 8.0,
+"expr": "(10 - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 8.0,
+"expr": "(7\u00b0 + 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 8.0,
+"expr": "(10 - (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 8.0,
+"expr": "((10 - 1) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 8.0,
+"expr": "(7\u00b0 + (1 * 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "(10 - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "(10 - (1 * 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "(10 - (1 / 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "(20 - (1 + 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "((1 * 10) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "((10 - 1) * 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "((10 - 1) / 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "((10 / 1) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 466,
+"value": 9.0,
+"expr": "(10 - (10 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "(4 - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "((3 + 3) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "(3 - (3 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "((3 - 4) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "(3 - (4 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 2.0,
+"expr": "(3 - (4 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "3",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "(7\u00b0 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "((3 + 3) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "((3 - 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "(3 - (3 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "((3 * 3) / 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "((3 / 3) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "(3 / (3 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 3.0,
+"expr": "(4 - (3 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(3 * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(12\u00b0 - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "((3 + 3) + 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "((3 * 4) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(2\u00b0 + (3 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(12\u00b0 * (3 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(12\u00b0 / (4 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "((4 * 4) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "(3 / (4 / 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 480,
+"value": 9.0,
+"expr": "((2\u00b0 + 3) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 48.0,
+"expr": "(24\u00b0 * (5 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 48.0,
+"expr": "((10 * 5) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 48.0,
+"expr": "((20 * 3) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "(10 * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "(20 * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "((5 + 5) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "((10 - 5) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "((10 + 10) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 100.0,
+"expr": "((20 - 10) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "((3 + 5) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(24\u00b0 / (3 / 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(20 / (3 / 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(60\u00b0 + (10 * 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "((10 - 2\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(100\u00b0 + (20 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(24\u00b0 * (20 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "(60\u00b0 + (20 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "((20 - 12\u00b0) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 518,
+"value": 160.0,
+"expr": "((7\u00b0 * 20) + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((3 / 3) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((12 / 12) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((100 / 100) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "(7\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((3 - 2\u00b0) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((12 + 3) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((12 - 2\u00b0) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "(12 - (2\u00b0 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "(3 - (2\u00b0 - 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 13.0,
+"expr": "((7\u00b0 + 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "(60\u00b0 - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "((12 * 3) + 12)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "(24\u00b0 + (12 + 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "((7\u00b0 - 3) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "((24\u00b0 + 12) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 48.0,
+"expr": "(60\u00b0 + (12 - 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(100 - (12 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "((100 - 12) - 24\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "((100 - 24\u00b0) - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(100 - (24\u00b0 + 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(60\u00b0 - (3 - 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(7\u00b0 - (3 - 60\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(24\u00b0 + (100 - 60\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "(60\u00b0 + (7\u00b0 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 521,
+"value": 64.0,
+"expr": "((24\u00b0 + 100) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "(200 - (39 + 93))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "((200 - 39) - 93)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "((200 - 93) - 39)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "(60\u00b0 + (2\u00b0 + 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "((2\u00b0 + 60\u00b0) + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 68.0,
+"expr": "(2\u00b0 + (60\u00b0 + 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 132.0,
+"expr": "(39 + 93)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 523,
+"value": 132.0,
+"expr": "(60\u00b0 + (12\u00b0 * 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 132.0,
+"expr": "((24\u00b0 * 6) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 132.0,
+"expr": "((24\u00b0 - 2\u00b0) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 523,
+"value": 132.0,
+"expr": "(2\u00b0 * (60\u00b0 + 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "(3 + 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "(2\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "((3 * 5) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "((5 + 5) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "((5 - 2\u00b0) + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "((2\u00b0 + 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 535,
+"value": 8.0,
+"expr": "(5 - (2\u00b0 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 565,
+"value": 3.0,
+"expr": "((12 - 2\u00b0) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 565,
+"value": 3.0,
+"expr": "((12 - 7\u00b0) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 565,
+"value": 3.0,
+"expr": "(12 - (2\u00b0 + 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "(3 * 9)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "(24\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "((3 * 3) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "((3 * 8) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "(24\u00b0 / (8 / 9))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 27.0,
+"expr": "(9 / (8 / 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "(14 * 8)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "((14 * 9) - 14)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "(100\u00b0 + (3 + 9))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "(24\u00b0 / (3 / 14))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "(14 / (3 / 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "(24\u00b0 * (14 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "((24\u00b0 / 3) * 14)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 624,
+"value": 112.0,
+"expr": "((24\u00b0 * 14) / 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "4",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "(2 + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "(2 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "((2 - 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "(4 - (2 - 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "((2 / 2) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "(4 / (2 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "((2 + 4) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "(2 - (2 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 4.0,
+"expr": "((2 * 4) / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "(2 * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "(4 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "(12\u00b0 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((2 + 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((2 + 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((2 * 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((2 * 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((2 + 4) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "(4 / (2 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 8.0,
+"expr": "((4 - 2) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(12\u00b0 * 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(24\u00b0 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "((2 * 4) + 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "((4 + 4) + 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "((4 + 40) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(12\u00b0 * (2 + 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(12\u00b0 * (2 * 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(24\u00b0 / (2 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(4 / (2 / 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 628,
+"value": 48.0,
+"expr": "(24\u00b0 * (4 - 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "(16 - (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((3 / 3) + 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((3 - 9) + 16)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "(16 - (9 - 3))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((9 / 9) + 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "(3 - (9 - 16))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((16 + 3) - 9)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((16 - 3) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 10.0,
+"expr": "((16 - 9) + 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "(16 + 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "((9 / 3) + 16)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "(7\u00b0 + (3 + 9))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "(12\u00b0 - (9 - 16))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "(16 - (9 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "(12\u00b0 + (16 - 9))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "((7\u00b0 + 3) + 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "((7\u00b0 + 9) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 632,
+"value": 19.0,
+"expr": "((12\u00b0 - 9) + 16)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 633,
+"value": 15.0,
+"expr": "(70 - 55)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 633,
+"value": 15.0,
+"expr": "(75 - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 633,
+"value": 15.0,
+"expr": "(75 / (75 - 70))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 633,
+"value": 15.0,
+"expr": "(60\u00b0 + (55 - 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "(4 * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "((3 + 3) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "((3 * 6) + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "((4 + 4) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "(2\u00b0 * (3 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 639,
+"value": 24.0,
+"expr": "(12\u00b0 + (3 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "((3 * 4) * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "((3 * 6) * 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "((4 * 6) * 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "((6 + 6) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "(60\u00b0 + (3 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "(24\u00b0 * (6 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 639,
+"value": 72.0,
+"expr": "(60\u00b0 + (6 + 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "(2 * 8)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "(24\u00b0 - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "(12\u00b0 + (2 + 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "(12\u00b0 + (2 * 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "(12\u00b0 + (8 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "((12\u00b0 + 2) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "((12\u00b0 * 2) - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 645,
+"value": 16.0,
+"expr": "((24\u00b0 + 8) / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 648,
+"value": 27.0,
+"expr": "(2 + 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 648,
+"value": 27.0,
+"expr": "((24\u00b0 / 12\u00b0) + 25)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 648,
+"value": 52.0,
+"expr": "((2 + 25) + 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 648,
+"value": 52.0,
+"expr": "((2 * 25) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 648,
+"value": 52.0,
+"expr": "((25 + 25) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 648,
+"value": 52.0,
+"expr": "((24\u00b0 + 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 648,
+"value": 52.0,
+"expr": "(100\u00b0 - (24\u00b0 * 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "(420 - 200)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "(100\u00b0 - (300 - 420))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "(420 - (300 - 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "(100\u00b0 + (420 - 300))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "((100\u00b0 - 300) + 420)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 653,
+"value": 220.0,
+"expr": "((100\u00b0 + 420) - 300)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 664,
+"value": 8.0,
+"expr": "(2 * 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 664,
+"value": 8.0,
+"expr": "(2 + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 664,
+"value": 8.0,
+"expr": "(12\u00b0 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 664,
+"value": 8.0,
+"expr": "((1.5 * 4) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 664,
+"value": 8.0,
+"expr": "(4 / (2 - 1.5))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 664,
+"value": 48.0,
+"expr": "((2 * 4) * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 664,
+"value": 48.0,
+"expr": "((2 + 6) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 664,
+"value": 48.0,
+"expr": "((2 * 6) * 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 664,
+"value": 48.0,
+"expr": "((4 * 6) * 2)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 676,
+"value": 480.0,
+"expr": "(60\u00b0 * (3 + 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "((3 / 5) * 1200)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "(1200 / (5 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "(3 / (5 / 1200))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "((1200 * 3) / 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "((1200 / 5) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 676,
+"value": 720.0,
+"expr": "(60\u00b0 * (7\u00b0 + 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "(12\u00b0 * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((3 * 4) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((3 / 4) * 64)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((3 * 64) / 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "(64 / (4 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((4 * 4) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((4 * 4) + 32)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "(64 - (4 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "(3 / (4 / 64))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 48.0,
+"expr": "((64 / 4) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "64",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "(32 + 32)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "(2\u00b0 * 32)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "(60\u00b0 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "((3 - 3) + 64)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "(64 - (3 - 3))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "((3 / 3) * 64)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "(64 / (3 / 3))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "((3 * 32) - 32)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 727,
+"value": 64.0,
+"expr": "((3 + 64) - 3)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "(30 * 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "((4 + 4) * 15)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "((15 + 15) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "(2\u00b0 * (15 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "(60\u00b0 + (15 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 730,
+"value": 120.0,
+"expr": "((15 - 7\u00b0) * 15)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "(1 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "(7\u00b0 - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "(24\u00b0 - 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "((1 * 1) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "((1 / 1) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "((1 + 3) * 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "((1 + 3) / 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "((1 * 3) + 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 4.0,
+"expr": "(12 / (1 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "(20 - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "(7\u00b0 + 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "(12 - (1 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "(20 - (1 * 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "((1 * 20) - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "((3 * 3) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "((12 - 1) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "(20 - (12 / 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 741,
+"value": 8.0,
+"expr": "((12 - 3) - 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 3.0,
+"expr": "(1 + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 764,
+"value": 3.0,
+"expr": "(5 - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 3.0,
+"expr": "(5 - (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 3.0,
+"expr": "((1 * 1) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "5",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(1 * 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(2 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(5 / 1)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(7\u00b0 - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "((1 - 1) + 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(5 - (1 - 1))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "((1 * 1) * 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 5.0,
+"expr": "(5 / (1 * 1))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "(1 + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "(2 * 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "(12\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "((1 * 1) + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "((1 / 1) + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "((1 + 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 764,
+"value": 6.0,
+"expr": "((1 + 2) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(172 - 47)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(100\u00b0 - (13 - 38))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "((13 + 172) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "((13 - 60\u00b0) + 172)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(38 - (13 - 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(100\u00b0 + (38 - 13))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "((172 - 60\u00b0) + 13)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(172 - (60\u00b0 - 13))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "(13 - (60\u00b0 - 172))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 125.0,
+"expr": "((100\u00b0 - 13) + 38)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "(100\u00b0 + 38)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "((13 - 47) + 172)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "((13 + 172) - 47)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "(172 - (47 - 13))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "(13 - (47 - 172))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "((172 - 47) + 13)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 791,
+"value": 138.0,
+"expr": "((7\u00b0 * 13) + 47)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 148.0,
+"expr": "(172 - 24\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 148.0,
+"expr": "((172 - 12\u00b0) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 148.0,
+"expr": "(172 - (12\u00b0 * 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 791,
+"value": 148.0,
+"expr": "(172 - (12\u00b0 + 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(10 * 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": true,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(12\u00b0 * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(100\u00b0 / (10 / 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(30 / (10 / 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(100\u00b0 * (30 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "(60\u00b0 * (30 - 25))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "((2\u00b0 + 10) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "((60\u00b0 - 30) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "((100\u00b0 / 10) * 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 792,
+"value": 300.0,
+"expr": "((100\u00b0 * 30) / 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 803,
+"value": 21.0,
+"expr": "((30 - 2) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 803,
+"value": 21.0,
+"expr": "((30 - 7\u00b0) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 803,
+"value": 21.0,
+"expr": "(30 - (7\u00b0 + 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "(12\u00b0 - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "((8 + 8) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "((8 * 8) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "((8 - 12\u00b0) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "(8 - (12\u00b0 - 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 820,
+"value": 4.0,
+"expr": "((8 - 2\u00b0) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "(40 + 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "(100 - 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "(2\u00b0 * 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "((20 + 20) + 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "((20 + 30) + 30)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "((20 + 40) + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "((20 - 40) + 100)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 828,
+"value": 80.0,
+"expr": "((30 + 30) + 20)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(100 + 40)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(7\u00b0 * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "((20 + 20) + 100)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "((100 + 20) + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(60\u00b0 - (20 - 100))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(100 - (20 - 60\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(2\u00b0 * (30 + 40))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(7\u00b0 * (40 - 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(60\u00b0 + (40 + 40))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 828,
+"value": 140.0,
+"expr": "(60\u00b0 + (100 - 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "(5 + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "(2\u00b0 * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "(7\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "((3 * 5) - 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "(25 - (3 * 5))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 10.0,
+"expr": "((5 - 3) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "(3 * 5)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "(12\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "((3 / 5) * 25)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "(25 / (5 / 3))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "(25 - (5 + 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "(3 / (5 / 25))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "((25 * 3) / 5)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "((25 - 5) - 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 839,
+"value": 15.0,
+"expr": "((25 / 5) * 3)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "10",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "((2 + 2) + 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "((2 - 2) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "(10 - (2 - 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "((2 * 2) + 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "((2 / 2) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 846,
+"value": 10.0,
+"expr": "(10 / (2 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "(100\u00b0 + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "((10 * 10) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "((12\u00b0 * 10) - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "((60\u00b0 * 2) - 10)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "(60\u00b0 - (10 - 60\u00b0))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 846,
+"value": 110.0,
+"expr": "(60\u00b0 + (60\u00b0 - 10))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "(12\u00b0 * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((2 * 6) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((6 + 6) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((10 + 2) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((10 * 2) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((10 * 6) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "((10 + 10) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "(24\u00b0 / (2 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 846,
+"value": 120.0,
+"expr": "(10 / (2 / 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 851,
+"value": 24.0,
+"expr": "(12\u00b0 * 2)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 851,
+"value": 264.0,
+"expr": "(12\u00b0 * (24\u00b0 - 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "(100\u00b0 * (3 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "(100\u00b0 / (4 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "(3 / (4 / 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "((24\u00b0 + 1) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "((24\u00b0 * 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "((100\u00b0 * 3) / 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "((100\u00b0 / 4) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "(60\u00b0 + (12\u00b0 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 75.0,
+"expr": "((12\u00b0 + 60\u00b0) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 100.0,
+"expr": "(400 / (1 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 879,
+"value": 100.0,
+"expr": "((1 / 4) * 400)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 879,
+"value": 100.0,
+"expr": "((1 * 400) / 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 879,
+"value": 100.0,
+"expr": "(400 / (4 / 1))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 879,
+"value": 100.0,
+"expr": "(1 / (4 / 400))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 892,
+"value": 2.0,
+"expr": "(7\u00b0 + (6 - 11))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 892,
+"value": 3.0,
+"expr": "((11 - 6) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 3.0,
+"expr": "((11 - 2\u00b0) - 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 3.0,
+"expr": "(11 - (2\u00b0 + 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(2\u00b0 + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(11 - (6 / 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(2\u00b0 * (6 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(12\u00b0 - (6 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(7\u00b0 - (6 - 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 892,
+"value": 8.0,
+"expr": "(2\u00b0 - (6 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 892,
+"value": 9.0,
+"expr": "(11 - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 892,
+"value": 9.0,
+"expr": "(11 - (12\u00b0 / 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 892,
+"value": 9.0,
+"expr": "(11 - (24\u00b0 / 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "(10 * 3)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "((500 / 25) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "(24\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "(100\u00b0 * (3 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "(60\u00b0 - (10 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "(100\u00b0 / (10 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "((10 / 2\u00b0) + 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 30.0,
+"expr": "((10 - 7\u00b0) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((10 * 3) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((10 * 25) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((10 * 25) + 500)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((25 * 3) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((3 * 500) / 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((3 / 2\u00b0) * 500)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "((500 / 2\u00b0) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "(500 / (2\u00b0 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 896,
+"value": 750.0,
+"expr": "(3 / (2\u00b0 / 500))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(2 * 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(9 + 9)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(7\u00b0 + (2 + 9))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "((9 - 7\u00b0) * 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "((7\u00b0 + 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "((7\u00b0 + 2) + 9)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "((7\u00b0 + 9) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(24\u00b0 * (9 / 12\u00b0))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(12\u00b0 + (12\u00b0 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 907,
+"value": 18.0,
+"expr": "(24\u00b0 - (12\u00b0 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "((30 / 100) * 1000)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "(1000 / (100 / 30))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "(30 / (100 / 1000))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "((1000 * 30) / 100)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "((1000 / 100) * 30)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "(1000 - (7\u00b0 * 100))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 914,
+"value": 300.0,
+"expr": "((12\u00b0 * 30) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "(2 + 2)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": true
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "(2 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "((2 * 24) / 12\u00b0)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "((2 / 12\u00b0) * 24)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "((24 / 12\u00b0) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "((24 / 12\u00b0) * 2)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "(24 / (12\u00b0 / 2))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 4.0,
+"expr": "(2 / (12\u00b0 / 24))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "(12\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "((2 + 2) + 2)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "(24 / (2 + 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "((2 * 2) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "((24 - 12\u00b0) / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 921,
+"value": 6.0,
+"expr": "((60\u00b0 / 2) - 24)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "(15 * 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "(60\u00b0 + 15)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "((3 * 5) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "((5 * 5) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "((12 + 3) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "((12 * 5) + 15)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 75.0,
+"expr": "(60\u00b0 + (3 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "((12 - 5) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "(24\u00b0 + (12 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "(60\u00b0 + (12 + 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "((12 * 12) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "(7\u00b0 * (15 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "((2\u00b0 + 5) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "((24\u00b0 * 3) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "((60\u00b0 + 12) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 937,
+"value": 84.0,
+"expr": "(60\u00b0 / (5 / 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(2 * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(4 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(12 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(20 - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(7\u00b0 + 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "((1 + 1) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "((1 * 2) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "(4 / (1 / 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "((1 * 4) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 8.0,
+"expr": "((1 * 4) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "(60\u00b0 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "(100\u00b0 + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "((2 + 4) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "(20 / (2 / 12))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "(12 / (2 / 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "((12 - 2) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "((12 / 2) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "((12 * 20) / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "((20 / 2) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 120.0,
+"expr": "(60\u00b0 * (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((2 * 4) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((2 * 20) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((4 + 4) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((12 - 4) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((20 * 4) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((20 - 12) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((20 + 20) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((7\u00b0 + 1) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((7\u00b0 * 20) + 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 972,
+"value": 160.0,
+"expr": "((60\u00b0 + 20) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "4",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "(8 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "((4 + 4) - 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "((4 - 4) + 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "(4 - (4 - 4))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "((4 * 4) / 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "((4 / 4) * 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 4.0,
+"expr": "(4 / (4 / 4))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "(4 * 8)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "((4 + 4) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "((8 - 4) * 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "(24\u00b0 + (4 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "(2\u00b0 * (4 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 977,
+"value": 32.0,
+"expr": "((2\u00b0 * 4) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "(4 * 55)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "((10 + 45) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "((12\u00b0 + 10) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "((100\u00b0 - 45) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "(100\u00b0 + (12\u00b0 * 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 220.0,
+"expr": "((24\u00b0 - 2\u00b0) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "(10 * 45)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((55 - 10) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((55 - 45) * 45)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "(100\u00b0 / (10 / 45))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((10 * 55) - 100\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "(45 / (10 / 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "(100\u00b0 * (45 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((100\u00b0 / 10) * 45)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((100\u00b0 * 45) / 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1008,
+"value": 450.0,
+"expr": "((100\u00b0 - 55) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((4 + 4) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((25 + 25) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "(2\u00b0 * (25 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "(100\u00b0 + (25 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((2\u00b0 * 4) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((2\u00b0 * 25) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((7\u00b0 * 25) + 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "((12\u00b0 - 4) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "(100\u00b0 * (4 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 200.0,
+"expr": "(100\u00b0 * (4 / 2\u00b0))",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 750.0,
+"expr": "(60\u00b0 * (25 / 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 750.0,
+"expr": "(60\u00b0 / (2\u00b0 / 25))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 750.0,
+"expr": "(25 / (2\u00b0 / 60\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 750.0,
+"expr": "((60\u00b0 * 25) / 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1038,
+"value": 750.0,
+"expr": "((60\u00b0 / 2\u00b0) * 25)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1041,
+"value": 36.0,
+"expr": "((10 + 10) + 16)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 36.0,
+"expr": "((10 + 16) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 36.0,
+"expr": "((16 - 10) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 36.0,
+"expr": "((10 * 6) - 24\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 36.0,
+"expr": "((16 * 6) - 60\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 65.0,
+"expr": "(10 * 6.5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1041,
+"value": 65.0,
+"expr": "((16 - 6) * 6.5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1041,
+"value": 65.0,
+"expr": "(100\u00b0 * (6.5 / 10))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 1041,
+"value": 65.0,
+"expr": "(100\u00b0 / (10 / 6.5))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 1041,
+"value": 65.0,
+"expr": "(6.5 / (10 / 100\u00b0))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 1043,
+"value": 500.0,
+"expr": "(100\u00b0 * 5)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 1043,
+"value": 500.0,
+"expr": "(1000 / (26 - 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1043,
+"value": 500.0,
+"expr": "(1000 / (7\u00b0 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1043,
+"value": 500.0,
+"expr": "(1000 - (100\u00b0 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((2 / 2) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "(50 - (2 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "(3 - (2 - 50))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((3 - 2) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((3 / 3) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "(50 - (3 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((3 + 50) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "(4 - (3 - 50))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((4 - 3) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 51.0,
+"expr": "((4 / 4) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(2 + 50)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(50 - (2 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(4 - (2 - 50))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "((4 - 2) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "((4 / 2) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "((4 + 50) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "((50 - 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(60\u00b0 - (2 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(100\u00b0 + (2 - 50))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1044,
+"value": 52.0,
+"expr": "(60\u00b0 - (4 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1049,
+"value": 25.0,
+"expr": "(50 / (12\u00b0 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "((10 + 10) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "(50 - (10 + 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "((50 - 10) - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "((10 + 50) / 2\u00b0)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": false,
+"route": true
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "((10 - 7\u00b0) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "((2\u00b0 * 10) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "(50 - (2\u00b0 * 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1049,
+"value": 30.0,
+"expr": "(100\u00b0 - (7\u00b0 * 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(3 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(10 - 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(8 - (3 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "((3 - 4) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "((3 + 8) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(8 - (4 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(8 - (4 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(3 - (4 - 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "((8 - 4) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 7.0,
+"expr": "(8 - (8 / 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "(10 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "(24\u00b0 - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((3 + 3) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((3 + 8) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((3 * 8) - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "(10 - (4 - 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "(8 - (4 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((8 - 4) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((10 - 4) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1060,
+"value": 14.0,
+"expr": "((10 + 8) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "(1.5 * 20)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "(24\u00b0 + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "((6 * 6) - 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "((11 - 6) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "(60\u00b0 - (1.5 * 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "(60\u00b0 * (6 - 5.5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 30.0,
+"expr": "(100\u00b0 * (6 / 20))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "(5.5 * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((1.5 + 1.5) * 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((11 - 5.5) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((11 + 11) * 1.5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((11 + 11) + 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "(24\u00b0 + (1.5 * 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "(2\u00b0 * (1.5 * 11))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((6 / 2\u00b0) * 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "(2\u00b0 * (11 + 5.5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 33.0,
+"expr": "((11 * 6) / 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((1.5 * 6) * 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((1.5 * 11) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((11 + 5.5) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((11 * 6) * 1.5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((20 * 5.5) - 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "((20 - 11) * 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1076,
+"value": 99.0,
+"expr": "(12\u00b0 * (1.5 * 5.5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(3 * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(12\u00b0 + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(24\u00b0 - 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "((3 + 3) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "((3 * 5) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "((6 - 3) * 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(12\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(24\u00b0 - (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 18.0,
+"expr": "(2\u00b0 * (3 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(5 * 6)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(24\u00b0 + 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "((3 + 3) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "((5 + 5) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "((5 * 5) + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "((6 * 6) - 6)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(24\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(2\u00b0 * (3 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(12\u00b0 + (3 * 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1087,
+"value": 30.0,
+"expr": "(60\u00b0 * (3 / 6))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "(12 - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "(24\u00b0 - 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "(5 - (5 / 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "(12 / (8 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "((8 + 8) - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 4.0,
+"expr": "(20 - (8 + 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "12",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(20 - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(2\u00b0 + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(7\u00b0 + 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(24\u00b0 - 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "((5 - 5) + 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(12 - (5 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "((5 / 5) * 12)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1093,
+"value": 12.0,
+"expr": "(12 / (5 / 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((5 * 8) * 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((8 + 8) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((8 * 8) * 5)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((12 + 20) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((20 + 20) * 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "(2\u00b0 * (20 * 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((2\u00b0 * 8) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((2\u00b0 * 20) * 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((24\u00b0 + 8) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1093,
+"value": 320.0,
+"expr": "((24\u00b0 - 8) * 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "(2 + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "(12\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "((2 * 2) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "(4 - (2 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "((2 * 4) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "((4 - 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "((4 / 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 6.0,
+"expr": "((4 + 4) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "(24\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "((2 + 4) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "((2 * 4) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "((4 + 4) + 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "((4 * 4) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 12.0,
+"expr": "(24\u00b0 * (2 / 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((4 * 4) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "(12\u00b0 + (2 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "(24\u00b0 - (2 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((7\u00b0 + 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((7\u00b0 * 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((12\u00b0 + 2) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((12\u00b0 + 4) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((24\u00b0 - 2) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "((24\u00b0 - 4) - 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1109,
+"value": 18.0,
+"expr": "(7\u00b0 + (7\u00b0 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 24.0,
+"expr": "(19 + 5)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1114,
+"value": 24.0,
+"expr": "((5 - 2\u00b0) + 21)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 24.0,
+"expr": "(2\u00b0 + (11 + 11))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(11 + 21)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(7\u00b0 + (5 * 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(2\u00b0 * (11 + 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(2\u00b0 + (11 + 19))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(24\u00b0 - (11 - 19))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(19 - (11 - 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(24\u00b0 + (19 - 11))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "(2\u00b0 * (21 - 5))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "((2\u00b0 + 11) + 19)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1114,
+"value": 32.0,
+"expr": "((2\u00b0 + 19) + 11)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "(1 * 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "(3 / 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "(2\u00b0 + 1)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "((1 - 1) + 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "(3 - (1 - 1))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "((1 * 1) * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "(3 / (1 * 1))",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": false
+},
+{
+"problem": 1149,
+"value": 3.0,
+"expr": "((1 / 1) * 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(3 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(2\u00b0 * 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "((3 * 3) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(12\u00b0 - (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "((12\u00b0 - 3) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(7\u00b0 - (3 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(2\u00b0 - (3 - 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(24\u00b0 * (3 / 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1172,
+"value": 6.0,
+"expr": "(7\u00b0 + (2\u00b0 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 24.0,
+"expr": "((7\u00b0 * 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1172,
+"value": 96.0,
+"expr": "(100\u00b0 + (3 - 7\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 96.0,
+"expr": "(24\u00b0 * (7\u00b0 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 96.0,
+"expr": "(100\u00b0 - (7\u00b0 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 96.0,
+"expr": "(3 - (7\u00b0 - 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1172,
+"value": 96.0,
+"expr": "(60\u00b0 + (12\u00b0 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "(4 + 7)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "((30 - 7) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "((30 / 2\u00b0) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "((30 - 12\u00b0) - 7)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "(30 - (12\u00b0 + 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 11.0,
+"expr": "((60\u00b0 / 4) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(60\u00b0 / 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "((4 + 4) + 7)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "((4 + 7) + 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "((30 + 30) / 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(12\u00b0 - (4 - 7))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(2\u00b0 / (4 / 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(30 / (4 - 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(30 / (4 / 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1179,
+"value": 15.0,
+"expr": "(7 - (4 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "(12\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "(30 / (1 + 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "(18 - (1 * 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "((1 * 18) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "(30 / (3 - 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "(18 - (3 / 1))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "((3 - 18) + 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 15.0,
+"expr": "((3 + 30) - 18)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(60\u00b0 + (3 * 30))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "((2\u00b0 + 3) * 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "((60\u00b0 * 3) - 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(100\u00b0 * (3 / 2\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(60\u00b0 * (30 / 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(100\u00b0 / (2\u00b0 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "((2\u00b0 * 60\u00b0) + 30)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(3 / (2\u00b0 / 100\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1243,
+"value": 150.0,
+"expr": "(24\u00b0 + (7\u00b0 * 18))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": null
+},
+{
+"problem": 1247,
+"value": 2.0,
+"expr": "(3 - (3 / 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 2.0,
+"expr": "(3 - (10 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 2.0,
+"expr": "((3 * 3) - 7\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "(2\u00b0 + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "(12\u00b0 + (3 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "((10 - 3) - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "(12\u00b0 - (10 - 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "((10 - 2\u00b0) - 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "(3 - (10 - 12\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 5.0,
+"expr": "(10 - (2\u00b0 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "(10 - 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "(2\u00b0 + (3 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "((10 + 10) - 12\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "((10 / 2\u00b0) + 3)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "((10 - 12\u00b0) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "((2\u00b0 + 3) + 3)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1247,
+"value": 8.0,
+"expr": "(10 - (12\u00b0 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1256,
+"value": 5.0,
+"expr": "((20 - 10) / 2\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "10",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "(20 - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "((10 + 10) - 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "((10 - 10) + 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "(10 - (10 - 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 10.0,
+"expr": "((10 * 10) / 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "(10 * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "(200 - 100\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "(200 - (10 * 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "((10 / 20) * 200)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "((10 * 200) / 20)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "((20 - 10) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "(200 / (20 / 10))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "(10 / (20 / 200))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1256,
+"value": 100.0,
+"expr": "((200 / 20) * 10)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1268,
+"value": 8.0,
+"expr": "(4 + 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": true
+},
+{
+"problem": 1268,
+"value": 8.0,
+"expr": "(32 - 24\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1268,
+"value": 8.0,
+"expr": "(2\u00b0 * 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": true
+},
+{
+"problem": 1268,
+"value": 8.0,
+"expr": "(12\u00b0 - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1268,
+"value": 8.0,
+"expr": "((4 - 2\u00b0) * 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1268,
+"value": 12.0,
+"expr": "((4 + 4) + 4)",
+"tierR": true,
+"tierC": false,
+"refuted": false,
+"concept": null,
+"route": true
+},
+{
+"problem": 1268,
+"value": 12.0,
+"expr": "((4 * 4) - 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1268,
+"value": 12.0,
+"expr": "((4 - 24\u00b0) + 32)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(24\u00b0 + (4 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(60\u00b0 + (4 - 24\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(12\u00b0 + (7\u00b0 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(24\u00b0 + (12\u00b0 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "((12\u00b0 - 2\u00b0) * 4)",
+"tierR": true,
+"tierC": true,
+"refuted": false,
+"concept": true,
+"route": true
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "((12\u00b0 + 24\u00b0) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(12\u00b0 + (24\u00b0 + 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(2\u00b0 * (24\u00b0 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(60\u00b0 - (24\u00b0 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 40.0,
+"expr": "(4 - (24\u00b0 - 60\u00b0))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 280.0,
+"expr": "((4 - 24\u00b0) + 300)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 280.0,
+"expr": "((300 + 4) - 24\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 280.0,
+"expr": "((300 - 24\u00b0) + 4)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 280.0,
+"expr": "(300 - (24\u00b0 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1281,
+"value": 280.0,
+"expr": "(4 - (24\u00b0 - 300))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "(24\u00b0 / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((2 + 2) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((2 * 2) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((2 + 8) + 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((2 - 40) + 50)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((2 + 50) - 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((8 - 2) * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((8 / 2) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "(50 - (40 - 2))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 12.0,
+"expr": "((40 / 2) - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "(12\u00b0 * 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "((2 * 8) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "(40 - (2 * 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "((8 + 8) + 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "(40 - (8 + 8))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "((8 * 8) - 40)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "((40 + 8) / 2)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1294,
+"value": 24.0,
+"expr": "((40 - 8) - 8)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": true
+},
+{
+"problem": 1304,
+"value": 300.0,
+"expr": "(60\u00b0 * (2\u00b0 + 3))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1304,
+"value": 300.0,
+"expr": "(100\u00b0 * (7\u00b0 - 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1304,
+"value": 300.0,
+"expr": "(60\u00b0 + (60\u00b0 * 4))",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+},
+{
+"problem": 1304,
+"value": 300.0,
+"expr": "((100\u00b0 * 4) - 100\u00b0)",
+"tierR": false,
+"tierC": false,
+"refuted": true,
+"concept": null,
+"route": false
+}
+]

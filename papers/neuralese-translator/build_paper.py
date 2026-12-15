@@ -164,6 +164,10 @@ def headline():
         b = RD["A11"]
         s += (f"Editing each occurrence of a number separately then identified {b['identified']['k']} of {b['identified']['n']} gloss units on a fresh set, but only "
               f"{pct(b['concept_precision_tierC'])}% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. ")
+    if "A12" in RD:
+        b = RD["A12"]
+        s += (f"A replication on a fresh set restored reference-step precision to {b['concept_precision_tierC']['k']}/{b['concept_precision_tierC']['n']} with every unit identified; a route-validity judge "
+              f"(false-positive rate {pct(b['route_control'])}% on refuted candidates) found all {b['route_misses']['n']} of its misses valid, too few to test. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

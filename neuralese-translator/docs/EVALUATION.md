@@ -1,11 +1,11 @@
 # Evaluation
 
-Twelve rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
-1,500 synthetic problems in A0–A6; 200, 150, 150, 150 and 150 GSM8k test problems (disjoint) in A7–A11. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
+Thirteen rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
+1,500 synthetic problems in A0–A6; 200 and 5 × 150 GSM8k test problems (disjoint) in A7–A12. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
 the raw results by `papers/neuralese-translator/compute_results.py`.
 
 **Headline.** <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. 68 of 78 pre-registered predictions held; the 10 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4) are reported as such.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. 74 of 85 pre-registered predictions held; the 11 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2) are reported as such.
 <!-- HEADLINE:END -->
 
 ## Rounds
@@ -24,6 +24,7 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A9 | `codi/PREREG_AMENDMENT_9.md` | Can a translator with no reference solution verify glosses inside the problem? | CODI-Llama-3.2-1B | `codi/splits_a9.json` (GSM8k test) |
 | A10 | `codi/PREREG_AMENDMENT_10.md` | Do shared twins with invariance tests make gold-free glosses identifiable? | CODI-Llama-3.2-1B | `codi/splits_a10.json` (GSM8k test) |
 | A11 | `codi/PREREG_AMENDMENT_11.md` | Do occurrence-level twins and operand coverage close the remaining ambiguities? | CODI-Llama-3.2-1B | `codi/splits_a11.json` (GSM8k test) |
+| A12 | `codi/PREREG_AMENDMENT_12.md` | Are reference misses alternative routes? (route validity with a measured false-positive rate; replication of A11) | CODI-Llama-3.2-1B | `codi/splits_a12.json` (GSM8k test) |
 
 ## Results by round
 
@@ -72,6 +73,9 @@ K7 (round A10): only 57.76% of candidates tracking every change twin also passed
 L2, L3, L4 (round A11): Tier C concept precision 81.4% against 95%, Tier R 80.52% against 90%,
 Tier C coverage 39.74% against 40%. The same 15 glosses miss under A10's rule; they are forms of six quantities in five
 problems, each (by our post-hoc reading) a step of a correct solution that the reference does not write.
+
+M2 (round A12): the misses' route-validity rate was to be tested against the control's (29.58%) with at least five misses;
+the fresh set produced only 2 (both route-valid; p = 0.087), so M2 is falsified for want of data.
 
 ## Deviations
 

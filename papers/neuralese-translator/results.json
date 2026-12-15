@@ -6943,6 +6943,126 @@
      "concept": null
     }
    ]
+  },
+  "A12": {
+   "split": "heldout",
+   "n": 150,
+   "accuracy": {
+    "k": 87,
+    "n": 150,
+    "pct": 58.0,
+    "ci": [
+     50.0,
+     65.6
+    ]
+   },
+   "tierR_glosses": 93,
+   "tierC_glosses": 51,
+   "problems_tierC": {
+    "k": 35,
+    "n": 87,
+    "pct": 40.23,
+    "ci": [
+     30.55,
+     50.74
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 44,
+    "n": 44,
+    "pct": 100.0,
+    "ci": [
+     91.97,
+     100.0
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 49,
+    "n": 51,
+    "pct": 96.08,
+    "ci": [
+     86.78,
+     98.92
+    ]
+   },
+   "identified": {
+    "k": 65,
+    "n": 65,
+    "pct": 100.0,
+    "ci": [
+     94.42,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 61,
+    "n": 61,
+    "pct": 100.0,
+    "ci": [
+     94.08,
+     100.0
+    ]
+   },
+   "route_misses": {
+    "k": 2,
+    "n": 2,
+    "pct": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ]
+   },
+   "route_control": {
+    "k": 441,
+    "n": 1491,
+    "pct": 29.58,
+    "ci": [
+     27.32,
+     31.94
+    ]
+   },
+   "route_hits": {
+    "k": 47,
+    "n": 49,
+    "pct": 95.92,
+    "ci": [
+     86.29,
+     98.87
+    ]
+   },
+   "route_tierC": {
+    "k": 48,
+    "n": 49,
+    "pct": 97.96,
+    "ci": [
+     89.31,
+     99.64
+    ]
+   },
+   "binomial_p": 0.08748264233287045,
+   "tierC_acceptable": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   },
+   "misses": [
+    {
+     "problem": 506,
+     "value": 24.0,
+     "expr": "(2° * (6 + 6))",
+     "route": true
+    },
+    {
+     "problem": 688,
+     "value": 60.0,
+     "expr": "(20₁ + 40)",
+     "route": true
+    }
+   ]
   }
  },
  "training": {
@@ -8359,11 +8479,128 @@
      74.62
     ]
    }
+  },
+  {
+   "id": "M1",
+   "round": "A12",
+   "text": "≥ 80% of reference misses are route-valid",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 2,
+    "n": 2,
+    "pct": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "M2",
+   "round": "A12",
+   "text": "Misses route-valid more often than the control (binomial p < 0.01, ≥ 5 misses)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.08748264233287045,
+    "misses": {
+     "k": 2,
+     "n": 2,
+     "pct": 100.0,
+     "ci": [
+      34.24,
+      100.0
+     ]
+    },
+    "control": {
+     "k": 441,
+     "n": 1491,
+     "pct": 29.58,
+     "ci": [
+      27.32,
+      31.94
+     ]
+    }
+   }
+  },
+  {
+   "id": "M3",
+   "round": "A12",
+   "text": "Control route-valid rate ≤ 35%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 441,
+    "n": 1491,
+    "pct": 29.58,
+    "ci": [
+     27.32,
+     31.94
+    ]
+   }
+  },
+  {
+   "id": "M4",
+   "round": "A12",
+   "text": "≥ 95% of scorable Tier C glosses are concept-correct or route-valid",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "M5",
+   "round": "A12",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 65,
+    "n": 65,
+    "pct": 100.0,
+    "ci": [
+     94.42,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "M6",
+   "round": "A12",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 61,
+    "n": 61,
+    "pct": 100.0,
+    "ci": [
+     94.08,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "M7",
+   "round": "A12",
+   "text": "Tier C glosses on ≥ 35% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 35,
+    "n": 87,
+    "pct": 40.23,
+    "ci": [
+     30.55,
+     50.74
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 78,
-  "confirmed": 68,
-  "falsified": 10
+  "total": 85,
+  "confirmed": 74,
+  "falsified": 11
  }
 }

@@ -1,6 +1,6 @@
-# Amendments 7–11: a released latent reasoning model (CODI-Llama-3.2-1B)
+# Amendments 7–12: a released latent reasoning model (CODI-Llama-3.2-1B)
 
-This folder holds rounds A7–A11: the first tests on a latent reasoning model that was not trained here.
+This folder holds rounds A7–A12: the first tests on a latent reasoning model that was not trained here.
 
 ## Model
 
@@ -57,6 +57,10 @@ python3 analyze_a10.py heldout
 python3 test_a11.py
 python3 audit11.py heldout11
 python3 analyze_a11.py heldout
+# 7. A12 route validity + replication (~40 min)
+python3 test_route.py
+python3 run_a12.py
+python3 analyze_a12.py heldout
 ```
 
 Paths in the scripts point to `/home/claude/codi_real`, `/home/claude/codi_ckpt` and `/home/claude/llama_base`; edit `HERE`
@@ -106,6 +110,11 @@ K1–K6 held; K7 (invariance ≥ 80%) was falsified at 57.76%.
 and is edited on its own; every operand of a Tier R gloss needs an informative change twin. 64/64 gloss units identified;
 decoys rejected 71/71; Tier C on 39.74% of correct problems with concept precision 35/43.
 L1, L5, L6 held; L2, L3, L4 were falsified. Every miss, by our post-hoc reading, is a valid route the reference solution does not use.
+
+**A12 (150 held-out problems, disjoint from A7–A11): route validity and replication.** The frozen A11 translator on a fresh set:
+Tier C concept precision 44/44, 65/65 units identified, decoys 61/61, Tier C on 40.23% of correct problems.
+A route-validity judge (`route.py`) accepted 29.58% of twin-refuted candidates (its false-positive rate) and both of the set's
+2 reference misses; too few to test (M2 falsified). M1, M3–M7 held.
 
 **Reading.** CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that
 depends on the problem, so a latent moved to another problem mostly loses its meaning.

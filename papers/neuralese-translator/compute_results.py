@@ -277,6 +277,14 @@ if os.path.exists(a11p):
     for p in X['predictions']:          # verdicts computed by codi/analyze_a11.py
         preds.append(dict(id=p['id'], round='A11', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A12: route validity ----------------
+a12p = os.path.join(ND, 'codi', 'results', 'a12_heldout_results.json')
+if os.path.exists(a12p):
+    X = json.load(open(a12p))
+    R['rounds']['A12'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a12.py
+        preds.append(dict(id=p['id'], round='A12', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}
