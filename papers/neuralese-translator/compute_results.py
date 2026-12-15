@@ -227,6 +227,18 @@ if os.path.exists(os.path.join(RES, 'a6_heldout7_m6.json')):
     P('F7', 'A6', 'Regression on M5: precision ≥ 99%, coverage ≥ 95%',
       n5['all']['precision']['k'] >= 0.99 * n5['all']['precision']['n'] and n5['all']['coverage']['k'] >= 0.95 * n5['all']['coverage']['n'], a6['regression_m5'])
 
+# ---------------- A7: released model audit (CODI-Llama-3.2-1B; GSM8k) ----------------
+a7p = os.path.join(ND, 'codi', 'results', 'a7_heldout_results.json')
+if os.path.exists(a7p):
+    X = json.load(open(a7p))
+    keep = ('accuracy', 'program_ok_among_correct', 'decodable_among_correct', 'glosses', 'problems_with_glosses', 'single', 'carriers_res',
+            'fault_single', 'fault_carriers', 'int_given_sub_single', 'change_same_donor', 'change_alt_donor', 'exact_implied_alt_donor',
+            'carriers_change_alt_donor', 'carriers_exact_implied_alt_donor', 'zero_all_changed', 'transplant_all_changed', 'zero_each_changed',
+            'glosses_by_thought')
+    R['rounds']['A7'] = {k: X[k] for k in keep}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a7.py from predicates matching the pre-registration
+        preds.append(dict(id=p['id'], round='A7', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

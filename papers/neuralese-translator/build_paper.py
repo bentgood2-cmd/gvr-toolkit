@@ -141,6 +141,11 @@ def headline():
         a6 = RD["A6"]
         s += (f"On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached "
               f"{pct(a6['precision'])}% precision at {pct(a6['coverage'])}% coverage. ")
+    if "A7" in RD:
+        a7 = RD["A7"]
+        s += (f"On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in {pct(a7['decodable_among_correct'])}% of "
+              f"correctly answered problems, but {a7['single']['ok']['k']} of {a7['glosses']} such readings passed causal verification when one thought "
+              f"was swapped and {pct(a7['carriers_res']['ok'])}% when every thought showing the value was swapped. ")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones predicted gains over a perfect baseline."
     return s
 

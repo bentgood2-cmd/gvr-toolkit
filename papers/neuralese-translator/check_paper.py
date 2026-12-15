@@ -131,6 +131,29 @@ if 'A6' in RD:
     rg = a6['regression_m5']['precision']
     need(paper, f"({kn(rg, ' of ')} glosses correct)", label='A6 M5 regression')
 
+# ---- A7: CODI audit ----
+if 'A7' in RD:
+    a7 = RD['A7']
+    need(paper, f"{p(a7['accuracy'], 1)}% ({kn(a7['accuracy'])})", label='A7 accuracy')
+    need(paper, f"{p(a7['decodable_among_correct'])}% ({kn(a7['decodable_among_correct'])})", label='A7 decodable')
+    need(paper, f"{p(a7['decodable_among_correct'])}% of correctly answered GSM8k problems", label='abstract A7 decodable')
+    need(paper, f"{a7['glosses']} glosses on {a7['problems_with_glosses']} problems", label='A7 glosses')
+    need(paper, f"none of {a7['glosses']} such readings", label='abstract A7 none'); assert a7['single']['ok']['k'] == 0
+    need(paper, f"{p(a7['carriers_res']['ok'])}% passed when every thought", label='abstract A7 carriers')
+    need(paper, f"| {kn(a7['single']['ok'])} (0%) | {p(a7['change_alt_donor'])}% ({kn(a7['change_alt_donor'])}) | {p(a7['exact_implied_alt_donor'])}% ({kn(a7['exact_implied_alt_donor'])}) | {p(a7['fault_single']['rejected'])}% ({kn(a7['fault_single']['rejected'])}) |", label='Table 4 single')
+    need(paper, f"| {kn(a7['carriers_res']['ok'])} ({p(a7['carriers_res']['ok'])}%) | {p(a7['carriers_change_alt_donor'])}% ({kn(a7['carriers_change_alt_donor'])}) | {p(a7['carriers_exact_implied_alt_donor'])}% ({kn(a7['carriers_exact_implied_alt_donor'])}) | {p(a7['fault_carriers']['rejected'])}% ({kn(a7['fault_carriers']['rejected'])}) |", label='Table 4 carriers')
+    need(paper, f"{p(a7['change_same_donor'])}% ({kn(a7['change_same_donor'])})", label='A7 same donor')
+    need(paper, f"{p(a7['zero_all_changed'])}% ({kn(a7['zero_all_changed'])})", label='A7 zero all')
+    need(paper, f"{p(a7['transplant_all_changed'])}% ({kn(a7['transplant_all_changed'])})", label='A7 transplant all')
+    ze = [x['pct'] for x in a7['zero_each_changed']]
+    need(paper, f"only {p(min(ze))}–{p(max(ze))}%", label='A7 zero each')
+    fc = a7['fault_carriers']
+    need(paper, f"where {fc['n'] - fc['rejected']['k']} wrong glosses passed against {a7['carriers_res']['ok']['k']} right ones", label='A7 fault vs right')
+    need(paper, f"almost never in h3 ({a7['glosses_by_thought'].get('3', 0)} of {a7['glosses']})", label='A7 h3')
+    a7p = [x for x in R['predictions'] if x['round'] == 'A7']
+    if all(x['verdict'] == 'confirmed' for x in a7p):
+        need(paper, f"All {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][len(a7p)]} pre-registered predictions of this round held", label='A7 tally')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

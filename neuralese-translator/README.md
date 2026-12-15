@@ -16,7 +16,7 @@ for concepts no expression describes, and interchange readouts that name an arbi
 ## Results in brief
 
 <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. 43 of 45 pre-registered predictions held; the 2 falsified ones predicted gains over a perfect baseline.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. 52 of 54 pre-registered predictions held; the 2 falsified ones predicted gains over a perfect baseline.
 <!-- HEADLINE:END -->
 
 <!-- RESULTS:BEGIN -->
@@ -34,9 +34,9 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A6 | M6 | 99.93% (4,488/4,491) | 100% (4,488/4,488) | 100% | 0.07% | 7/7 |
 <!-- RESULTS:END -->
 
-Every round was pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set of
-1,500 problems. All results are on six toy latent reasoners (~0.8 M parameters each) trained here; no released latent
-reasoning model has been tested yet.
+Every round was pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set. The
+translation results are on six toy latent reasoners (~0.8 M parameters each) trained here; the released CODI-Llama-3.2-1B
+was audited for causal faithfulness against reference solutions (`codi/`), not translated.
 
 ## Quick start
 
@@ -58,6 +58,7 @@ python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # re
 | `MANIFEST*.sha256` | SHA-256 freezes (pre-registration and confirmatory). |
 | `DEVIATIONS.md` | Deviations from pre-registration, recorded before the affected held-out run. |
 | `REPORT.md` | The running report written during the rounds. |
+| `codi/` | Round A7: the causal faithfulness audit of the released CODI-Llama-3.2-1B on GSM8k. |
 | `docs/` | Architecture, method, user guide, API reference, evaluation, reproducibility. |
 | `CHANGELOG.md` | One version per round. |
 

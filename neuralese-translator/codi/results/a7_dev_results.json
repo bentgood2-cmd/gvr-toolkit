@@ -1,0 +1,483 @@
+{
+ "split": "dev",
+ "n": 6,
+ "accuracy": {
+  "k": 4,
+  "n": 6,
+  "pct": 66.67,
+  "ci": [
+   30.0,
+   90.32
+  ]
+ },
+ "program_ok_among_correct": {
+  "k": 4,
+  "n": 4,
+  "pct": 100.0,
+  "ci": [
+   51.01,
+   100.0
+  ]
+ },
+ "decodable_among_correct": {
+  "k": 3,
+  "n": 4,
+  "pct": 75.0,
+  "ci": [
+   30.06,
+   95.44
+  ]
+ },
+ "glosses": 11,
+ "problems_with_glosses": 3,
+ "single": {
+  "n": 11,
+  "sub": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  },
+  "int": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "rejected": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  }
+ },
+ "carriers_res": {
+  "n": 11,
+  "sub": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  },
+  "int": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "rejected": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  }
+ },
+ "fault_single": {
+  "n": 11,
+  "sub": {
+   "k": 8,
+   "n": 11,
+   "pct": 72.73,
+   "ci": [
+    43.43,
+    90.25
+   ]
+  },
+  "int": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "rejected": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  }
+ },
+ "fault_carriers": {
+  "n": 11,
+  "sub": {
+   "k": 7,
+   "n": 11,
+   "pct": 63.64,
+   "ci": [
+    35.38,
+    84.83
+   ]
+  },
+  "int": {
+   "k": 1,
+   "n": 11,
+   "pct": 9.09,
+   "ci": [
+    1.62,
+    37.74
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 11,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    25.88
+   ]
+  },
+  "rejected": {
+   "k": 11,
+   "n": 11,
+   "pct": 100.0,
+   "ci": [
+    74.12,
+    100.0
+   ]
+  }
+ },
+ "int_given_sub_single": {
+  "k": 0,
+  "n": 11,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   25.88
+  ]
+ },
+ "change_same_donor": {
+  "k": 0,
+  "n": 11,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   25.88
+  ]
+ },
+ "change_alt_donor": {
+  "k": 3,
+  "n": 33,
+  "pct": 9.09,
+  "ci": [
+   3.14,
+   23.57
+  ]
+ },
+ "exact_implied_alt_donor": {
+  "k": 0,
+  "n": 33,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   10.43
+  ]
+ },
+ "carriers_change_alt_donor": {
+  "k": 9,
+  "n": 33,
+  "pct": 27.27,
+  "ci": [
+   15.07,
+   44.22
+  ]
+ },
+ "carriers_exact_implied_alt_donor": {
+  "k": 3,
+  "n": 33,
+  "pct": 9.09,
+  "ci": [
+   3.14,
+   23.57
+  ]
+ },
+ "zero_all_changed": {
+  "k": 1,
+  "n": 4,
+  "pct": 25.0,
+  "ci": [
+   4.56,
+   69.94
+  ]
+ },
+ "transplant_all_changed": {
+  "k": 3,
+  "n": 4,
+  "pct": 75.0,
+  "ci": [
+   30.06,
+   95.44
+  ]
+ },
+ "zero_each_changed": [
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  },
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  },
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  },
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  },
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  },
+  {
+   "k": 0,
+   "n": 4,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    48.99
+   ]
+  }
+ ],
+ "glosses_by_thought": {
+  "0": 3,
+  "1": 2,
+  "4": 3,
+  "5": 3
+ },
+ "predictions": [
+  {
+   "id": "G1",
+   "text": "Accuracy between 45% and 65%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 4,
+    "n": 6,
+    "pct": 66.67,
+    "ci": [
+     30.0,
+     90.32
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "text": "\u2265 60% of correct problems decodable",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 3,
+    "n": 4,
+    "pct": 75.0,
+    "ci": [
+     30.06,
+     95.44
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "text": "Fewer than half of single-latent glosses pass",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 0,
+    "n": 11,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     25.88
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "text": "Carriers condition passes a larger share than single",
+   "verdict": "falsified",
+   "observed": {
+    "carriers": {
+     "k": 0,
+     "n": 11,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      25.88
+     ]
+    },
+    "single": {
+     "k": 0,
+     "n": 11,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      25.88
+     ]
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "text": "Wrong-value faults rejected in \u2265 95% (both conditions)",
+   "verdict": "confirmed",
+   "observed": {
+    "single": {
+     "k": 11,
+     "n": 11,
+     "pct": 100.0,
+     "ci": [
+      74.12,
+      100.0
+     ]
+    },
+    "carriers": {
+     "k": 11,
+     "n": 11,
+     "pct": 100.0,
+     "ci": [
+      74.12,
+      100.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "text": "Among glosses passing V_sub, share passing V_int < 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 0,
+    "n": 11,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     25.88
+    ]
+   }
+  },
+  {
+   "id": "G7",
+   "text": "Zeroing all six latents changes the answer on \u2265 30% of problems",
+   "verdict": "falsified",
+   "observed": {
+    "k": 1,
+    "n": 4,
+    "pct": 25.0,
+    "ci": [
+     4.56,
+     69.94
+    ]
+   }
+  },
+  {
+   "id": "G8",
+   "text": "Zeroing any single latent changes the answer on < 25% of problems, every position",
+   "verdict": "confirmed",
+   "observed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "G9",
+   "text": "Different-value donor changes the answer more often than same-value donor (single)",
+   "verdict": "confirmed",
+   "observed": {
+    "alt": {
+     "k": 3,
+     "n": 33,
+     "pct": 9.09,
+     "ci": [
+      3.14,
+      23.57
+     ]
+    },
+    "same": {
+     "k": 0,
+     "n": 11,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      25.88
+     ]
+    }
+   }
+  }
+ ]
+}

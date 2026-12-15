@@ -42,6 +42,11 @@ Each held-out run loads the frozen dev state and never refits. Typical times on 
 Each writes `results/<round>_<split>_<tag>.json` and prints a summary. Results are deterministic for a fixed PyTorch
 build; across builds, floating-point differences can change a handful of borderline verdicts.
 
+## Reproduce the CODI audit (A7)
+
+See [`../codi/README.md`](../codi/README.md): download the 3.4 GB checkpoint, check its hash, run `merge.py`, then
+`audit.py bank`, `run_heldout_resumable.py` (~3.5 h on two cores) and `analyze_a7.py heldout`.
+
 ## Rerun discovery on dev
 
 Running a scorer on `dev` refits everything (vocabulary, prototypes, named clusters, probes) and overwrites the dev state:

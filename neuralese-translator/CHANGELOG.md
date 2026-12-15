@@ -2,6 +2,11 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.8.0 — Amendment 7: a released latent reasoning model
+- `codi/`: CPU runner reproducing zhenyi4/codi inference for CODI-Llama-3.2-1B (LoRA merged), donor bank, causal faithfulness
+  audit (single and carrier substitution, wrong-value faults, ablations) on 200 held-out GSM8k test problems.
+- Pre-registration, addendum (G7–G9), run log, manifests.
+
 ## 0.7.0 — Amendment 6: recursive interchange
 - `grow3.py`: reads a latent through the next latent whether that latent is named by number or by symbol (backward pass),
   then describes each symbol over the inputs plus earlier symbols (forward pass).
