@@ -3002,6 +3002,2475 @@
    ],
    "unique_value_concepts": 29,
    "unique_value_misses": 3
+  },
+  "A10": {
+   "split": "heldout",
+   "n": 150,
+   "accuracy": {
+    "k": 77,
+    "n": 150,
+    "pct": 51.33,
+    "ci": [
+     43.4,
+     59.2
+    ]
+   },
+   "candidates": 1535,
+   "twins_per_correct_problem": 5.48,
+   "tierR_glosses": 138,
+   "tierC_glosses": 85,
+   "problems_tierR": {
+    "k": 48,
+    "n": 77,
+    "pct": 62.34,
+    "ci": [
+     51.17,
+     72.33
+    ]
+   },
+   "problems_tierC": {
+    "k": 36,
+    "n": 77,
+    "pct": 46.75,
+    "ci": [
+     36.03,
+     57.79
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 99,
+    "n": 108,
+    "pct": 91.67,
+    "ci": [
+     84.92,
+     95.55
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 74,
+    "n": 74,
+    "pct": 100.0,
+    "ci": [
+     95.06,
+     100.0
+    ]
+   },
+   "identified": {
+    "k": 59,
+    "n": 68,
+    "pct": 86.76,
+    "ci": [
+     76.72,
+     92.88
+    ]
+   },
+   "identified_per_value": {
+    "k": 58,
+    "n": 67,
+    "pct": 86.57,
+    "ci": [
+     76.4,
+     92.77
+    ]
+   },
+   "decoys_rejected": {
+    "k": 72,
+    "n": 74,
+    "pct": 97.3,
+    "ci": [
+     90.67,
+     99.26
+    ]
+   },
+   "decoys_untestable": 64,
+   "invariance_given_change": {
+    "k": 93,
+    "n": 161,
+    "pct": 57.76,
+    "ci": [
+     50.04,
+     65.13
+    ]
+   },
+   "tierR_glosses_orig": 139,
+   "tierC_glosses_orig": 85,
+   "problems_tierR_orig": {
+    "k": 49,
+    "n": 77,
+    "pct": 63.64,
+    "ci": [
+     52.48,
+     73.49
+    ]
+   },
+   "problems_tierC_orig": {
+    "k": 36,
+    "n": 77,
+    "pct": 46.75,
+    "ci": [
+     36.03,
+     57.79
+    ]
+   },
+   "concept_precision_tierR_orig": {
+    "k": 100,
+    "n": 109,
+    "pct": 91.74,
+    "ci": [
+     85.05,
+     95.6
+    ]
+   },
+   "concept_precision_tierC_orig": {
+    "k": 74,
+    "n": 74,
+    "pct": 100.0,
+    "ci": [
+     95.06,
+     100.0
+    ]
+   },
+   "identified_orig": {
+    "k": 59,
+    "n": 68,
+    "pct": 86.76,
+    "ci": [
+     76.72,
+     92.88
+    ]
+   },
+   "decoys_rejected_orig": {
+    "k": 73,
+    "n": 75,
+    "pct": 97.33,
+    "ci": [
+     90.79,
+     99.27
+    ]
+   },
+   "decoys_untestable_orig": 64,
+   "invariance_given_change_orig": {
+    "k": 94,
+    "n": 162,
+    "pct": 58.02,
+    "ci": [
+     50.33,
+     65.35
+    ]
+   },
+   "tierR_examples": [
+    {
+     "problem": 312,
+     "value": 27.0,
+     "expr": "(30 - 3)",
+     "carriers": [
+      0,
+      1,
+      4
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 377,
+     "value": 6.0,
+     "expr": "((12 + 12) / 4)",
+     "carriers": [
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 377,
+     "value": 6.0,
+     "expr": "(2° / (4 / 12))",
+     "carriers": [
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 387,
+     "value": 12.0,
+     "expr": "(2 * 6)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 387,
+     "value": 24.0,
+     "expr": "(3 * 8)",
+     "carriers": [
+      4
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 398,
+     "value": 30.0,
+     "expr": "((1 / 3) * 90)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 398,
+     "value": 30.0,
+     "expr": "((1 * 90) / 3)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 398,
+     "value": 30.0,
+     "expr": "(90 / (3 / 1))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 398,
+     "value": 30.0,
+     "expr": "(1 / (3 / 90))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 398,
+     "value": 30.0,
+     "expr": "((90 / 3) * 1)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 399,
+     "value": 35.0,
+     "expr": "(30 + 5)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 399,
+     "value": 42.0,
+     "expr": "((5 + 7) + 30)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 399,
+     "value": 42.0,
+     "expr": "((30 + 5) + 7)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 399,
+     "value": 42.0,
+     "expr": "((30 + 7) + 5)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 480,
+     "value": 9.0,
+     "expr": "((3 + 3) + 3)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 521,
+     "value": 48.0,
+     "expr": "((12 * 3) + 12)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 523,
+     "value": 68.0,
+     "expr": "(200 - (39 + 93))",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 523,
+     "value": 68.0,
+     "expr": "((200 - 39) - 93)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 523,
+     "value": 68.0,
+     "expr": "((200 - 93) - 39)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 523,
+     "value": 132.0,
+     "expr": "(39 + 93)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 535,
+     "value": 8.0,
+     "expr": "(3 + 5)",
+     "carriers": [
+      0,
+      4
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 624,
+     "value": 27.0,
+     "expr": "(3 * 9)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 624,
+     "value": 112.0,
+     "expr": "(14 * 8)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 628,
+     "value": 48.0,
+     "expr": "(12° * 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 632,
+     "value": 10.0,
+     "expr": "((3 - 9) + 16)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 632,
+     "value": 10.0,
+     "expr": "(16 - (9 - 3))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 632,
+     "value": 10.0,
+     "expr": "(3 - (9 - 16))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 632,
+     "value": 10.0,
+     "expr": "((16 + 3) - 9)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 632,
+     "value": 10.0,
+     "expr": "((16 - 9) + 3)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 0
+    },
+    {
+     "problem": 632,
+     "value": 19.0,
+     "expr": "(16 + 3)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 632,
+     "value": 19.0,
+     "expr": "((9 / 3) + 16)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 639,
+     "value": 72.0,
+     "expr": "((3 * 4) * 6)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 639,
+     "value": 72.0,
+     "expr": "((3 * 6) * 4)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 639,
+     "value": 72.0,
+     "expr": "((4 * 6) * 3)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 645,
+     "value": 16.0,
+     "expr": "(2 * 8)",
+     "carriers": [
+      0,
+      1,
+      4
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 648,
+     "value": 27.0,
+     "expr": "((24° / 12°) + 25)",
+     "carriers": [
+      0
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      0
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 653,
+     "value": 220.0,
+     "expr": "(420 - 200)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 664,
+     "value": 8.0,
+     "expr": "(2 * 4)",
+     "carriers": [
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 664,
+     "value": 8.0,
+     "expr": "(4 / (2 - 1.5))",
+     "carriers": [
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 664,
+     "value": 48.0,
+     "expr": "((2 * 4) * 6)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 664,
+     "value": 48.0,
+     "expr": "((2 * 6) * 4)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 664,
+     "value": 48.0,
+     "expr": "((4 * 6) * 2)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "64",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 6
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "((3 - 3) + 64)",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "(64 - (3 - 3))",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "((3 / 3) * 64)",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "(64 / (3 / 3))",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 727,
+     "value": 64.0,
+     "expr": "((3 + 64) - 3)",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 730,
+     "value": 120.0,
+     "expr": "(30 * 4)",
+     "carriers": [
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "5",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "(1 * 5)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "(5 / 1)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "((1 - 1) + 5)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "(5 - (1 - 1))",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "((1 * 1) * 5)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 5.0,
+     "expr": "(5 / (1 * 1))",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 764,
+     "value": 6.0,
+     "expr": "(2 * 3)",
+     "carriers": [
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 791,
+     "value": 125.0,
+     "expr": "(172 - 47)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 791,
+     "value": 138.0,
+     "expr": "((13 - 47) + 172)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 791,
+     "value": 138.0,
+     "expr": "((13 + 172) - 47)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 791,
+     "value": 138.0,
+     "expr": "(172 - (47 - 13))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 791,
+     "value": 138.0,
+     "expr": "(13 - (47 - 172))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 791,
+     "value": 138.0,
+     "expr": "((172 - 47) + 13)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 6,
+     "n_invariance": 2
+    },
+    {
+     "problem": 828,
+     "value": 80.0,
+     "expr": "((20 + 30) + 30)",
+     "carriers": [
+      3,
+      4
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 828,
+     "value": 80.0,
+     "expr": "((30 + 30) + 20)",
+     "carriers": [
+      3,
+      4
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 828,
+     "value": 140.0,
+     "expr": "(100 + 40)",
+     "carriers": [
+      0,
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 839,
+     "value": 10.0,
+     "expr": "(25 - (3 * 5))",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 5,
+     "n_invariance": 0
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "(3 * 5)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "((3 / 5) * 25)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "(25 / (5 / 3))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "(3 / (5 / 25))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "((25 * 3) / 5)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 839,
+     "value": 15.0,
+     "expr": "((25 / 5) * 3)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 846,
+     "value": 10.0,
+     "expr": "((2 + 2) + 6)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 846,
+     "value": 10.0,
+     "expr": "((2 * 2) + 6)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 846,
+     "value": 110.0,
+     "expr": "((60° * 2) - 10)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 846,
+     "value": 110.0,
+     "expr": "(60° - (10 - 60°))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 846,
+     "value": 110.0,
+     "expr": "(60° + (60° - 10))",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 851,
+     "value": 24.0,
+     "expr": "(12° * 2)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 879,
+     "value": 100.0,
+     "expr": "((1 / 4) * 400)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 879,
+     "value": 100.0,
+     "expr": "((1 * 400) / 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 879,
+     "value": 100.0,
+     "expr": "(400 / (4 / 1))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 879,
+     "value": 100.0,
+     "expr": "(1 / (4 / 400))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 896,
+     "value": 30.0,
+     "expr": "(10 * 3)",
+     "carriers": [
+      2
+     ],
+     "tierC": false,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 907,
+     "value": 18.0,
+     "expr": "(9 + 9)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 907,
+     "value": 18.0,
+     "expr": "(24° * (9 / 12°))",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 914,
+     "value": 300.0,
+     "expr": "((30 / 100) * 1000)",
+     "carriers": [
+      1,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 914,
+     "value": 300.0,
+     "expr": "(1000 / (100 / 30))",
+     "carriers": [
+      1,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 914,
+     "value": 300.0,
+     "expr": "(30 / (100 / 1000))",
+     "carriers": [
+      1,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 914,
+     "value": 300.0,
+     "expr": "((1000 * 30) / 100)",
+     "carriers": [
+      1,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 914,
+     "value": 300.0,
+     "expr": "((1000 / 100) * 30)",
+     "carriers": [
+      1,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "(2 + 2)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "((2 * 24) / 12°)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "((2 / 12°) * 24)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "((24 / 12°) * 2)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "(24 / (12° / 2))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 4.0,
+     "expr": "(2 / (12° / 24))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 921,
+     "value": 6.0,
+     "expr": "((2 + 2) + 2)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 937,
+     "value": 75.0,
+     "expr": "(15 * 5)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "4",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "((4 + 4) - 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "((4 - 4) + 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "(4 - (4 - 4))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "((4 * 4) / 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "((4 / 4) * 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 4.0,
+     "expr": "(4 / (4 / 4))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 977,
+     "value": 32.0,
+     "expr": "(4 * 8)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1008,
+     "value": 220.0,
+     "expr": "(4 * 55)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1008,
+     "value": 450.0,
+     "expr": "(10 * 45)",
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1038,
+     "value": 200.0,
+     "expr": "(100° * (4 / 2°))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1041,
+     "value": 65.0,
+     "expr": "(10 * 6.5)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1041,
+     "value": 65.0,
+     "expr": "(100° * (6.5 / 10))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1041,
+     "value": 65.0,
+     "expr": "(100° / (10 / 6.5))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1041,
+     "value": 65.0,
+     "expr": "(6.5 / (10 / 100°))",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1043,
+     "value": 500.0,
+     "expr": "(100° * 5)",
+     "carriers": [
+      0,
+      4
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1044,
+     "value": 52.0,
+     "expr": "(2 + 50)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1049,
+     "value": 30.0,
+     "expr": "((10 + 50) / 2°)",
+     "carriers": [
+      0,
+      4
+     ],
+     "tierC": false,
+     "concept": false,
+     "own": [
+      4
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1060,
+     "value": 7.0,
+     "expr": "(10 - 3)",
+     "carriers": [
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1076,
+     "value": 30.0,
+     "expr": "(1.5 * 20)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4
+     ],
+     "n_change": 3,
+     "n_invariance": 6
+    },
+    {
+     "problem": 1076,
+     "value": 33.0,
+     "expr": "(5.5 * 6)",
+     "carriers": [
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 3,
+     "n_invariance": 6
+    },
+    {
+     "problem": 1087,
+     "value": 18.0,
+     "expr": "(3 * 6)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1087,
+     "value": 30.0,
+     "expr": "(5 * 6)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      2
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1109,
+     "value": 12.0,
+     "expr": "((4 + 4) + 4)",
+     "carriers": [
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      2
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1114,
+     "value": 24.0,
+     "expr": "(19 + 5)",
+     "carriers": [
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      4,
+      5
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1114,
+     "value": 32.0,
+     "expr": "(11 + 21)",
+     "carriers": [
+      0,
+      1
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 4
+    },
+    {
+     "problem": 1149,
+     "value": 3.0,
+     "expr": "(1 * 3)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1149,
+     "value": 3.0,
+     "expr": "((1 - 1) + 3)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1149,
+     "value": 3.0,
+     "expr": "(3 - (1 - 1))",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1149,
+     "value": 3.0,
+     "expr": "(3 / (1 * 1))",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1149,
+     "value": 3.0,
+     "expr": "((1 / 1) * 3)",
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1179,
+     "value": 11.0,
+     "expr": "(4 + 7)",
+     "carriers": [
+      1,
+      2,
+      5
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1179,
+     "value": 15.0,
+     "expr": "((4 + 4) + 7)",
+     "carriers": [
+      0,
+      4
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1179,
+     "value": 15.0,
+     "expr": "((4 + 7) + 4)",
+     "carriers": [
+      0,
+      4
+     ],
+     "tierC": true,
+     "concept": null,
+     "own": [
+      0,
+      4
+     ],
+     "n_change": 4,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1247,
+     "value": 8.0,
+     "expr": "((10 / 2°) + 3)",
+     "carriers": [
+      0,
+      5
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      0
+     ],
+     "n_change": 3,
+     "n_invariance": 0
+    },
+    {
+     "problem": 1268,
+     "value": 8.0,
+     "expr": "(4 + 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1268,
+     "value": 8.0,
+     "expr": "(2° * 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1268,
+     "value": 12.0,
+     "expr": "((4 + 4) + 4)",
+     "carriers": [
+      0,
+      5
+     ],
+     "tierC": false,
+     "concept": null,
+     "own": [
+      0,
+      5
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    },
+    {
+     "problem": 1281,
+     "value": 40.0,
+     "expr": "((12° - 2°) * 4)",
+     "carriers": [
+      1,
+      2
+     ],
+     "tierC": true,
+     "concept": true,
+     "own": [
+      1
+     ],
+     "n_change": 2,
+     "n_invariance": 2
+    }
+   ]
   }
  },
  "training": {
@@ -4223,11 +6692,116 @@
      45.23
     ]
    }
+  },
+  {
+   "id": "K1",
+   "round": "A10",
+   "text": "Tier R glosses on ≥ 40% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 48,
+    "n": 77,
+    "pct": 62.34,
+    "ci": [
+     51.17,
+     72.33
+    ]
+   }
+  },
+  {
+   "id": "K2",
+   "round": "A10",
+   "text": "Concept precision of scorable Tier R glosses ≥ 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 99,
+    "n": 108,
+    "pct": 91.67,
+    "ci": [
+     84.92,
+     95.55
+    ]
+   }
+  },
+  {
+   "id": "K3",
+   "round": "A10",
+   "text": "Concept precision of scorable Tier C glosses ≥ 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 74,
+    "n": 74,
+    "pct": 100.0,
+    "ci": [
+     95.06,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "K4",
+   "round": "A10",
+   "text": "Tier C glosses on ≥ 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 36,
+    "n": 77,
+    "pct": 46.75,
+    "ci": [
+     36.03,
+     57.79
+    ]
+   }
+  },
+  {
+   "id": "K5",
+   "round": "A10",
+   "text": "≥ 85% of Tier R gloss units are identified (one functional class)",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 59,
+    "n": 68,
+    "pct": 86.76,
+    "ci": [
+     76.72,
+     92.88
+    ]
+   }
+  },
+  {
+   "id": "K6",
+   "round": "A10",
+   "text": "Constant decoys fail Tier R in ≥ 95% of testable cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 72,
+    "n": 74,
+    "pct": 97.3,
+    "ci": [
+     90.67,
+     99.26
+    ]
+   }
+  },
+  {
+   "id": "K7",
+   "round": "A10",
+   "text": "Invariance holds for ≥ 80% of candidates that track all change twins",
+   "verdict": "falsified",
+   "observed": {
+    "k": 93,
+    "n": 161,
+    "pct": 57.76,
+    "ci": [
+     50.04,
+     65.13
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 65,
-  "confirmed": 59,
-  "falsified": 6
+  "total": 72,
+  "confirmed": 65,
+  "falsified": 7
  }
 }

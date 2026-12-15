@@ -1,0 +1,600 @@
+{
+ "split": "dev",
+ "n": 35,
+ "accuracy": {
+  "k": 20,
+  "n": 35,
+  "pct": 57.14,
+  "ci": [
+   40.86,
+   72.02
+  ]
+ },
+ "candidates": 300,
+ "twins_per_correct_problem": 5.1,
+ "tierR_glosses": 19,
+ "tierC_glosses": 12,
+ "problems_tierR": {
+  "k": 13,
+  "n": 20,
+  "pct": 65.0,
+  "ci": [
+   43.29,
+   81.88
+  ]
+ },
+ "problems_tierC": {
+  "k": 9,
+  "n": 20,
+  "pct": 45.0,
+  "ci": [
+   25.82,
+   65.79
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 17,
+  "n": 18,
+  "pct": 94.44,
+  "ci": [
+   74.24,
+   99.01
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 11,
+  "n": 12,
+  "pct": 91.67,
+  "ci": [
+   64.61,
+   98.51
+  ]
+ },
+ "identified": {
+  "k": 16,
+  "n": 16,
+  "pct": 100.0,
+  "ci": [
+   80.64,
+   100.0
+  ]
+ },
+ "identified_per_value": {
+  "k": 14,
+  "n": 15,
+  "pct": 93.33,
+  "ci": [
+   70.18,
+   98.81
+  ]
+ },
+ "decoys_rejected": {
+  "k": 18,
+  "n": 18,
+  "pct": 100.0,
+  "ci": [
+   82.41,
+   100.0
+  ]
+ },
+ "decoys_untestable": 1,
+ "invariance_given_change": {
+  "k": 15,
+  "n": 24,
+  "pct": 62.5,
+  "ci": [
+   42.71,
+   78.84
+  ]
+ },
+ "tierR_glosses_orig": 20,
+ "tierC_glosses_orig": 13,
+ "problems_tierR_orig": {
+  "k": 13,
+  "n": 20,
+  "pct": 65.0,
+  "ci": [
+   43.29,
+   81.88
+  ]
+ },
+ "problems_tierC_orig": {
+  "k": 9,
+  "n": 20,
+  "pct": 45.0,
+  "ci": [
+   25.82,
+   65.79
+  ]
+ },
+ "concept_precision_tierR_orig": {
+  "k": 18,
+  "n": 19,
+  "pct": 94.74,
+  "ci": [
+   75.36,
+   99.06
+  ]
+ },
+ "concept_precision_tierC_orig": {
+  "k": 12,
+  "n": 13,
+  "pct": 92.31,
+  "ci": [
+   66.69,
+   98.63
+  ]
+ },
+ "identified_orig": {
+  "k": 14,
+  "n": 15,
+  "pct": 93.33,
+  "ci": [
+   70.18,
+   98.81
+  ]
+ },
+ "decoys_rejected_orig": {
+  "k": 17,
+  "n": 19,
+  "pct": 89.47,
+  "ci": [
+   68.61,
+   97.06
+  ]
+ },
+ "decoys_untestable_orig": 1,
+ "invariance_given_change_orig": {
+  "k": 16,
+  "n": 24,
+  "pct": 66.67,
+  "ci": [
+   46.71,
+   82.03
+  ]
+ },
+ "tierR_examples": [
+  {
+   "problem": 200,
+   "value": 11.0,
+   "expr": "(5 + 6)",
+   "carriers": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": false,
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "n_change": 2,
+   "n_invariance": 0
+  },
+  {
+   "problem": 202,
+   "value": 50.0,
+   "expr": "(10 * 5)",
+   "carriers": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    1,
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 206,
+   "value": 500.0,
+   "expr": "(100\u00b0 / (5 / 25))",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    1,
+    2
+   ],
+   "n_change": 2,
+   "n_invariance": 6
+  },
+  {
+   "problem": 206,
+   "value": 500.0,
+   "expr": "(25 / (5 / 100\u00b0))",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    1,
+    2
+   ],
+   "n_change": 2,
+   "n_invariance": 6
+  },
+  {
+   "problem": 208,
+   "value": 12.0,
+   "expr": "((4 + 4) + 4)",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null,
+   "own": [
+    1
+   ],
+   "n_change": 2,
+   "n_invariance": 2
+  },
+  {
+   "problem": 210,
+   "value": 70.0,
+   "expr": "((2 * 20) + 30)",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    2
+   ],
+   "n_change": 6,
+   "n_invariance": 4
+  },
+  {
+   "problem": 213,
+   "value": 150.0,
+   "expr": "(100 + 50)",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    1,
+    2
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((100 + 50) + 100)",
+   "carriers": [
+    0,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((100 + 100) + 50)",
+   "carriers": [
+    0,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((2\u00b0 * 100) + 50)",
+   "carriers": [
+    0,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 215,
+   "value": 352.0,
+   "expr": "(32 + 320)",
+   "carriers": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true,
+   "own": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  },
+  {
+   "problem": 217,
+   "value": 11.0,
+   "expr": "(4 + 7)",
+   "carriers": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 0
+  },
+  {
+   "problem": 220,
+   "value": 30.0,
+   "expr": "(10 * 3)",
+   "carriers": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    1,
+    2
+   ],
+   "n_change": 4,
+   "n_invariance": 4
+  },
+  {
+   "problem": 220,
+   "value": 40.0,
+   "expr": "(5 * 8)",
+   "carriers": [
+    0,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 4
+  },
+  {
+   "problem": 221,
+   "value": 30.0,
+   "expr": "(120 - 90)",
+   "carriers": [
+    0,
+    1
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    0,
+    1
+   ],
+   "n_change": 4,
+   "n_invariance": 0
+  },
+  {
+   "problem": 222,
+   "value": 50.0,
+   "expr": "(90 - 40)",
+   "carriers": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 0
+  },
+  {
+   "problem": 224,
+   "value": 90.0,
+   "expr": "(3 * 30)",
+   "carriers": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    1
+   ],
+   "n_change": 4,
+   "n_invariance": 4
+  },
+  {
+   "problem": 224,
+   "value": 90.0,
+   "expr": "(18 * 5)",
+   "carriers": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    4,
+    5
+   ],
+   "n_change": 4,
+   "n_invariance": 4
+  },
+  {
+   "problem": 231,
+   "value": 25.0,
+   "expr": "(20 + 5)",
+   "carriers": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true,
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "n_change": 4,
+   "n_invariance": 2
+  }
+ ],
+ "predictions": [
+  {
+   "id": "K1",
+   "text": "Tier R glosses on \u2265 40% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 13,
+    "n": 20,
+    "pct": 65.0,
+    "ci": [
+     43.29,
+     81.88
+    ]
+   }
+  },
+  {
+   "id": "K2",
+   "text": "Concept precision of scorable Tier R glosses \u2265 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 17,
+    "n": 18,
+    "pct": 94.44,
+    "ci": [
+     74.24,
+     99.01
+    ]
+   }
+  },
+  {
+   "id": "K3",
+   "text": "Concept precision of scorable Tier C glosses \u2265 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 11,
+    "n": 12,
+    "pct": 91.67,
+    "ci": [
+     64.61,
+     98.51
+    ]
+   }
+  },
+  {
+   "id": "K4",
+   "text": "Tier C glosses on \u2265 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 9,
+    "n": 20,
+    "pct": 45.0,
+    "ci": [
+     25.82,
+     65.79
+    ]
+   }
+  },
+  {
+   "id": "K5",
+   "text": "\u2265 85% of Tier R gloss units are identified (one functional class)",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 16,
+    "n": 16,
+    "pct": 100.0,
+    "ci": [
+     80.64,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "K6",
+   "text": "Constant decoys fail Tier R in \u2265 95% of testable cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 18,
+    "n": 18,
+    "pct": 100.0,
+    "ci": [
+     82.41,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "K7",
+   "text": "Invariance holds for \u2265 80% of candidates that track all change twins",
+   "verdict": "falsified",
+   "observed": {
+    "k": 15,
+    "n": 24,
+    "pct": 62.5,
+    "ci": [
+     42.71,
+     78.84
+    ]
+   }
+  }
+ ]
+}

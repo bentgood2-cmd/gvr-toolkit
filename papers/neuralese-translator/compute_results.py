@@ -261,6 +261,14 @@ if os.path.exists(a9p):
     for p in X['predictions']:          # verdicts computed by codi/analyze_a9.py
         preds.append(dict(id=p['id'], round='A9', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A10: identifiable glosses on CODI ----------------
+a10p = os.path.join(ND, 'codi', 'results', 'a10_heldout_results.json')
+if os.path.exists(a10p):
+    X = json.load(open(a10p))
+    R['rounds']['A10'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a10.py
+        preds.append(dict(id=p['id'], round='A10', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

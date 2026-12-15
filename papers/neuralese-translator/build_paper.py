@@ -156,6 +156,10 @@ def headline():
         s += (f"A gold-free translator, verifying each gloss by twins inside its own problem, accepted {a9['accepted']} glosses on "
               f"{pct(a9['problems_with_accepted'])}% of correctly answered problems; {pct(a9['concept_precision'])}% of the scorable ones match a reference "
               f"solution step under the same edit. ")
+    if "A10" in RD:
+        b = RD["A10"]
+        s += (f"Shared twins with invariance tests raised that to {pct(b['problems_tierC'])}% for causally verified glosses, all "
+              f"{b['concept_precision_tierC']['n']} scorable ones matching a reference step, with {pct(b['identified'])}% identified up to algebraic equivalence. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

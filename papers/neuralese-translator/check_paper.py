@@ -179,6 +179,22 @@ if 'A9' in RD:
     need(paper, f"so the {a9['value_precision']['n'] - a9['value_precision']['k']} misses are {a9['unique_value_misses']} distinct ones", label='A9 misses')
     need(paper, f"{a9['accepted']} accepted glosses)", label='Table 6 caption')
 
+# ---- A10: identifiable glosses ----
+if 'A10' in RD:
+    a = RD['A10']
+    for key in ('problems_tierR', 'problems_tierC', 'concept_precision_tierR', 'concept_precision_tierC', 'identified', 'decoys_rejected', 'invariance_given_change'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 7 {key}')
+    need(paper, f"raised coverage to {p(a['problems_tierC'])}% of correctly answered problems for causally verified glosses, all {a['concept_precision_tierC']['n']} scorable", label='abstract A10')
+    need(paper, f"{a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses; {a['decoys_untestable']} glosses had no testable decoy", label='Table 7 caption')
+    need(paper, f"Tier C coverage {p(a['problems_tierC_orig'])}%, decoys rejected {p(a['decoys_rejected_orig'])}%", label='A10 original rule')
+    need(paper, f"only {p(a['invariance_given_change'])}% of candidates", label='K7 text')
+    orig_verdicts = dict(K1=a['problems_tierR_orig']['pct'] >= 40, K2=a['concept_precision_tierR_orig']['pct'] >= 80,
+                         K3=a['concept_precision_tierC_orig']['pct'] >= 85, K4=a['problems_tierC_orig']['pct'] >= 25,
+                         K5=a['identified_orig']['pct'] >= 85, K6=a['decoys_rejected_orig']['pct'] >= 95, K7=a['invariance_given_change_orig']['pct'] >= 80)
+    prim = {q['id']: q['verdict'] == 'confirmed' for q in R['predictions'] if q['round'] == 'A10'}
+    n += 1
+    if orig_verdicts != prim: fails.append('A10: original rule does not give the same verdicts as the amended rule (claimed in §6.12 and §9)')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

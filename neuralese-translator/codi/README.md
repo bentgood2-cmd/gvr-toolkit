@@ -1,6 +1,6 @@
-# Amendments 7–9: a released latent reasoning model (CODI-Llama-3.2-1B)
+# Amendments 7–10: a released latent reasoning model (CODI-Llama-3.2-1B)
 
-This folder holds rounds A7, A8 and A9: the first tests on a latent reasoning model that was not trained here.
+This folder holds rounds A7, A8, A9 and A10: the first tests on a latent reasoning model that was not trained here.
 
 ## Model
 
@@ -49,6 +49,10 @@ python3 analyze_a8.py heldout
 # 4. A9 gold-free translator (~45 min)
 python3 audit9.py heldout9
 python3 analyze_a9.py heldout
+# 5. A10 identifiable glosses (~30 min)
+python3 test_a10.py
+python3 audit10.py heldout10
+python3 analyze_a10.py heldout
 ```
 
 Paths in the scripts point to `/home/claude/codi_real`, `/home/claude/codi_ckpt` and `/home/claude/llama_base`; edit `HERE`
@@ -86,6 +90,13 @@ the base run gives the twin's answer). Accepted glosses: 36, on 29.21% of correc
 Value precision 85.71% (30/35); concept precision
 87.5% (28/32); decoys rejected 34/34.
 J1, J4, J5 held; J2, J3, J6 were falsified.
+
+**A10 (150 held-out problems, disjoint from A7–A9): identifiable glosses.** Two twins per question number that appears once, shared
+by every candidate; an expression must predict the new value where it contains the edited number and no change where it does not, at
+the same thought positions on every twin (Tier R), plus mediation on a change twin (Tier C).
+Tier R on 62.34% and Tier C on 46.75% of correct problems; concept precision 99/108 (R) and
+74/74 (C); 59/68 gloss units identified; decoys rejected 72/74.
+K1–K6 held; K7 (invariance ≥ 80%) was falsified at 57.76%.
 
 **Reading.** CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that
 depends on the problem, so a latent moved to another problem mostly loses its meaning.

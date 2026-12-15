@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.11.0 — Amendment 10: identifiable gold-free glosses on CODI
+- `codi/audit10.py`: two twins per question number that appears once, shared by all candidates; change and invariance predictions;
+  Tier R (the same thought positions track every informative twin) and Tier C (+ mediation); functional classes; constant decoys.
+- Fixes before freeze (`codi/DEVNOTE_A10.md`): decoy replaces an edited operand; consistent-position tracking (the pre-registered
+  rule is kept in the rows and gives the same verdicts).
+- Held-out: Tier C on 46.75% of correct problems, concept precision 74/74; K1–K6 confirmed, K7 falsified.
+
 ## 0.10.0 — Amendment 9: a gold-free translator for CODI
 - `codi/audit9.py`: generates expressions over the question's numbers equal to a thought's lens reading and verifies each by two
   twins inside the problem (tracking + mediation); reference solutions used only for scoring.
