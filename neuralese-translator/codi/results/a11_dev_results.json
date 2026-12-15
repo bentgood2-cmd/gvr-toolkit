@@ -1,0 +1,424 @@
+{
+ "split": "dev",
+ "n": 35,
+ "accuracy": {
+  "k": 20,
+  "n": 35,
+  "pct": 57.14,
+  "ci": [
+   40.86,
+   72.02
+  ]
+ },
+ "candidates": 416,
+ "twins_per_correct_problem": 5.7,
+ "tierR_glosses": 19,
+ "tierC_glosses": 10,
+ "problems_tierR": {
+  "k": 12,
+  "n": 20,
+  "pct": 60.0,
+  "ci": [
+   38.66,
+   78.12
+  ]
+ },
+ "problems_tierC": {
+  "k": 8,
+  "n": 20,
+  "pct": 40.0,
+  "ci": [
+   21.88,
+   61.34
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 16,
+  "n": 17,
+  "pct": 94.12,
+  "ci": [
+   73.02,
+   98.95
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 9,
+  "n": 10,
+  "pct": 90.0,
+  "ci": [
+   59.58,
+   98.21
+  ]
+ },
+ "identified": {
+  "k": 16,
+  "n": 16,
+  "pct": 100.0,
+  "ci": [
+   80.64,
+   100.0
+  ]
+ },
+ "tierR_glosses_a10rule": 27,
+ "tierC_glosses_a10rule": 15,
+ "problems_tierR_a10rule": {
+  "k": 13,
+  "n": 20,
+  "pct": 65.0,
+  "ci": [
+   43.29,
+   81.88
+  ]
+ },
+ "problems_tierC_a10rule": {
+  "k": 9,
+  "n": 20,
+  "pct": 45.0,
+  "ci": [
+   25.82,
+   65.79
+  ]
+ },
+ "concept_precision_tierR_a10rule": {
+  "k": 24,
+  "n": 25,
+  "pct": 96.0,
+  "ci": [
+   80.46,
+   99.29
+  ]
+ },
+ "concept_precision_tierC_a10rule": {
+  "k": 14,
+  "n": 15,
+  "pct": 93.33,
+  "ci": [
+   70.18,
+   98.81
+  ]
+ },
+ "identified_a10rule": {
+  "k": 18,
+  "n": 18,
+  "pct": 100.0,
+  "ci": [
+   82.41,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 19,
+  "n": 19,
+  "pct": 100.0,
+  "ci": [
+   83.18,
+   100.0
+  ]
+ },
+ "decoys_untestable": 0,
+ "coverage_rejections": 8,
+ "repeated_problems": {
+  "k": 1,
+  "n": 3,
+  "pct": 33.33,
+  "ci": [
+   6.15,
+   79.23
+  ]
+ },
+ "tierR_examples": [
+  {
+   "problem": 200,
+   "value": 11.0,
+   "expr": "(5\u2081 + 6)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 202,
+   "value": 50.0,
+   "expr": "(10 * 5)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 208,
+   "value": 12.0,
+   "expr": "((4 + 4) + 4)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 208,
+   "value": 12.0,
+   "expr": "((2\u00b0 * 4) + 4)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 210,
+   "value": 70.0,
+   "expr": "((2 * 20) + 30)",
+   "own": [
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 213,
+   "value": 150.0,
+   "expr": "(100 + 50)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((100 + 100) + 50)",
+   "own": [
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((100 + 50) + 100)",
+   "own": [
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 213,
+   "value": 250.0,
+   "expr": "((2\u00b0 * 100) + 50)",
+   "own": [
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 215,
+   "value": 352.0,
+   "expr": "(32 + 320)",
+   "own": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 217,
+   "value": 11.0,
+   "expr": "(4 + 7)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 220,
+   "value": 30.0,
+   "expr": "(10 * 3)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 220,
+   "value": 40.0,
+   "expr": "(5 * 8)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 221,
+   "value": 30.0,
+   "expr": "(120 - 90)",
+   "own": [
+    0,
+    1
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 221,
+   "value": 60.0,
+   "expr": "(2\u00b0 * (120 - 90))",
+   "own": [
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 222,
+   "value": 50.0,
+   "expr": "(90 - 40)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 224,
+   "value": 90.0,
+   "expr": "(18 * 5)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 224,
+   "value": 90.0,
+   "expr": "(3 * 30)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 231,
+   "value": 25.0,
+   "expr": "(20 + 5)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  }
+ ],
+ "predictions": [
+  {
+   "id": "L1",
+   "text": "\u2265 95% of Tier R gloss units are identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 16,
+    "n": 16,
+    "pct": 100.0,
+    "ci": [
+     80.64,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "L2",
+   "text": "Concept precision of scorable Tier C glosses \u2265 95%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 9,
+    "n": 10,
+    "pct": 90.0,
+    "ci": [
+     59.58,
+     98.21
+    ]
+   }
+  },
+  {
+   "id": "L3",
+   "text": "Concept precision of scorable Tier R glosses \u2265 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 16,
+    "n": 17,
+    "pct": 94.12,
+    "ci": [
+     73.02,
+     98.95
+    ]
+   }
+  },
+  {
+   "id": "L4",
+   "text": "Tier C glosses on \u2265 40% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 8,
+    "n": 20,
+    "pct": 40.0,
+    "ci": [
+     21.88,
+     61.34
+    ]
+   }
+  },
+  {
+   "id": "L5",
+   "text": "Testable constant decoys fail Tier R in \u2265 97% of cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 19,
+    "n": 19,
+    "pct": 100.0,
+    "ci": [
+     83.18,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "L6",
+   "text": "\u2265 20% of correct problems with a repeated number have a Tier R gloss using one",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 1,
+    "n": 3,
+    "pct": 33.33,
+    "ci": [
+     6.15,
+     79.23
+    ]
+   }
+  }
+ ]
+}

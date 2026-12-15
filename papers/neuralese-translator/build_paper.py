@@ -160,6 +160,10 @@ def headline():
         b = RD["A10"]
         s += (f"Shared twins with invariance tests raised that to {pct(b['problems_tierC'])}% for causally verified glosses, all "
               f"{b['concept_precision_tierC']['n']} scorable ones matching a reference step, with {pct(b['identified'])}% identified up to algebraic equivalence. ")
+    if "A11" in RD:
+        b = RD["A11"]
+        s += (f"Editing each occurrence of a number separately then identified {b['identified']['k']} of {b['identified']['n']} gloss units on a fresh set, but only "
+              f"{pct(b['concept_precision_tierC'])}% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

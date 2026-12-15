@@ -195,6 +195,19 @@ if 'A10' in RD:
     n += 1
     if orig_verdicts != prim: fails.append('A10: original rule does not give the same verdicts as the amended rule (claimed in §6.12 and §9)')
 
+# ---- A11: occurrence-level twins ----
+if 'A11' in RD:
+    a = RD['A11']
+    for key in ('identified', 'decoys_rejected', 'repeated_problems', 'problems_tierC', 'concept_precision_tierC', 'concept_precision_tierR'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 8 {key}')
+    need(paper, f"{a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses; operand coverage removed {a['coverage_rejections']} glosses", label='Table 8 caption')
+    need(paper, f"identified every gloss ({a['identified']['k']} of {a['identified']['n']})", label='abstract A11')
+    need(paper, f"A10's rule on the same rows gives {p(a['problems_tierC_a10rule'])}%", label='A11 coverage cost')
+    need(paper, f"the same {a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']} glosses miss under A10's rule", label='A11 misses')
+    n += 1
+    if a['concept_precision_tierR_a10rule']['n'] - a['concept_precision_tierR_a10rule']['k'] != a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']:
+        fails.append('A11: miss count differs under the A10 rule (claimed equal in §6.13)')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

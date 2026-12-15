@@ -1,0 +1,1558 @@
+{
+ "split": "heldout",
+ "n": 150,
+ "accuracy": {
+  "k": 78,
+  "n": 150,
+  "pct": 52.0,
+  "ci": [
+   44.06,
+   59.85
+  ]
+ },
+ "candidates": 1881,
+ "twins_per_correct_problem": 5.92,
+ "tierR_glosses": 124,
+ "tierC_glosses": 58,
+ "problems_tierR": {
+  "k": 49,
+  "n": 78,
+  "pct": 62.82,
+  "ci": [
+   51.73,
+   72.71
+  ]
+ },
+ "problems_tierC": {
+  "k": 31,
+  "n": 78,
+  "pct": 39.74,
+  "ci": [
+   29.61,
+   50.84
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 62,
+  "n": 77,
+  "pct": 80.52,
+  "ci": [
+   70.31,
+   87.82
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 35,
+  "n": 43,
+  "pct": 81.4,
+  "ci": [
+   67.38,
+   90.26
+  ]
+ },
+ "identified": {
+  "k": 64,
+  "n": 64,
+  "pct": 100.0,
+  "ci": [
+   94.34,
+   100.0
+  ]
+ },
+ "tierR_glosses_a10rule": 166,
+ "tierC_glosses_a10rule": 71,
+ "problems_tierR_a10rule": {
+  "k": 54,
+  "n": 78,
+  "pct": 69.23,
+  "ci": [
+   58.29,
+   78.37
+  ]
+ },
+ "problems_tierC_a10rule": {
+  "k": 34,
+  "n": 78,
+  "pct": 43.59,
+  "ci": [
+   33.14,
+   54.64
+  ]
+ },
+ "concept_precision_tierR_a10rule": {
+  "k": 84,
+  "n": 99,
+  "pct": 84.85,
+  "ci": [
+   76.5,
+   90.6
+  ]
+ },
+ "concept_precision_tierC_a10rule": {
+  "k": 46,
+  "n": 54,
+  "pct": 85.19,
+  "ci": [
+   73.4,
+   92.3
+  ]
+ },
+ "identified_a10rule": {
+  "k": 73,
+  "n": 74,
+  "pct": 98.65,
+  "ci": [
+   92.73,
+   99.76
+  ]
+ },
+ "decoys_rejected": {
+  "k": 71,
+  "n": 71,
+  "pct": 100.0,
+  "ci": [
+   94.87,
+   100.0
+  ]
+ },
+ "decoys_untestable": 53,
+ "coverage_rejections": 42,
+ "repeated_problems": {
+  "k": 6,
+  "n": 12,
+  "pct": 50.0,
+  "ci": [
+   25.38,
+   74.62
+  ]
+ },
+ "tierR_examples": [
+  {
+   "problem": 370,
+   "value": 80.0,
+   "expr": "(2\u00b0 * (20 + 20))",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 370,
+   "value": 80.0,
+   "expr": "(2\u00b0 * (2\u00b0 * 20))",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 370,
+   "value": 80.0,
+   "expr": "((2\u00b0 + 2\u00b0) * 20)",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 424,
+   "value": 150.0,
+   "expr": "(10 * 15)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 424,
+   "value": 180.0,
+   "expr": "(30 * 6)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 424,
+   "value": 240.0,
+   "expr": "(4 * 60)",
+   "own": [
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 471,
+   "value": 300.0,
+   "expr": "(10 * 30)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 486,
+   "value": 60.0,
+   "expr": "(12 * 5)",
+   "own": [
+    1,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 579,
+   "value": 2.0,
+   "expr": "(5 - 3)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 591,
+   "value": 20.0,
+   "expr": "(10 + 10)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 591,
+   "value": 20.0,
+   "expr": "(2\u00b0 * 10)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 591,
+   "value": 20.0,
+   "expr": "(24\u00b0 * (10 / 12\u00b0))",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 595,
+   "value": 10.0,
+   "expr": "(5 + 5)",
+   "own": [
+    0,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 595,
+   "value": 10.0,
+   "expr": "(2\u00b0 * 5)",
+   "own": [
+    0,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 602,
+   "value": 400.0,
+   "expr": "(100\u00b0 / (3 / 12\u00b0))",
+   "own": [
+    1,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 602,
+   "value": 400.0,
+   "expr": "(12\u00b0 / (3 / 100\u00b0))",
+   "own": [
+    1,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 602,
+   "value": 400.0,
+   "expr": "(100\u00b0 * (12\u00b0 / 3))",
+   "own": [
+    1,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 604,
+   "value": 16.0,
+   "expr": "(8 + 8)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 604,
+   "value": 16.0,
+   "expr": "(2\u00b0 * 8)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 604,
+   "value": 64.0,
+   "expr": "((8 + 8) * 4)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 604,
+   "value": 64.0,
+   "expr": "((4 + 4) * 8)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 604,
+   "value": 64.0,
+   "expr": "(2\u00b0 * (4 * 8))",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 604,
+   "value": 64.0,
+   "expr": "((2\u00b0 * 8) * 4)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 604,
+   "value": 64.0,
+   "expr": "((2\u00b0 * 4) * 8)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(20 + 20)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(2\u00b0 * 20)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(24\u00b0 * (20 / 12\u00b0))",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 20))",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(20 / (12\u00b0 / 24\u00b0))",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "((24\u00b0 * 20) / 12\u00b0)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "((24\u00b0 / 12\u00b0) * 20)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": false
+  },
+  {
+   "problem": 621,
+   "value": 24.0,
+   "expr": "((6 + 6) * 2)",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 621,
+   "value": 24.0,
+   "expr": "((2 + 2) * 6)",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 634,
+   "value": 11.0,
+   "expr": "(17 - 6)",
+   "own": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 658,
+   "value": 50.0,
+   "expr": "(20 + 30)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 670,
+   "value": 12.0,
+   "expr": "((3 + 5) + 4)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 670,
+   "value": 12.0,
+   "expr": "((3 + 4) + 5)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 670,
+   "value": 12.0,
+   "expr": "((4 + 5) + 3)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 685,
+   "value": 4.0,
+   "expr": "(2\u2081 * 2\u2082)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 685,
+   "value": 6.0,
+   "expr": "(2\u2083 * 3)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 686,
+   "value": 90.0,
+   "expr": "((30 + 30) + 30)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 686,
+   "value": 90.0,
+   "expr": "((2\u00b0 * 30) + 30)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 700,
+   "value": 15.0,
+   "expr": "(3 * 5)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 700,
+   "value": 300.0,
+   "expr": "(15 * 20)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 717,
+   "value": 3.0,
+   "expr": "(0.5 * 6)",
+   "own": [
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 731,
+   "value": 24.0,
+   "expr": "(3 * 8)",
+   "own": [
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 736,
+   "value": 77.0,
+   "expr": "(100 - 23)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 736,
+   "value": 90.0,
+   "expr": "(100 - 10)",
+   "own": [
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 738,
+   "value": 16.0,
+   "expr": "((20 / 2\u00b0) + 6)",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "(56 + 56)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "(2\u00b0 * 56)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "(24\u00b0 * (56 / 12\u00b0))",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 56))",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "(56 / (12\u00b0 / 24\u00b0))",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "((24\u00b0 * 56) / 12\u00b0)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 112.0,
+   "expr": "((24\u00b0 / 12\u00b0) * 56)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 224.0,
+   "expr": "(2\u00b0 * (56 + 56))",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 224.0,
+   "expr": "(2\u00b0 * (2\u00b0 * 56))",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 224.0,
+   "expr": "((2\u00b0 + 2\u00b0) * 56)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 748,
+   "value": 224.0,
+   "expr": "((2\u00b0 * 2\u00b0) * 56)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 753,
+   "value": 16.0,
+   "expr": "(10 + 6)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 753,
+   "value": 144.0,
+   "expr": "(12\u00b0 * (4 + 8))",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 755,
+   "value": 3.0,
+   "expr": "(1 + 2)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 755,
+   "value": 4.0,
+   "expr": "(2 + 2)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 761,
+   "value": 18.0,
+   "expr": "((6 + 6) + 6)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 761,
+   "value": 18.0,
+   "expr": "((2\u00b0 * 6) + 6)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 770,
+   "value": 16.0,
+   "expr": "(2 * 8)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 770,
+   "value": 20.0,
+   "expr": "(4 * 5)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 771,
+   "value": 60.0,
+   "expr": "(20 * 3)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 771,
+   "value": 75.0,
+   "expr": "(135 - (20 * 3))",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 776,
+   "value": 200.0,
+   "expr": "((12\u00b0 - 2\u00b0) * 20)",
+   "own": [
+    0,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 842,
+   "value": 80.0,
+   "expr": "(2\u00b0 * (20 + 20))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 842,
+   "value": 80.0,
+   "expr": "(2\u00b0 * (2\u00b0 * 20))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 842,
+   "value": 80.0,
+   "expr": "((2\u00b0 + 2\u00b0) * 20)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 842,
+   "value": 80.0,
+   "expr": "((2\u00b0 * 2\u00b0) * 20)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 856,
+   "value": 54.0,
+   "expr": "(2\u2082 * 27)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 859,
+   "value": 800.0,
+   "expr": "((100\u00b0 - 60\u00b0) * 20)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "(125\u2082 + 125\u2082)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "(2\u00b0 * 125\u2082)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "(24\u00b0 * (125\u2082 / 12\u00b0))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 125\u2082))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "(125\u2082 / (12\u00b0 / 24\u00b0))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "((24\u00b0 * 125\u2082) / 12\u00b0)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 885,
+   "value": 250.0,
+   "expr": "((24\u00b0 / 12\u00b0) * 125\u2082)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 888,
+   "value": 50.0,
+   "expr": "(55 - 5)",
+   "own": [
+    0,
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 904,
+   "value": 27.0,
+   "expr": "((9 + 9) + 9)",
+   "own": [
+    1,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 904,
+   "value": 27.0,
+   "expr": "((2\u00b0 * 9) + 9)",
+   "own": [
+    1,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 915,
+   "value": 8.0,
+   "expr": "((5 + 5) - 2)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 915,
+   "value": 8.0,
+   "expr": "((5 - 2) + 5)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 915,
+   "value": 8.0,
+   "expr": "(5 - (2 - 5))",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 915,
+   "value": 10.0,
+   "expr": "(5 + 5)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 919,
+   "value": 240.0,
+   "expr": "((0.8 * 30) * 10)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 919,
+   "value": 240.0,
+   "expr": "((0.8 * 10) * 30)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 919,
+   "value": 240.0,
+   "expr": "((10 * 30) * 0.8)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": false
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "(90 + 90)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "(2\u00b0 * 90)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "(24\u00b0 * (90 / 12\u00b0))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 90))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "(90 / (12\u00b0 / 24\u00b0))",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "((24\u00b0 * 90) / 12\u00b0)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1081,
+   "value": 180.0,
+   "expr": "((24\u00b0 / 12\u00b0) * 90)",
+   "own": [
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1104,
+   "value": 8.0,
+   "expr": "(4 + 4)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1104,
+   "value": 8.0,
+   "expr": "(2\u00b0 * 4)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1104,
+   "value": 8.0,
+   "expr": "(24\u00b0 * (4 / 12\u00b0))",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1108,
+   "value": 45.0,
+   "expr": "(19 + 26)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1135,
+   "value": 8.0,
+   "expr": "(2 * 4)",
+   "own": [
+    1
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1135,
+   "value": 21.0,
+   "expr": "(3\u2081 * 7)",
+   "own": [
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1154,
+   "value": 10.0,
+   "expr": "(5 + 5)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 1154,
+   "value": 10.0,
+   "expr": "(2\u00b0 * 5)",
+   "own": [
+    4
+   ],
+   "tierC": true,
+   "concept": null
+  },
+  {
+   "problem": 1154,
+   "value": 20.0,
+   "expr": "(60\u00b0 * (4 / 12\u00b0))",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1157,
+   "value": 5.0,
+   "expr": "(7 - 2\u00b0)",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1157,
+   "value": 5.0,
+   "expr": "(7 - (24\u00b0 / 12\u00b0))",
+   "own": [
+    1
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1169,
+   "value": 15.0,
+   "expr": "((5\u2081 + 5\u2081) + 5\u2081)",
+   "own": [
+    1,
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 1194,
+   "value": 120.0,
+   "expr": "((40 + 40) + 40)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1194,
+   "value": 120.0,
+   "expr": "((2\u00b0 * 40) + 40)",
+   "own": [
+    0,
+    1,
+    4
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1236,
+   "value": 30.0,
+   "expr": "(5 * 6)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1236,
+   "value": 48.0,
+   "expr": "(12 * 4)",
+   "own": [
+    4,
+    5
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1237,
+   "value": 69.0,
+   "expr": "(82 - 13)",
+   "own": [
+    0,
+    4
+   ],
+   "tierC": true,
+   "concept": true
+  },
+  {
+   "problem": 1272,
+   "value": 240.0,
+   "expr": "(3 * 80)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": true
+  },
+  {
+   "problem": 1284,
+   "value": 10.0,
+   "expr": "(5\u2081 + 5\u2081)",
+   "own": [
+    2
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 1308,
+   "value": 20.0,
+   "expr": "(10 + 10)",
+   "own": [
+    1,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 1308,
+   "value": 20.0,
+   "expr": "(2\u00b0 * 10)",
+   "own": [
+    1,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 1308,
+   "value": 20.0,
+   "expr": "(24\u00b0 * (10 / 12\u00b0))",
+   "own": [
+    1,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  },
+  {
+   "problem": 1308,
+   "value": 20.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 10))",
+   "own": [
+    1,
+    4,
+    5
+   ],
+   "tierC": false,
+   "concept": null
+  }
+ ],
+ "predictions": [
+  {
+   "id": "L1",
+   "text": "\u2265 95% of Tier R gloss units are identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 64,
+    "n": 64,
+    "pct": 100.0,
+    "ci": [
+     94.34,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "L2",
+   "text": "Concept precision of scorable Tier C glosses \u2265 95%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 35,
+    "n": 43,
+    "pct": 81.4,
+    "ci": [
+     67.38,
+     90.26
+    ]
+   }
+  },
+  {
+   "id": "L3",
+   "text": "Concept precision of scorable Tier R glosses \u2265 90%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 62,
+    "n": 77,
+    "pct": 80.52,
+    "ci": [
+     70.31,
+     87.82
+    ]
+   }
+  },
+  {
+   "id": "L4",
+   "text": "Tier C glosses on \u2265 40% of correctly answered problems",
+   "verdict": "falsified",
+   "observed": {
+    "k": 31,
+    "n": 78,
+    "pct": 39.74,
+    "ci": [
+     29.61,
+     50.84
+    ]
+   }
+  },
+  {
+   "id": "L5",
+   "text": "Testable constant decoys fail Tier R in \u2265 97% of cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 71,
+    "n": 71,
+    "pct": 100.0,
+    "ci": [
+     94.87,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "L6",
+   "text": "\u2265 20% of correct problems with a repeated number have a Tier R gloss using one",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 6,
+    "n": 12,
+    "pct": 50.0,
+    "ci": [
+     25.38,
+     74.62
+    ]
+   }
+  }
+ ]
+}

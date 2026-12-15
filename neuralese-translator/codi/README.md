@@ -1,6 +1,6 @@
-# Amendments 7–10: a released latent reasoning model (CODI-Llama-3.2-1B)
+# Amendments 7–11: a released latent reasoning model (CODI-Llama-3.2-1B)
 
-This folder holds rounds A7, A8, A9 and A10: the first tests on a latent reasoning model that was not trained here.
+This folder holds rounds A7–A11: the first tests on a latent reasoning model that was not trained here.
 
 ## Model
 
@@ -53,6 +53,10 @@ python3 analyze_a9.py heldout
 python3 test_a10.py
 python3 audit10.py heldout10
 python3 analyze_a10.py heldout
+# 6. A11 occurrence-level twins (~40 min)
+python3 test_a11.py
+python3 audit11.py heldout11
+python3 analyze_a11.py heldout
 ```
 
 Paths in the scripts point to `/home/claude/codi_real`, `/home/claude/codi_ckpt` and `/home/claude/llama_base`; edit `HERE`
@@ -97,6 +101,11 @@ the same thought positions on every twin (Tier R), plus mediation on a change tw
 Tier R on 62.34% and Tier C on 46.75% of correct problems; concept precision 99/108 (R) and
 74/74 (C); 59/68 gloss units identified; decoys rejected 72/74.
 K1–K6 held; K7 (invariance ≥ 80%) was falsified at 57.76%.
+
+**A11 (150 held-out problems, disjoint from A7–A10): occurrence-level twins.** Each occurrence of a number is its own operand
+and is edited on its own; every operand of a Tier R gloss needs an informative change twin. 64/64 gloss units identified;
+decoys rejected 71/71; Tier C on 39.74% of correct problems with concept precision 35/43.
+L1, L5, L6 held; L2, L3, L4 were falsified. Every miss, by our post-hoc reading, is a valid route the reference solution does not use.
 
 **Reading.** CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that
 depends on the problem, so a latent moved to another problem mostly loses its meaning.

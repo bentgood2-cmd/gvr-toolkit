@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.12.0 — Amendment 11: occurrence-level twins and operand coverage
+- `codi/audit11.py`: each occurrence of a number is its own operand and is edited on its own; no self-cancelling nodes; top 15;
+  every operand of a Tier R gloss needs an informative change twin.
+- No deviations after dev (`codi/DEVNOTE_A11.md`).
+- Held-out: 64/64 units identified, decoys 71/71; Tier C precision 35/43,
+  coverage 39.74%. L1, L5, L6 confirmed; L2, L3, L4 falsified.
+
 ## 0.11.0 — Amendment 10: identifiable gold-free glosses on CODI
 - `codi/audit10.py`: two twins per question number that appears once, shared by all candidates; change and invariance predictions;
   Tier R (the same thought positions track every informative twin) and Tier C (+ mediation); functional classes; constant decoys.
