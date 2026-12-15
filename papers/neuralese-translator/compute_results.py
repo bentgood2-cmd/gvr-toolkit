@@ -3,7 +3,7 @@
 Each prediction is a predicate on the scorers' JSON output, written to match its pre-registration text; verdicts are
 computed here, never typed by hand. Reads neuralese-translator/results (override with NEURALESE_DIR).
 """
-import json
+import json, math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -284,6 +284,19 @@ if os.path.exists(a12p):
     R['rounds']['A12'] = {k: v for k, v in X.items() if k != 'predictions'}
     for p in X['predictions']:          # verdicts computed by codi/analyze_a12.py
         preds.append(dict(id=p['id'], round='A12', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A13: transfer to CODI-GPT2 ----------------
+a13p = os.path.join(ND, 'codi_gpt2', 'results', 'a13_heldout_results.json')
+if os.path.exists(a13p):
+    X = json.load(open(a13p))
+    R['rounds']['A13'] = {k: v for k, v in X.items() if k != 'predictions'}
+    units = {}
+    for m in X['misses']: units.setdefault((m['problem'], m['value']), []).append(m['route'])
+    k, n = sum(any(v) for v in units.values()), len(units)
+    pc = X['route_control']['k'] / X['route_control']['n']
+    R['rounds']['A13']['miss_units'] = dict(k=k, n=n, p=sum(math.comb(n, i) * pc ** i * (1 - pc) ** (n - i) for i in range(k, n + 1)))
+    for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a13.py
+        preds.append(dict(id=p['id'], round='A13', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')

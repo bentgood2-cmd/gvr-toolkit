@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.14.0 — Amendment 13: transfer to CODI-GPT2
+- `codi_gpt2/`: LoRA merge for GPT-2's Conv1D layers (delta transposed), a model module with codi_model's interface installed by
+  `gpt2_shim.py`, so the frozen A11 translator and A12 judge run unchanged. Dev accuracy 43.67% (paper 43.7%).
+- Held-out (400 problems): 133/133 units identified, decoys 149/149, Tier C on 54.73% of correct problems,
+  misses route-valid 36/39 vs control 31.8%. N1, N2, N4–N7 confirmed; N3 falsified. Run interrupted once and resumed
+  (`codi_gpt2/RUNLOG_A13.md`).
+
 ## 0.13.0 — Amendment 12: route validity and a replication
 - `codi/route.py`, `codi/route_score.py`: route-validity judge (completion of ≤ 3 operands over question values, reference literals and
   reference intermediates; no undo), read against a control of twin-refuted candidates. `codi/run_a12.py` runs the frozen A11 translator.

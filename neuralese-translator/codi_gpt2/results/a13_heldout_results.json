@@ -1,0 +1,454 @@
+{
+ "split": "heldout",
+ "n": 400,
+ "accuracy": {
+  "k": 148,
+  "n": 400,
+  "pct": 37.0,
+  "ci": [
+   32.41,
+   41.83
+  ]
+ },
+ "tierR_glosses": 240,
+ "tierC_glosses": 164,
+ "problems_tierC": {
+  "k": 81,
+  "n": 148,
+  "pct": 54.73,
+  "ci": [
+   46.69,
+   62.53
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 105,
+  "n": 129,
+  "pct": 81.4,
+  "ci": [
+   73.81,
+   87.17
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 136,
+  "n": 175,
+  "pct": 77.71,
+  "ci": [
+   70.99,
+   83.25
+  ]
+ },
+ "identified": {
+  "k": 133,
+  "n": 133,
+  "pct": 100.0,
+  "ci": [
+   97.19,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 149,
+  "n": 149,
+  "pct": 100.0,
+  "ci": [
+   97.49,
+   100.0
+  ]
+ },
+ "route_misses": {
+  "k": 36,
+  "n": 39,
+  "pct": 92.31,
+  "ci": [
+   79.68,
+   97.35
+  ]
+ },
+ "route_control": {
+  "k": 720,
+  "n": 2264,
+  "pct": 31.8,
+  "ci": [
+   29.92,
+   33.75
+  ]
+ },
+ "route_hits": {
+  "k": 134,
+  "n": 136,
+  "pct": 98.53,
+  "ci": [
+   94.8,
+   99.6
+  ]
+ },
+ "route_tierC": {
+  "k": 147,
+  "n": 154,
+  "pct": 95.45,
+  "ci": [
+   90.92,
+   97.78
+  ]
+ },
+ "binomial_p": 3.690970177763389e-15,
+ "tierC_acceptable": {
+  "k": 149,
+  "n": 154,
+  "pct": 96.75,
+  "ci": [
+   92.63,
+   98.61
+  ]
+ },
+ "misses": [
+  {
+   "problem": 342,
+   "value": 48.0,
+   "expr": "(24 + 24)",
+   "route": true
+  },
+  {
+   "problem": 342,
+   "value": 48.0,
+   "expr": "(2\u00b0 * 24)",
+   "route": true
+  },
+  {
+   "problem": 342,
+   "value": 72.0,
+   "expr": "((24 + 24) + 24)",
+   "route": false
+  },
+  {
+   "problem": 342,
+   "value": 72.0,
+   "expr": "((2\u00b0 * 24) + 24)",
+   "route": false
+  },
+  {
+   "problem": 375,
+   "value": 6.0,
+   "expr": "6",
+   "route": true
+  },
+  {
+   "problem": 375,
+   "value": 6.0,
+   "expr": "((6 + 6) - 6)",
+   "route": true
+  },
+  {
+   "problem": 375,
+   "value": 6.0,
+   "expr": "((6 * 6) / 6)",
+   "route": true
+  },
+  {
+   "problem": 375,
+   "value": 6.0,
+   "expr": "((6 + 6) / 2\u00b0)",
+   "route": true
+  },
+  {
+   "problem": 524,
+   "value": 6.0,
+   "expr": "(12\u00b0 - 6)",
+   "route": false
+  },
+  {
+   "problem": 556,
+   "value": 120.0,
+   "expr": "((40 + 40) + 40)",
+   "route": true
+  },
+  {
+   "problem": 556,
+   "value": 120.0,
+   "expr": "((2\u00b0 * 40) + 40)",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(20 + 20)",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(2\u00b0 * 20)",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(24\u00b0 * (20 / 12\u00b0))",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(24\u00b0 / (12\u00b0 / 20))",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "(20 / (12\u00b0 / 24\u00b0))",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "((24\u00b0 * 20) / 12\u00b0)",
+   "route": true
+  },
+  {
+   "problem": 614,
+   "value": 40.0,
+   "expr": "((24\u00b0 / 12\u00b0) * 20)",
+   "route": true
+  },
+  {
+   "problem": 660,
+   "value": 50.0,
+   "expr": "(70 - 20)",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "240",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "((240 + 240) - 240)",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "((240 * 240) / 240)",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "((240 + 240) / 2\u00b0)",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "((2\u00b0 * 240) - 240)",
+   "route": true
+  },
+  {
+   "problem": 797,
+   "value": 240.0,
+   "expr": "(2\u00b0 + (240 - 2\u00b0))",
+   "route": true
+  },
+  {
+   "problem": 906,
+   "value": 16.0,
+   "expr": "(7 + 9)",
+   "route": true
+  },
+  {
+   "problem": 970,
+   "value": 20.0,
+   "expr": "(13 + 7)",
+   "route": true
+  },
+  {
+   "problem": 1015,
+   "value": 120.0,
+   "expr": "(60 + 60)",
+   "route": true
+  },
+  {
+   "problem": 1015,
+   "value": 120.0,
+   "expr": "(2\u00b0 * 60)",
+   "route": true
+  },
+  {
+   "problem": 1015,
+   "value": 120.0,
+   "expr": "(24\u00b0 * (60 / 12\u00b0))",
+   "route": true
+  },
+  {
+   "problem": 1101,
+   "value": 36.0,
+   "expr": "((3.5 * 8) + 8)",
+   "route": true
+  },
+  {
+   "problem": 1114,
+   "value": 27.0,
+   "expr": "((21 - 5) + 11)",
+   "route": true
+  },
+  {
+   "problem": 1114,
+   "value": 27.0,
+   "expr": "((11 + 21) - 5)",
+   "route": true
+  },
+  {
+   "problem": 1114,
+   "value": 27.0,
+   "expr": "((11 - 5) + 21)",
+   "route": true
+  },
+  {
+   "problem": 1114,
+   "value": 27.0,
+   "expr": "(11 - (5 - 21))",
+   "route": true
+  },
+  {
+   "problem": 1114,
+   "value": 27.0,
+   "expr": "(21 - (5 - 11))",
+   "route": true
+  },
+  {
+   "problem": 1125,
+   "value": 900.0,
+   "expr": "((3 * 30) * 10\u2081)",
+   "route": true
+  },
+  {
+   "problem": 1125,
+   "value": 900.0,
+   "expr": "((10\u2081 * 3) * 30)",
+   "route": true
+  },
+  {
+   "problem": 1125,
+   "value": 900.0,
+   "expr": "((10\u2081 * 30) * 3)",
+   "route": true
+  }
+ ],
+ "predictions": [
+  {
+   "id": "N1",
+   "text": "\u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 133,
+    "n": 133,
+    "pct": 100.0,
+    "ci": [
+     97.19,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "N2",
+   "text": "Testable constant decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 149,
+    "n": 149,
+    "pct": 100.0,
+    "ci": [
+     97.49,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "N3",
+   "text": "Concept precision of scorable Tier C glosses \u2265 90%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 105,
+    "n": 129,
+    "pct": 81.4,
+    "ci": [
+     73.81,
+     87.17
+    ]
+   }
+  },
+  {
+   "id": "N4",
+   "text": "Tier C glosses on \u2265 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 81,
+    "n": 148,
+    "pct": 54.73,
+    "ci": [
+     46.69,
+     62.53
+    ]
+   }
+  },
+  {
+   "id": "N5",
+   "text": "Misses route-valid more often than the control (binomial p < 0.01, \u2265 5 misses)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 3.690970177763389e-15,
+    "misses": {
+     "k": 36,
+     "n": 39,
+     "pct": 92.31,
+     "ci": [
+      79.68,
+      97.35
+     ]
+    },
+    "control": {
+     "k": 720,
+     "n": 2264,
+     "pct": 31.8,
+     "ci": [
+      29.92,
+      33.75
+     ]
+    }
+   }
+  },
+  {
+   "id": "N6",
+   "text": "\u2265 80% of reference misses are route-valid",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 36,
+    "n": 39,
+    "pct": 92.31,
+    "ci": [
+     79.68,
+     97.35
+    ]
+   }
+  },
+  {
+   "id": "N7",
+   "text": "Control route-valid rate \u2264 35%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 720,
+    "n": 2264,
+    "pct": 31.8,
+    "ci": [
+     29.92,
+     33.75
+    ]
+   }
+  }
+ ]
+}

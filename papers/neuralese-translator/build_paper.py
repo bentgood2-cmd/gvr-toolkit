@@ -168,6 +168,11 @@ def headline():
         b = RD["A12"]
         s += (f"A replication on a fresh set restored reference-step precision to {b['concept_precision_tierC']['k']}/{b['concept_precision_tierC']['n']} with every unit identified; a route-validity judge "
               f"(false-positive rate {pct(b['route_control'])}% on refuted candidates) found all {b['route_misses']['n']} of its misses valid, too few to test. ")
+    if "A13" in RD:
+        b = RD["A13"]
+        s += (f"Unchanged, the translator transferred to CODI-GPT2: {b['identified']['k']}/{b['identified']['n']} units identified, causal glosses on "
+              f"{pct(b['problems_tierC'])}% of correct problems, and {b['route_misses']['k']} of {b['route_misses']['n']} reference misses route-valid against a control rate of "
+              f"{pct(b['route_control'])}%. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

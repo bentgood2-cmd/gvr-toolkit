@@ -220,6 +220,17 @@ if 'A12' in RD:
         e = m['expr'].replace('*', '×')
         need(paper, e[1:-1] if e.startswith('(') and e.endswith(')') else e, label=f"A12 miss {m['expr']}")
 
+# ---- A13: CODI-GPT2 ----
+if 'A13' in RD:
+    a = RD['A13']; u = a['miss_units']
+    def f13(x): return f"| {p(x)}% ({kn(x)}) |"
+    for key in ('identified', 'decoys_rejected', 'problems_tierC', 'concept_precision_tierC', 'tierC_acceptable', 'route_misses', 'route_control'):
+        need(paper, f13(a[key]), label=f'Table 10 {key}')
+    need(paper, f"p = {a['binomial_p']:.1e}", label='A13 p')
+    need(paper, f"{u['k']} of {u['n']} units have a route-valid form (p = {u['p']:.1e}", label='A13 units')
+    need(paper, f"accuracy {p(a['accuracy'])}%; {a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses", label='Table 10 caption')
+    need(paper, f"every gloss unit was identified ({a['identified']['k']} of {a['identified']['n']})", label='abstract A13')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

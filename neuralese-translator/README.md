@@ -16,7 +16,7 @@ for concepts no expression describes, and interchange readouts that name an arbi
 ## Results in brief
 
 <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. 74 of 85 pre-registered predictions held; the 11 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2) are reported as such.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. Unchanged, the translator transferred to CODI-GPT2: 133/133 units identified, causal glosses on 54.73% of correct problems, and 36 of 39 reference misses route-valid against a control rate of 31.8%. 80 of 92 pre-registered predictions held; the 12 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3) are reported as such.
 <!-- HEADLINE:END -->
 
 <!-- RESULTS:BEGIN -->
@@ -35,8 +35,8 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 <!-- RESULTS:END -->
 
 Every round was pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set. The
-translation results are on six toy latent reasoners (~0.8 M parameters each) trained here; the released CODI-Llama-3.2-1B
-was audited for causal faithfulness against reference solutions (`codi/`), not translated.
+exact-ground-truth translation results are on six toy latent reasoners (~0.8 M parameters each) trained here; the released
+CODI-Llama-3.2-1B (`codi/`) and CODI-GPT2 (`codi_gpt2/`) were translated gold-free and scored against reference solutions.
 
 ## Quick start
 
@@ -58,7 +58,8 @@ python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # re
 | `MANIFEST*.sha256` | SHA-256 freezes (pre-registration and confirmatory). |
 | `DEVIATIONS.md` | Deviations from pre-registration, recorded before the affected held-out run. |
 | `REPORT.md` | The running report written during the rounds. |
-| `codi/` | Rounds A7–A8: the causal faithfulness audit and twin-interchange test of the released CODI-Llama-3.2-1B on GSM8k. |
+| `codi/` | Rounds A7–A12 on the released CODI-Llama-3.2-1B (GSM8k): causal audit, twin interchange, gold-free translators, route validity. |
+| `codi_gpt2/` | Round A13: the frozen translator and route judge on the released CODI-GPT2. |
 | `docs/` | Architecture, method, user guide, API reference, evaluation, reproducibility. |
 | `CHANGELOG.md` | One version per round. |
 
