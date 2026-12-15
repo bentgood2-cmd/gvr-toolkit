@@ -240,6 +240,15 @@ if 'A14' in RD:
     need(paper, f"a gap of {a['acc_difference']:g} points", label='A14 gap')
     need(paper, f"answers were right {p(a['acc_with_unit'])}% of the time when it verified a thought and {p(a['acc_without_unit'])}%", label='abstract A14')
 
+# ---- A15: monitor v2 ----
+if 'A15' in RD:
+    a = RD['A15']
+    for key in ('auroc_v2', 'auroc_u', 'auroc_difficulty_occ', 'strat_auroc_v2_steps'):
+        need(paper, f"| {a[key]:.4f} |", label=f'Table 12 {key}')
+    for key in ('mh_verified_steps', 'mh_refuted_steps', 'mh_verified_occ'):
+        x = a[key]; need(paper, f"| {x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g}) |", label=f'Table 12 {key}')
+    need(paper, f"run once; {a['correct']} answered correctly)", label='Table 12 caption')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

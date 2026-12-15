@@ -1,0 +1,199 @@
+{
+ "split": "heldout",
+ "n": 219,
+ "correct": 97,
+ "auroc_v2": 0.708,
+ "auroc_u": 0.6427,
+ "auroc_minus_refuted": 0.7004,
+ "auroc_difficulty_occ": 0.6539,
+ "mh_verified_steps": {
+  "OR": 4.829,
+  "ci": [
+   2.39,
+   9.756
+  ]
+ },
+ "tables_verified_steps": {
+  "1": [
+   1,
+   1,
+   4,
+   4
+  ],
+  "2": [
+   17,
+   3,
+   19,
+   17
+  ],
+  "3": [
+   20,
+   1,
+   18,
+   29
+  ],
+  "4": [
+   8,
+   8,
+   7,
+   23
+  ],
+  "5": [
+   0,
+   11,
+   3,
+   25
+  ]
+ },
+ "mh_refuted_steps": {
+  "OR": 0.235,
+  "ci": [
+   0.109,
+   0.506
+  ]
+ },
+ "tables_refuted_steps": {
+  "1": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "2": [
+   19,
+   18,
+   17,
+   2
+  ],
+  "3": [
+   20,
+   28,
+   18,
+   2
+  ],
+  "4": [
+   13,
+   28,
+   2,
+   3
+  ],
+  "5": [
+   3,
+   30,
+   0,
+   6
+  ]
+ },
+ "mh_verified_occ": {
+  "OR": 4.695,
+  "ci": [
+   2.449,
+   9.002
+  ]
+ },
+ "tables_verified_occ": {
+  "0": [
+   0,
+   0,
+   3,
+   2
+  ],
+  "1": [
+   1,
+   0,
+   7,
+   5
+  ],
+  "2": [
+   13,
+   1,
+   14,
+   17
+  ],
+  "3": [
+   14,
+   8,
+   19,
+   25
+  ],
+  "4": [
+   13,
+   3,
+   2,
+   28
+  ],
+  "5": [
+   2,
+   9,
+   3,
+   6
+  ],
+  "6": [
+   3,
+   3,
+   3,
+   15
+  ]
+ },
+ "strat_auroc_v2_steps": 0.7354,
+ "strat_auroc_v2_occ": 0.7054,
+ "predictions": [
+  {
+   "id": "Q1",
+   "text": "AUROC of v2 \u2265 0.65",
+   "verdict": "confirmed",
+   "observed": 0.708
+  },
+  {
+   "id": "Q2",
+   "text": "AUROC of v2 exceeds the difficulty proxy",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.708,
+    "occ": 0.6539
+   }
+  },
+  {
+   "id": "Q3",
+   "text": "MH OR (verified, by steps) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 4.829,
+    "ci": [
+     2.39,
+     9.756
+    ]
+   }
+  },
+  {
+   "id": "Q4",
+   "text": "MH OR (refuted, by steps) CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.235,
+    "ci": [
+     0.109,
+     0.506
+    ]
+   }
+  },
+  {
+   "id": "Q5",
+   "text": "Within-stratum AUROC of v2 (steps) \u2265 0.60",
+   "verdict": "confirmed",
+   "observed": 0.7354
+  },
+  {
+   "id": "Q6",
+   "text": "MH OR (verified, by occurrences) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 4.695,
+    "ci": [
+     2.449,
+     9.002
+    ]
+   }
+  }
+ ]
+}

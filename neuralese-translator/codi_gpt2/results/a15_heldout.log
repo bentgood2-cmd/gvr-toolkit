@@ -1,0 +1,254 @@
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 302 4 s
+1 303 7 s
+2 307 10 s
+3 308 16 s
+4 311 18 s
+5 312 21 s
+6 315 30 s
+7 316 35 s
+8 321 37 s
+9 330 41 s
+10 337 42 s
+11 351 45 s
+12 354 52 s
+13 358 56 s
+14 362 61 s
+15 365 62 s
+16 369 69 s
+17 372 72 s
+18 387 79 s
+19 393 81 s
+shard 0 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 397 4 s
+1 400 9 s
+2 401 13 s
+3 411 16 s
+4 414 19 s
+5 416 21 s
+6 419 24 s
+7 431 29 s
+8 436 32 s
+9 438 37 s
+10 447 40 s
+11 449 41 s
+12 450 46 s
+13 451 50 s
+14 461 53 s
+15 490 58 s
+16 493 62 s
+17 494 71 s
+18 503 78 s
+19 504 81 s
+shard 20 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 505 13 s
+1 507 16 s
+2 508 18 s
+3 511 21 s
+4 512 24 s
+5 520 30 s
+6 523 34 s
+7 526 39 s
+8 540 42 s
+9 548 46 s
+10 555 53 s
+11 558 56 s
+12 565 57 s
+13 576 64 s
+14 584 69 s
+15 588 72 s
+16 589 75 s
+17 595 77 s
+18 619 82 s
+19 622 88 s
+shard 40 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 625 4 s
+1 628 7 s
+2 629 10 s
+3 644 14 s
+4 649 18 s
+5 650 24 s
+6 652 28 s
+7 667 30 s
+8 678 33 s
+9 679 35 s
+10 681 38 s
+11 683 41 s
+12 686 44 s
+13 696 51 s
+14 702 53 s
+15 707 55 s
+16 714 59 s
+17 728 62 s
+18 729 72 s
+19 734 76 s
+shard 60 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 739 4 s
+1 740 6 s
+2 741 10 s
+3 749 11 s
+4 758 14 s
+5 765 16 s
+6 771 23 s
+7 775 29 s
+8 778 38 s
+9 781 42 s
+10 784 44 s
+11 792 47 s
+12 798 53 s
+13 801 57 s
+14 803 61 s
+15 805 63 s
+16 806 67 s
+17 824 73 s
+18 825 76 s
+19 826 78 s
+shard 80 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 828 4 s
+1 833 6 s
+2 844 8 s
+3 846 14 s
+4 850 19 s
+5 863 22 s
+6 867 26 s
+7 885 29 s
+8 886 30 s
+9 895 36 s
+10 899 39 s
+11 901 40 s
+12 903 45 s
+13 910 47 s
+14 912 51 s
+15 914 53 s
+16 917 58 s
+17 918 62 s
+18 932 65 s
+19 936 74 s
+shard 100 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 939 3 s
+1 947 7 s
+2 952 13 s
+3 964 14 s
+4 966 21 s
+5 977 25 s
+6 978 28 s
+7 983 28 s
+8 989 33 s
+9 990 42 s
+10 998 47 s
+11 1000 48 s
+12 1003 53 s
+13 1008 61 s
+14 1012 67 s
+15 1017 71 s
+16 1019 76 s
+17 1020 79 s
+18 1021 83 s
+19 1025 86 s
+shard 120 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 1028 3 s
+1 1033 8 s
+2 1036 8 s
+3 1037 15 s
+4 1038 18 s
+5 1039 22 s
+6 1042 29 s
+7 1044 33 s
+8 1046 37 s
+9 1053 44 s
+10 1054 47 s
+11 1059 50 s
+12 1065 55 s
+13 1070 59 s
+14 1077 63 s
+15 1078 69 s
+16 1080 72 s
+17 1107 75 s
+18 1109 78 s
+19 1115 83 s
+shard 140 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 1120 2 s
+1 1122 12 s
+2 1124 15 s
+3 1129 18 s
+4 1135 27 s
+5 1139 34 s
+6 1141 41 s
+7 1150 46 s
+8 1152 49 s
+9 1155 52 s
+10 1156 57 s
+11 1157 59 s
+12 1160 62 s
+13 1168 66 s
+14 1169 70 s
+15 1173 74 s
+16 1174 79 s
+17 1175 86 s
+18 1177 90 s
+19 1179 94 s
+shard 160 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 1181 1 s
+1 1186 4 s
+2 1188 7 s
+3 1196 10 s
+4 1197 13 s
+5 1198 16 s
+6 1202 16 s
+7 1206 19 s
+8 1218 25 s
+9 1220 28 s
+10 1222 31 s
+11 1223 35 s
+12 1224 40 s
+13 1226 45 s
+14 1230 52 s
+15 1234 54 s
+16 1241 57 s
+17 1242 60 s
+18 1254 66 s
+19 1256 70 s
+shard 180 done
+/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+0 1262 4 s
+1 1263 9 s
+2 1267 15 s
+3 1268 19 s
+4 1271 21 s
+5 1272 25 s
+6 1273 27 s
+7 1275 32 s
+8 1280 34 s
+9 1283 39 s
+10 1290 41 s
+11 1294 48 s
+12 1303 52 s
+13 1304 55 s
+14 1306 59 s
+15 1308 61 s
+16 1313 64 s
+17 1315 67 s
+18 1318 71 s
+shard 200 done
+all 219

@@ -306,6 +306,14 @@ if os.path.exists(a14p):
     for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a14.py
         preds.append(dict(id=p['id'], round='A14', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A15: monitor with negative evidence, difficulty-controlled ----------------
+a15p = os.path.join(ND, 'codi_gpt2', 'results', 'a15_heldout_results.json')
+if os.path.exists(a15p):
+    X = json.load(open(a15p))
+    R['rounds']['A15'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a15.py
+        preds.append(dict(id=p['id'], round='A15', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

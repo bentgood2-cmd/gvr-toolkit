@@ -177,6 +177,10 @@ def headline():
         b = RD["A14"]
         s += (f"Run on every problem without the gold-answer gate, it became a monitor: answers were right {pct(b['acc_with_unit'])}% of the time when it verified a thought "
               f"and {pct(b['acc_without_unit'])}% otherwise, and {pct(b['route_tierC_incorrect'])}% of the thoughts it verified on wrong answers were valid partial results. ")
+    if "A15" in RD:
+        b = RD["A15"]
+        s += (f"With negative evidence the monitor's AUROC rose to {b['auroc_v2']:.2f}, and at equal reference-solution length a verified thought multiplied "
+              f"the odds of a correct answer by {b['mh_verified_steps']['OR']:.1f} (95% CI {b['mh_verified_steps']['ci'][0]:.1f}–{b['mh_verified_steps']['ci'][1]:.1f}). ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
