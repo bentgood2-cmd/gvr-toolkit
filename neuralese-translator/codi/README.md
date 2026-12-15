@@ -1,6 +1,6 @@
-# Amendments 7–8: a released latent reasoning model (CODI-Llama-3.2-1B)
+# Amendments 7–9: a released latent reasoning model (CODI-Llama-3.2-1B)
 
-This folder holds rounds A7 and A8: the first tests on a latent reasoning model that was not trained here.
+This folder holds rounds A7, A8 and A9: the first tests on a latent reasoning model that was not trained here.
 
 ## Model
 
@@ -46,6 +46,9 @@ python3 analyze_a7.py heldout
 # 3. A8 twin interchange (~20 min)
 python3 audit8.py heldout8
 python3 analyze_a8.py heldout
+# 4. A9 gold-free translator (~45 min)
+python3 audit9.py heldout9
+python3 analyze_a9.py heldout
 ```
 
 Paths in the scripts point to `/home/claude/codi_real`, `/home/claude/codi_ckpt` and `/home/claude/llama_base`; edit `HERE`
@@ -75,6 +78,14 @@ Patching the twin's latents into the base run:
 
 Paired on 90 glosses: twin 80.0% vs donor 60.0%, exact McNemar p = 0.000277.
 Predictions H1–H4 held; H5 (≥ 90% of problems yield a usable twin) was falsified at 52.11%.
+
+**A9 (150 held-out problems, disjoint from A7's and A8's): a gold-free translator.** For each number a thought reads,
+expressions over the question's numbers (≤ 3 operands, constants 2, 7, 12, 24, 60, 100) are verified by two twins inside the
+problem: tracking (a carrier thought shows the expression's new value) and mediation (patching the twin's carrier latents into
+the base run gives the twin's answer). Accepted glosses: 36, on 29.21% of correct problems.
+Value precision 85.71% (30/35); concept precision
+87.5% (28/32); decoys rejected 34/34.
+J1, J4, J5 held; J2, J3, J6 were falsified.
 
 **Reading.** CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that
 depends on the problem, so a latent moved to another problem mostly loses its meaning.

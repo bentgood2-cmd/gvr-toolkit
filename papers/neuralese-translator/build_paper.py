@@ -151,7 +151,13 @@ def headline():
         s += (f"Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for "
               f"{pct(a8['t_carriers']['implied'])}% of readings (all carriers) and {pct(a8['t_single']['implied'])}% (one thought): CODI uses those values, "
               f"stores them redundantly, and encodes them in a problem-dependent way. ")
-    s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones predicted gains over a perfect baseline."
+    if "A9" in RD:
+        a9 = RD["A9"]
+        s += (f"A gold-free translator, verifying each gloss by twins inside its own problem, accepted {a9['accepted']} glosses on "
+              f"{pct(a9['problems_with_accepted'])}% of correctly answered problems; {pct(a9['concept_precision'])}% of the scorable ones match a reference "
+              f"solution step under the same edit. ")
+    fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
+    s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
 
 

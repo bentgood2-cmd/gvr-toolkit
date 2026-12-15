@@ -2,6 +2,11 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.10.0 — Amendment 9: a gold-free translator for CODI
+- `codi/audit9.py`: generates expressions over the question's numbers equal to a thought's lens reading and verifies each by two
+  twins inside the problem (tracking + mediation); reference solutions used only for scoring.
+- Fix before freeze: constants equal to a question number are dropped (`codi/DEVNOTE_A9.md`).
+
 ## 0.9.0 — Amendment 8: twin interchange on CODI
 - `codi/audit8.py`: builds a minimally edited twin of each GSM8k problem (one unambiguous number changed) and patches the
   twin's latents into the base run (all six, all carriers, single) against foreign donors at the same positions.

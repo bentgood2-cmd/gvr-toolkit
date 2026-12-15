@@ -170,6 +170,15 @@ if 'A8' in RD:
     need(paper, f"on {a8['n']} new held-out GSM8k problems", label='A8 n')
     need(paper, f"in {p(a8['t_all_equals_base'])}% ({kn(a8['t_all_equals_base'])}) of pairs the all-thoughts patch left the base answer unchanged", label='A8 bypass')
 
+# ---- A9: gold-free translator ----
+if 'A9' in RD:
+    a9 = RD['A9']
+    need(paper, f"accepted {a9['accepted']} glosses on {p(a9['problems_with_accepted'])}% of correctly answered held-out problems, {p(a9['concept_precision'])}% of the scorable ones", label='abstract A9')
+    for key in ('problems_with_candidate', 'problems_with_accepted', 'tracking_first_twin', 'mediation_given_tracking', 'value_precision', 'concept_precision', 'decoys_rejected'):
+        need(paper, f"| {p(a9[key])}% ({kn(a9[key])}) |", label=f'Table 6 {key}')
+    need(paper, f"so the {a9['value_precision']['n'] - a9['value_precision']['k']} misses are {a9['unique_value_misses']} distinct ones", label='A9 misses')
+    need(paper, f"{a9['accepted']} accepted glosses)", label='Table 6 caption')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

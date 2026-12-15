@@ -2437,6 +2437,571 @@
     "only_donor": 3,
     "mcnemar_p": 0.000277
    }
+  },
+  "A9": {
+   "split": "heldout",
+   "n": 150,
+   "accuracy": {
+    "k": 89,
+    "n": 150,
+    "pct": 59.33,
+    "ci": [
+     51.33,
+     66.87
+    ]
+   },
+   "problems_with_candidate": {
+    "k": 87,
+    "n": 89,
+    "pct": 97.75,
+    "ci": [
+     92.17,
+     99.38
+    ]
+   },
+   "problems_with_accepted": {
+    "k": 26,
+    "n": 89,
+    "pct": 29.21,
+    "ci": [
+     20.78,
+     39.36
+    ]
+   },
+   "candidates": 492,
+   "accepted": 36,
+   "candidates_with_twin": 393,
+   "tracking_first_twin": {
+    "k": 121,
+    "n": 393,
+    "pct": 30.79,
+    "ci": [
+     26.43,
+     35.52
+    ]
+   },
+   "mediation_given_tracking": {
+    "k": 44,
+    "n": 121,
+    "pct": 36.36,
+    "ci": [
+     28.33,
+     45.23
+    ]
+   },
+   "value_precision": {
+    "k": 30,
+    "n": 35,
+    "pct": 85.71,
+    "ci": [
+     70.62,
+     93.74
+    ]
+   },
+   "concept_precision": {
+    "k": 28,
+    "n": 32,
+    "pct": 87.5,
+    "ci": [
+     71.93,
+     95.03
+    ]
+   },
+   "unscorable_value": 1,
+   "decoys_rejected": {
+    "k": 34,
+    "n": 34,
+    "pct": 100.0,
+    "ci": [
+     89.85,
+     100.0
+    ]
+   },
+   "decoys_untestable": 7,
+   "accepted_without_decoy": 2,
+   "accepted_examples": [
+    {
+     "problem": 317,
+     "expr": "(24° * 5)",
+     "value": 120.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 317,
+     "expr": "((4 * 5) * 6)",
+     "value": 120.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 317,
+     "expr": "((4 * 6) * 5)",
+     "value": 120.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 321,
+     "expr": "(4 / 2°)",
+     "value": 2.0,
+     "carriers": [
+      0,
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 375,
+     "expr": "(12° - 6)",
+     "value": 6.0,
+     "carriers": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 376,
+     "expr": "(40 / 2°)",
+     "value": 20.0,
+     "carriers": [
+      0,
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": null
+     }
+    },
+    {
+     "problem": 418,
+     "expr": "(4 * 5)",
+     "value": 20.0,
+     "carriers": [
+      0,
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 536,
+     "expr": "(10 - 4)",
+     "value": 6.0,
+     "carriers": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 557,
+     "expr": "(21 - 7°)",
+     "value": 14.0,
+     "carriers": [
+      0,
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 558,
+     "expr": "(24 / 2°)",
+     "value": 12.0,
+     "carriers": [
+      0,
+      1,
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 573,
+     "expr": "(60° * (2 + 2))",
+     "value": 240.0,
+     "carriers": [
+      0,
+      4
+     ],
+     "score": {
+      "value": false,
+      "concept": null
+     }
+    },
+    {
+     "problem": 592,
+     "expr": "((13 + 4) + 4)",
+     "value": 21.0,
+     "carriers": [
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 625,
+     "expr": "(10 * 20)",
+     "value": 200.0,
+     "carriers": [
+      1,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 723,
+     "expr": "(13 + 20)",
+     "value": 33.0,
+     "carriers": [
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 723,
+     "expr": "(170 + 23)",
+     "value": 193.0,
+     "carriers": [
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 822,
+     "expr": "((1.2 * 5) * 30)",
+     "value": 180.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 822,
+     "expr": "((1.2 * 30) * 5)",
+     "value": 180.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 848,
+     "expr": "(40 / 2°)",
+     "value": 20.0,
+     "carriers": [
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 848,
+     "expr": "(50 - 20)",
+     "value": 30.0,
+     "carriers": [
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 878,
+     "expr": "((32 - 14) / 2°)",
+     "value": 9.0,
+     "carriers": [
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1007,
+     "expr": "(5 + 9)",
+     "value": 14.0,
+     "carriers": [
+      0,
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1037,
+     "expr": "(11 * 2)",
+     "value": 22.0,
+     "carriers": [
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1037,
+     "expr": "(11 + 11)",
+     "value": 22.0,
+     "carriers": [
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1090,
+     "expr": "(2° + (12° * 6))",
+     "value": 74.0,
+     "carriers": [
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1097,
+     "expr": "(12 * 35)",
+     "value": 420.0,
+     "carriers": [
+      1,
+      2
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1101,
+     "expr": "((3.5 * 8) + 8)",
+     "value": 36.0,
+     "carriers": [
+      4
+     ],
+     "score": {
+      "value": false,
+      "concept": false
+     }
+    },
+    {
+     "problem": 1186,
+     "expr": "((3 + 3) + 3)",
+     "value": 9.0,
+     "carriers": [
+      1
+     ],
+     "score": {
+      "value": true,
+      "concept": null
+     }
+    },
+    {
+     "problem": 1186,
+     "expr": "(5 + 5)",
+     "value": 10.0,
+     "carriers": [
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1186,
+     "expr": "(2° * 5)",
+     "value": 10.0,
+     "carriers": [
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1207,
+     "expr": "((26 + 46) + 56)",
+     "value": 128.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": false,
+      "concept": false
+     }
+    },
+    {
+     "problem": 1207,
+     "expr": "((26 + 56) + 46)",
+     "value": 128.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": false,
+      "concept": false
+     }
+    },
+    {
+     "problem": 1207,
+     "expr": "((46 + 56) + 26)",
+     "value": 128.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": false,
+      "concept": false
+     }
+    },
+    {
+     "problem": 1223,
+     "expr": "(0.25 * 16)",
+     "value": 4.0,
+     "carriers": [
+      1,
+      2
+     ],
+     "score": {
+      "value": null,
+      "concept": null
+     }
+    },
+    {
+     "problem": 1259,
+     "expr": "(60° * (2 + 2))",
+     "value": 240.0,
+     "carriers": [
+      0,
+      4,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1295,
+     "expr": "((1.25 * 3) + 1.25)",
+     "value": 5.0,
+     "carriers": [
+      1,
+      5
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    },
+    {
+     "problem": 1315,
+     "expr": "(60° / 4)",
+     "value": 15.0,
+     "carriers": [
+      4
+     ],
+     "score": {
+      "value": true,
+      "concept": true
+     }
+    }
+   ],
+   "unique_value_concepts": 29,
+   "unique_value_misses": 3
   }
  },
  "training": {
@@ -3568,11 +4133,101 @@
      63.32
     ]
    }
+  },
+  {
+   "id": "J1",
+   "round": "A9",
+   "text": "The generator proposes a candidate on ≥ 60% of problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 87,
+    "n": 89,
+    "pct": 97.75,
+    "ci": [
+     92.17,
+     99.38
+    ]
+   }
+  },
+  {
+   "id": "J2",
+   "round": "A9",
+   "text": "At least one gloss is accepted on ≥ 30% of problems",
+   "verdict": "falsified",
+   "observed": {
+    "k": 26,
+    "n": 89,
+    "pct": 29.21,
+    "ci": [
+     20.78,
+     39.36
+    ]
+   }
+  },
+  {
+   "id": "J3",
+   "round": "A9",
+   "text": "Value precision of accepted glosses ≥ 90%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 30,
+    "n": 35,
+    "pct": 85.71,
+    "ci": [
+     70.62,
+     93.74
+    ]
+   }
+  },
+  {
+   "id": "J4",
+   "round": "A9",
+   "text": "Concept precision of scorable accepted glosses ≥ 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 28,
+    "n": 32,
+    "pct": 87.5,
+    "ci": [
+     71.93,
+     95.03
+    ]
+   }
+  },
+  {
+   "id": "J5",
+   "round": "A9",
+   "text": "Decoys rejected in ≥ 95% of cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 34,
+    "n": 34,
+    "pct": 100.0,
+    "ci": [
+     89.85,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "J6",
+   "round": "A9",
+   "text": "Mediation given first-twin tracking ≥ 60%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 44,
+    "n": 121,
+    "pct": 36.36,
+    "ci": [
+     28.33,
+     45.23
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 59,
-  "confirmed": 56,
-  "falsified": 3
+  "total": 65,
+  "confirmed": 59,
+  "falsified": 6
  }
 }

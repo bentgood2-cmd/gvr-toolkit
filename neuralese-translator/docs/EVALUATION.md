@@ -1,11 +1,11 @@
 # Evaluation
 
-Nine rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
-1,500 synthetic problems in A0–A6; 200 and 150 GSM8k test problems (disjoint) in A7 and A8. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
+Ten rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
+1,500 synthetic problems in A0–A6; 200, 150 and 150 GSM8k test problems (disjoint) in A7, A8 and A9. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
 the raw results by `papers/neuralese-translator/compute_results.py`.
 
 **Headline.** <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. 56 of 59 pre-registered predictions held; the 3 falsified ones predicted gains over a perfect baseline.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. 59 of 65 pre-registered predictions held; the 6 falsified ones (P3, P5, H5, J2, J3, J6) are reported as such.
 <!-- HEADLINE:END -->
 
 ## Rounds
@@ -21,6 +21,7 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A6 | `PREREG_AMENDMENT_6.md` | Can it read a chain of arbitrary steps? | M6 (M5 regression) | `heldout7.json` |
 | A7 | `codi/PREREG_AMENDMENT_7.md` (+ addendum) | On a released latent model, are readable intermediate values causally used? | CODI-Llama-3.2-1B | `codi/splits.json` (GSM8k test) |
 | A8 | `codi/PREREG_AMENDMENT_8.md` | Why do single-thought swaps fail: context, redundancy, or bypass? | CODI-Llama-3.2-1B | `codi/splits_a8.json` (GSM8k test) |
+| A9 | `codi/PREREG_AMENDMENT_9.md` | Can a translator with no reference solution verify glosses inside the problem? | CODI-Llama-3.2-1B | `codi/splits_a9.json` (GSM8k test) |
 
 ## Results by round
 
@@ -45,7 +46,9 @@ See [`../codi/README.md`](../codi/README.md) and §6.9–6.10 of the paper. Both
 as the readout, so they test causal faithfulness of readable values, not translation of unknown content. A7 found that
 latents copied from other problems rarely carry their value; A8 found that latents from a minimally edited twin of the
 same problem do (78% with every carrier thought swapped), so CODI uses its values but stores them redundantly and encodes
-them per problem.
+them per problem. A9 removed the reference solutions from the translator: expressions over the question's numbers,
+verified by twins inside the problem, gave 36 accepted glosses on 29% of correct problems, 87.5% matching a reference step
+under the same edit, with every decoy rejected.
 
 ## Falsified predictions
 
@@ -55,6 +58,9 @@ coverage. On M1 the lens was already 100% correct, so neither could happen. They
 
 H5 (round A8) predicted that at least 90% of correctly answered GSM8k problems would yield a usable twin; 52% did. The
 twin results describe the problems where a clean one-number edit exists.
+
+J2, J3 and J6 (round A9): coverage was 29.21% against a predicted 30%; value precision 85.71% against 90% (5 misses, 3
+distinct, one problem contributing three orderings of the same sum); mediation given tracking 36.36% against 60%.
 
 ## Deviations
 
@@ -68,7 +74,7 @@ Each was recorded in `DEVIATIONS.md` or the paper before the affected held-out r
 
 ## Defects found in our own tooling
 
-Twenty, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
+Twenty-one, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
 
 1. **False acceptance on unverifiable steps (A1).** Where a later "× 0" erases a step's value, substitution and intervention
    pass for any value; 74 of 74 glosses accepted on M2 dev by the no-repair path were wrong. Fix: informative
@@ -76,7 +82,7 @@ Twenty, each fixed on dev data before the affected round's freeze. The two verif
 2. **Item-level ambiguity for symbols (A4).** Two symbols with the same next-step value for a problem cannot be separated on
    that problem. Fixed by the transplant test (A5).
 
-Two in discovery (unknown table cells; an unsupported extra symbol), five in the CODI harness and eleven in the earlier harness. The full list is in §7 of
+Two in discovery (unknown table cells; an unsupported extra symbol), six in the CODI harness and eleven in the earlier harness. The full list is in §7 of
 the paper.
 
 ## Threats to validity
