@@ -231,6 +231,15 @@ if 'A13' in RD:
     need(paper, f"accuracy {p(a['accuracy'])}%; {a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses", label='Table 10 caption')
     need(paper, f"every gloss unit was identified ({a['identified']['k']} of {a['identified']['n']})", label='abstract A13')
 
+# ---- A14: monitor ----
+if 'A14' in RD:
+    a = RD['A14']
+    for key in ('acc_with_unit', 'acc_without_unit', 'unit_share_correct', 'unit_share_incorrect', 'route_tierC_incorrect', 'route_tierC_correct', 'route_control_incorrect'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 11 {key}')
+    need(paper, f"AUROC of the number of verified units {a['auroc']:.4f}", label='Table 11 caption')
+    need(paper, f"a gap of {a['acc_difference']:g} points", label='A14 gap')
+    need(paper, f"answers were right {p(a['acc_with_unit'])}% of the time when it verified a thought and {p(a['acc_without_unit'])}%", label='abstract A14')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

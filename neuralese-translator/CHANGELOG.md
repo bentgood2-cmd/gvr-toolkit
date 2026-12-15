@@ -2,6 +2,11 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.15.0 — Amendment 14: a gold-free monitor on CODI-GPT2
+- `codi_gpt2/audit14.py`: audit11's loop verbatim without the correctness gate (`test_a14.py`: identical rows on correct problems).
+- Held-out (400 problems): accuracy 63.28% with a verified thought vs 35.66% without; AUROC 0.6245;
+  59/62 verified thoughts on wrong answers route-valid. O2–O5 confirmed; O1 falsified.
+
 ## 0.14.0 — Amendment 13: transfer to CODI-GPT2
 - `codi_gpt2/`: LoRA merge for GPT-2's Conv1D layers (delta transposed), a model module with codi_model's interface installed by
   `gpt2_shim.py`, so the frozen A11 translator and A12 judge run unchanged. Dev accuracy 43.67% (paper 43.7%).

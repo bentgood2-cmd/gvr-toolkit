@@ -173,6 +173,10 @@ def headline():
         s += (f"Unchanged, the translator transferred to CODI-GPT2: {b['identified']['k']}/{b['identified']['n']} units identified, causal glosses on "
               f"{pct(b['problems_tierC'])}% of correct problems, and {b['route_misses']['k']} of {b['route_misses']['n']} reference misses route-valid against a control rate of "
               f"{pct(b['route_control'])}%. ")
+    if "A14" in RD:
+        b = RD["A14"]
+        s += (f"Run on every problem without the gold-answer gate, it became a monitor: answers were right {pct(b['acc_with_unit'])}% of the time when it verified a thought "
+              f"and {pct(b['acc_without_unit'])}% otherwise, and {pct(b['route_tierC_incorrect'])}% of the thoughts it verified on wrong answers were valid partial results. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

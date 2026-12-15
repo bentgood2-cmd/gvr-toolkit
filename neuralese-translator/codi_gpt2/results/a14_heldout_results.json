@@ -1,0 +1,201 @@
+{
+ "split": "heldout",
+ "n": 400,
+ "accuracy": {
+  "k": 178,
+  "n": 400,
+  "pct": 44.5,
+  "ci": [
+   39.7,
+   49.4
+  ]
+ },
+ "auroc": 0.6245,
+ "acc_with_unit": {
+  "k": 81,
+  "n": 128,
+  "pct": 63.28,
+  "ci": [
+   54.66,
+   71.13
+  ]
+ },
+ "acc_without_unit": {
+  "k": 97,
+  "n": 272,
+  "pct": 35.66,
+  "ci": [
+   30.21,
+   41.52
+  ]
+ },
+ "unit_share_correct": {
+  "k": 81,
+  "n": 178,
+  "pct": 45.51,
+  "ci": [
+   38.36,
+   52.84
+  ]
+ },
+ "unit_share_incorrect": {
+  "k": 47,
+  "n": 222,
+  "pct": 21.17,
+  "ci": [
+   16.31,
+   27.01
+  ]
+ },
+ "score_hist": {
+  "0": [
+   97,
+   175
+  ],
+  "1": [
+   59,
+   37
+  ],
+  "2": [
+   20,
+   9
+  ],
+  "3": [
+   2,
+   1
+  ]
+ },
+ "route_tierC_incorrect": {
+  "k": 59,
+  "n": 62,
+  "pct": 95.16,
+  "ci": [
+   86.71,
+   98.34
+  ]
+ },
+ "route_tierC_correct": {
+  "k": 141,
+  "n": 152,
+  "pct": 92.76,
+  "ci": [
+   87.51,
+   95.91
+  ]
+ },
+ "route_control_incorrect": {
+  "k": 1244,
+  "n": 4155,
+  "pct": 29.94,
+  "ci": [
+   28.57,
+   31.35
+  ]
+ },
+ "route_control_all": {
+  "k": 2085,
+  "n": 6680,
+  "pct": 31.21,
+  "ci": [
+   30.11,
+   32.33
+  ]
+ },
+ "problems_tierC_correct": {
+  "k": 81,
+  "n": 178,
+  "pct": 45.51,
+  "ci": [
+   38.36,
+   52.84
+  ]
+ },
+ "acc_difference": 27.62,
+ "predictions": [
+  {
+   "id": "O1",
+   "text": "Monitor AUROC \u2265 0.65",
+   "verdict": "falsified",
+   "observed": 0.6245
+  },
+  {
+   "id": "O2",
+   "text": "Accuracy with a Tier C unit exceeds accuracy without by \u2265 15 points",
+   "verdict": "confirmed",
+   "observed": {
+    "diff": 27.62,
+    "with_": {
+     "k": 81,
+     "n": 128,
+     "pct": 63.28,
+     "ci": [
+      54.66,
+      71.13
+     ]
+    },
+    "without": {
+     "k": 97,
+     "n": 272,
+     "pct": 35.66,
+     "ci": [
+      30.21,
+      41.52
+     ]
+    }
+   }
+  },
+  {
+   "id": "O3",
+   "text": "Share of incorrect problems with a unit \u2264 half the share among correct ones",
+   "verdict": "confirmed",
+   "observed": {
+    "incorrect": {
+     "k": 47,
+     "n": 222,
+     "pct": 21.17,
+     "ci": [
+      16.31,
+      27.01
+     ]
+    },
+    "correct": {
+     "k": 81,
+     "n": 178,
+     "pct": 45.51,
+     "ci": [
+      38.36,
+      52.84
+     ]
+    }
+   }
+  },
+  {
+   "id": "O4",
+   "text": "\u2265 60% of Tier C glosses on incorrect problems are route-valid",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 59,
+    "n": 62,
+    "pct": 95.16,
+    "ci": [
+     86.71,
+     98.34
+    ]
+   }
+  },
+  {
+   "id": "O5",
+   "text": "Tier C glosses on \u2265 45% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 81,
+    "n": 178,
+    "pct": 45.51,
+    "ci": [
+     38.36,
+     52.84
+    ]
+   }
+  }
+ ]
+}
