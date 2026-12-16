@@ -18,3 +18,11 @@ fastapi, uvicorn, matplotlib, markdown, pytest) are not redistributed here and a
 used under their own licences.
 
 The neuralese-translator's latent reasoners follow the design of Coconut (facebookresearch/coconut, MIT) and its logit-lens generator follows CODI's `probe_latent_token.py` (zhenyi4/codi). Both were read as references; no code or weights from either project are included.
+
+The neuralese-translator's CODI audit (`neuralese-translator/codi/`) includes the GSM8k test set (`gsm8k_test.parquet`,
+openai/gsm8k, MIT licence, Copyright (c) 2021 OpenAI) and a donor bank of latent vectors computed from the
+zen-E/CODI-llama3.2-1b-Instruct model (MIT). The model weights themselves are not included.
+
+Round A13 (`neuralese-translator/codi_gpt2/`) runs the released zen-E/CODI-gpt2 checkpoint (MIT) with the GPT-2
+configuration and tokenizer from openai-community/gpt2 (MIT). Only `config.json` (derived) and a checkpoint hash are included;
+the weights are not.

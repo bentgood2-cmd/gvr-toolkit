@@ -141,7 +141,48 @@ def headline():
         a6 = RD["A6"]
         s += (f"On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached "
               f"{pct(a6['precision'])}% precision at {pct(a6['coverage'])}% coverage. ")
-    s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones predicted gains over a perfect baseline."
+    if "A7" in RD:
+        a7 = RD["A7"]
+        s += (f"On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in {pct(a7['decodable_among_correct'])}% of "
+              f"correctly answered problems, but {a7['single']['ok']['k']} of {a7['glosses']} such readings passed causal verification when one thought "
+              f"was swapped and {pct(a7['carriers_res']['ok'])}% when every thought showing the value was swapped. ")
+    if "A8" in RD:
+        a8 = RD["A8"]
+        s += (f"Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for "
+              f"{pct(a8['t_carriers']['implied'])}% of readings (all carriers) and {pct(a8['t_single']['implied'])}% (one thought): CODI uses those values, "
+              f"stores them redundantly, and encodes them in a problem-dependent way. ")
+    if "A9" in RD:
+        a9 = RD["A9"]
+        s += (f"A gold-free translator, verifying each gloss by twins inside its own problem, accepted {a9['accepted']} glosses on "
+              f"{pct(a9['problems_with_accepted'])}% of correctly answered problems; {pct(a9['concept_precision'])}% of the scorable ones match a reference "
+              f"solution step under the same edit. ")
+    if "A10" in RD:
+        b = RD["A10"]
+        s += (f"Shared twins with invariance tests raised that to {pct(b['problems_tierC'])}% for causally verified glosses, all "
+              f"{b['concept_precision_tierC']['n']} scorable ones matching a reference step, with {pct(b['identified'])}% identified up to algebraic equivalence. ")
+    if "A11" in RD:
+        b = RD["A11"]
+        s += (f"Editing each occurrence of a number separately then identified {b['identified']['k']} of {b['identified']['n']} gloss units on a fresh set, but only "
+              f"{pct(b['concept_precision_tierC'])}% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. ")
+    if "A12" in RD:
+        b = RD["A12"]
+        s += (f"A replication on a fresh set restored reference-step precision to {b['concept_precision_tierC']['k']}/{b['concept_precision_tierC']['n']} with every unit identified; a route-validity judge "
+              f"(false-positive rate {pct(b['route_control'])}% on refuted candidates) found all {b['route_misses']['n']} of its misses valid, too few to test. ")
+    if "A13" in RD:
+        b = RD["A13"]
+        s += (f"Unchanged, the translator transferred to CODI-GPT2: {b['identified']['k']}/{b['identified']['n']} units identified, causal glosses on "
+              f"{pct(b['problems_tierC'])}% of correct problems, and {b['route_misses']['k']} of {b['route_misses']['n']} reference misses route-valid against a control rate of "
+              f"{pct(b['route_control'])}%. ")
+    if "A14" in RD:
+        b = RD["A14"]
+        s += (f"Run on every problem without the gold-answer gate, it became a monitor: answers were right {pct(b['acc_with_unit'])}% of the time when it verified a thought "
+              f"and {pct(b['acc_without_unit'])}% otherwise, and {pct(b['route_tierC_incorrect'])}% of the thoughts it verified on wrong answers were valid partial results. ")
+    if "A15" in RD:
+        b = RD["A15"]
+        s += (f"With negative evidence the monitor's AUROC rose to {b['auroc_v2']:.2f}, and at equal reference-solution length a verified thought multiplied "
+              f"the odds of a correct answer by {b['mh_verified_steps']['OR']:.1f} (95% CI {b['mh_verified_steps']['ci'][0]:.1f}–{b['mh_verified_steps']['ci'][1]:.1f}). ")
+    fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
+    s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
 
 

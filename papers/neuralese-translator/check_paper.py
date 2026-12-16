@@ -50,8 +50,7 @@ need(paper, f"{a1['lens_all']['k']} of {c(a1['lens_all']['n'])} correct", label=
 cl = [M5[m]['new']['faults']['clean'] for m in M5]
 need(paper, f"{p(min(cl, key=lambda v: v['pct']))}–{p(max(cl, key=lambda v: v['pct']))}% of correct glosses were rejected", label='abstract FR range')
 need(paper, f"{c(a2['hypotheses'])} hypotheses", label='hypotheses')
-fals = R['tally']['falsified']
-need(paper, {0: 'all held', 1: 'all but one held', 2: 'all but two held', 3: 'all but three held'}.get(fals, f'{fals} were falsified'), label='abstract tally')
+need(paper, f"Of {R['tally']['total']} pre-registered predictions, {R['tally']['confirmed']} held", label='abstract tally')
 every_rejected = all(M5[m]['new']['faults'][f]['k'] == M5[m]['new']['faults'][f]['n'] for m in M5 for f in ('random', 'off_by_one'))
 if every_rejected:
     need(paper, 'every planted wrong gloss was rejected', label='abstract all faults')
@@ -130,6 +129,125 @@ if 'A6' in RD:
     need(paper, f"matched the true tables in {rt['1']['k']} of {rt['1']['n']} cells", label='A6 tables')
     rg = a6['regression_m5']['precision']
     need(paper, f"({kn(rg, ' of ')} glosses correct)", label='A6 M5 regression')
+
+# ---- A7: CODI audit ----
+if 'A7' in RD:
+    a7 = RD['A7']
+    need(paper, f"{p(a7['accuracy'], 1)}% ({kn(a7['accuracy'])})", label='A7 accuracy')
+    need(paper, f"{p(a7['decodable_among_correct'])}% ({kn(a7['decodable_among_correct'])})", label='A7 decodable')
+    need(paper, f"{p(a7['decodable_among_correct'])}% of correctly answered GSM8k problems", label='abstract A7 decodable')
+    need(paper, f"{a7['glosses']} glosses on {a7['problems_with_glosses']} problems", label='A7 glosses')
+    need(paper, f"none of {a7['glosses']} readings with one thought swapped, {p(a7['carriers_res']['ok'])}% with every thought", label='abstract A7'); assert a7['single']['ok']['k'] == 0
+    need(paper, f"| {kn(a7['single']['ok'])} (0%) | {p(a7['change_alt_donor'])}% ({kn(a7['change_alt_donor'])}) | {p(a7['exact_implied_alt_donor'])}% ({kn(a7['exact_implied_alt_donor'])}) | {p(a7['fault_single']['rejected'])}% ({kn(a7['fault_single']['rejected'])}) |", label='Table 4 single')
+    need(paper, f"| {kn(a7['carriers_res']['ok'])} ({p(a7['carriers_res']['ok'])}%) | {p(a7['carriers_change_alt_donor'])}% ({kn(a7['carriers_change_alt_donor'])}) | {p(a7['carriers_exact_implied_alt_donor'])}% ({kn(a7['carriers_exact_implied_alt_donor'])}) | {p(a7['fault_carriers']['rejected'])}% ({kn(a7['fault_carriers']['rejected'])}) |", label='Table 4 carriers')
+    need(paper, f"{p(a7['change_same_donor'])}% ({kn(a7['change_same_donor'])})", label='A7 same donor')
+    need(paper, f"{p(a7['zero_all_changed'])}% ({kn(a7['zero_all_changed'])})", label='A7 zero all')
+    need(paper, f"{p(a7['transplant_all_changed'])}% ({kn(a7['transplant_all_changed'])})", label='A7 transplant all')
+    ze = [x['pct'] for x in a7['zero_each_changed']]
+    need(paper, f"only {p(min(ze))}–{p(max(ze))}%", label='A7 zero each')
+    fc = a7['fault_carriers']
+    need(paper, f"where {fc['n'] - fc['rejected']['k']} wrong glosses passed against {a7['carriers_res']['ok']['k']} right ones", label='A7 fault vs right')
+    need(paper, f"almost never in h3 ({a7['glosses_by_thought'].get('3', 0)} of {a7['glosses']})", label='A7 h3')
+    a7p = [x for x in R['predictions'] if x['round'] == 'A7']
+    if all(x['verdict'] == 'confirmed' for x in a7p):
+        need(paper, f"All {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][len(a7p)]} pre-registered predictions of this round held", label='A7 tally')
+
+# ---- A8: twin interchange ----
+if 'A8' in RD:
+    a8 = RD['A8']
+    need(paper, f"did so for {p(a8['t_carriers']['implied'])}% of readings when every thought showing the value was replaced, and {p(a8['t_single']['implied'])}% when one was", label='abstract A8')
+    need(paper, f"| {p(a8['t_all_equals_twin'])}% ({kn(a8['t_all_equals_twin'])}) equal the twin's answer |", label='Table 5 all')
+    need(paper, f"| {p(a8['t_carriers']['implied'])}% ({kn(a8['t_carriers']['implied'])}) |", label='Table 5 carriers')
+    need(paper, f"| {p(a8['t_single']['implied'])}% ({kn(a8['t_single']['implied'])}) |", label='Table 5 single')
+    need(paper, f"| {p(a8['d_carriers']['implied'])}% ({kn(a8['d_carriers']['implied'])}) |", label='Table 5 donors')
+    need(paper, f"{a8['valid_twin']['k']} problems with a valid twin, {a8['glosses']} glosses", label='Table 5 caption')
+    need(paper, f"gave the twin's answer in {p(a8['t_all_twin_given_changed'])}% ({kn(a8['t_all_twin_given_changed'])})", label='A8 H4')
+    pr = a8['paired']
+    need(paper, f"on the {pr['n']} glosses where both could be run, twin latents reached the predicted answer in {p(pr['twin'])}% against {p(pr['donor'])}%", label='A8 paired')
+    need(paper, f"({pr['only_twin']} glosses where only the twin succeeded, {pr['only_donor']} where only the donor did; exact McNemar p = {pr['mcnemar_p']})", label='A8 mcnemar')
+    need(paper, f"only {p(a8['valid_twin'])}% ({kn(a8['valid_twin'])}) of correctly answered base problems", label='A8 H5')
+    need(paper, f"{p(a8['twin_found'])}% had an unambiguous number to change, and CODI answered {p(a8['twin_correct_given_found'])}% of those twins", label='A8 twin found')
+    need(paper, f"on {a8['n']} new held-out GSM8k problems", label='A8 n')
+    need(paper, f"in {p(a8['t_all_equals_base'])}% ({kn(a8['t_all_equals_base'])}) of pairs the all-thoughts patch left the base answer unchanged", label='A8 bypass')
+
+# ---- A9: gold-free translator ----
+if 'A9' in RD:
+    a9 = RD['A9']
+    need(paper, f"accepted {a9['accepted']} glosses on {p(a9['problems_with_accepted'])}% of correctly answered held-out problems, {p(a9['concept_precision'])}% of the scorable ones", label='abstract A9')
+    for key in ('problems_with_candidate', 'problems_with_accepted', 'tracking_first_twin', 'mediation_given_tracking', 'value_precision', 'concept_precision', 'decoys_rejected'):
+        need(paper, f"| {p(a9[key])}% ({kn(a9[key])}) |", label=f'Table 6 {key}')
+    need(paper, f"so the {a9['value_precision']['n'] - a9['value_precision']['k']} misses are {a9['unique_value_misses']} distinct ones", label='A9 misses')
+    need(paper, f"{a9['accepted']} accepted glosses)", label='Table 6 caption')
+
+# ---- A10: identifiable glosses ----
+if 'A10' in RD:
+    a = RD['A10']
+    for key in ('problems_tierR', 'problems_tierC', 'concept_precision_tierR', 'concept_precision_tierC', 'identified', 'decoys_rejected', 'invariance_given_change'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 7 {key}')
+    need(paper, f"raised coverage to {p(a['problems_tierC'])}% of correctly answered problems for causally verified glosses, all {a['concept_precision_tierC']['n']} scorable", label='abstract A10')
+    need(paper, f"{a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses; {a['decoys_untestable']} glosses had no testable decoy", label='Table 7 caption')
+    need(paper, f"Tier C coverage {p(a['problems_tierC_orig'])}%, decoys rejected {p(a['decoys_rejected_orig'])}%", label='A10 original rule')
+    need(paper, f"only {p(a['invariance_given_change'])}% of candidates", label='K7 text')
+    orig_verdicts = dict(K1=a['problems_tierR_orig']['pct'] >= 40, K2=a['concept_precision_tierR_orig']['pct'] >= 80,
+                         K3=a['concept_precision_tierC_orig']['pct'] >= 85, K4=a['problems_tierC_orig']['pct'] >= 25,
+                         K5=a['identified_orig']['pct'] >= 85, K6=a['decoys_rejected_orig']['pct'] >= 95, K7=a['invariance_given_change_orig']['pct'] >= 80)
+    prim = {q['id']: q['verdict'] == 'confirmed' for q in R['predictions'] if q['round'] == 'A10'}
+    n += 1
+    if orig_verdicts != prim: fails.append('A10: original rule does not give the same verdicts as the amended rule (claimed in §6.12 and §9)')
+
+# ---- A11: occurrence-level twins ----
+if 'A11' in RD:
+    a = RD['A11']
+    for key in ('identified', 'decoys_rejected', 'repeated_problems', 'problems_tierC', 'concept_precision_tierC', 'concept_precision_tierR'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 8 {key}')
+    need(paper, f"{a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses; operand coverage removed {a['coverage_rejections']} glosses", label='Table 8 caption')
+    need(paper, f"identified every gloss ({a['identified']['k']} of {a['identified']['n']})", label='abstract A11')
+    need(paper, f"A10's rule on the same rows gives {p(a['problems_tierC_a10rule'])}%", label='A11 coverage cost')
+    need(paper, f"the same {a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']} glosses miss under A10's rule", label='A11 misses')
+    n += 1
+    if a['concept_precision_tierR_a10rule']['n'] - a['concept_precision_tierR_a10rule']['k'] != a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']:
+        fails.append('A11: miss count differs under the A10 rule (claimed equal in §6.13)')
+
+# ---- A12: route validity ----
+if 'A12' in RD:
+    a = RD['A12']
+    for key in ('route_control', 'route_misses', 'route_hits', 'tierC_acceptable', 'concept_precision_tierC', 'identified', 'decoys_rejected', 'problems_tierC'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 9 {key}')
+    need(paper, f"binomial p = {a['binomial_p']:.3f}", label='A12 p')
+    need(paper, f"false-positive rate on behaviourally refuted candidates was {p(a['route_control'])}%, then found all {a['route_misses']['n']} misses", label='abstract A12')
+    need(paper, f"{a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses)", label='Table 9 caption')
+    for m in a['misses']:
+        e = m['expr'].replace('*', '×')
+        need(paper, e[1:-1] if e.startswith('(') and e.endswith(')') else e, label=f"A12 miss {m['expr']}")
+
+# ---- A13: CODI-GPT2 ----
+if 'A13' in RD:
+    a = RD['A13']; u = a['miss_units']
+    def f13(x): return f"| {p(x)}% ({kn(x)}) |"
+    for key in ('identified', 'decoys_rejected', 'problems_tierC', 'concept_precision_tierC', 'tierC_acceptable', 'route_misses', 'route_control'):
+        need(paper, f13(a[key]), label=f'Table 10 {key}')
+    need(paper, f"p = {a['binomial_p']:.1e}", label='A13 p')
+    need(paper, f"{u['k']} of {u['n']} units have a route-valid form (p = {u['p']:.1e}", label='A13 units')
+    need(paper, f"accuracy {p(a['accuracy'])}%; {a['tierR_glosses']} Tier R and {a['tierC_glosses']} Tier C glosses", label='Table 10 caption')
+    need(paper, f"every gloss unit was identified ({a['identified']['k']} of {a['identified']['n']})", label='abstract A13')
+
+# ---- A14: monitor ----
+if 'A14' in RD:
+    a = RD['A14']
+    for key in ('acc_with_unit', 'acc_without_unit', 'unit_share_correct', 'unit_share_incorrect', 'route_tierC_incorrect', 'route_tierC_correct', 'route_control_incorrect'):
+        need(paper, f"| {p(a[key])}% ({kn(a[key])}) |", label=f'Table 11 {key}')
+    need(paper, f"AUROC of the number of verified units {a['auroc']:.4f}", label='Table 11 caption')
+    need(paper, f"a gap of {a['acc_difference']:g} points", label='A14 gap')
+    need(paper, f"answers were right {p(a['acc_with_unit'])}% of the time when it verified a thought and {p(a['acc_without_unit'])}%", label='abstract A14')
+
+# ---- A15: monitor v2 ----
+if 'A15' in RD:
+    a = RD['A15']
+    for key in ('auroc_v2', 'auroc_u', 'auroc_difficulty_occ', 'strat_auroc_v2_steps'):
+        need(paper, f"| {a[key]:.4f} |", label=f'Table 12 {key}')
+    for key in ('mh_verified_steps', 'mh_refuted_steps', 'mh_verified_occ'):
+        x = a[key]; need(paper, f"| {x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g}) |", label=f'Table 12 {key}')
+    need(paper, f"run once; {a['correct']} answered correctly)", label='Table 12 caption')
 
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])

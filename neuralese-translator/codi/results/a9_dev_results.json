@@ -1,0 +1,225 @@
+{
+ "split": "dev",
+ "n": 15,
+ "accuracy": {
+  "k": 5,
+  "n": 15,
+  "pct": 33.33,
+  "ci": [
+   15.18,
+   58.29
+  ]
+ },
+ "problems_with_candidate": {
+  "k": 5,
+  "n": 5,
+  "pct": 100.0,
+  "ci": [
+   56.55,
+   100.0
+  ]
+ },
+ "problems_with_accepted": {
+  "k": 2,
+  "n": 5,
+  "pct": 40.0,
+  "ci": [
+   11.76,
+   76.93
+  ]
+ },
+ "candidates": 27,
+ "accepted": 4,
+ "candidates_with_twin": 15,
+ "tracking_first_twin": {
+  "k": 8,
+  "n": 15,
+  "pct": 53.33,
+  "ci": [
+   30.12,
+   75.19
+  ]
+ },
+ "mediation_given_tracking": {
+  "k": 4,
+  "n": 8,
+  "pct": 50.0,
+  "ci": [
+   21.52,
+   78.48
+  ]
+ },
+ "value_precision": {
+  "k": 2,
+  "n": 2,
+  "pct": 100.0,
+  "ci": [
+   34.24,
+   100.0
+  ]
+ },
+ "concept_precision": {
+  "k": 2,
+  "n": 2,
+  "pct": 100.0,
+  "ci": [
+   34.24,
+   100.0
+  ]
+ },
+ "unscorable_value": 2,
+ "decoys_rejected": {
+  "k": 4,
+  "n": 4,
+  "pct": 100.0,
+  "ci": [
+   51.01,
+   100.0
+  ]
+ },
+ "decoys_untestable": 0,
+ "accepted_without_decoy": 0,
+ "accepted_examples": [
+  {
+   "problem": 158,
+   "expr": "(1.5 * 4)",
+   "value": 6.0,
+   "carriers": [
+    2
+   ],
+   "score": {
+    "value": true,
+    "concept": true
+   }
+  },
+  {
+   "problem": 158,
+   "expr": "(2 * 4)",
+   "value": 8.0,
+   "carriers": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "score": {
+    "value": true,
+    "concept": true
+   }
+  },
+  {
+   "problem": 160,
+   "expr": "(17 + 7)",
+   "value": 24.0,
+   "carriers": [
+    0,
+    1,
+    4
+   ],
+   "score": {
+    "value": null,
+    "concept": null
+   }
+  },
+  {
+   "problem": 160,
+   "expr": "(7\u00b0 + 17)",
+   "value": 24.0,
+   "carriers": [
+    0,
+    1,
+    4
+   ],
+   "score": {
+    "value": null,
+    "concept": null
+   }
+  }
+ ],
+ "predictions": [
+  {
+   "id": "J1",
+   "text": "The generator proposes a candidate on \u2265 60% of problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "ci": [
+     56.55,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "J2",
+   "text": "At least one gloss is accepted on \u2265 30% of problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 2,
+    "n": 5,
+    "pct": 40.0,
+    "ci": [
+     11.76,
+     76.93
+    ]
+   }
+  },
+  {
+   "id": "J3",
+   "text": "Value precision of accepted glosses \u2265 90%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 2,
+    "n": 2,
+    "pct": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "J4",
+   "text": "Concept precision of scorable accepted glosses \u2265 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 2,
+    "n": 2,
+    "pct": 100.0,
+    "ci": [
+     34.24,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "J5",
+   "text": "Decoys rejected in \u2265 95% of cases",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 4,
+    "n": 4,
+    "pct": 100.0,
+    "ci": [
+     51.01,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "J6",
+   "text": "Mediation given first-twin tracking \u2265 60%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 4,
+    "n": 8,
+    "pct": 50.0,
+    "ci": [
+     21.52,
+     78.48
+    ]
+   }
+  }
+ ]
+}

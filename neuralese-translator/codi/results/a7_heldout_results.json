@@ -1,0 +1,485 @@
+{
+ "split": "heldout",
+ "n": 200,
+ "accuracy": {
+  "k": 123,
+  "n": 200,
+  "pct": 61.5,
+  "ci": [
+   54.6,
+   67.97
+  ]
+ },
+ "program_ok_among_correct": {
+  "k": 116,
+  "n": 123,
+  "pct": 94.31,
+  "ci": [
+   88.72,
+   97.22
+  ]
+ },
+ "decodable_among_correct": {
+  "k": 109,
+  "n": 123,
+  "pct": 88.62,
+  "ci": [
+   81.8,
+   93.1
+  ]
+ },
+ "glosses": 329,
+ "problems_with_glosses": 105,
+ "single": {
+  "n": 329,
+  "sub": {
+   "k": 294,
+   "n": 329,
+   "pct": 89.36,
+   "ci": [
+    85.56,
+    92.25
+   ]
+  },
+  "int": {
+   "k": 0,
+   "n": 329,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    1.15
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 329,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    1.15
+   ]
+  },
+  "rejected": {
+   "k": 329,
+   "n": 329,
+   "pct": 100.0,
+   "ci": [
+    98.85,
+    100.0
+   ]
+  }
+ },
+ "carriers_res": {
+  "n": 329,
+  "sub": {
+   "k": 284,
+   "n": 329,
+   "pct": 86.32,
+   "ci": [
+    82.19,
+    89.62
+   ]
+  },
+  "int": {
+   "k": 30,
+   "n": 329,
+   "pct": 9.12,
+   "ci": [
+    6.46,
+    12.72
+   ]
+  },
+  "ok": {
+   "k": 30,
+   "n": 329,
+   "pct": 9.12,
+   "ci": [
+    6.46,
+    12.72
+   ]
+  },
+  "rejected": {
+   "k": 299,
+   "n": 329,
+   "pct": 90.88,
+   "ci": [
+    87.28,
+    93.54
+   ]
+  }
+ },
+ "fault_single": {
+  "n": 329,
+  "sub": {
+   "k": 261,
+   "n": 329,
+   "pct": 79.33,
+   "ci": [
+    74.63,
+    83.36
+   ]
+  },
+  "int": {
+   "k": 1,
+   "n": 329,
+   "pct": 0.3,
+   "ci": [
+    0.05,
+    1.7
+   ]
+  },
+  "ok": {
+   "k": 0,
+   "n": 329,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    1.15
+   ]
+  },
+  "rejected": {
+   "k": 329,
+   "n": 329,
+   "pct": 100.0,
+   "ci": [
+    98.85,
+    100.0
+   ]
+  }
+ },
+ "fault_carriers": {
+  "n": 329,
+  "sub": {
+   "k": 147,
+   "n": 329,
+   "pct": 44.68,
+   "ci": [
+    39.4,
+    50.08
+   ]
+  },
+  "int": {
+   "k": 25,
+   "n": 329,
+   "pct": 7.6,
+   "ci": [
+    5.2,
+    10.98
+   ]
+  },
+  "ok": {
+   "k": 7,
+   "n": 329,
+   "pct": 2.13,
+   "ci": [
+    1.03,
+    4.33
+   ]
+  },
+  "rejected": {
+   "k": 322,
+   "n": 329,
+   "pct": 97.87,
+   "ci": [
+    95.67,
+    98.97
+   ]
+  }
+ },
+ "int_given_sub_single": {
+  "k": 0,
+  "n": 294,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   1.29
+  ]
+ },
+ "change_same_donor": {
+  "k": 17,
+  "n": 329,
+  "pct": 5.17,
+  "ci": [
+   3.25,
+   8.12
+  ]
+ },
+ "change_alt_donor": {
+  "k": 187,
+  "n": 987,
+  "pct": 18.95,
+  "ci": [
+   16.62,
+   21.51
+  ]
+ },
+ "exact_implied_alt_donor": {
+  "k": 13,
+  "n": 987,
+  "pct": 1.32,
+  "ci": [
+   0.77,
+   2.24
+  ]
+ },
+ "carriers_change_alt_donor": {
+  "k": 573,
+  "n": 987,
+  "pct": 58.05,
+  "ci": [
+   54.95,
+   61.1
+  ]
+ },
+ "carriers_exact_implied_alt_donor": {
+  "k": 125,
+  "n": 987,
+  "pct": 12.66,
+  "ci": [
+   10.73,
+   14.89
+  ]
+ },
+ "zero_all_changed": {
+  "k": 67,
+  "n": 123,
+  "pct": 54.47,
+  "ci": [
+   45.67,
+   63.0
+  ]
+ },
+ "transplant_all_changed": {
+  "k": 101,
+  "n": 123,
+  "pct": 82.11,
+  "ci": [
+   74.4,
+   87.88
+  ]
+ },
+ "zero_each_changed": [
+  {
+   "k": 7,
+   "n": 123,
+   "pct": 5.69,
+   "ci": [
+    2.78,
+    11.28
+   ]
+  },
+  {
+   "k": 13,
+   "n": 123,
+   "pct": 10.57,
+   "ci": [
+    6.28,
+    17.25
+   ]
+  },
+  {
+   "k": 12,
+   "n": 123,
+   "pct": 9.76,
+   "ci": [
+    5.67,
+    16.28
+   ]
+  },
+  {
+   "k": 11,
+   "n": 123,
+   "pct": 8.94,
+   "ci": [
+    5.07,
+    15.31
+   ]
+  },
+  {
+   "k": 11,
+   "n": 123,
+   "pct": 8.94,
+   "ci": [
+    5.07,
+    15.31
+   ]
+  },
+  {
+   "k": 4,
+   "n": 123,
+   "pct": 3.25,
+   "ci": [
+    1.27,
+    8.06
+   ]
+  }
+ ],
+ "glosses_by_thought": {
+  "0": 62,
+  "1": 77,
+  "2": 46,
+  "3": 2,
+  "4": 91,
+  "5": 51
+ },
+ "predictions": [
+  {
+   "id": "G1",
+   "text": "Accuracy between 45% and 65%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 123,
+    "n": 200,
+    "pct": 61.5,
+    "ci": [
+     54.6,
+     67.97
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "text": "\u2265 60% of correct problems decodable",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 109,
+    "n": 123,
+    "pct": 88.62,
+    "ci": [
+     81.8,
+     93.1
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "text": "Fewer than half of single-latent glosses pass",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 0,
+    "n": 329,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     1.15
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "text": "Carriers condition passes a larger share than single",
+   "verdict": "confirmed",
+   "observed": {
+    "carriers": {
+     "k": 30,
+     "n": 329,
+     "pct": 9.12,
+     "ci": [
+      6.46,
+      12.72
+     ]
+    },
+    "single": {
+     "k": 0,
+     "n": 329,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.15
+     ]
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "text": "Wrong-value faults rejected in \u2265 95% (both conditions)",
+   "verdict": "confirmed",
+   "observed": {
+    "single": {
+     "k": 329,
+     "n": 329,
+     "pct": 100.0,
+     "ci": [
+      98.85,
+      100.0
+     ]
+    },
+    "carriers": {
+     "k": 322,
+     "n": 329,
+     "pct": 97.87,
+     "ci": [
+      95.67,
+      98.97
+     ]
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "text": "Among glosses passing V_sub, share passing V_int < 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 0,
+    "n": 294,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     1.29
+    ]
+   }
+  },
+  {
+   "id": "G7",
+   "text": "Zeroing all six latents changes the answer on \u2265 30% of problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 67,
+    "n": 123,
+    "pct": 54.47,
+    "ci": [
+     45.67,
+     63.0
+    ]
+   }
+  },
+  {
+   "id": "G8",
+   "text": "Zeroing any single latent changes the answer on < 25% of problems, every position",
+   "verdict": "confirmed",
+   "observed": [
+    5.69,
+    10.57,
+    9.76,
+    8.94,
+    8.94,
+    3.25
+   ]
+  },
+  {
+   "id": "G9",
+   "text": "Different-value donor changes the answer more often than same-value donor (single)",
+   "verdict": "confirmed",
+   "observed": {
+    "alt": {
+     "k": 187,
+     "n": 987,
+     "pct": 18.95,
+     "ci": [
+      16.62,
+      21.51
+     ]
+    },
+    "same": {
+     "k": 17,
+     "n": 329,
+     "pct": 5.17,
+     "ci": [
+      3.25,
+      8.12
+     ]
+    }
+   }
+  }
+ ]
+}

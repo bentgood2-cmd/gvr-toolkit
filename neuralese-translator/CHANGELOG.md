@@ -2,6 +2,58 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.16.0 — Amendment 15: monitor with negative evidence, controlled for difficulty
+- `codi_gpt2/monitor_stats.py` (unit-tested): monitor v2 = verified units − refuted values; Mantel–Haenszel odds ratios by difficulty strata.
+- Held-out (219 problems): AUROC 0.7080 (difficulty proxy 0.6539); OR verified 4.829 (2.39–9.756), refuted 0.235
+  (0.109–0.506) at equal reference length; within-stratum AUROC 0.7354. Q1–Q6 confirmed.
+
+## 0.15.0 — Amendment 14: a gold-free monitor on CODI-GPT2
+- `codi_gpt2/audit14.py`: audit11's loop verbatim without the correctness gate (`test_a14.py`: identical rows on correct problems).
+- Held-out (400 problems): accuracy 63.28% with a verified thought vs 35.66% without; AUROC 0.6245;
+  59/62 verified thoughts on wrong answers route-valid. O2–O5 confirmed; O1 falsified.
+
+## 0.14.0 — Amendment 13: transfer to CODI-GPT2
+- `codi_gpt2/`: LoRA merge for GPT-2's Conv1D layers (delta transposed), a model module with codi_model's interface installed by
+  `gpt2_shim.py`, so the frozen A11 translator and A12 judge run unchanged. Dev accuracy 43.67% (paper 43.7%).
+- Held-out (400 problems): 133/133 units identified, decoys 149/149, Tier C on 54.73% of correct problems,
+  misses route-valid 36/39 vs control 31.8%. N1, N2, N4–N7 confirmed; N3 falsified. Run interrupted once and resumed
+  (`codi_gpt2/RUNLOG_A13.md`).
+
+## 0.13.0 — Amendment 12: route validity and a replication
+- `codi/route.py`, `codi/route_score.py`: route-validity judge (completion of ≤ 3 operands over question values, reference literals and
+  reference intermediates; no undo), read against a control of twin-refuted candidates. `codi/run_a12.py` runs the frozen A11 translator.
+- Held-out: Tier C concept precision 44/44, 65/65 units identified, decoys 61/61;
+  misses route-valid 2/2 vs control 29.58%. M1, M3–M7 confirmed; M2 falsified (too few misses).
+
+## 0.12.0 — Amendment 11: occurrence-level twins and operand coverage
+- `codi/audit11.py`: each occurrence of a number is its own operand and is edited on its own; no self-cancelling nodes; top 15;
+  every operand of a Tier R gloss needs an informative change twin.
+- No deviations after dev (`codi/DEVNOTE_A11.md`).
+- Held-out: 64/64 units identified, decoys 71/71; Tier C precision 35/43,
+  coverage 39.74%. L1, L5, L6 confirmed; L2, L3, L4 falsified.
+
+## 0.11.0 — Amendment 10: identifiable gold-free glosses on CODI
+- `codi/audit10.py`: two twins per question number that appears once, shared by all candidates; change and invariance predictions;
+  Tier R (the same thought positions track every informative twin) and Tier C (+ mediation); functional classes; constant decoys.
+- Fixes before freeze (`codi/DEVNOTE_A10.md`): decoy replaces an edited operand; consistent-position tracking (the pre-registered
+  rule is kept in the rows and gives the same verdicts).
+- Held-out: Tier C on 46.75% of correct problems, concept precision 74/74; K1–K6 confirmed, K7 falsified.
+
+## 0.10.0 — Amendment 9: a gold-free translator for CODI
+- `codi/audit9.py`: generates expressions over the question's numbers equal to a thought's lens reading and verifies each by two
+  twins inside the problem (tracking + mediation); reference solutions used only for scoring.
+- Fix before freeze: constants equal to a question number are dropped (`codi/DEVNOTE_A9.md`).
+
+## 0.9.0 — Amendment 8: twin interchange on CODI
+- `codi/audit8.py`: builds a minimally edited twin of each GSM8k problem (one unambiguous number changed) and patches the
+  twin's latents into the base run (all six, all carriers, single) against foreign donors at the same positions.
+- Fix before freeze: twins only change numbers that appear once in the question and once as a program input.
+
+## 0.8.0 — Amendment 7: a released latent reasoning model
+- `codi/`: CPU runner reproducing zhenyi4/codi inference for CODI-Llama-3.2-1B (LoRA merged), donor bank, causal faithfulness
+  audit (single and carrier substitution, wrong-value faults, ablations) on 200 held-out GSM8k test problems.
+- Pre-registration, addendum (G7–G9), run log, manifests.
+
 ## 0.7.0 — Amendment 6: recursive interchange
 - `grow3.py`: reads a latent through the next latent whether that latent is named by number or by symbol (backward pass),
   then describes each symbol over the inputs plus earlier symbols (forward pass).

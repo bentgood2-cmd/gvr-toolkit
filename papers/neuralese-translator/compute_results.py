@@ -3,7 +3,7 @@
 Each prediction is a predicate on the scorers' JSON output, written to match its pre-registration text; verdicts are
 computed here, never typed by hand. Reads neuralese-translator/results (override with NEURALESE_DIR).
 """
-import json
+import json, math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -226,6 +226,93 @@ if os.path.exists(os.path.join(RES, 'a6_heldout7_m6.json')):
       a6['per_latent'])
     P('F7', 'A6', 'Regression on M5: precision ≥ 99%, coverage ≥ 95%',
       n5['all']['precision']['k'] >= 0.99 * n5['all']['precision']['n'] and n5['all']['coverage']['k'] >= 0.95 * n5['all']['coverage']['n'], a6['regression_m5'])
+
+# ---------------- A7: released model audit (CODI-Llama-3.2-1B; GSM8k) ----------------
+a7p = os.path.join(ND, 'codi', 'results', 'a7_heldout_results.json')
+if os.path.exists(a7p):
+    X = json.load(open(a7p))
+    keep = ('accuracy', 'program_ok_among_correct', 'decodable_among_correct', 'glosses', 'problems_with_glosses', 'single', 'carriers_res',
+            'fault_single', 'fault_carriers', 'int_given_sub_single', 'change_same_donor', 'change_alt_donor', 'exact_implied_alt_donor',
+            'carriers_change_alt_donor', 'carriers_exact_implied_alt_donor', 'zero_all_changed', 'transplant_all_changed', 'zero_each_changed',
+            'glosses_by_thought')
+    R['rounds']['A7'] = {k: X[k] for k in keep}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a7.py from predicates matching the pre-registration
+        preds.append(dict(id=p['id'], round='A7', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A8: twin interchange on CODI ----------------
+a8p = os.path.join(ND, 'codi', 'results', 'a8_heldout_results.json')
+if os.path.exists(a8p):
+    X = json.load(open(a8p))
+    R['rounds']['A8'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a8.py
+        preds.append(dict(id=p['id'], round='A8', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A9: gold-free translator on CODI ----------------
+a9p = os.path.join(ND, 'codi', 'results', 'a9_heldout_results.json')
+if os.path.exists(a9p):
+    X = json.load(open(a9p))
+    R['rounds']['A9'] = {k: v for k, v in X.items() if k != 'predictions'}
+    acc9 = X['accepted_examples']
+    uniq = {}
+    for e in acc9:
+        uniq.setdefault((e['problem'], e['value']), []).append(e)
+    miss = [k for k, es in uniq.items() if es[0]['score']['value'] is False]
+    R['rounds']['A9']['unique_value_concepts'] = len(uniq); R['rounds']['A9']['unique_value_misses'] = len(miss)
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a9.py
+        preds.append(dict(id=p['id'], round='A9', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A10: identifiable glosses on CODI ----------------
+a10p = os.path.join(ND, 'codi', 'results', 'a10_heldout_results.json')
+if os.path.exists(a10p):
+    X = json.load(open(a10p))
+    R['rounds']['A10'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a10.py
+        preds.append(dict(id=p['id'], round='A10', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A11: occurrence-level twins ----------------
+a11p = os.path.join(ND, 'codi', 'results', 'a11_heldout_results.json')
+if os.path.exists(a11p):
+    X = json.load(open(a11p))
+    R['rounds']['A11'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a11.py
+        preds.append(dict(id=p['id'], round='A11', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A12: route validity ----------------
+a12p = os.path.join(ND, 'codi', 'results', 'a12_heldout_results.json')
+if os.path.exists(a12p):
+    X = json.load(open(a12p))
+    R['rounds']['A12'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi/analyze_a12.py
+        preds.append(dict(id=p['id'], round='A12', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A13: transfer to CODI-GPT2 ----------------
+a13p = os.path.join(ND, 'codi_gpt2', 'results', 'a13_heldout_results.json')
+if os.path.exists(a13p):
+    X = json.load(open(a13p))
+    R['rounds']['A13'] = {k: v for k, v in X.items() if k != 'predictions'}
+    units = {}
+    for m in X['misses']: units.setdefault((m['problem'], m['value']), []).append(m['route'])
+    k, n = sum(any(v) for v in units.values()), len(units)
+    pc = X['route_control']['k'] / X['route_control']['n']
+    R['rounds']['A13']['miss_units'] = dict(k=k, n=n, p=sum(math.comb(n, i) * pc ** i * (1 - pc) ** (n - i) for i in range(k, n + 1)))
+    for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a13.py
+        preds.append(dict(id=p['id'], round='A13', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A14: gold-free monitor on CODI-GPT2 ----------------
+a14p = os.path.join(ND, 'codi_gpt2', 'results', 'a14_heldout_results.json')
+if os.path.exists(a14p):
+    X = json.load(open(a14p))
+    R['rounds']['A14'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a14.py
+        preds.append(dict(id=p['id'], round='A14', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A15: monitor with negative evidence, difficulty-controlled ----------------
+a15p = os.path.join(ND, 'codi_gpt2', 'results', 'a15_heldout_results.json')
+if os.path.exists(a15p):
+    X = json.load(open(a15p))
+    R['rounds']['A15'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a15.py
+        preds.append(dict(id=p['id'], round='A15', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')

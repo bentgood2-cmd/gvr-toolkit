@@ -1,6 +1,6 @@
-# Checking What a Latent Thought Means: Generate–Verify–Repair Translation of Neuralese, Tested in Seven Pre-Registered Rounds
+# Checking What a Latent Thought Means: Generate–Verify–Repair Translation of Neuralese, Tested in Sixteen Pre-Registered Rounds
 
-Dec 14, 2026 · Brett Goodwin · Archon Systems Division
+Dec 15, 2026 · Brett Goodwin · Archon Systems Division
 
 **Abstract.** Latent reasoning models think in continuous vectors ("neuralese") instead of words, which removes the chain of thought that monitors read. Neuralese has no parallel corpus, so a translation cannot be checked against a reference. We present a Generate–Verify–Repair (GVR) translator that never reads the true meaning of a latent. It proposes English glosses ("after step 1, the running value is 7"), accepts a gloss only when the model's own behaviour confirms it under intervention, and repairs or abstains otherwise. Verification uses four tests:
 - substitution of a re-encoded gloss;
@@ -8,7 +8,7 @@ Dec 14, 2026 · Brett Goodwin · Archon Systems Division
 - transplanting the latent into other problems chosen to separate the gloss from every alternative;
 - rejection of malformed glosses.
 
-When the vocabulary is not given, the translator discovers it: it searches a grammar of expressions over the inputs; it grows the grammar with learned tables when no expression fits; and it reads arbitrary concepts through the next latent by interchange. We evaluated the method on six small latent reasoners trained with a Coconut curriculum, in seven rounds, each pre-registered, frozen by hash and scored once on a fresh held-out set of 1,500 problems. The models range from a readable chain to models whose logit lens was trained to read at chance (2 of 4,473 correct) and models whose steps are arbitrary random tables. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. In the final round, recursive interchange read a model built from three chained random tables, and 4,488 of 4,488 of its accepted glosses were correct. Discovery recovered the hidden algorithm of every model it was run on, including one whose order of computation contradicted the obvious guess, and identified arbitrary concepts up to renaming. Of the pre-registered predictions, all but two held; the two falsified ones predicted gains that a perfect baseline left no room for. The evaluation also exposed fifteen defects in our own tooling, including two verifier soundness defects. All results are on toy models with about 0.8 M parameters; transfer to frontier models is untested.
+When the vocabulary is not given, the translator discovers it: it searches a grammar of expressions over the inputs; it grows the grammar with learned tables when no expression fits; and it reads arbitrary concepts through the next latent by interchange. We evaluated the method on six small latent reasoners trained with a Coconut curriculum, in seven rounds, each pre-registered, frozen by hash and scored once on a fresh held-out set of 1,500 problems, and tested two released latent reasoning models in nine more. The models range from a readable chain to models whose logit lens was trained to read at chance (2 of 4,473 correct) and models whose steps are arbitrary random tables. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. In the final round, recursive interchange read a model built from three chained random tables, and 4,488 of 4,488 of its accepted glosses were correct. Discovery recovered the hidden algorithm of every model it was run on, including one whose order of computation contradicted the obvious guess, and identified arbitrary concepts up to renaming. Of 103 pre-registered predictions, 90 held; the thirteen falsified ones are reported as such. On the released CODI-Llama-3.2-1B, a thought's logit lens read one of the reference solution's intermediate values in 88.62% of correctly answered GSM8k problems. Latents copied from other problems almost never moved the answer as the reference solution predicts (none of 329 readings with one thought swapped, 9.12% with every thought showing the value swapped), but latents from a minimally edited twin of the same problem did so for 78.49% of readings when every thought showing the value was replaced, and 21.51% when one was: CODI uses the values its thoughts show, stores each across several thoughts, and encodes it in a way that depends on the problem. A gold-free translator built on that finding, with expressions over the question's numbers verified by twins inside the problem, accepted 36 glosses on 29.21% of correctly answered held-out problems, 87.5% of the scorable ones matching a reference solution step under the same edit, and rejected every decoy. Twins shared across candidates, editing every number that appears once in the question, with invariance tests for the numbers an expression leaves out, then raised coverage to 46.75% of correctly answered problems for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% of glosses identified up to algebraic equivalence. On a further held-out set, editing each occurrence of a number separately identified every gloss (64 of 64) and rejected every testable decoy, but only 81.4% of causally verified glosses matched a reference step; by our reading, every miss is a valid decomposition that the reference solution does not use. A mechanical route-validity judge, whose false-positive rate on behaviourally refuted candidates was 29.58%, then found all 2 misses on a fresh set valid; there, 44 of 44 scorable causal glosses matched a reference step and every gloss unit was again identified. The frozen translator and judge transferred unchanged to a second released model, CODI-GPT2: on 400 held-out problems every gloss unit was identified (133 of 133), every testable decoy was rejected, causal glosses covered 54.73% of correctly answered problems, and 36 of 39 reference misses were route-valid against a control rate of 31.8% (p = 3.7e-15). Run on every problem without the gold-answer gate, the translator became a gold-free monitor: answers were right 63.28% of the time when it verified a thought and 35.66% when it did not (AUROC 0.62), and 95.16% of the thoughts it verified on wrong answers were valid partial results, so those errors happened after them. Adding negative evidence (thought values the twins refute) raised the monitor's AUROC to 0.71, and within strata of equal reference-solution length a verified thought multiplied the odds of a correct answer by 4.8 (95% CI 2.4–9.8), so the signal is not just problem difficulty. The evaluation also exposed twenty-three defects in our own tooling, including two verifier soundness defects. The translation results are on toy models with about 0.8 M parameters; on the released model, translation is gold-free but covers about half of the correctly answered problems.
 
 ## 1. Introduction
 
@@ -18,13 +18,14 @@ Translating latent thoughts back into language is hard for a basic reason, first
 
 Our answer is to make the model's own behaviour the verifier. A gloss is a claim about what a latent holds, and a claim has consequences. If latent 1 holds 7, then replacing latent 1 with a representation of 9 should change the answer in a way the gloss predicts, and dropping this latent into a different problem should make that problem behave as if its step 1 were 7. Tests of this kind are interchange interventions, the core operation of causal abstraction analysis [8, 9]. We use them not as an analysis tool applied to a known hypothesis, but as the verifier inside a Generate–Verify–Repair loop that has to find the hypothesis itself.
 
-This paper makes five contributions:
+This paper makes six contributions:
 
 1. **A GVR translator for neuralese** whose acceptance rule uses only the model's behaviour (§4.1–4.3). It never reads the true intermediate values; those are used only to score it.
 2. **A transplant test** that separates glosses no single problem can distinguish, closing the two soundness gaps that substitution and intervention leave (§4.3, §6.6).
 3. **Vocabulary discovery and growth** (§4.4–4.6): a grammar search over the inputs, learned-table primitives for concepts no expression describes, and interchange readouts that name an arbitrary concept through the latent after it, recursively.
 4. **A pre-registered evaluation in seven rounds** (§5–6) on six models built to defeat the previous round's method, with every prediction scored as written and every deviation recorded.
-5. **An account of the boundary** (§7–9): what behavioural verification cannot see, and the defects the loop found in its own tooling.
+5. **Two released latent reasoning models** (§6.9–6.17): a causal faithfulness audit of CODI-Llama-3.2-1B on GSM8k, a twin-interchange follow-up that separates redundancy and context from non-use, and a gold-free translator that verifies each gloss inside its own problem, made identifiable by shared twins, invariance tests and occurrence-level edits, and transferred unchanged to CODI-GPT2, where it also works as a gold-free monitor of correctness.
+6. **An account of the boundary** (§7–9): what behavioural verification cannot see, and the defects the loop found in its own tooling.
 
 ## 2. Background and related work
 
@@ -118,11 +119,11 @@ Each round followed the same protocol, adapted from pre-registration practice [1
 3. Develop on the shared development set (1,500 problems) only.
 4. Freeze the code, models and development state by SHA-256 in a manifest; re-check the hashes; run the held-out set once.
 
-Seven held-out sets were used, one per round. Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
+Sixteen held-out sets were used, one per round (seven synthetic, nine sampled from disjoint parts of the GSM8k test set). Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
 
 ### 5.2 Conditions
 
-Round A0 tested M1 with the hand-given chain vocabulary. A1 tested M2 with the causal-only verifier. A2 tested discovery on M3 and M2, plus the hand-given vocabulary on M3. A3 tested growth on M4 with regression on M2 and M3. A4 tested interchange readouts on M5 with regression on M4. A5 ran the old and new verifiers on the same problems for M2–M5. A6 tested recursive interchange on M6 with regression on M5.
+Round A0 tested M1 with the hand-given chain vocabulary. A1 tested M2 with the causal-only verifier. A2 tested discovery on M3 and M2, plus the hand-given vocabulary on M3. A3 tested growth on M4 with regression on M2 and M3. A4 tested interchange readouts on M5 with regression on M4. A5 ran the old and new verifiers on the same problems for M2–M5. A6 tested recursive interchange on M6 with regression on M5. A7 audited the released CODI-Llama-3.2-1B on GSM8k (§6.9); A8 tested why its single-thought swaps failed (§6.10); A9 ran a gold-free translator on it (§6.11); A10 made its glosses identifiable (§6.12); A11 edited each occurrence of a number separately (§6.13); A12 replicated A11 and judged reference misses by route validity (§6.14); A13 ran the frozen A11 translator and A12 judge on a second released model, CODI-GPT2 (§6.15); A14 ran it on every problem as a gold-free monitor (§6.16); A15 added negative evidence and controlled for difficulty (§6.17).
 
 ### 5.3 Faults
 
@@ -221,10 +222,176 @@ Recursive interchange worked backward from the answer. It read latent 2 through 
 
 On held-out problems, translation with the transplant verifier reached 100% (4,488/4,488) precision at 99.93% (4,488/4,491) coverage; every planted fault was rejected, and 3 correct glosses were rejected. The old verifier, run on the same problems, accepted 106 wrong glosses: its precision was 97.55% overall and 94.57% on latent 1, where an error in the first table compounds through two more. On M5 the new code changed nothing it should not (4,479 of 4,479 glosses correct).
 
-### 6.8 Predictions
+### 6.9 A7: a released latent reasoning model (CODI-Llama-3.2-1B)
+
+The last round left the toy models. We ran the released CODI-Llama-3.2-1B checkpoint [2] on CPU, reproducing its reference inference loop exactly, and audited it on 200 held-out problems sampled from the GSM8k test set [18]. Natural word problems have no exact semantics for "what if this step's result were v′", so this round could not test translation of unknown content. It asks a narrower question, using the only readout available, each problem's reference solution program: when a thought's logit lens reads one of the program's intermediate results, does the model use that value the way the program says? A gloss is proposed when a thought reads a reference value. It is verified by swapping in donor latents from development problems that read the same value (substitution) or other values (intervention), and comparing the model's answer with the program's implied answer. The test was run on the one thought (single) and on every thought of the problem that read the same value (carriers).
+
+CODI answered 61.5% (123/200) of the held-out problems, and in 88.62% (109/123) of the correct ones at least one thought read a reference intermediate. That gave 329 glosses on 105 problems, mostly in thoughts h0, h1, h2, h4 and h5 and almost never in h3 (2 of 329).
+
+| Condition | Glosses passing | Different-value donor changed the answer | Answer equal to the implied answer | Wrong-value faults rejected |
+|---|---|---|---|---|
+| Single thought | 0/329 (0%) | 18.95% (187/987) | 1.32% (13/987) | 100% (329/329) |
+| Every thought reading the value | 30/329 (9.12%) | 58.05% (573/987) | 12.66% (125/987) | 97.87% (322/329) |
+
+*Table 4. Causal faithfulness audit of CODI-Llama-3.2-1B on 200 held-out GSM8k problems (run once). A same-value donor changed the answer in 5.17% (17/329) of single substitutions.*
+
+Three findings follow. First, CODI's thoughts matter collectively: zeroing all six changed the answer on 54.47% (67/123) of correctly answered problems and transplanting all six from another problem on 82.11% (101/123), while zeroing any one changed it on only 3.25–10.57%. Second, foreign latents do not carry a value into a new problem: a donor reading a different value moved the answer more often than one reading the same value, so the readings carry causal signal, but the answer almost never moved to where the reference program says it should. No single-thought gloss passed, and only 9.12% passed when every thought showing the value was swapped. Round A8 (§6.10) shows that this is not because the values go unused. Third, the verifier stayed conservative on this model: it rejected every wrong-value fault in the single condition and 97.87% in the carriers condition, where 7 wrong glosses passed against 30 right ones.
+
+Two cautions limit the reading. A donor latent may carry information about its own problem beyond the number, so a failed test can mean context-dependent encoding rather than non-use; and CODI may reach the answer by a valid path other than the reference solution's. A failed gloss therefore means that the model's behaviour does not match this gloss, not that the value is unused; §6.10 tests these two cautions directly. All nine pre-registered predictions of this round held (Appendix A); the predictions, an addendum written after a 30-problem development audit, and a run log recording one environment interruption before any result was written are published with the code.
+
+### 6.10 A8: why single-thought swaps fail on CODI
+
+A7 left two explanations. If CODI encodes a value in a way that depends on the problem, a latent from a *minimally different twin of the same problem* should succeed where a foreign donor failed. If instead the answer is recomputed from the question tokens, which stay in the cache, even twin latents should not move it as the program predicts. Round A8 tested this on 150 new held-out GSM8k problems, disjoint from A7's. A twin changes one number in the question that feeds the first reference step, chosen so that the number is unambiguous (it appears once in the question and once as a program input) and every re-executed step stays a positive integer; it is used only if CODI answers it correctly. Twin latents were then patched into the base problem's run, whose question stays in the cache.
+
+| Patch into the base run | Answer equal to the predicted answer |
+|---|---|
+| All six thoughts from the twin | 81.08% (30/37) equal the twin's answer |
+| Every thought showing the value, from the twin | 78.49% (73/93) |
+| One thought, from the twin | 21.51% (20/93) |
+| Every thought showing the value, from foreign donors reading the twin's value | 60% (54/90) |
+
+*Table 5. Twin interchange on CODI-Llama-3.2-1B (150 held-out GSM8k problems, run once; 37 problems with a valid twin, 93 glosses).*
+
+The thoughts mediate the answer: patching all six twin thoughts gave exactly the twin's answer on 81.08% of pairs, and when this patch changed the answer at all, it gave the twin's answer in 96.77% (30/31). Values are stored redundantly: swapping every thought showing the value reached the predicted answer 78.49% of the time, one thought only 21.51%. And the encoding depends on the problem: on the 90 glosses where both could be run, twin latents reached the predicted answer in 80% against 60% for foreign donors at the same positions (21 glosses where only the twin succeeded, 3 where only the donor did; exact McNemar p = 0.000277). So bypass does not explain the A7 failures: CODI mostly uses the values its thoughts show, although in 16.22% (6/37) of pairs the all-thoughts patch left the base answer unchanged. A7's low pass rates came from redundancy and context, and, for the donors, from alternatives of arbitrary size: A8's donors read the twin's value, close to the original, which is a likely reason they did much better here than in A7, a comparison that was not pre-registered.
+
+One prediction failed: only 52.11% (37/71) of correctly answered base problems yielded a usable twin, against the predicted 90%. 64.79% had an unambiguous number to change, and CODI answered 80.43% of those twins correctly. The twin results therefore describe the problems where a clean one-number edit exists.
+
+### 6.11 A9: a gold-free translator for CODI
+
+Rounds A7 and A8 read CODI through the human-written reference solutions. Round A9 removed them from the translator. **Generate:** for each number N a thought's lens reads, list expressions over the question's own numbers (plus the constants 2, 7, 12, 24, 60 and 100, marked °), with up to three operands, that equal N; keep the three simplest. **Verify, inside the problem:** build a twin that changes one operand of the expression, run CODI on it, and require *tracking* (a thought showing N in the base now shows the expression's new value) and *mediation* (patching the twin's thoughts at those positions into the base run gives the twin's own answer). A gloss is accepted after two twins with different edits. Reference solutions were used only to score the result. Before this round, CODI's own explicit programs were checked as a readout and rejected: on six development problems none reached its own stated answer.
+
+| Measure | Result |
+|---|---|
+| Correctly answered problems with a candidate expression | 97.75% (87/89) |
+| Problems with an accepted gloss | 29.21% (26/89) |
+| Candidates whose first twin tracked | 30.79% (121/393) |
+| Tracking candidates that also mediated | 36.36% (44/121) |
+| Accepted glosses whose value is a reference intermediate | 85.71% (30/35) |
+| Accepted glosses matching a reference step under the same edit | 87.5% (28/32) |
+| Decoys rejected | 100% (34/34) |
+
+*Table 6. Gold-free translation of CODI-Llama-3.2-1B on 150 held-out GSM8k problems (run once; 36 accepted glosses).*
+
+The translator produced verified English glosses such as "thoughts 0, 1 and 4 hold 12 = 24 / 2°" and "thoughts 1, 4 and 5 hold 200 = 10 × 20", without reading a reference solution, and rejected every decoy (an accepted expression with its edited operand replaced by another question number). Three of six predictions held. Coverage fell just short of the predicted 30% (J2), value precision reached 85.71% rather than 90% (J3), and only 36.36% of tracking candidates mediated, against the predicted 60% (J6). The value misses are fewer than they look: one problem contributed three orderings of the same sum (26 + 46 + 56 = 128), so the 5 misses are 3 distinct ones; this count was not pre-registered, and J3 stays falsified. A miss can also be a valid path the reference solution does not take; the score cannot tell.
+
+Two limits are structural. Mediation fails whenever the edited number also feeds steps that the patched thoughts do not carry, which costs coverage but not precision. And a twin cannot separate expressions that agree on the edited operand: on one problem "24° × 5", "(4 × 5) × 6" and "(4 × 6) × 5" were all accepted, because each twin changed the 5. A second twin that edits a different operand would separate them.
+
+### 6.12 A10: identifiable glosses with shared twins and invariance tests
+
+A9 edited only one operand of each expression, so expressions that agreed on it could not be told apart, and requiring mediation on both twins cut coverage. Round A10 changed the verification, not the generator (kept to the top ten expressions per value instead of three). For every question number that appears once, two twins are run (that number + 1 and + 2, or the next valid edits), and every candidate is checked against all of them. Where the expression contains the edited number, the thoughts must read its new value (a *change* twin); where it does not, they must still read N (an *invariance* twin). A **Tier R** (readout) gloss needs at least two informative change twins and one set of thought positions that reads the prediction on every informative twin; those positions are its own carriers. A **Tier C** (causal) gloss also needs mediation on at least one change twin. Expressions are grouped into functional classes by evaluating them at random values of the question numbers.
+
+Development exposed two design defects, fixed before the held-out freeze and recorded in `codi/DEVNOTE_A10.md`. The planted wrong gloss (an operand replaced by an equal constant) had replaced a number that appears twice and is never edited, so it was indistinguishable from the real gloss; it now replaces an edited operand. And on one development problem, two different quantities both equalled 90 in different thoughts (3 × 30 in thoughts 1–2, 18 × 5 in thoughts 4–5); under the pre-registered rule "some carrier reads the prediction", each gloss and each decoy passed on the other quantity's thoughts. The amended rule requires the same positions to track every twin. The pre-registered rule was kept in the rows; it gives the same verdict on all seven predictions (Tier C coverage 46.75%, decoys rejected 97.33%).
+
+| Measure | Result |
+|---|---|
+| Correctly answered problems with a Tier R gloss | 62.34% (48/77) |
+| Correctly answered problems with a Tier C gloss | 46.75% (36/77) |
+| Tier R glosses matching a reference step under every scorable edit | 91.67% (99/108) |
+| Tier C glosses matching a reference step under every scorable edit | 100% (74/74) |
+| Gloss units identified (one functional class) | 86.76% (59/68) |
+| Constant decoys rejected | 97.3% (72/74) |
+| Candidates tracking every change twin that also pass invariance | 57.76% (93/161) |
+
+*Table 7. Identifiable gold-free translation of CODI-Llama-3.2-1B on 150 held-out GSM8k problems (run once; 138 Tier R and 85 Tier C glosses; 64 glosses had no testable decoy because the replaced operand was their only edited one).*
+
+Six of seven predictions held. Every scorable causally verified gloss matched a reference step under every edit that could be scored (lower 95% bound 95.06%), against 87.5% in A9 on a different held-out set, and coverage rose from 29% to 46.75%. The nine Tier R misses lacked mediation, and five of them were one problem's forms of 30% of 1000. The nine unidentified units, and both decoys that passed, involve operands the twins could not edit informatively: a number used twice, padding such as (1 − 1) + 5 when 1 appears twice, or an edit that makes the prediction negative or fractional. In one, "4 / (2 − 1.5)" passed because every edit of 1.5 gave an uninformative prediction for it, while its decoy, which treats 1.5 as irrelevant, also passed; the thoughts read 8 whatever 1.5 was, so the true gloss is "2 × 4", which was also accepted.
+
+K7 was falsified: only 57.76% of candidates that tracked every change twin also held still when a number outside the expression was edited. An exploratory cross-tabulation (not pre-registered) shows this is not only wrong expressions being filtered: 50 of 124 candidates whose change behaviour matched a reference step still failed invariance. In one problem, the thoughts reading 68 moved to 69 and 70 when a 200 that the expression leaves out was edited. CODI's thoughts depend on numbers the reference step does not use, which fits the problem-dependent encoding found in A8, and invariance is a stricter test than the reference-based score.
+
+### 6.13 A11: occurrence-level twins and operand coverage
+
+In A10, every unidentified unit and both passing decoys involved an operand the twins could not edit informatively. Round A11 made each occurrence of a number its own operand, so "5 pails" and "5 liters" are separate and each is edited on its own; it dropped self-cancelling nodes such as (1 − 1); it kept the top 15 expressions per value; and it added **operand coverage**, so every operand of a Tier R gloss must have at least one informative change twin. Nothing was changed after development (`codi/DEVNOTE_A11.md`). On a development problem, occurrence-level edits separated the two 5s cleanly: editing the pails moved the thoughts reading 11 and editing the liters did not.
+
+| Measure | Result |
+|---|---|
+| Gloss units identified (one functional class) | 100% (64/64) |
+| Testable constant decoys rejected | 100% (71/71) |
+| Correct problems with a repeated number that have a Tier R gloss using one | 50% (6/12) |
+| Correctly answered problems with a Tier C gloss | 39.74% (31/78) |
+| Tier C glosses matching a reference step under every scorable edit | 81.4% (35/43) |
+| Tier R glosses matching a reference step under every scorable edit | 80.52% (62/77) |
+
+*Table 8. Occurrence-level gold-free translation of CODI-Llama-3.2-1B on 150 held-out GSM8k problems (run once; 124 Tier R and 58 Tier C glosses; operand coverage removed 42 glosses that A10's rule accepts).*
+
+Three of six predictions held: identification (L1), decoy rejection (L5) and glosses on repeated numbers (L6, on only 12 problems). Three failed. Tier C coverage was 39.74% against 40% (L4); A10's rule on the same rows gives 43.59%, so operand coverage cost about four points. Concept precision was 81.4% for Tier C (L2, predicted ≥ 95%) and 80.52% for Tier R (L3, predicted ≥ 90%). The new rules did not cause the misses: the same 15 glosses miss under A10's rule on these rows. They are forms of six quantities in five problems: problem 621 (24 = total therapy hours, 6 weeks × 2 sessions × 2 hours), 753 (16 = all items broken, 10 + 6; 144 = all items sent, 12 × (4 + 8)), 755 (3 = Monday's and Friday's matches, 1 + 2), 919 (240 = revenue, 0.8 × 30 × 10) and 614 (40 = gallons per week, 2 × 20). Each tracked every edit as predicted (in problem 919, changing 0.8 to 1.8 moved the thought to 540), and each is a step of a correct solution that the reference does not write. This reading is ours, made after the run and not pre-registered; the scored metric stays as pre-registered, and L2 and L3 stay falsified. It means a reference solution is a weak judge of concept precision: when CODI takes another valid route, a correct gloss is scored wrong.
+
+### 6.14 A12: route validity, and a replication
+
+A11's misses were, by our reading, valid routes the reference does not take. Round A12 replaced that reading with a mechanical judge and ran A11's frozen translator on a fresh set. A gloss y = E(x) is **route-valid** if a completion with at most three more operands reproduces the reference answer as a function of the question's numbers, checked at the real values and at four random substitutions. The completion's operands are the question's values, the reference's other literals, and the reference's intermediate results except the final answer. No step of the completion may equal a proper part of the gloss, so a completion cannot simply undo it. The judge was built and calibrated on A10 and A11's rows before this round's pre-registration, and the three versions tried are disclosed there. It is permissive: a wrong gloss such as 6 + 125 can still be completed by distributed cancellation, (y × R) − (125 × R). So it is read only against a **control** of candidates that the twins had refuted, which measures its false-positive rate.
+
+| Measure | Result |
+|---|---|
+| Control (refuted candidates) that are route-valid | 29.58% (441/1,491) |
+| Reference misses that are route-valid | 100% (2/2) |
+| Glosses matching a reference step that are route-valid | 95.92% (47/49) |
+| Scorable Tier C glosses that are concept-correct or route-valid | 100% (49/49) |
+| Tier C glosses matching a reference step under every scorable edit | 100% (44/44) |
+| Gloss units identified (one functional class) | 100% (65/65) |
+| Testable constant decoys rejected | 100% (61/61) |
+| Correctly answered problems with a Tier C gloss | 40.23% (35/87) |
+
+*Table 9. Route validity and replication of the A11 translator on 150 held-out GSM8k problems (run once; 93 Tier R and 51 Tier C glosses).*
+
+Six of seven predictions held. The replication was clean: every gloss unit was identified, every testable decoy was rejected, and all 44 scorable Tier C glosses matched a reference step, so A11's 81% was a property of that problem set rather than of the method. M2 was falsified for want of data. This set produced only 2 reference misses ("24 = 2° × (6 + 6)" and "60 = 20₁ + 40"), both route-valid, but two cannot separate a rate from the control's 29.58% (binomial p = 0.087; the pre-registration required at least five misses). On the rows of A10 and A11, which were development data for the judge, all 24 misses were route-valid against a control rate of 27–29%. That supports the reading that reference misses are alternative routes, but it was not confirmed on held-out data.
+
+### 6.15 A13: transfer to a second released model (CODI-GPT2)
+
+Every CODI round so far used one model. Round A13 ran the frozen A11 translator and the frozen A12 route judge, with no file edited, on CODI's GPT-2 checkpoint [2]. The checkpoint was merged as in CODI's GPT-2 script (LoRA on GPT-2's Conv1D layers is applied transposed), and its greedy accuracy on 300 development problems was 43.67%, against the 43.7% reported for it. The predictions were written from the Llama rounds before any translator output on GPT-2 was seen. The held-out set was 400 GSM8k test problems; none had been run through GPT-2 before, though they include the Llama rounds' held-out problems. The run was cut off by a background time limit after 17 of 20 shards and resumed with the same frozen driver (`codi_gpt2/RUNLOG_A13.md`).
+
+| Measure | Result |
+|---|---|
+| Gloss units identified (one functional class) | 100% (133/133) |
+| Testable constant decoys rejected | 100% (149/149) |
+| Correctly answered problems with a Tier C gloss | 54.73% (81/148) |
+| Tier C glosses matching a reference step under every scorable edit | 81.4% (105/129) |
+| Scorable Tier C glosses that are concept-correct or route-valid | 96.75% (149/154) |
+| Reference misses that are route-valid | 92.31% (36/39) |
+| Control (refuted candidates) that are route-valid | 31.8% (720/2,264) |
+
+*Table 10. The frozen A11 translator and A12 judge on CODI-GPT2, 400 held-out GSM8k problems (run once; accuracy 37%; 240 Tier R and 164 Tier C glosses).*
+
+Six of seven predictions held. Identification, decoy rejection and coverage transferred, and coverage was higher than on Llama (54.73% against 40–47%). The retest of M2 succeeded: 36 of 39 reference misses were route-valid against the control's 31.8% (one-sided binomial p = 3.7e-15). Many misses are algebraic forms of the same quantity, so we also counted distinct (problem, value) units, which was not pre-registered: 12 of 14 units have a route-valid form (p = 4.9e-05 against the same control). Concept precision against the reference was 81.4%, below the predicted 90% (N3), but 96.75% of scorable causal glosses were either concept-correct or route-valid. Across both models the same picture holds: when a verified gloss misses the reference solution, it is usually a valid quantity on another route, such as GPT-2 computing 40 gallons per week in the laundry problem where CODI-Llama did too. Some accepted forms are padded, such as "(6 + 6) − 6", because the self-cancelling filter only checks a node's two children; they fall in the same functional class as the plain form and do not affect identification.
+
+### 6.16 A14: the translator as a gold-free monitor
+
+Every CODI round so far translated only problems the model answered correctly, a gate that reads the gold answer. Round A14 removed the gate. `audit14.py` copies audit11's per-problem loop verbatim except for the gate, and a regression test shows identical rows on correctly answered problems. The translator then ran on every one of 400 new held-out problems for CODI-GPT2. The monitor's score is the number of causally verified (Tier C) gloss units on a problem, which uses no gold.
+
+| Measure | Result |
+|---|---|
+| Accuracy when the translator verifies at least one thought | 63.28% (81/128) |
+| Accuracy when it verifies none | 35.66% (97/272) |
+| Correctly answered problems with a verified thought | 45.51% (81/178) |
+| Incorrectly answered problems with a verified thought | 21.17% (47/222) |
+| Verified thoughts on incorrect answers that are route-valid | 95.16% (59/62) |
+| Verified thoughts on correct answers that are route-valid | 92.76% (141/152) |
+| Control (refuted candidates) on incorrect answers that are route-valid | 29.94% (1,244/4,155) |
+
+*Table 11. The frozen translator as a gold-free monitor of CODI-GPT2 on 400 held-out GSM8k problems (run once; accuracy 44.5%; AUROC of the number of verified units 0.6245).*
+
+Four of five predictions held. A verified thought marks a likely correct answer (63.28% against 35.66%, a gap of 27.62 points), and wrong answers carry verified thoughts about half as often as right ones. As a ranking, though, the monitor is weak: AUROC 0.62, below the predicted 0.65 (O1), because most problems of both kinds have no verified thought at all. The clearest finding is about the wrong answers. 59 of 62 verified thoughts on them are route-valid, against 29.94% for refuted candidates on the same problems, so when CODI-GPT2 errs, the quantities it verifiably holds and uses are usually correct and the error comes later. An exploratory check, not pre-registered, recomputed the 47 wrong answers that had a verified thought. Only 3 were an earlier reference intermediate (stopping early), and none was simply one of its own verified values. The rest went wrong in a way the translated thoughts do not show. Difficulty may confound the monitor: harder problems may both defeat the model and resist translation. This round does not separate the two.
+
+### 6.17 A15: negative evidence, and a control for difficulty
+
+A14's monitor counted only positive evidence, and it left open whether it detects errors or merely difficulty. On A14's rows, which are development data for this round, the strongest single gold-free signal was negative: a **refuted value**, a number a thought reads for which candidate expressions exist but all fail the twins. The monitor became **v2 = verified units − refuted values**. The features explored, and their development AUROCs, are listed in the pre-registration. Difficulty was controlled two ways: by stratifying on the reference solution's step count (gold, used only for scoring) and on the question's count of numbers (gold-free). The held-out set was every remaining GSM8k test problem not yet run through CODI-GPT2 (219), and it was run once with the frozen A14 code.
+
+| Measure | Result |
+|---|---|
+| AUROC of v2 | 0.7080 |
+| AUROC of verified units alone (A14's monitor) | 0.6427 |
+| AUROC of the gold-free difficulty proxy (fewer numbers) | 0.6539 |
+| Odds ratio of correctness, verified thought present, stratified by reference steps | 4.829 (95% CI 2.39–9.756) |
+| Odds ratio of correctness, refuted value present, stratified by reference steps | 0.235 (95% CI 0.109–0.506) |
+| Odds ratio of correctness, verified thought present, stratified by number count | 4.695 (95% CI 2.449–9.002) |
+| Within-stratum AUROC of v2 (reference steps) | 0.7354 |
+
+*Table 12. A monitor with negative evidence on CODI-GPT2, 219 held-out GSM8k problems (run once; 97 answered correctly). Odds ratios are Mantel–Haenszel with Robins–Breslow–Greenland intervals.*
+
+All six predictions held. Negative evidence carried most of the gain: refuted values alone reach an AUROC of 0.70, and combined with verified units 0.71. That is above the difficulty proxy (0.65), and within strata of equal reference length the ranking is as good as overall (0.74). A verified thought multiplies the odds of a correct answer by about 4.8 and a refuted value divides them by about 4.3, at equal solution length. The gold-free monitor therefore reports something about the computation, not only about how hard the problem looks. Residual confounding is possible, since step count is a proxy for difficulty. The intervals are wide (n = 219), and the score was chosen on development data, though none of its numbers were tuned.
+
+### 6.18 Predictions
 
 <!-- TALLY:BEGIN -->
-Of 45 pre-registered predictions, 43 were confirmed and 2 falsified (confirmed/total per round: A0 7/9, A1 6/6, A2 6/6, A3 6/6, A4 6/6, A5 5/5, A6 7/7). Falsified: P3, P5. Every verdict is computed from the raw results by a predicate written to match the pre-registration text.
+Of 103 pre-registered predictions, 90 were confirmed and 13 falsified (confirmed/total per round: A0 7/9, A1 6/6, A2 6/6, A3 6/6, A4 6/6, A5 5/5, A6 7/7, A7 9/9, A8 4/5, A9 3/6, A10 6/7, A11 3/6, A12 6/7, A13 6/7, A14 4/5, A15 6/6). Falsified: P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3, O1. Every verdict is computed from the raw results by a predicate written to match the pre-registration text.
 <!-- TALLY:END -->
 
 Appendix A lists every prediction with its observed value.
@@ -241,7 +408,7 @@ Two affected discovery:
 - **(3) Unknown table cells (A3).** Missing cells were stored as −1. The bare hypothesis `t` was discarded, and compound expressions silently wrapped −1 mod 23 into a wrong value, so growth found the right concept, could not use it, and added the same table twice more. Fix: missing values propagate as missing; duplicate primitives are refused. A regression test fails before and passes after.
 - **(4) An unsupported extra symbol (A4).** A 3-problem cluster with the same true value as a 49-problem cluster behaved differently when transplanted, producing 24 symbols for a 23-value concept and crashing the translator. Cluster agreement was cleanly bimodal, so the merge threshold was not the cause. We used development-set gold labels to diagnose it; the fix (clusters below 15 problems get no symbol) does not use gold. A regression test fails before and passes after.
 
-Eleven were harness defects: an embedding initialisation that gave an initial loss of 79; a pseudo-label probe that crashed when verified labels had one class; a tensor passed to `round`; per-item verification too slow to run (batching took 60 problems from more than 10 minutes to about 1,500 problems in 100 s); a numpy integer used as a random seed; duplicate readouts that wasted checks; a readout stored as a closure that could not be saved; a recovery metric with the same wrapping error as item (3); and three scorer errors for symbolic latents (unmapped symbols counted as uncovered, planted faults expressed as numbers, and "no symbol" counted as a symbol).
+Eight were in the CODI harness, all found before the affected freeze. In A10, the constant decoy could replace a never-edited operand, and "some carrier reads the prediction" let a gloss pass on another quantity's thoughts (both described in §6.12). In A9, the generator produced the same gloss twice when a constant duplicated a number in the question ("(17 + 7)" and "(7° + 17)"); constants equal to a question number are now dropped. In A8, twins changed a number that the reference program used twice for different quantities (for example 4 pages and "/4" days) and re-executed both, giving wrong predictions; twins now change only numbers that appear once in the question and once as a program input. In A7: the rotary-embedding buffer left on the meta device; checkpoint keys of an unused training head collapsing to an empty name; an answer extractor that differed from CODI's reference; and a logit lens applied after CODI's projection, where it reads nothing, instead of before it. Eleven were harness defects of the earlier rounds: an embedding initialisation that gave an initial loss of 79; a pseudo-label probe that crashed when verified labels had one class; a tensor passed to `round`; per-item verification too slow to run (batching took 60 problems from more than 10 minutes to about 1,500 problems in 100 s); a numpy integer used as a random seed; duplicate readouts that wasted checks; a readout stored as a closure that could not be saved; a recovery metric with the same wrapping error as item (3); and three scorer errors for symbolic latents (unmapped symbols counted as uncovered, planted faults expressed as numbers, and "no symbol" counted as a symbol).
 
 All were found and fixed on development data before the affected round's freeze.
 
@@ -253,26 +420,31 @@ All were found and fixed on development data before the affected round's freeze.
 
 **Generator versus verifier.** In A4 the precision of the symbolic latent came mostly from the generator. A translator's reported precision is a joint property of both; the planted-fault test measures the verifier alone and should be reported alongside precision.
 
+**Decoding is not translation, and latents do not travel.** On CODI, a thought's lens reading matched a reference value in most problems, and twin interchange showed that the value is used. But the same latent placed in another problem lost most of its meaning, and no single thought carried a value alone. A translator for real models has to verify inside the problem it explains.
+
 **Value versus concept.** The 64 glosses in §6.3 were numerically right and conceptually wrong. A translation can be scored as correct while it misdescribes what the model computed. Concept-level verification, which tests a hypothesis across many problems, is what prevents this, and it is a reason to discover the vocabulary rather than assume it.
 
 ## 9. Limitations and threats to validity
 
-- **Toy models.** Every model has about 0.8 M parameters, one task family, three latents and a 23-value space. Ground truth is exact. Hugging Face was not reachable from the evaluation environment, so no released latent reasoning model (for example CODI's) was tested. Transfer to frontier models is untested.
+- **Toy models for translation.** Every translated model has about 0.8 M parameters, one task family, three latents and a 23-value space, with exact ground truth. The released models (CODI-Llama-3.2-1B and CODI-GPT2) have no exact readout semantics, so their glosses are verified behaviourally and scored against reference solutions and a permissive route judge, not ground truth; the twin test covers only the 52% of problems with a clean one-number edit, and the gold-free translator glossed 29% (A9) and, with shared twins, 47% (A10), 40% (A11) and 40% (A12) of CODI-Llama's and 55% (A13) of CODI-GPT2's correctly answered problems in its causal tier, using expressions of at most three operands. Transfer to frontier models is untested.
 - **The grammar and readout space are priors.** Discovery searches expressions over the inputs; growth adds tables over few inputs; interchange readouts need a named neighbour. A concept spread across several latents, or one whose table spans many inputs, is outside what was tested. Learned tables describe a concept extensionally; they do not explain it.
 - **Exact semantics in readouts.** Readout predictions are exact in this task. In real models, predicted effects of an intervention would be approximate, and acceptance thresholds would need calibration.
 - **Synthetic faults.** All planted faults were generated by deterministic operators; no gloss was written by a language model.
 - **One author.** The models, method, faults, fixes and predictions were all produced by one author with an AI assistant. Pre-registration and freezing limit, but do not remove, the risk of choices that favour the method.
 - **Obfuscation used gold.** M2's obfuscation penalty used true values during training; a model that obfuscates for its own reasons may differ.
 - **An earlier manifest no longer matches two files.** Amendment 1 edited `harness/score.py` and `harness/translator.py` after round A0's confirmatory run (the causal-only option and the verifier fix). Round A0's manifest therefore reports those two files as changed; every later manifest matches in full.
+- **A10's tracking rule was amended after pre-registration.** On development data, before the held-out run, "some carrier reads the prediction" was replaced by "the same positions read it on every twin" (`codi/DEVNOTE_A10.md`). The pre-registered rule, computed on the same rows, gives the same verdict on all seven predictions.
+- **Reference-based concept scores are weaker than invariance.** A gloss is scored against the reference step only under its change edits; A10 found candidates that matched there and still moved when other numbers were edited.
+- **Reference-based concept scores penalise valid alternative routes.** In A11, every gloss scored wrong was, by our post-hoc reading, a step of a correct solution the reference does not write. A12's route-validity judge supports this on development data, but it is permissive (about 29% of refuted candidates pass), and its held-out test had too few misses to decide; on CODI-GPT2 (A13) it was confirmed.
 - **Shared development set.** All rounds developed on the same 1,500 development problems. Each held-out set was fresh and run once, but development choices accumulated across rounds.
 
 ## 10. Conclusion
 
-A translator for neuralese does not need a parallel corpus if the model can be asked. Treating each gloss as a claim with predicted consequences, and accepting it only when the model's behaviour confirms those consequences, gave translations with no observed errors across five very different models in the last two rounds, abstained where behaviour could not decide, and found its own soundness defects along the way. The same verifier makes it possible to discover the vocabulary instead of assuming it, including concepts that are arbitrary and used arbitrarily, identified up to renaming. The next test is a real latent reasoning model.
+A translator for neuralese does not need a parallel corpus if the model can be asked. Treating each gloss as a claim with predicted consequences, and accepting it only when the model's behaviour confirms those consequences, gave translations with no observed errors across five very different models in the last two rounds, abstained where behaviour could not decide, and found its own soundness defects along the way. The same verifier makes it possible to discover the vocabulary instead of assuming it, including concepts that are arbitrary and used arbitrarily, identified up to renaming. On a released latent reasoning model, the same tests separated three things that decoding alone cannot: CODI uses the values its thoughts show, it stores each across several thoughts, and its encoding depends on the problem, so a latent cannot simply be moved to another problem and keep its meaning. A first gold-free translator, verifying each gloss by interventions inside its own problem, already produces glosses that match a human solution step in most scorable cases; with shared twins, invariance tests and occurrence-level edits, every gloss unit on a fresh held-out set was identified, the glosses that missed the reference solution were, as far as a permissive route-validity judge can tell, CODI taking a different valid route, the frozen translator transferred unchanged to a second released model, and there it works as a gold-free monitor: a verified thought marks a likely correct answer, and on wrong answers the verified thoughts are usually still correct; with negative evidence, the signal holds at equal problem difficulty.
 
 ## Reproducibility
 
-Code, data splits, model checkpoints, development states, raw results, pre-registrations, deviations and SHA-256 manifests are in `neuralese-translator/` of the GVR repository [17]. `harness/verify_manifests.py` checks every freeze. Each held-out result is reproduced by one command (`docs/USER_GUIDE.md`); every number in this paper is computed from the raw results by `compute_results.py` and checked by `check_paper.py`.
+Code, data splits, model checkpoints, development states, raw results, pre-registrations, deviations and SHA-256 manifests are in `neuralese-translator/` of the GVR repository [17]. `harness/verify_manifests.py` checks every freeze. The CODI rounds (A7–A12) are in `neuralese-translator/codi/`; the CODI-GPT2 rounds (A13–A15) are in `neuralese-translator/codi_gpt2/`. Each held-out result is reproduced by one command (`docs/USER_GUIDE.md`); every number in this paper is computed from the raw results by `compute_results.py` and checked by `check_paper.py`.
 
 ## References
 
@@ -309,6 +481,8 @@ Code, data splits, model checkpoints, development states, raw results, pre-regis
 [16] M. Turpin, J. Michael, E. Perez, S. Bowman. Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 36, 2023.
 
 [17] B. Goodwin. GVR: Generate → Verify → Repair. Archon Systems Division, 2026. https://github.com/bentgood2-cmd/gvr-toolkit
+
+[18] K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser, M. Plappert, J. Tworek, J. Hilton, R. Nakano, C. Hesse, J. Schulman. Training Verifiers to Solve Math Word Problems. arXiv:2110.14168, 2021.
 
 ## Appendix A. Pre-registered predictions
 
@@ -360,6 +534,64 @@ Code, data splits, model checkpoints, development states, raw results, pre-regis
 | F5 | A6 | Learned readout tables match T2 and T3 on ≥ 95% of cells | 506/506 (100%), 506/506 (100%) | confirmed |
 | F6 | A6 | M6 translation: precision ≥ 99% and coverage ≥ 90% on every latent | 1: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%); 2: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%); 3: coverage: 1,496/1,497 (99.93%); precision: 1,496/1,496 (100%) | confirmed |
 | F7 | A6 | Regression on M5: precision ≥ 99%, coverage ≥ 95% | coverage: 4,479/4,482 (99.93%); precision: 4,479/4,479 (100%) | confirmed |
+| G1 | A7 | Accuracy between 45% and 65% | 123/200 (61.5%) | confirmed |
+| G2 | A7 | ≥ 60% of correct problems decodable | 109/123 (88.62%) | confirmed |
+| G3 | A7 | Fewer than half of single-latent glosses pass | 0/329 (0%) | confirmed |
+| G4 | A7 | Carriers condition passes a larger share than single | carriers: 30/329 (9.12%); single: 0/329 (0%) | confirmed |
+| G5 | A7 | Wrong-value faults rejected in ≥ 95% (both conditions) | single: 329/329 (100%); carriers: 322/329 (97.87%) | confirmed |
+| G6 | A7 | Among glosses passing V_sub, share passing V_int < 80% | 0/294 (0%) | confirmed |
+| G7 | A7 | Zeroing all six latents changes the answer on ≥ 30% of problems | 67/123 (54.47%) | confirmed |
+| G8 | A7 | Zeroing any single latent changes the answer on < 25% of problems, every position | 5.69, 10.57, 9.76, 8.94, 8.94, 3.25 | confirmed |
+| G9 | A7 | Different-value donor changes the answer more often than same-value donor (single) | alt: 187/987 (18.95%); same: 17/329 (5.17%) | confirmed |
+| H1 | A8 | T-all equals the twin answer on ≥ 50% of twin pairs | 30/37 (81.08%) | confirmed |
+| H2 | A8 | T-carriers reaches the implied answer more often than D-carriers (paired) | n: 90; twin: 72/90 (80%); donor: 54/90 (60%); only_twin: 21; only_donor: 3; mcnemar_p: 0.000277 | confirmed |
+| H3 | A8 | T-single reaches the implied answer less often than T-carriers | single: 20/93 (21.51%); carriers: 73/93 (78.49%) | confirmed |
+| H4 | A8 | Among T-all patches that change the answer, ≥ 70% give exactly the twin answer | 30/31 (96.77%) | confirmed |
+| H5 | A8 | ≥ 90% of correct base problems yield a valid twin CODI answers correctly | 37/71 (52.11%) | falsified |
+| J1 | A9 | The generator proposes a candidate on ≥ 60% of problems | 87/89 (97.75%) | confirmed |
+| J2 | A9 | At least one gloss is accepted on ≥ 30% of problems | 26/89 (29.21%) | falsified |
+| J3 | A9 | Value precision of accepted glosses ≥ 90% | 30/35 (85.71%) | falsified |
+| J4 | A9 | Concept precision of scorable accepted glosses ≥ 85% | 28/32 (87.5%) | confirmed |
+| J5 | A9 | Decoys rejected in ≥ 95% of cases | 34/34 (100%) | confirmed |
+| J6 | A9 | Mediation given first-twin tracking ≥ 60% | 44/121 (36.36%) | falsified |
+| K1 | A10 | Tier R glosses on ≥ 40% of correctly answered problems | 48/77 (62.34%) | confirmed |
+| K2 | A10 | Concept precision of scorable Tier R glosses ≥ 80% | 99/108 (91.67%) | confirmed |
+| K3 | A10 | Concept precision of scorable Tier C glosses ≥ 85% | 74/74 (100%) | confirmed |
+| K4 | A10 | Tier C glosses on ≥ 25% of correctly answered problems | 36/77 (46.75%) | confirmed |
+| K5 | A10 | ≥ 85% of Tier R gloss units are identified (one functional class) | 59/68 (86.76%) | confirmed |
+| K6 | A10 | Constant decoys fail Tier R in ≥ 95% of testable cases | 72/74 (97.3%) | confirmed |
+| K7 | A10 | Invariance holds for ≥ 80% of candidates that track all change twins | 93/161 (57.76%) | falsified |
+| L1 | A11 | ≥ 95% of Tier R gloss units are identified | 64/64 (100%) | confirmed |
+| L2 | A11 | Concept precision of scorable Tier C glosses ≥ 95% | 35/43 (81.4%) | falsified |
+| L3 | A11 | Concept precision of scorable Tier R glosses ≥ 90% | 62/77 (80.52%) | falsified |
+| L4 | A11 | Tier C glosses on ≥ 40% of correctly answered problems | 31/78 (39.74%) | falsified |
+| L5 | A11 | Testable constant decoys fail Tier R in ≥ 97% of cases | 71/71 (100%) | confirmed |
+| L6 | A11 | ≥ 20% of correct problems with a repeated number have a Tier R gloss using one | 6/12 (50%) | confirmed |
+| M1 | A12 | ≥ 80% of reference misses are route-valid | 2/2 (100%) | confirmed |
+| M2 | A12 | Misses route-valid more often than the control (binomial p < 0.01, ≥ 5 misses) | p: 0.0874826; misses: 2/2 (100%); control: 441/1,491 (29.58%) | falsified |
+| M3 | A12 | Control route-valid rate ≤ 35% | 441/1,491 (29.58%) | confirmed |
+| M4 | A12 | ≥ 95% of scorable Tier C glosses are concept-correct or route-valid | 49/49 (100%) | confirmed |
+| M5 | A12 | ≥ 95% of Tier R gloss units identified | 65/65 (100%) | confirmed |
+| M6 | A12 | Testable constant decoys fail Tier R in ≥ 97% | 61/61 (100%) | confirmed |
+| M7 | A12 | Tier C glosses on ≥ 35% of correctly answered problems | 35/87 (40.23%) | confirmed |
+| N1 | A13 | ≥ 95% of Tier R gloss units identified | 133/133 (100%) | confirmed |
+| N2 | A13 | Testable constant decoys fail Tier R in ≥ 97% | 149/149 (100%) | confirmed |
+| N3 | A13 | Concept precision of scorable Tier C glosses ≥ 90% | 105/129 (81.4%) | falsified |
+| N4 | A13 | Tier C glosses on ≥ 25% of correctly answered problems | 81/148 (54.73%) | confirmed |
+| N5 | A13 | Misses route-valid more often than the control (binomial p < 0.01, ≥ 5 misses) | p: 3.69097e-15; misses: 36/39 (92.31%); control: 720/2,264 (31.8%) | confirmed |
+| N6 | A13 | ≥ 80% of reference misses are route-valid | 36/39 (92.31%) | confirmed |
+| N7 | A13 | Control route-valid rate ≤ 35% | 720/2,264 (31.8%) | confirmed |
+| O1 | A14 | Monitor AUROC ≥ 0.65 | 0.6245 | falsified |
+| O2 | A14 | Accuracy with a Tier C unit exceeds accuracy without by ≥ 15 points | diff: 27.62; with_: 81/128 (63.28%); without: 97/272 (35.66%) | confirmed |
+| O3 | A14 | Share of incorrect problems with a unit ≤ half the share among correct ones | incorrect: 47/222 (21.17%); correct: 81/178 (45.51%) | confirmed |
+| O4 | A14 | ≥ 60% of Tier C glosses on incorrect problems are route-valid | 59/62 (95.16%) | confirmed |
+| O5 | A14 | Tier C glosses on ≥ 45% of correctly answered problems | 81/178 (45.51%) | confirmed |
+| Q1 | A15 | AUROC of v2 ≥ 0.65 | 0.708 | confirmed |
+| Q2 | A15 | AUROC of v2 exceeds the difficulty proxy | v2: 0.708; occ: 0.6539 | confirmed |
+| Q3 | A15 | MH OR (verified, by steps) CI lower > 1 | OR: 4.829; ci: 2.39, 9.756 | confirmed |
+| Q4 | A15 | MH OR (refuted, by steps) CI upper < 1 | OR: 0.235; ci: 0.109, 0.506 | confirmed |
+| Q5 | A15 | Within-stratum AUROC of v2 (steps) ≥ 0.60 | 0.7354 | confirmed |
+| Q6 | A15 | MH OR (verified, by occurrences) CI lower > 1 | OR: 4.695; ci: 2.449, 9.002 | confirmed |
 <!-- APPENDIX_A:END -->
 
 ## Appendix B. Deviations from pre-registration
@@ -382,4 +614,13 @@ Code, data splits, model checkpoints, development states, raw results, pre-regis
 | Interchange | 80 problems, S′ of ≤ 2 positions, merge agreement ≥ 0.95 on ≥ 8 keys, minimum support 15 |
 | Transplant | ≤ 6 hosts, ≤ 80 scanned, seeded |
 | Seeds | splits 20261214–20261220; tables 20261217 (M4), 20261218 (M5), 20261220 (M6) |
+| CODI audit (A7) | zen-E/CODI-llama3.2-1b-Instruct, LoRA merged (scale 32/128), bf16; 6 latent iterations, greedy; donors from 300 dev problems; 3 alternatives; held-out 200 problems, seed 20261221 |
+| CODI twins (A8) | one unambiguous operand of reference step 0, deltas (+1, +2, +3, −1, +4, +5, −2, +10), all steps positive integers; held-out 150 problems, seed 20261222 |
+| Monitor v2 (A15) | v2 = Tier C units − refuted values; Mantel–Haenszel strata = reference step count (1, 2, 3, 4, ≥ 5) or number count (≤ 6); held-out = all 219 remaining problems |
+| Monitor (A14) | audit11 translator with the correctness gate removed (`audit14.py`); score = number of Tier C units; held-out 400 problems, seed 20261228 |
+| CODI-GPT2 (A13) | `zen-E/CODI-gpt2`; LoRA r 128, α 32 on c_attn/c_proj/c_fc, merged transposed (Conv1D); projection 768 + LayerNorm; 6 latents; dev accuracy 43.67%; held-out 400 problems, seed 20261227 |
+| Route validity (A12) | completion of ≤ 3 extra operands over question values, reference literals and reference intermediates (not the final answer); 4 random substitutions, integers 2–50, seed 12; no undo; control = candidates refuted by twins |
+| CODI translator (A11) | as A10 with occurrences as operands, two twins per occurrence, no self-cancelling nodes, top 15 per value, operand coverage; held-out 150 problems, seed 20261225 |
+| CODI translator (A10) | as A9 with top 10 per value; two twins per question number appearing once, shared by all candidates; change and invariance predictions; Tier R (same positions track every informative twin) and Tier C (+ mediation); held-out 150 problems, seed 20261224 |
+| CODI translator (A9) | expressions of ≤ 3 operands over question numbers and constants {2, 7, 12, 24, 60, 100}; top 3 per value; two twins; held-out 150 problems, seed 20261223 |
 | Hardware | 2 CPU cores, no GPU; PyTorch 2.15 |
