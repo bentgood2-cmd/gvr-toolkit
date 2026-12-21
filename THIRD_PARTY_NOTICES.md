@@ -32,3 +32,6 @@ Hugging Face dataset ChilleD/SVAMP; the rows it reads are not redistributed, onl
 
 Round A18 (`neuralese-translator/svamp_units_pos/`) uses spaCy (MIT) and its en_core_web_sm model, installed separately and
 not included; only their versions and a hash of the model files are recorded.
+
+Round A19 (`neuralese-translator/svamp_units_lex/`) reads Open English WordNet 2023 (CC BY 4.0; McCrae et al., GWC 2019) from
+the Hugging Face copy jon-tow/open-english-wordnet-synset-2023. The data are not included; `lexicon.py` records its hash.

@@ -1,11 +1,11 @@
 # Evaluation
 
-Nineteen rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
-1,500 synthetic problems in A0–A6; 200 and 5 × 150 GSM8k test problems (disjoint) in A7–A12 on CODI-Llama; 400 GSM8k test problems each in A13 and A14, and the remaining 219 in A15, on CODI-GPT2; in A16, 900 SVAMP problems on CODI-GPT2 and 120 of them on CODI-Llama; in A17 and A18, 200 and 300 further SVAMP problems on CODI-Llama. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
+Twenty rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
+1,500 synthetic problems in A0–A6; 200 and 5 × 150 GSM8k test problems (disjoint) in A7–A12 on CODI-Llama; 400 GSM8k test problems each in A13 and A14, and the remaining 219 in A15, on CODI-GPT2; in A16, 900 SVAMP problems on CODI-GPT2 and 120 of them on CODI-Llama; in A17, A18 and A19, 200, 300 and the last 280 SVAMP problems on CODI-Llama. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
 the raw results by `papers/neuralese-translator/compute_results.py`.
 
 **Headline.** <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. Unchanged, the translator transferred to CODI-GPT2: 133/133 units identified, causal glosses on 54.73% of correct problems, and 36 of 39 reference misses route-valid against a control rate of 31.8%. Run on every problem without the gold-answer gate, it became a monitor: answers were right 63.28% of the time when it verified a thought and 35.66% otherwise, and 95.16% of the thoughts it verified on wrong answers were valid partial results. With negative evidence the monitor's AUROC rose to 0.71, and at equal reference-solution length a verified thought multiplied the odds of a correct answer by 4.8 (95% CI 2.4–9.8). On SVAMP, which has distractor numbers, 57.25% of the thoughts verified on CODI-GPT2's wrong answers used a number the question never needed, against 5.49% on right answers (75% against 20% on CODI-Llama). A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on 20% of verified units on wrong answers against 22.22% on right ones). Repaired with a dependency parser, it pointed the right way (18.18% against 10.81%) but flagged too few thoughts to confirm. 106 of 123 pre-registered predictions held; the 17 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3, O1, U1, U2, V1, V2) are reported as such.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. Unchanged, the translator transferred to CODI-GPT2: 133/133 units identified, causal glosses on 54.73% of correct problems, and 36 of 39 reference misses route-valid against a control rate of 31.8%. Run on every problem without the gold-answer gate, it became a monitor: answers were right 63.28% of the time when it verified a thought and 35.66% otherwise, and 95.16% of the thoughts it verified on wrong answers were valid partial results. With negative evidence the monitor's AUROC rose to 0.71, and at equal reference-solution length a verified thought multiplied the odds of a correct answer by 4.8 (95% CI 2.4–9.8). On SVAMP, which has distractor numbers, 57.25% of the thoughts verified on CODI-GPT2's wrong answers used a number the question never needed, against 5.49% on right answers (75% against 20% on CODI-Llama). A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on 20% of verified units on wrong answers against 22.22% on right ones). Repaired with a dependency parser, it pointed the right way (18.18% against 10.81%) but flagged too few thoughts to confirm. With a WordNet category lexicon added, on the last fresh set it flagged 27.5% of verified units on wrong answers and 0% on right ones. 111 of 129 pre-registered predictions held; the 18 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3, O1, U1, U2, V1, V2, W4) are reported as such.
 <!-- HEADLINE:END -->
 
 ## Rounds
@@ -31,6 +31,7 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A16 | `svamp/PREREG_AMENDMENT_16.md` | Does the frozen monitor transfer to SVAMP (distractor numbers), and what do verified thoughts hold on wrong answers? | CODI-GPT2, CODI-Llama-3.2-1B | `svamp/splits_a16.json` (SVAMP) |
 | A17 | `svamp_units/PREREG_AMENDMENT_17.md` | Can a gold-free unit check find the distractor numbers? | CODI-Llama-3.2-1B | `svamp_units/splits_a17.json` (SVAMP) |
 | A18 | `svamp_units_pos/PREREG_AMENDMENT_18.md` | Does the unit check work with nouns from a dependency parser? | CODI-Llama-3.2-1B | `svamp_units_pos/splits_a18.json` (SVAMP) |
+| A19 | `svamp_units_lex/PREREG_AMENDMENT_19.md` | Does a WordNet category lexicon make the unit check work? | CODI-Llama-3.2-1B | `svamp_units_lex/splits_a19.json` (SVAMP) |
 
 ## Results by round
 
@@ -97,6 +98,10 @@ V1, V2 (round A18): with a dependency parser the check flagged 18.18% of verifie
 (p = 0.27); 7 of 12 flags used a real distractor. Three of the five wrong flags are category sums ("girls + boys" asked about
 pupils), the declared blind spot; two are parser errors.
 
+W4 (round A19): falsified by a defect in `monitor_stats.mantel_haenszel`, which returns "undefined" for an odds ratio of 0. All 9
+problems with a flagged thought were answered wrongly (exploratory one-sided Fisher p = 5.1e-5); W1–W3, W5, W6 held
+(11/40 vs 0/41, p = 1.9e-04; precision 9/11).
+
 ## Deviations
 
 - **D1 (A1).** The pre-registered entropy-only obfuscation penalty left the true value as the lens's top reading; a rank term was added.
@@ -109,7 +114,7 @@ Each was recorded in `DEVIATIONS.md` or the paper before the affected held-out r
 
 ## Defects found in our own tooling
 
-Twenty-three, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
+Twenty-six. Twenty-five were fixed on dev data before the affected round's freeze; one (A19's Mantel–Haenszel edge case) was found after its run, and its verdict stands. The two verifier soundness defects:
 
 1. **False acceptance on unverifiable steps (A1).** Where a later "× 0" erases a step's value, substitution and intervention
    pass for any value; 74 of 74 glosses accepted on M2 dev by the no-repair path were wrong. Fix: informative
@@ -117,7 +122,7 @@ Twenty-three, each fixed on dev data before the affected round's freeze. The two
 2. **Item-level ambiguity for symbols (A4).** Two symbols with the same next-step value for a problem cannot be separated on
    that problem. Fixed by the transplant test (A5).
 
-Two in discovery (unknown table cells; an unsupported extra symbol), eight in the CODI harness and eleven in the earlier harness. The full list is in §7 of
+Two in discovery (unknown table cells; an unsupported extra symbol), eleven in the CODI harness and eleven in the earlier harness. The full list is in §7 of
 the paper.
 
 ## Threats to validity

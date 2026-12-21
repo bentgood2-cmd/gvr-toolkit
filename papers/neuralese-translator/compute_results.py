@@ -345,6 +345,14 @@ if os.path.exists(a18p):
     for p in X['predictions']:          # verdicts computed by svamp_units_pos/analyze_a18.py
         preds.append(dict(id=p['id'], round='A18', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A19: unit check with a WordNet category lexicon (CODI-Llama, SVAMP) ----------------
+a19p = os.path.join(ND, 'svamp_units_lex', 'results', 'a19_heldout_results.json')
+if os.path.exists(a19p):
+    X = json.load(open(a19p))
+    R['rounds']['A19'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by svamp_units_lex/analyze_a19.py
+        preds.append(dict(id=p['id'], round='A19', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

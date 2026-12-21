@@ -296,6 +296,17 @@ if 'A18' in RD:
     need(paper, f"p = {a['distractor_fisher_p']:.1e}", label='A18 distractor p')
     need(paper, f"accuracy {p(a['accuracy'])}%", label='Table 15 caption')
 
+# ---- A19: unit check with WordNet ----
+if 'A19' in RD:
+    x19 = RD['A19']; x18 = RD['A18']; x17 = RD['A17']
+    def f19(x): return f"{p(x)}% ({kn(x)})"
+    for key in ('mismatch_wrong', 'mismatch_right', 'mismatch_precision'):
+        need(paper, f"| {f19(x17[key])} | {f19(x18[key])} | {f19(x19[key])} |", label=f'Table 16 {key}')
+    need(paper, f"| {x17['mismatch_fisher_p']:.2f} | {x18['mismatch_fisher_p']:.2f} | {x19['mismatch_fisher_p']:.1e} |", label='Table 16 p')
+    need(paper, f"| {x17['auroc_v3'] - x17['auroc_v2']:+.4f} | {x18['auroc_gain']:+.4f} | {x19['auroc_gain']:+.4f} |", label='Table 16 gain')
+    n += 1
+    if x19['mh_mismatch_steps'] is None and 'undefined |' not in paper: fails.append('Table 16: undefined OR not shown')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

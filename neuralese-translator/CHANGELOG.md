@@ -2,6 +2,15 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.20.0 — Amendment 19: the unit check with a category lexicon
+- `svamp_units_lex/`: `lexicon.py` (noun hypernym closure from Open English WordNet 2023, Hugging Face copy, pinned by hash) and
+  `units_lex.py` (A18's check; + or − across different units allowed when a question noun is a hypernym of both). All 280 remaining
+  SVAMP problems unseen by CODI-Llama, run once (resumed after an environment shutdown, `RUNLOG_A19.md`).
+- Held-out: mismatch on wrong vs right units 11/40 vs 0/41 (p = 1.9e-04); precision 9/11; AUROC gain +0.0385.
+  W1–W3, W5, W6 confirmed; W4 falsified because `mantel_haenszel` returns None for an odds ratio of 0 (all 9 flagged problems wrong).
+- Known defect, not changed (it would alter a frozen round's verdict): `codi_gpt2/monitor_stats.mantel_haenszel` returns None when
+  the pooled odds ratio is 0 or infinite.
+
 ## 0.19.0 — Amendment 18: the unit check with a dependency parser
 - `svamp_units_pos/units_pos.py` (unit-tested): unit = the noun the number modifies, from spaCy 3.8.21 / en_core_web_sm 3.8.0
   (pinned by hash); A17's mismatch rules otherwise unchanged. 300 SVAMP problems never run through CODI-Llama, run once (resumed
