@@ -4234,5 +4234,875 @@
     ]
    }
   ]
+ },
+ {
+  "file": "corpus_real/52d7d1d5cda6.lean",
+  "name": "toList_ofList",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/WSeq/Basic.lean",
+  "time": 490.58722456699996,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the list `l` to handle the base case and the inductive step separately.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "In the base case, we simplify the goal using the fact that the empty list `[]` is a member of its own `toList` representation.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simpa",
+    "prose": "In the inductive step, we use the `simpa` tactic to simplify the goal by applying the `ret_mem` lemma and the inductive hypothesis `IH`.",
+    "cited_symbols": [
+     "ret_mem"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the list `l` to handle the base case and the inductive step separately.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "In the base case, we simplify the goal using the fact that the empty list `[]` is a member of its own `toList` representation.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simpa",
+    "prose": "[Branch `cons a l IH`] Apply simplification (`simp`) using ret_mem (`simpa [ret_mem] using! think_mem (Computation.mem_map _ IH)`). This closes the current goal.",
+    "cited_symbols": [
+     "a",
+     "l",
+     "IH",
+     "ret_mem"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'a' from step S3 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'l' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "97b60e284e063859d7f82f28eff948bd80f55cd17a050bf89e5f8a8e365d9b7b",
+  "snapshot": "8259a94f7952200c1637656434b03eb1ec1acec3eff303a4c5a240fc02ab357c",
+  "audit": [
+   {
+    "file": "corpus_real/52d7d1d5cda6.lean",
+    "theorem": "toList_ofList",
+    "step_id": "S1",
+    "lean": "induction l with",
+    "goal_before": "α : Type u\nl : List α\n⊢ l ∈ (↑l).toList",
+    "prose": "We perform induction on the list `l` to handle the base case and the inductive step separately.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/52d7d1d5cda6.lean",
+    "theorem": "toList_ofList",
+    "step_id": "S2",
+    "lean": "simp",
+    "goal_before": "case nil\nα : Type u\n⊢ [] ∈ (↑[]).toList",
+    "prose": "In the base case, we simplify the goal using the fact that the empty list `[]` is a member of its own `toList` representation.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/52d7d1d5cda6.lean",
+    "theorem": "toList_ofList",
+    "step_id": "S3",
+    "lean": "simpa [ret_mem] using! think_mem (Computation.mem_map _ IH)",
+    "goal_before": "case cons\nα : Type u\na : α\nl : List α\nIH : l ∈ (↑l).toList\n⊢ a :: l ∈ (↑(a :: l)).toList",
+    "prose": "In the inductive step, we use the `simpa` tactic to simplify the goal by applying the `ret_mem` lemma and the inductive hypothesis `IH`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/585b98172dc3.lean",
+  "name": "ofObjectProperty_inverseImage",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/MorphismProperty/OfObjectProperty.lean",
+  "time": 64.66022708399998,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The equality holds by reflexivity, as both sides of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The equality holds by reflexivity, as both sides of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "b02ec8a782d35a6da616f81e0aafc1e0e6ab1b00720e9bd4c324ed5f913325b6",
+  "snapshot": "d9ea7f09e1b9a3ffa9a0b1e3b0867408dfbcb11f44052382217c2bff5152bd58",
+  "audit": [
+   {
+    "file": "corpus_real/585b98172dc3.lean",
+    "theorem": "ofObjectProperty_inverseImage",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "C : Type u_1\ninst✝¹ : Category.{v_1, u_1} C\nP Q : ObjectProperty C\nD : Type u_2\ninst✝ : Category.{v_2, u_2} D\nF : D ⥤ C\n⊢ ofObjectProperty (P.inverseImage F) (Q.inverseImage F) = (ofObjectProperty P Q).inverseImage F",
+    "prose": "The equality holds by reflexivity, as both sides of the equation are identical by definition.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/8ffce462b058.lean",
+  "name": "orderHom_injective_iff",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Fin/Basic.lean",
+  "time": 838.7008135969999,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "constructor",
+    "prose": "We apply the constructor for the equivalence between injectivity and the given condition, splitting the proof into two cases: one for showing that injectivity implies the condition, and another for showing that the condition implies injectivity.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "intro",
+    "prose": "We introduce the hypothesis `hf` that `f` is injective, and the variable `i` of type `Fin n`, along with the hypothesis `hi` that `f i.castSucc = f i.succ`.",
+    "cited_symbols": [
+     "hf",
+     "i",
+     "hi"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "have",
+    "prose": "We use the hypothesis `hf` and `hi` to derive that `i.castSucc = i.succ`.",
+    "cited_symbols": [
+     "hf",
+     "hi",
+     "this"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "simp",
+    "prose": "We simplify the derived equation using the fact that `Fin.ext_iff` holds, which allows us to conclude that `False`.",
+    "cited_symbols": [
+     "Fin.ext_iff",
+     "this"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "intro",
+    "prose": "We introduce the hypothesis `hf` that `∀ (i : Fin n), f i.castSucc ≠ f i.succ`.",
+    "cited_symbols": [
+     "hf"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that `f` is injective by using the fact that `f` is strictly monotone, which implies that `f i.castSucc < f i.succ` for all `i : Fin n`.",
+    "cited_symbols": [
+     "strictMono_iff_lt_succ",
+     "f",
+     "i",
+     "injective"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "exact",
+    "prose": "We conclude the proof by showing that `f i.castSucc < f i.succ` using the monotonicity of `f` and the hypothesis `hf i`.",
+    "cited_symbols": [
+     "lt_of_le_of_ne",
+     "f.monotone",
+     "Fin.castSucc_le_succ",
+     "i",
+     "hf"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "constructor",
+    "prose": "We apply the constructor for the equivalence between injectivity and the given condition, splitting the proof into two cases: one for showing that injectivity implies the condition, and another for showing that the condition implies injectivity.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "intro",
+    "prose": "We introduce the hypothesis `hf` that `f` is injective, and the variable `i` of type `Fin n`, along with the hypothesis `hi` that `f i.castSucc = f i.succ`.",
+    "cited_symbols": [
+     "hf",
+     "i",
+     "hi"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have := hf hi`.",
+    "cited_symbols": [
+     "this",
+     "hf",
+     "hi"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "simp",
+    "prose": "We simplify the derived equation using the fact that `Fin.ext_iff` holds, which allows us to conclude that `False`.",
+    "cited_symbols": [
+     "Fin.ext_iff",
+     "this"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "intro",
+    "prose": "We introduce the hypothesis `hf` that `∀ (i : Fin n), f i.castSucc ≠ f i.succ`.",
+    "cited_symbols": [
+     "hf"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that `f` is injective by using the fact that `f` is strictly monotone, which implies that `f i.castSucc < f i.succ` for all `i : Fin n`.",
+    "cited_symbols": [
+     "strictMono_iff_lt_succ",
+     "f",
+     "i",
+     "injective"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "exact",
+    "prose": "We conclude the proof by showing that `f i.castSucc < f i.succ` using the monotonicity of `f` and the hypothesis `hf i`.",
+    "cited_symbols": [
+     "lt_of_le_of_ne",
+     "f.monotone",
+     "Fin.castSucc_le_succ",
+     "i",
+     "hf"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'this' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNVERIFIED_CLAIM"
+   ]
+  ],
+  "certificate": "19a2b5c4921aee7a2dae48b01a0f6d179fc4ef4194da45b3821b18ba5c63ca1a",
+  "snapshot": "14b8bf0e1fe115f5d3faecebc5f6634d05d3a84a4201ae745a01d78737884818",
+  "audit": [
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S1",
+    "lean": "constructor",
+    "goal_before": "α : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\n⊢ Injective ⇑f ↔ ∀ (i : Fin n), f i.castSucc ≠ f i.succ",
+    "prose": "We apply the constructor for the equivalence between injectivity and the given condition, splitting the proof into two cases: one for showing that injectivity implies the condition, and another for showing that the condition implies injectivity.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S2",
+    "lean": "intro hf i hi",
+    "goal_before": "case mp\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\n⊢ Injective ⇑f → ∀ (i : Fin n), f i.castSucc ≠ f i.succ",
+    "prose": "We introduce the hypothesis `hf` that `f` is injective, and the variable `i` of type `Fin n`, along with the hypothesis `hi` that `f i.castSucc = f i.succ`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S3",
+    "lean": "have := hf hi",
+    "goal_before": "case mp\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\nhf : Injective ⇑f\ni : Fin n\nhi : f i.castSucc = f i.succ\n⊢ False",
+    "prose": "We use the hypothesis `hf` and `hi` to derive that `i.castSucc = i.succ`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S4",
+    "lean": "simp [Fin.ext_iff] at this",
+    "goal_before": "case mp\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\nhf : Injective ⇑f\ni : Fin n\nhi : f i.castSucc = f i.succ\nthis : i.castSucc = i.succ\n⊢ False",
+    "prose": "We simplify the derived equation using the fact that `Fin.ext_iff` holds, which allows us to conclude that `False`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S5",
+    "lean": "intro hf",
+    "goal_before": "case mpr\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\n⊢ (∀ (i : Fin n), f i.castSucc ≠ f i.succ) → Injective ⇑f",
+    "prose": "We introduce the hypothesis `hf` that `∀ (i : Fin n), f i.castSucc ≠ f i.succ`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S6",
+    "lean": "refine (strictMono_iff_lt_succ (f := f).2 fun i ↦ ?_).injective",
+    "goal_before": "case mpr\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\nhf : ∀ (i : Fin n), f i.castSucc ≠ f i.succ\n⊢ Injective ⇑f",
+    "prose": "We refine the goal to show that `f` is injective by using the fact that `f` is strictly monotone, which implies that `f i.castSucc < f i.succ` for all `i : Fin n`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8ffce462b058.lean",
+    "theorem": "orderHom_injective_iff",
+    "step_id": "S7",
+    "lean": "exact lt_of_le_of_ne (f.monotone (Fin.castSucc_le_succ i)) (hf i)",
+    "goal_before": "case mpr\nα : Type u_2\ninst✝ : PartialOrder α\nn : ℕ\nf : Fin (n + 1) →o α\nhf : ∀ (i : Fin n), f i.castSucc ≠ f i.succ\ni : Fin n\n⊢ f i.castSucc < f i.succ",
+    "prose": "We conclude the proof by showing that `f i.castSucc < f i.succ` using the monotonicity of `f` and the hypothesis `hf i`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/63a56a6785fb.lean",
+  "name": "trace_eq_zero_iff",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Matrix/PosDef.lean",
+  "time": 663.8468192779999,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "classical",
+    "prose": "We apply the classical logic to handle the proof, allowing us to consider both the original statement and its negation.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "conv_lhs",
+    "prose": "We transform the left-hand side of the equation using the spectral theorem, properties of the trace, and the fact that the eigenvalues are nonnegative.",
+    "cited_symbols": [
+     "hA.1.spectral_theorem",
+     "conjStarAlgAut_apply",
+     "trace_mul_cycle",
+     "coe_star_mul_self",
+     "one_mul",
+     "trace_diagonal",
+     "Finset.sum_eq_zero_iff_of_nonneg",
+     "hA.eigenvalues_nonneg"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "We simplify the transformed equation using the fact that the eigenvalues are zero if and only if the matrix is Hermitian and the property of function extensionality.",
+    "cited_symbols": [
+     "hA.isHermitian.eigenvalues_eq_zero_iff",
+     "funext_iff"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "classical",
+    "prose": "We apply the classical logic to handle the proof, allowing us to consider both the original statement and its negation.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "conv_lhs",
+    "prose": "Execute proof step `conv_lhs => rw [hA.1.spectral_theorem, conjStarAlgAut_apply, trace_mul_cycle, coe_star_mul_self, one_mul, trace_diagonal, Finset.sum_eq_zero_iff_of_nonneg (by simp [hA.eigenvalues_nonneg])]`. The goal becomes `(∀ i ∈ Finset.univ, (RCLike.ofReal ∘ ⋯.eigenvalues) i = 0) ↔ A = 0`.",
+    "cited_symbols": [
+     "hA.1.spectral_theorem",
+     "conjStarAlgAut_apply",
+     "trace_mul_cycle",
+     "coe_star_mul_self",
+     "one_mul",
+     "trace_diagonal",
+     "Finset.sum_eq_zero_iff_of_nonneg",
+     "hA.eigenvalues_nonneg"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using hA.isHermitian.eigenvalues_eq_zero_iff, funext_iff (`simp [← hA.isHermitian.eigenvalues_eq_zero_iff, funext_iff]`). This closes the current goal.",
+    "cited_symbols": [
+     "hA.isHermitian.eigenvalues_eq_zero_iff",
+     "funext_iff"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S2",
+    "'the equation using the spectral theorem' is not embodied by `conv_lhs => rw [hA.1.spectral_theorem, conjStarAlgAut_apply, trace_mul_cycle, coe_star_mul_self, one_mul, trace_diagonal, Finset.sum_eq_ze"
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S3",
+    "'the matrix is Hermitian and the property of function extensionality' names an external result the proof does not use."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "76220e17c4c90e1121e0d879db4f870e8d44d6c140f83cb769fd65dad6d057ae",
+  "snapshot": "2ebb2686a1ec94c1f7b62de426c3f73fa289ca8de8e2f0c32695abf7cdec42bd",
+  "audit": [
+   {
+    "file": "corpus_real/63a56a6785fb.lean",
+    "theorem": "trace_eq_zero_iff",
+    "step_id": "S1",
+    "lean": "classical",
+    "goal_before": "n : Type u_2\n𝕜 : Type u_3\ninst✝¹ : Fintype n\ninst✝ : RCLike 𝕜\nA : Matrix n n 𝕜\nhA : A.PosSemidef\n⊢ A.trace = 0 ↔ A = 0",
+    "prose": "We apply the classical logic to handle the proof, allowing us to consider both the original statement and its negation.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/63a56a6785fb.lean",
+    "theorem": "trace_eq_zero_iff",
+    "step_id": "S2",
+    "lean": "conv_lhs => rw [hA.1.spectral_theorem, conjStarAlgAut_apply, trace_mul_cycle, coe_star_mul_self, one_mul, trace_diagonal, Finset.sum_eq_zero_iff_of_nonneg (by simp [hA.eigenvalues_nonneg])]",
+    "goal_before": "n : Type u_2\n𝕜 : Type u_3\ninst✝¹ : Fintype n\ninst✝ : RCLike 𝕜\nA : Matrix n n 𝕜\nhA : A.PosSemidef\n⊢ A.trace = 0 ↔ A = 0",
+    "prose": "We transform the left-hand side of the equation using the spectral theorem, properties of the trace, and the fact that the eigenvalues are nonnegative.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "file": "corpus_real/63a56a6785fb.lean",
+    "theorem": "trace_eq_zero_iff",
+    "step_id": "S3",
+    "lean": "simp [← hA.isHermitian.eigenvalues_eq_zero_iff, funext_iff]",
+    "goal_before": "n : Type u_2\n𝕜 : Type u_3\ninst✝¹ : Fintype n\ninst✝ : RCLike 𝕜\nA : Matrix n n 𝕜\nhA : A.PosSemidef\n⊢ (∀ i ∈ Finset.univ, (RCLike.ofReal ∘ ⋯.eigenvalues) i = 0) ↔ A = 0",
+    "prose": "We simplify the transformed equation using the fact that the eigenvalues are zero if and only if the matrix is Hermitian and the property of function extensionality.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d08a8384825a.lean",
+  "name": "LinearMap.continuous_domRestrict",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Group/Submodule.lean",
+  "time": 272.72198738299994,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the definition of `coe_domRestrict`.",
+    "cited_symbols": [
+     "coe_domRestrict"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "function property",
+    "prose": "Prove that the function property holds for the continuous restriction of the linear map `f` to the submodule `p`.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using coe_domRestrict (`rw [coe_domRestrict]`). The goal becomes `Continuous ((↑p).domRestrict ⇑f)`.",
+    "cited_symbols": [
+     "coe_domRestrict"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "fun_prop",
+    "prose": "Execute proof step `fun_prop`. This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S2",
+    "'the function property' is not embodied by `fun_prop`."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S2",
+    "Segment tactic 'function property' mismatches ground-truth tactic 'fun_prop'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "UNGROUNDED_CITATION",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNGROUNDED_CITATION",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNGROUNDED_CITATION",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "9f894ade7ee1457813ec9ed9741f8093c213aee0285b1f1d93cef1e72d2d47d9",
+  "snapshot": "dcb6aa9cf24f3c30934366b5aa96181f43c59111db5f5c123d6f0138d5bbc795",
+  "audit": [
+   {
+    "file": "corpus_real/d08a8384825a.lean",
+    "theorem": "LinearMap.continuous_domRestrict",
+    "step_id": "S1",
+    "lean": "rw [coe_domRestrict]",
+    "goal_before": "R : Type u_3\nR' : Type u_4\nM : Type u_5\nM' : Type u_6\ninst✝⁷ : Semiring R\ninst✝⁶ : Semiring R'\ninst✝⁵ : AddCommMonoid M\ninst✝⁴ : AddCommMonoid M'\ninst✝³ : Module R M\ninst✝² : Module R' M'\nσ₁₂ : R →+* R'\nf : M →ₛₗ[σ₁₂] M'\ninst✝¹ : TopologicalSpace M\ninst✝ : TopologicalSpace M'\nhf : Continuous ⇑f\np : Submodule R M\n⊢ Continuous ⇑(f.domRestrict p)",
+    "prose": "Rewrite the goal using the definition of `coe_domRestrict`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/d08a8384825a.lean",
+    "theorem": "LinearMap.continuous_domRestrict",
+    "step_id": "S2",
+    "lean": "fun_prop",
+    "goal_before": "R : Type u_3\nR' : Type u_4\nM : Type u_5\nM' : Type u_6\ninst✝⁷ : Semiring R\ninst✝⁶ : Semiring R'\ninst✝⁵ : AddCommMonoid M\ninst✝⁴ : AddCommMonoid M'\ninst✝³ : Module R M\ninst✝² : Module R' M'\nσ₁₂ : R →+* R'\nf : M →ₛₗ[σ₁₂] M'\ninst✝¹ : TopologicalSpace M\ninst✝ : TopologicalSpace M'\nhf : Continuous ⇑f\np : Submodule R M\n⊢ Continuous ((↑p).domRestrict ⇑f)",
+    "prose": "Prove that the function property holds for the continuous restriction of the linear map `f` to the submodule `p`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION",
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/5dbc5f92b463.lean",
+  "name": "exists_max_image",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Finset/Max.lean",
+  "time": 205.12082723899994,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "Let y be the maximum element of the image of f over s, and let hy be the proof that y is the maximum element.",
+    "cited_symbols": [
+     "max_of_nonempty",
+     "h.image",
+     "f"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rcases",
+    "prose": "Since y is the maximum element of the image of f over s, there exists an element x in s such that f(x) = y, and this is witnessed by hx.",
+    "cited_symbols": [
+     "mem_image.mp",
+     "mem_of_max",
+     "hy"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We have shown that x is an element of s, and for any x' in s, f(x') is less than or equal to f(x), which is y. This completes the proof.",
+    "cited_symbols": [
+     "x",
+     "hx",
+     "x'",
+     "hx'",
+     "le_max_of_eq",
+     "mem_image_of_mem",
+     "f",
+     "hy"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "Let y be the maximum element of the image of f over s, and let hy be the proof that y is the maximum element.",
+    "cited_symbols": [
+     "max_of_nonempty",
+     "h.image",
+     "f"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rcases",
+    "prose": "Since y is the maximum element of the image of f over s, there exists an element x in s such that f(x) = y, and this is witnessed by hx.",
+    "cited_symbols": [
+     "mem_image.mp",
+     "mem_of_max",
+     "hy"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We have shown that x is an element of s, and for any x' in s, f(x') is less than or equal to f(x), which is y. This completes the proof.",
+    "cited_symbols": [
+     "x",
+     "hx",
+     "x'",
+     "hx'",
+     "le_max_of_eq",
+     "mem_image_of_mem",
+     "f",
+     "hy"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S2",
+    "Lean could neither prove nor refute `f (x) = y` at S2."
+   ]
+  ],
+  "first_passed": true,
+  "trace": [
+   [
+    "UNVERIFIED_CLAIM"
+   ]
+  ],
+  "certificate": "2c43998e99269070334d05d46fce2f0b01a22729944fa64e604f71759c61d5c2",
+  "snapshot": "1813ba8fc1fcbc5f5c2c7029bb726bbb2718a6744f0d1a021e812828e188ae5c",
+  "audit": [
+   {
+    "file": "corpus_real/5dbc5f92b463.lean",
+    "theorem": "exists_max_image",
+    "step_id": "S1",
+    "lean": "obtain ⟨y, hy⟩ := max_of_nonempty (h.image f)",
+    "goal_before": "α : Type u_1\nβ : Type u_2\ninst✝ : LinearOrder α\ns : Finset β\nf : β → α\nh : s.Nonempty\n⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x",
+    "prose": "Let y be the maximum element of the image of f over s, and let hy be the proof that y is the maximum element.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/5dbc5f92b463.lean",
+    "theorem": "exists_max_image",
+    "step_id": "S2",
+    "lean": "rcases mem_image.mp (mem_of_max hy) with ⟨x, hx, rfl⟩",
+    "goal_before": "α : Type u_1\nβ : Type u_2\ninst✝ : LinearOrder α\ns : Finset β\nf : β → α\nh : s.Nonempty\ny : α\nhy : (image f s).max = ↑y\n⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x",
+    "prose": "Since y is the maximum element of the image of f over s, there exists an element x in s such that f(x) = y, and this is witnessed by hx.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/5dbc5f92b463.lean",
+    "theorem": "exists_max_image",
+    "step_id": "S3",
+    "lean": "exact ⟨x, hx, fun x' hx' => le_max_of_eq (mem_image_of_mem f hx') hy⟩",
+    "goal_before": "α : Type u_1\nβ : Type u_2\ninst✝ : LinearOrder α\ns : Finset β\nf : β → α\nh : s.Nonempty\nx : β\nhx : x ∈ s\nhy : (image f s).max = ↑(f x)\n⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x",
+    "prose": "We have shown that x is an element of s, and for any x' in s, f(x') is less than or equal to f(x), which is y. This completes the proof.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
  }
 ]
