@@ -1,0 +1,2671 @@
+[
+ {
+  "file": "corpus_real/08ed3979bb70.lean",
+  "name": "comp.get_map",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/PFunctor/Multivariate/Basic.lean",
+  "time": 98.58750948599982,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The goal is trivially true because both sides of the equation are identical.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S1",
+    "Ungrounded rhetorical leap 'trivially true' detected in S1."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   []
+  ],
+  "certificate": "c0d2eb7e0896cb62a5aa7313fdd3cdead6cd19a4bc1a0f8b1c9567a918fb1014",
+  "snapshot": "15e769647bab8650941e15245fba0b7f539cd083f510a90722bce16496bac0ec",
+  "audit": [
+   {
+    "file": "corpus_real/08ed3979bb70.lean",
+    "theorem": "comp.get_map",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "n m : ℕ\nP : MvPFunctor.{u} n\nQ : Fin2 n → MvPFunctor.{u} m\nα β : TypeVec.{u} m\nf : α ⟹ β\nx : ↑(P.comp Q) α\n⊢ get (f <$$> x) = (fun i x => f <$$> x) <$$> get x",
+    "prose": "The goal is trivially true because both sides of the equation are identical.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/cd7d995cdffb.lean",
+  "name": "eLpNorm_indicator_const'",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/MeasureTheory/Function/LpSeminorm/Indicator.lean",
+  "time": 683.5813545500002,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "We have that the set indicator function is AEStronglyMeasurable by applying the indicator₀ theorem to the null-measurable set s and the constant function c.",
+    "cited_symbols": [
+     "AEStronglyMeasurable.indicator₀",
+     "fun_prop",
+     "hs"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "by_cases",
+    "prose": "We consider two cases: p is equal to infinity and p is not equal to infinity.",
+    "cited_symbols": [
+     "p"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the hypothesis that p is equal to infinity, the AEStronglyMeasurable property of the indicator function, and the equality of the essential supremum of the indicator function with the constant c.",
+    "cited_symbols": [
+     "hp_top",
+     "hsc",
+     "eLpNormEssSup_indicator_const_eq",
+     "s",
+     "c",
+     "hμs"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the eLpNorm_indicator_const theorem with the null-measurable set s, the hypothesis that p is not equal to infinity, and the hypothesis that p is not equal to infinity.",
+    "cited_symbols": [
+     "eLpNorm_indicator_const",
+     "hs",
+     "hp",
+     "hp_top"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "Establish intermediate claim hsc via `have hsc : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ := AEStronglyMeasurable.indicator₀ (by fun_prop) hs`.",
+    "cited_symbols": [
+     "hsc",
+     "AEStronglyMeasurable.indicator₀",
+     "fun_prop",
+     "hs"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "by_cases",
+    "prose": "Transform the logical proof state via `by_cases hp_top : p = ∞` introducing hp_top.",
+    "cited_symbols": [
+     "hp_top",
+     "p"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using hp_top, hsc, eLpNormEssSup_indicator_const_eq, s, c, hμs (`simp [hp_top, hsc, eLpNormEssSup_indicator_const_eq s c hμs]`). This closes the current goal.",
+    "cited_symbols": [
+     "hp_top",
+     "hsc",
+     "eLpNormEssSup_indicator_const_eq",
+     "s",
+     "c",
+     "hμs"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "Discharge the goal directly with exact term eLpNorm_indicator_const, hs, hp, hp_top (`exact eLpNorm_indicator_const hs hp hp_top`). This closes the current goal.",
+    "cited_symbols": [
+     "eLpNorm_indicator_const",
+     "hs",
+     "hp",
+     "hp_top"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S1",
+    "'the indicator₀ theorem' is not embodied by `have hsc : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ := AEStronglyMeasurable.indicator₀ (by fun_prop) hs`."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'hsc' from step S1 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 'hp_top' from step S2 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S3",
+    "'the AEStronglyMeasurable property of the indicator function' is not embodied by `simp [hp_top, hsc, eLpNormEssSup_indicator_const_eq s c hμs]`."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S4",
+    "'the proof by applying the eLpNorm_indicator_const theorem' names an external result the proof does not use."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION",
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "deabb056a7fbe01de1971c58a852e7cd7ee4d4a5ea011bb6ae59744a3a4d1368",
+  "snapshot": "32ee0c8afbf956dadc0f40b36e5d7af0cad3933ccc3c98b8daa5181c9a7f698e",
+  "audit": [
+   {
+    "file": "corpus_real/cd7d995cdffb.lean",
+    "theorem": "eLpNorm_indicator_const'",
+    "step_id": "S1",
+    "lean": "have hsc : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ := AEStronglyMeasurable.indicator₀ (by fun_prop) hs",
+    "goal_before": "α : Type u_1\nm0 : MeasurableSpace α\np : ℝ≥0∞\nμ : Measure α\nε : Type u_6\ninst✝¹ : TopologicalSpace ε\ninst✝ : ESeminormedAddMonoid ε\nc : ε\ns : Set α\nhs : NullMeasurableSet s μ\nhμs : μ s ≠ 0\nhp : p ≠ 0\n⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",
+    "prose": "We have that the set indicator function is AEStronglyMeasurable by applying the indicator₀ theorem to the null-measurable set s and the constant function c.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/cd7d995cdffb.lean",
+    "theorem": "eLpNorm_indicator_const'",
+    "step_id": "S2",
+    "lean": "by_cases hp_top : p = ∞",
+    "goal_before": "α : Type u_1\nm0 : MeasurableSpace α\np : ℝ≥0∞\nμ : Measure α\nε : Type u_6\ninst✝¹ : TopologicalSpace ε\ninst✝ : ESeminormedAddMonoid ε\nc : ε\ns : Set α\nhs : NullMeasurableSet s μ\nhμs : μ s ≠ 0\nhp : p ≠ 0\nhsc : AEStronglyMeasurable (s.indicator fun x => c) μ\n⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",
+    "prose": "We consider two cases: p is equal to infinity and p is not equal to infinity.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/cd7d995cdffb.lean",
+    "theorem": "eLpNorm_indicator_const'",
+    "step_id": "S3",
+    "lean": "simp [hp_top, hsc, eLpNormEssSup_indicator_const_eq s c hμs]",
+    "goal_before": "case pos\nα : Type u_1\nm0 : MeasurableSpace α\np : ℝ≥0∞\nμ : Measure α\nε : Type u_6\ninst✝¹ : TopologicalSpace ε\ninst✝ : ESeminormedAddMonoid ε\nc : ε\ns : Set α\nhs : NullMeasurableSet s μ\nhμs : μ s ≠ 0\nhp : p ≠ 0\nhsc : AEStronglyMeasurable (s.indicator fun x => c) μ\nhp_top : p = ∞\n⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",
+    "prose": "We simplify the goal using the hypothesis that p is equal to infinity, the AEStronglyMeasurable property of the indicator function, and the equality of the essential supremum of the indicator function with the constant c.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "file": "corpus_real/cd7d995cdffb.lean",
+    "theorem": "eLpNorm_indicator_const'",
+    "step_id": "S4",
+    "lean": "exact eLpNorm_indicator_const hs hp hp_top",
+    "goal_before": "case neg\nα : Type u_1\nm0 : MeasurableSpace α\np : ℝ≥0∞\nμ : Measure α\nε : Type u_6\ninst✝¹ : TopologicalSpace ε\ninst✝ : ESeminormedAddMonoid ε\nc : ε\ns : Set α\nhs : NullMeasurableSet s μ\nhμs : μ s ≠ 0\nhp : p ≠ 0\nhsc : AEStronglyMeasurable (s.indicator fun x => c) μ\nhp_top : ¬p = ∞\n⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",
+    "prose": "We conclude the proof by applying the eLpNorm_indicator_const theorem with the null-measurable set s, the hypothesis that p is not equal to infinity, and the hypothesis that p is not equal to infinity.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/c8b5df5d8f80.lean",
+  "name": "parts_nonempty_iff",
+  "family": "other",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Partition/Finpartition.lean",
+  "time": 268.6302079940001,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Contrapose the goal to transform it from P.parts.Nonempty ↔ a ≠ ⊥ to P.parts = ∅ ↔ a = ⊥.",
+    "prose": "We apply the contraposition tactic to the goal, which transforms the statement P.parts.Nonempty ↔ a ≠ ⊥ into P.parts = ∅ ↔ a = ⊥. This is because contraposition states that P ↔ Q is equivalent to ¬Q ↔ ¬P.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "Use the theorem parts_eq_empty_iff to directly prove the transformed goal.",
+    "prose": "We use the theorem parts_eq_empty_iff, which states that P.parts = ∅ ↔ a = ⊥. This theorem directly proves our transformed goal, completing the proof.",
+    "cited_symbols": [
+     "parts_eq_empty_iff"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "contrapose!",
+    "prose": "Execute proof step `contrapose!`. The goal becomes `P.parts = ∅ ↔ a = ⊥`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "Discharge the goal directly with exact term parts_eq_empty_iff (`exact parts_eq_empty_iff`). This closes the current goal.",
+    "cited_symbols": [
+     "parts_eq_empty_iff"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Contrapose the goal to transform it from P.parts.Nonempty ↔ a ≠ ⊥ to P.parts = ∅ ↔ a = ⊥.' mismatches ground-truth tactic 'contrapose!'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S2",
+    "Segment tactic 'Use the theorem parts_eq_empty_iff to directly prove the transformed goal.' mismatches ground-truth tactic 'exact'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "58c3ac6f1851edb782313dc843147873805c8b62977b2533d72b23f7c80b48dc",
+  "snapshot": "85b0a193b68d0ff1d99e2a9e0b1007b8de46863e103dfdf9494e421e649cfd50",
+  "audit": [
+   {
+    "file": "corpus_real/c8b5df5d8f80.lean",
+    "theorem": "parts_nonempty_iff",
+    "step_id": "S1",
+    "lean": "contrapose!",
+    "goal_before": "α : Type u_1\ninst✝¹ : Lattice α\ninst✝ : OrderBot α\na : α\nP : Finpartition a\n⊢ P.parts.Nonempty ↔ a ≠ ⊥",
+    "prose": "We apply the contraposition tactic to the goal, which transforms the statement P.parts.Nonempty ↔ a ≠ ⊥ into P.parts = ∅ ↔ a = ⊥. This is because contraposition states that P ↔ Q is equivalent to ¬Q ↔ ¬P.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/c8b5df5d8f80.lean",
+    "theorem": "parts_nonempty_iff",
+    "step_id": "S2",
+    "lean": "exact parts_eq_empty_iff",
+    "goal_before": "α : Type u_1\ninst✝¹ : Lattice α\ninst✝ : OrderBot α\na : α\nP : Finpartition a\n⊢ P.parts = ∅ ↔ a = ⊥",
+    "prose": "We use the theorem parts_eq_empty_iff, which states that P.parts = ∅ ↔ a = ⊥. This theorem directly proves our transformed goal, completing the proof.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/a99f32a6332a.lean",
+  "name": "norm_algebraMap_of_basis",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Norm/Defs.lean",
+  "time": 514.9303034879999,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "We have established that ι is decidable equality, denoted as 'this'.",
+    "cited_symbols": [
+     "Classical.decEq",
+     "ι"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the properties of norm, determinant of the matrix representation of the basis, and the algebra map multiplication.",
+    "cited_symbols": [
+     "norm_apply",
+     "det_toMatrix",
+     "b",
+     "lmul_algebraMap"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "We simplify the expression to show that the determinant of the matrix representation of the basis times the algebra map of x equals x raised to the power of the cardinality of ι.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have := Classical.decEq ι`.",
+    "cited_symbols": [
+     "this",
+     "Classical.decEq",
+     "ι"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the properties of norm, determinant of the matrix representation of the basis, and the algebra map multiplication.",
+    "cited_symbols": [
+     "norm_apply",
+     "det_toMatrix",
+     "b",
+     "lmul_algebraMap"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "We simplify the expression to show that the determinant of the matrix representation of the basis times the algebra map of x equals x raised to the power of the cardinality of ι.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'this' from step S1 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNVERIFIED_CLAIM"
+   ]
+  ],
+  "certificate": "02120952f2e06020ca66bdefa39c51ca91939c19dfa06d391e8a90a586888c3c",
+  "snapshot": "133906a857fe8a731ade4c34e101df59cc57198e0611b09fc01ab694fd9c3923",
+  "audit": [
+   {
+    "file": "corpus_real/a99f32a6332a.lean",
+    "theorem": "norm_algebraMap_of_basis",
+    "step_id": "S1",
+    "lean": "have := Classical.decEq ι",
+    "goal_before": "R : Type u_1\nS : Type u_2\ninst✝³ : CommRing R\ninst✝² : Ring S\ninst✝¹ : Algebra R S\nι : Type w\ninst✝ : Fintype ι\nb : Basis ι R S\nx : R\n⊢ (norm R) ((algebraMap R S) x) = x ^ Fintype.card ι",
+    "prose": "We have established that ι is decidable equality, denoted as 'this'.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/a99f32a6332a.lean",
+    "theorem": "norm_algebraMap_of_basis",
+    "step_id": "S2",
+    "lean": "rw [norm_apply, ← det_toMatrix b, lmul_algebraMap]",
+    "goal_before": "R : Type u_1\nS : Type u_2\ninst✝³ : CommRing R\ninst✝² : Ring S\ninst✝¹ : Algebra R S\nι : Type w\ninst✝ : Fintype ι\nb : Basis ι R S\nx : R\nthis : DecidableEq ι\n⊢ (norm R) ((algebraMap R S) x) = x ^ Fintype.card ι",
+    "prose": "We rewrite the goal using the properties of norm, determinant of the matrix representation of the basis, and the algebra map multiplication.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/a99f32a6332a.lean",
+    "theorem": "norm_algebraMap_of_basis",
+    "step_id": "S3",
+    "lean": "simp",
+    "goal_before": "R : Type u_1\nS : Type u_2\ninst✝³ : CommRing R\ninst✝² : Ring S\ninst✝¹ : Algebra R S\nι : Type w\ninst✝ : Fintype ι\nb : Basis ι R S\nx : R\nthis : DecidableEq ι\n⊢ ((toMatrix b b) ((lsmul R R S) x)).det = x ^ Fintype.card ι",
+    "prose": "We simplify the expression to show that the determinant of the matrix representation of the basis times the algebra map of x equals x raised to the power of the cardinality of ι.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/8742ba57846c.lean",
+  "name": "zeros_append_toFun",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Tactic/ComputeAsymptotics/Multiseries/Monomial/Basic.lean",
+  "time": 562.1248608190003,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the basis `left`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rfl",
+    "prose": "In the base case where `left` is empty, the goal simplifies to `(List.replicate 0 0 ++ m).toFun [] = m.toFun right`, which is trivially true.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "In the inductive step, we simplify the goal using `List.replicate_succ` and the induction hypothesis `ih`.",
+    "cited_symbols": [
+     "List.replicate_succ",
+     "ih"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the basis `left`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rfl",
+    "prose": "[Branch `nil`] Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "[Branch `cons left_hd left_tl ih`] Apply simplification (`simp`) using List.replicate_succ (`simp [List.replicate_succ, ih]`). This closes the current goal.",
+    "cited_symbols": [
+     "left_hd",
+     "left_tl",
+     "ih",
+     "List.replicate_succ"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S2",
+    "Lean could neither prove nor refute `(List.replicate 0 0 ++ m).toFun [] = m.toFun right` at S2."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S2",
+    "Ungrounded rhetorical leap 'trivially true' detected in S2."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'left_hd' from step S3 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'left_tl' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNVERIFIED_CLAIM",
+    "UNGROUNDED_RHETORIC",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNVERIFIED_CLAIM",
+    "UNGROUNDED_RHETORIC",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNVERIFIED_CLAIM",
+    "UNGROUNDED_RHETORIC",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "789b757f212ecb21bd97192f9757236f4c8e047aeacab4b2009cee2b93d9b932",
+  "snapshot": "2f3deb18caebc09283eb9687965a898283a2945889c69c1cad65bfe3653e92a7",
+  "audit": [
+   {
+    "file": "corpus_real/8742ba57846c.lean",
+    "theorem": "zeros_append_toFun",
+    "step_id": "S1",
+    "lean": "induction left with",
+    "goal_before": "m : UnitMonomial\nleft right : Basis\n⊢ (List.replicate (List.length left) 0 ++ m).toFun (left ++ right) = m.toFun right",
+    "prose": "We perform induction on the basis `left`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/8742ba57846c.lean",
+    "theorem": "zeros_append_toFun",
+    "step_id": "S2",
+    "lean": "rfl",
+    "goal_before": "case nil\nm : UnitMonomial\nright : Basis\n⊢ (List.replicate [].length 0 ++ m).toFun ([] ++ right) = m.toFun right",
+    "prose": "In the base case where `left` is empty, the goal simplifies to `(List.replicate 0 0 ++ m).toFun [] = m.toFun right`, which is trivially true.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   },
+   {
+    "file": "corpus_real/8742ba57846c.lean",
+    "theorem": "zeros_append_toFun",
+    "step_id": "S3",
+    "lean": "simp [List.replicate_succ, ih]",
+    "goal_before": "case cons\nm : UnitMonomial\nright : Basis\nleft_hd : ℝ → ℝ\nleft_tl : List (ℝ → ℝ)\nih : (List.replicate left_tl.length 0 ++ m).toFun (left_tl ++ right) = m.toFun right\n⊢ (List.replicate (left_hd :: left_tl).length 0 ++ m).toFun (left_hd :: left_tl ++ right) = m.toFun right",
+    "prose": "In the inductive step, we simplify the goal using `List.replicate_succ` and the induction hypothesis `ih`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/09244f9a403a.lean",
+  "name": "toSpanUnitSingleton_apply",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Normed/Module/Span.lean",
+  "time": 230.90048567299982,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S1",
+    "Ungrounded rhetorical leap 'trivially true' detected in S1."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   []
+  ],
+  "certificate": "584ffce2401ae52689b229e3f19cd2a4b3748f7645dc213a4e962dc7e3e8ebb3",
+  "snapshot": "25c527c1d3952f9eb01ab26a649795027dfac846bcc84bd74b55a2ae4e0a9b4f",
+  "audit": [
+   {
+    "file": "corpus_real/09244f9a403a.lean",
+    "theorem": "toSpanUnitSingleton_apply",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "𝕜 : Type u_1\nE : Type u_2\ninst✝³ : NormedDivisionRing 𝕜\ninst✝² : SeminormedAddCommGroup E\ninst✝¹ : Module 𝕜 E\ninst✝ : NormSMulClass 𝕜 E\nx : E\nhx : ‖x‖ = 1\nr : 𝕜\n⊢ (toSpanUnitSingleton x hx) r = ⟨r • x, ⋯⟩",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1d204b1b9206.lean",
+  "name": "isCountablyGenerated_seq",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Order/Filter/CountablyGenerated.lean",
+  "time": 114.23190773099986,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "use",
+    "prose": "We use the fact that the range of the function x is countable, as given by the hypothesis countable_range x.",
+    "cited_symbols": [
+     "range",
+     "x",
+     "countable_range"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the definitions generate_eq_biInf and iInf_range, which relate the generate function to the infimum of a family of sets.",
+    "cited_symbols": [
+     "generate_eq_biInf",
+     "iInf_range"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "use",
+    "prose": "We use the fact that the range of the function x is countable, as given by the hypothesis countable_range x.",
+    "cited_symbols": [
+     "range",
+     "x",
+     "countable_range"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the definitions generate_eq_biInf and iInf_range, which relate the generate function to the infimum of a family of sets.",
+    "cited_symbols": [
+     "generate_eq_biInf",
+     "iInf_range"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "52a8472293dd60a284c3e62d324ae4c0ea135c6af44c761e574caf7767776d41",
+  "snapshot": "2ac209384cb0fb4a0c449dd5eec9b3fae71bc029953937b953c5c74a2b475252",
+  "audit": [
+   {
+    "file": "corpus_real/1d204b1b9206.lean",
+    "theorem": "isCountablyGenerated_seq",
+    "step_id": "S1",
+    "lean": "use range x, countable_range x",
+    "goal_before": "α : Type u_1\nι' : Sort u_4\ninst✝ : Countable ι'\nx : ι' → Set α\n⊢ (⨅ i, 𝓟 (x i)).IsCountablyGenerated",
+    "prose": "We use the fact that the range of the function x is countable, as given by the hypothesis countable_range x.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/1d204b1b9206.lean",
+    "theorem": "isCountablyGenerated_seq",
+    "step_id": "S2",
+    "lean": "rw [generate_eq_biInf, iInf_range]",
+    "goal_before": "case right\nα : Type u_1\nι' : Sort u_4\ninst✝ : Countable ι'\nx : ι' → Set α\n⊢ ⨅ i, 𝓟 (x i) = generate (range x)",
+    "prose": "We rewrite the goal using the definitions generate_eq_biInf and iInf_range, which relate the generate function to the infimum of a family of sets.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/380befa03c18.lean",
+  "name": "similar_iff_exists_pos_pairwise_dist_eq",
+  "family": "other",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/MetricSpace/Similarity.lean",
+  "time": 436.0755796069998,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify and rewrite using the definition of similarity.",
+    "prose": "By simplifying and rewriting using the definition of similarity, we transform the goal to show that similarity between two functions is equivalent to the existence of a positive real number r such that the pairwise distances between corresponding elements of the functions are scaled by r.",
+    "cited_symbols": [
+     "similar_iff_exists_pairwise_dist_eq"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "Simplify and rewrite using properties of positive numbers and natural numbers.",
+    "prose": "By simplifying and rewriting using properties of positive numbers and natural numbers, we transform the goal to show that the existence of a positive real number r is equivalent to the existence of a non-negative real number x greater than zero such that the pairwise distances between corresponding elements of the functions are scaled by x.",
+    "cited_symbols": [
+     "pos_iff_ne_zero",
+     "NNReal.exists",
+     "NNReal.coe_pos",
+     "NNReal.coe_mk"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "Automatically prove the equivalence of the two statements.",
+    "prose": "By automatically proving the equivalence of the two statements, we conclude that the goal is true.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp_rw",
+    "prose": "Execute proof step `simp_rw [similar_iff_exists_pairwise_dist_eq]`.",
+    "cited_symbols": [
+     "similar_iff_exists_pairwise_dist_eq"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp_rw",
+    "prose": "Execute proof step `simp_rw [← pos_iff_ne_zero, NNReal.exists, ← NNReal.coe_pos, NNReal.coe_mk]`.",
+    "cited_symbols": [
+     "pos_iff_ne_zero",
+     "NNReal.exists",
+     "NNReal.coe_pos",
+     "NNReal.coe_mk"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "grind",
+    "prose": "Execute proof step `grind`. This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify and rewrite using the definition of similarity.' mismatches ground-truth tactic 'simp_rw'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S2",
+    "Segment tactic 'Simplify and rewrite using properties of positive numbers and natural numbers.' mismatches ground-truth tactic 'simp_rw'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S3",
+    "Segment tactic 'Automatically prove the equivalence of the two statements.' mismatches ground-truth tactic 'grind'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "53fd64d8c2ca382a22c5de8a73d2481fd5df0dfd55783349c77b0b5d489a0f87",
+  "snapshot": "f669656119769811a6b9158f5f7f503d091981a424854947932430abae17114b",
+  "audit": [
+   {
+    "file": "corpus_real/380befa03c18.lean",
+    "theorem": "similar_iff_exists_pos_pairwise_dist_eq",
+    "step_id": "S1",
+    "lean": "simp_rw [similar_iff_exists_pairwise_dist_eq]",
+    "goal_before": "ι : Type u_1\nP₁ : Type u_3\nP₂ : Type u_4\nv₁ : ι → P₁\nv₂ : ι → P₂\ninst✝¹ : PseudoMetricSpace P₁\ninst✝ : PseudoMetricSpace P₂\n⊢ Similar v₁ v₂ ↔ ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)",
+    "prose": "By simplifying and rewriting using the definition of similarity, we transform the goal to show that similarity between two functions is equivalent to the existence of a positive real number r such that the pairwise distances between corresponding elements of the functions are scaled by r.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/380befa03c18.lean",
+    "theorem": "similar_iff_exists_pos_pairwise_dist_eq",
+    "step_id": "S2",
+    "lean": "simp_rw [← pos_iff_ne_zero, NNReal.exists, ← NNReal.coe_pos, NNReal.coe_mk]",
+    "goal_before": "ι : Type u_1\nP₁ : Type u_3\nP₂ : Type u_4\nv₁ : ι → P₁\nv₂ : ι → P₂\ninst✝¹ : PseudoMetricSpace P₁\ninst✝ : PseudoMetricSpace P₂\n⊢ (∃ r, r ≠ 0 ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = ↑r * dist (v₂ i₁) (v₂ i₂)) ↔\n    ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)",
+    "prose": "By simplifying and rewriting using properties of positive numbers and natural numbers, we transform the goal to show that the existence of a positive real number r is equivalent to the existence of a non-negative real number x greater than zero such that the pairwise distances between corresponding elements of the functions are scaled by x.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/380befa03c18.lean",
+    "theorem": "similar_iff_exists_pos_pairwise_dist_eq",
+    "step_id": "S3",
+    "lean": "grind",
+    "goal_before": "ι : Type u_1\nP₁ : Type u_3\nP₂ : Type u_4\nv₁ : ι → P₁\nv₂ : ι → P₂\ninst✝¹ : PseudoMetricSpace P₁\ninst✝ : PseudoMetricSpace P₂\n⊢ (∃ x, ∃ (_ : 0 ≤ x), 0 < x ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = x * dist (v₂ i₁) (v₂ i₂)) ↔\n    ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)",
+    "prose": "By automatically proving the equivalence of the two statements, we conclude that the goal is true.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/732520dee242.lean",
+  "name": "isClosed_iff_ultrafilter",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Ultrafilter.lean",
+  "time": 148.39435138699992,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify the goal using the provided lemmas.",
+    "prose": "We simplify the goal using the lemmas `isClosed_iff_clusterPt`, `ClusterPt`, and `exists_ultrafilter_iff`.",
+    "cited_symbols": [
+     "isClosed_iff_clusterPt",
+     "ClusterPt",
+     "exists_ultrafilter_iff"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using isClosed_iff_clusterPt, ClusterPt, exists_ultrafilter_iff (`simp [isClosed_iff_clusterPt, ClusterPt, ← exists_ultrafilter_iff]`). This closes the current goal.",
+    "cited_symbols": [
+     "isClosed_iff_clusterPt",
+     "ClusterPt",
+     "exists_ultrafilter_iff"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify the goal using the provided lemmas.' mismatches ground-truth tactic 'simp'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "e0707eb1bbf28bf8d5ab94bbd057567d70f45657a93f2f23f37a08a62f54bcde",
+  "snapshot": "68b5ca7e25f34af8ea4b7a6a9c918378947d004d599f27c8a2cdf0b0caa9dc45",
+  "audit": [
+   {
+    "file": "corpus_real/732520dee242.lean",
+    "theorem": "isClosed_iff_ultrafilter",
+    "step_id": "S1",
+    "lean": "simp [isClosed_iff_clusterPt, ClusterPt, ← exists_ultrafilter_iff]",
+    "goal_before": "X : Type u\ns : Set X\ninst✝ : TopologicalSpace X\n⊢ IsClosed[inst✝] s ↔ ∀ (x : X) (u : Ultrafilter X), ↑u ≤ 𝓝 x → s ∈ u → x ∈ s",
+    "prose": "We simplify the goal using the lemmas `isClosed_iff_clusterPt`, `ClusterPt`, and `exists_ultrafilter_iff`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0c4670976a09.lean",
+  "name": "σ₀Iter_coe_eq_of_le",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/AlgebraicTopology/SimplexCategory/DeltaZeroIter.lean",
+  "time": 162.8917155679992,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We consider two cases based on the value of `hj`: either `hj` is equal to `hj.eq_or_lt` or `hj` is less than `hj.eq_or_lt`.",
+    "cited_symbols": [
+     "hj.eq_or_lt"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the theorem `σ₀Iter_coe_eq_of_ge` and the fact that `tsub_self` equals zero.",
+    "cited_symbols": [
+     "σ₀Iter_coe_eq_of_ge",
+     "tsub_self"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the theorem `σ₀Iter_coe_eq_of_lt` to the goal.",
+    "cited_symbols": [
+     "σ₀Iter_coe_eq_of_lt"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We consider two cases based on the value of `hj`: either `hj` is equal to `hj.eq_or_lt` or `hj` is less than `hj.eq_or_lt`.",
+    "cited_symbols": [
+     "hj.eq_or_lt"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the theorem `σ₀Iter_coe_eq_of_ge` and the fact that `tsub_self` equals zero.",
+    "cited_symbols": [
+     "σ₀Iter_coe_eq_of_ge",
+     "tsub_self"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the theorem `σ₀Iter_coe_eq_of_lt` to the goal.",
+    "cited_symbols": [
+     "σ₀Iter_coe_eq_of_lt"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "0d87dce3982e194c35e902251c7fd6ddcee9b980b814819c9f929f27388df6b1",
+  "snapshot": "c70e6883ccd2d6d7014095a2a031b2423e4e56ebbdde7e96576adb5f17de9f78",
+  "audit": [
+   {
+    "file": "corpus_real/0c4670976a09.lean",
+    "theorem": "σ₀Iter_coe_eq_of_le",
+    "step_id": "S1",
+    "lean": "obtain rfl | hj := hj.eq_or_lt",
+    "goal_before": "i n m : ℕ\nj : Fin (m + 1)\nhi : n + i = m\nhj : ↑j ≤ i\n⊢ ↑((ConcreteCategory.hom (σ₀Iter i hi)) j) = 0",
+    "prose": "We consider two cases based on the value of `hj`: either `hj` is equal to `hj.eq_or_lt` or `hj` is less than `hj.eq_or_lt`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/0c4670976a09.lean",
+    "theorem": "σ₀Iter_coe_eq_of_le",
+    "step_id": "S2",
+    "lean": "rw [σ₀Iter_coe_eq_of_ge .., tsub_self]",
+    "goal_before": "case inl\nn m : ℕ\nj : Fin (m + 1)\nhi : n + ↑j = m\nhj : ↑j ≤ ↑j\n⊢ ↑((ConcreteCategory.hom (σ₀Iter (↑j) hi)) j) = 0",
+    "prose": "We rewrite the goal using the theorem `σ₀Iter_coe_eq_of_ge` and the fact that `tsub_self` equals zero.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/0c4670976a09.lean",
+    "theorem": "σ₀Iter_coe_eq_of_le",
+    "step_id": "S3",
+    "lean": "exact σ₀Iter_coe_eq_of_lt ..",
+    "goal_before": "case inr\ni n m : ℕ\nj : Fin (m + 1)\nhi : n + i = m\nhj✝ : ↑j ≤ i\nhj : ↑j < i\n⊢ ↑((ConcreteCategory.hom (σ₀Iter i hi)) j) = 0",
+    "prose": "We conclude the proof by applying the theorem `σ₀Iter_coe_eq_of_lt` to the goal.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f62d62b39ec4.lean",
+  "name": "mul_apply",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Algebra/ContinuousMonoidHom.lean",
+  "time": 125.38121315099943,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical by definition of function application and multiplication in a monoid.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S1",
+    "Ungrounded rhetorical leap 'trivially true' detected in S1."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   []
+  ],
+  "certificate": "a26d440fb44cf605f84b4e0e4b567e6243985dab3820178493729b120948cbf9",
+  "snapshot": "529c056b7f0db8500ce31af6cbea50d4ec86e3607af4c40624aa9425f2d28143",
+  "audit": [
+   {
+    "file": "corpus_real/f62d62b39ec4.lean",
+    "theorem": "mul_apply",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "A : Type u_2\nE : Type u_6\ninst✝⁴ : Monoid A\ninst✝³ : TopologicalSpace A\ninst✝² : CommMonoid E\ninst✝¹ : TopologicalSpace E\ninst✝ : ContinuousMul E\nf g : A →ₜ* E\na : A\n⊢ (f * g) a = f a * g a",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical by definition of function application and multiplication in a monoid.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/f72bd490cb6a.lean",
+  "name": "preimage_symm_proj_baseSet",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/FiberBundle/Trivialization.lean",
+  "time": 198.6494984410001,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "refine",
+    "prose": "We refine the goal using the right-hand side of the `inter_eq_right` theorem, applying it to the goal and introducing a function `fun x hx => ?_` to handle the hypothesis `hx`.",
+    "cited_symbols": [
+     "inter_eq_right.mpr"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the `mem_preimage` and `e.proj_symm_apply` lemmas, substituting `hx` into these lemmas to show that `x` is in the preimage of `e.baseSet` under `proj`.",
+    "cited_symbols": [
+     "mem_preimage",
+     "e.proj_symm_apply"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the `mem_target.mp` lemma to `hx`, which shows that `x.1` is in `e.baseSet`, thus proving the goal.",
+    "cited_symbols": [
+     "e.mem_target.mp"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "refine",
+    "prose": "We refine the goal using the right-hand side of the `inter_eq_right` theorem, applying it to the goal and introducing a function `fun x hx => ?_` to handle the hypothesis `hx`.",
+    "cited_symbols": [
+     "inter_eq_right.mpr"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the `mem_preimage` and `e.proj_symm_apply` lemmas, substituting `hx` into these lemmas to show that `x` is in the preimage of `e.baseSet` under `proj`.",
+    "cited_symbols": [
+     "mem_preimage",
+     "e.proj_symm_apply"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the `mem_target.mp` lemma to `hx`, which shows that `x.1` is in `e.baseSet`, thus proving the goal.",
+    "cited_symbols": [
+     "e.mem_target.mp"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "2a9ff60c37a778f3733b4243d2ecd4b741369ce230d1f6f23e2b5273d11e772c",
+  "snapshot": "7135680bb99f13c30c5c8f4df97114e095dfd7e9dac18096d87d25a662ab8499",
+  "audit": [
+   {
+    "file": "corpus_real/f72bd490cb6a.lean",
+    "theorem": "preimage_symm_proj_baseSet",
+    "step_id": "S1",
+    "lean": "refine inter_eq_right.mpr fun x hx => ?_",
+    "goal_before": "B : Type u_1\nF : Type u_2\nZ : Type u_4\ninst✝¹ : TopologicalSpace B\ninst✝ : TopologicalSpace F\nproj : Z → B\ne : Pretrivialization F proj\n⊢ ↑e.symm ⁻¹' proj ⁻¹' e.baseSet ∩ e.target = e.target",
+    "prose": "We refine the goal using the right-hand side of the `inter_eq_right` theorem, applying it to the goal and introducing a function `fun x hx => ?_` to handle the hypothesis `hx`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/f72bd490cb6a.lean",
+    "theorem": "preimage_symm_proj_baseSet",
+    "step_id": "S2",
+    "lean": "simp only [mem_preimage, e.proj_symm_apply hx]",
+    "goal_before": "B : Type u_1\nF : Type u_2\nZ : Type u_4\ninst✝¹ : TopologicalSpace B\ninst✝ : TopologicalSpace F\nproj : Z → B\ne : Pretrivialization F proj\nx : B × F\nhx : x ∈ e.target\n⊢ x ∈ ↑e.symm ⁻¹' proj ⁻¹' e.baseSet",
+    "prose": "We simplify the goal using the `mem_preimage` and `e.proj_symm_apply` lemmas, substituting `hx` into these lemmas to show that `x` is in the preimage of `e.baseSet` under `proj`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/f72bd490cb6a.lean",
+    "theorem": "preimage_symm_proj_baseSet",
+    "step_id": "S3",
+    "lean": "exact e.mem_target.mp hx",
+    "goal_before": "B : Type u_1\nF : Type u_2\nZ : Type u_4\ninst✝¹ : TopologicalSpace B\ninst✝ : TopologicalSpace F\nproj : Z → B\ne : Pretrivialization F proj\nx : B × F\nhx : x ∈ e.target\n⊢ x.1 ∈ e.baseSet",
+    "prose": "We conclude the proof by applying the `mem_target.mp` lemma to `hx`, which shows that `x.1` is in `e.baseSet`, thus proving the goal.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/a7cfd7ab31a9.lean",
+  "name": "pullbackRestrictIsoRestrict_inv_fst",
+  "family": "other",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/AlgebraicGeometry/Restrict.lean",
+  "time": 317.8675947339998,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "delta",
+    "prose": "We apply the definition of `pullbackRestrictIsoRestrict` to expand the expression.",
+    "cited_symbols": [
+     "pullbackRestrictIsoRestrict"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using standard algebraic identities.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "delta",
+    "prose": "We apply the definition of `pullbackRestrictIsoRestrict` to expand the expression.",
+    "cited_symbols": [
+     "pullbackRestrictIsoRestrict"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using standard algebraic identities.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "a89004e56c79f05fcb47be7fca676cf7b558dc14957b1b04ad02aec0348d8f70",
+  "snapshot": "f98e827bda5a5856970f0f2b030276664e723e459303094d491b839141cc122a",
+  "audit": [
+   {
+    "file": "corpus_real/a7cfd7ab31a9.lean",
+    "theorem": "pullbackRestrictIsoRestrict_inv_fst",
+    "step_id": "S1",
+    "lean": "delta pullbackRestrictIsoRestrict",
+    "goal_before": "X Y : Scheme\nf : X ⟶ Y\nU : Y.Opens\n⊢ (pullbackRestrictIsoRestrict f U).inv ≫ pullback.fst f U.ι = (f ⁻¹ᵁ U).ι",
+    "prose": "We apply the definition of `pullbackRestrictIsoRestrict` to expand the expression.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/a7cfd7ab31a9.lean",
+    "theorem": "pullbackRestrictIsoRestrict_inv_fst",
+    "step_id": "S2",
+    "lean": "simp",
+    "goal_before": "X Y : Scheme\nf : X ⟶ Y\nU : Y.Opens\n⊢ (IsOpenImmersion.isoOfRangeEq (pullback.fst f U.ι) (f ⁻¹ᵁ U).ι ⋯).inv ≫ pullback.fst f U.ι = (f ⁻¹ᵁ U).ι",
+    "prose": "We simplify the expression using standard algebraic identities.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/30ba117c6c42.lean",
+  "name": "hasLiftingProperty_iff'",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/LiftingProperties/PushoutProduct.lean",
+  "time": 277.7680553630007,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the definition of `hasLiftingProperty_iff`.",
+    "cited_symbols": [
+     "hasLiftingProperty_iff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "Use the fact that `HasLiftingProperty.iff_of_arrow_iso_left` holds for the braiding of `Y` and `X` to conclude the equivalence.",
+    "cited_symbols": [
+     "HasLiftingProperty.iff_of_arrow_iso_left",
+     "braiding"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using hasLiftingProperty_iff (`rw [← hasLiftingProperty_iff]`). The goal becomes `HasLiftingProperty (X □ Y).hom Z.hom ↔ HasLiftingProperty (Y □ X).hom Z.hom`.",
+    "cited_symbols": [
+     "hasLiftingProperty_iff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "Use the fact that `HasLiftingProperty.iff_of_arrow_iso_left` holds for the braiding of `Y` and `X` to conclude the equivalence.",
+    "cited_symbols": [
+     "HasLiftingProperty.iff_of_arrow_iso_left",
+     "braiding"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "ed3ac4c99311135b5c4374561c06d6dce200869eee762e1fbe4e05f431d96efb",
+  "snapshot": "90fc9be6b660c6c01ec7fddf0a251483ff0e03d306e31189334477f254a7084b",
+  "audit": [
+   {
+    "file": "corpus_real/30ba117c6c42.lean",
+    "theorem": "hasLiftingProperty_iff'",
+    "step_id": "S1",
+    "lean": "rw [← hasLiftingProperty_iff]",
+    "goal_before": "C : Type u\ninst✝⁵ : Category.{v, u} C\ninst✝⁴ : HasPushouts C\ninst✝³ : HasPullbacks C\ninst✝² : MonoidalCategory C\ninst✝¹ : MonoidalClosed C\ninst✝ : BraidedCategory C\nX Y Z : Arrow C\n⊢ HasLiftingProperty (X □ Y).hom Z.hom ↔ HasLiftingProperty X.hom (Opposite.op Y ⋔ Z).hom",
+    "prose": "Rewrite the goal using the definition of `hasLiftingProperty_iff`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/30ba117c6c42.lean",
+    "theorem": "hasLiftingProperty_iff'",
+    "step_id": "S2",
+    "lean": "exact HasLiftingProperty.iff_of_arrow_iso_left (braiding _ _) _",
+    "goal_before": "C : Type u\ninst✝⁵ : Category.{v, u} C\ninst✝⁴ : HasPushouts C\ninst✝³ : HasPullbacks C\ninst✝² : MonoidalCategory C\ninst✝¹ : MonoidalClosed C\ninst✝ : BraidedCategory C\nX Y Z : Arrow C\n⊢ HasLiftingProperty (X □ Y).hom Z.hom ↔ HasLiftingProperty (Y □ X).hom Z.hom",
+    "prose": "Use the fact that `HasLiftingProperty.iff_of_arrow_iso_left` holds for the braiding of `Y` and `X` to conclude the equivalence.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/c5906cece1c3.lean",
+  "name": "lift_eq_toNat_of_lt_top",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/ENat/Basic.lean",
+  "time": 96.80387827400045,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rcases",
+    "prose": "We consider the cases where x is either none or some natural number.",
+    "cited_symbols": [
+     "x"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "contradiction",
+    "prose": "In the case where x is none, we derive a contradiction from the assumption that none is less than ⊤.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rfl",
+    "prose": "In the case where x is some natural number, we use the reflexivity of equality to conclude that lift (some x) hx = toNat (some x).",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rcases",
+    "prose": "We consider the cases where x is either none or some natural number.",
+    "cited_symbols": [
+     "x"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "contradiction",
+    "prose": "In the case where x is none, we derive a contradiction from the assumption that none is less than ⊤.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rfl",
+    "prose": "In the case where x is some natural number, we use the reflexivity of equality to conclude that lift (some x) hx = toNat (some x).",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "e1716e98cfdbc1b4af3fa931158844f0d1f1ab3681bda43ac437a7a458f30b92",
+  "snapshot": "6907c0c61b1c266a60b354cdbe505940482cca4383b6c7dce052b9283ee9033d",
+  "audit": [
+   {
+    "file": "corpus_real/c5906cece1c3.lean",
+    "theorem": "lift_eq_toNat_of_lt_top",
+    "step_id": "S1",
+    "lean": "rcases x with ⟨⟩ | x",
+    "goal_before": "x : ℕ∞\nhx : x < ⊤\n⊢ x.lift hx = x.toNat",
+    "prose": "We consider the cases where x is either none or some natural number.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/c5906cece1c3.lean",
+    "theorem": "lift_eq_toNat_of_lt_top",
+    "step_id": "S2",
+    "lean": "contradiction",
+    "goal_before": "case none\nhx : none < ⊤\n⊢ lift none hx = toNat none",
+    "prose": "In the case where x is none, we derive a contradiction from the assumption that none is less than ⊤.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/c5906cece1c3.lean",
+    "theorem": "lift_eq_toNat_of_lt_top",
+    "step_id": "S3",
+    "lean": "rfl",
+    "goal_before": "case some\nx : ℕ\nhx : some x < ⊤\n⊢ lift (some x) hx = toNat (some x)",
+    "prose": "In the case where x is some natural number, we use the reflexivity of equality to conclude that lift (some x) hx = toNat (some x).",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3106267ebb12.lean",
+  "name": "productIso_hom_comp_eval",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Limits/Types/Products.lean",
+  "time": 84.3502551520005,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is complete by reflexivity, as both sides of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is complete by reflexivity, as both sides of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "5318ce9737bb4b5af0763758e2acd779e8795b753d876117892fdbe0a64c237c",
+  "snapshot": "aa182b7bdf51756762801b5725991265b1465685edfa6c64595f9d744ace45b6",
+  "audit": [
+   {
+    "file": "corpus_real/3106267ebb12.lean",
+    "theorem": "productIso_hom_comp_eval",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "J : Type v\nF : J → Type (max v u)\nj : J\n⊢ ((productIso F).hom ≫ ↾fun f => f j) = Pi.π F j",
+    "prose": "The proof is complete by reflexivity, as both sides of the equation are identical by definition.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/4483bea266a0.lean",
+  "name": "Matrix.isNilpotent_toLin'_iff",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/Nilpotent/Lemmas.lean",
+  "time": 618.1178587090001,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "We have that A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A by applying LinearMap.toMatrix'_toLin' to A.",
+    "cited_symbols": [
+     "LinearMap.toMatrix'_toLin'",
+     "A"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "conv_rhs",
+    "prose": "We rewrite the right-hand side of the goal using the equation this, which states that (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A.",
+    "cited_symbols": [
+     "this"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We apply the theorem LinearMap.isNilpotent_toMatrix_iff to both sides of the equation, which shows that IsNilpotent (toLin' A) is equivalent to IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A)).",
+    "cited_symbols": [
+     "LinearMap.isNilpotent_toMatrix_iff"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have : A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A := LinearMap.toMatrix'_toLin' A`.",
+    "cited_symbols": [
+     "this",
+     "LinearMap.toMatrix'_toLin'",
+     "A"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "conv_rhs",
+    "prose": "We rewrite the right-hand side of the goal using the equation this, which states that (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A.",
+    "cited_symbols": [
+     "this"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We apply the theorem LinearMap.isNilpotent_toMatrix_iff to both sides of the equation, which shows that IsNilpotent (toLin' A) is equivalent to IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A)).",
+    "cited_symbols": [
+     "LinearMap.isNilpotent_toMatrix_iff"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'this' from step S1 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "5be5720d851aeb42b45f61dee22eba291a12ceddf73aecf3858c546b18694569",
+  "snapshot": "6f6a9f14028ac30934e347c67fd98a406efd174cf397d623fbb61f426a5b23e8",
+  "audit": [
+   {
+    "file": "corpus_real/4483bea266a0.lean",
+    "theorem": "Matrix.isNilpotent_toLin'_iff",
+    "step_id": "S1",
+    "lean": "have : A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A := LinearMap.toMatrix'_toLin' A",
+    "goal_before": "R : Type u_1\nι : Type u_3\ninst✝² : DecidableEq ι\ninst✝¹ : Fintype ι\ninst✝ : CommSemiring R\nA : Matrix ι ι R\n⊢ IsNilpotent (toLin' A) ↔ IsNilpotent A",
+    "prose": "We have that A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A by applying LinearMap.toMatrix'_toLin' to A.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/4483bea266a0.lean",
+    "theorem": "Matrix.isNilpotent_toLin'_iff",
+    "step_id": "S2",
+    "lean": "conv_rhs => rw [← this]",
+    "goal_before": "R : Type u_1\nι : Type u_3\ninst✝² : DecidableEq ι\ninst✝¹ : Fintype ι\ninst✝ : CommSemiring R\nA : Matrix ι ι R\nthis : (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A\n⊢ IsNilpotent (toLin' A) ↔ IsNilpotent A",
+    "prose": "We rewrite the right-hand side of the goal using the equation this, which states that (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4483bea266a0.lean",
+    "theorem": "Matrix.isNilpotent_toLin'_iff",
+    "step_id": "S3",
+    "lean": "rw [LinearMap.isNilpotent_toMatrix_iff]",
+    "goal_before": "R : Type u_1\nι : Type u_3\ninst✝² : DecidableEq ι\ninst✝¹ : Fintype ι\ninst✝ : CommSemiring R\nA : Matrix ι ι R\nthis : (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A\n⊢ IsNilpotent (toLin' A) ↔ IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A))",
+    "prose": "We apply the theorem LinearMap.isNilpotent_toMatrix_iff to both sides of the equation, which shows that IsNilpotent (toLin' A) is equivalent to IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A)).",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "name": "coeff_add_of_disjoint",
+  "family": "other",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/WittVector/InitTail.lean",
+  "time": 898.573062646,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "let",
+    "prose": "Define a predicate P(n) that is true if y.coeff(n) = 0.",
+    "cited_symbols": [
+     "P",
+     "n",
+     "y.coeff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "have",
+    "prose": "Prove that P is decidable.",
+    "cited_symbols": [
+     "Classical.decPred",
+     "P"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "set",
+    "prose": "Define z as a new element of the ring where z.coeff(n) = x.coeff(n) if P(n) is true, otherwise z.coeff(n) = y.coeff(n).",
+    "cited_symbols": [
+     "z",
+     "p",
+     "n",
+     "P",
+     "x.coeff",
+     "y.coeff"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "have",
+    "prose": "Prove that select(P, z) = x.",
+    "cited_symbols": [
+     "hx",
+     "ext1",
+     "n",
+     "select",
+     "coeff_mk",
+     "split_ifs",
+     "hn",
+     "h",
+     "resolve_right"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "have",
+    "prose": "Prove that select(¬P, z) = y.",
+    "cited_symbols": [
+     "hy",
+     "ext1",
+     "n",
+     "select",
+     "coeff_mk",
+     "split_ifs",
+     "hn",
+     "hn.symm",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "calc",
+    "prose": "Calculate (x + y).coeff(n) = z.coeff(n) = x.coeff(n) + y.coeff(n) by using the properties of select and the given hypothesis h.",
+    "cited_symbols": [
+     "x",
+     "y",
+     "coeff",
+     "n",
+     "z.coeff",
+     "hx",
+     "hy",
+     "select_add_select_not",
+     "P",
+     "z",
+     "x.coeff",
+     "y.coeff",
+     "split_ifs",
+     "y0",
+     "add_zero",
+     "h",
+     "resolve_right",
+     "zero_add"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "let",
+    "prose": "Establish intermediate claim P via `let P : ℕ → Prop := fun n => y.coeff n = 0`.",
+    "cited_symbols": [
+     "P",
+     "n",
+     "y.coeff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have : DecidablePred P := Classical.decPred P`.",
+    "cited_symbols": [
+     "this",
+     "Classical.decPred",
+     "P"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "set",
+    "prose": "Establish intermediate claim z via `set z := mk p fun n => if P n then x.coeff n else y.coeff n`.",
+    "cited_symbols": [
+     "z",
+     "p",
+     "n",
+     "P",
+     "x.coeff",
+     "y.coeff"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "have",
+    "prose": "Establish intermediate claim hx via `have hx : select P z = x := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · rfl · rw [(h n).resolve_right hn]`.",
+    "cited_symbols": [
+     "hx",
+     "ext1",
+     "n",
+     "select",
+     "coeff_mk",
+     "split_ifs",
+     "hn",
+     "h",
+     "resolve_right"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "have",
+    "prose": "Establish intermediate claim hy via `have hy : select (fun i => ¬P i) z = y := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · exact hn.symm · rfl`.",
+    "cited_symbols": [
+     "hy",
+     "ext1",
+     "n",
+     "select",
+     "coeff_mk",
+     "split_ifs",
+     "hn",
+     "hn.symm",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "calc",
+    "prose": "Establish a transitive chain of equalities/inequalities via `calc (x + y).coeff n = z.coeff n := by rw [← hx, ← hy, select_add_select_not P z] _ = x.coeff n + y.coeff n := by simp only [z] split_ifs with y0 · rw [y0, add_zero] · rw [h n |>.resolve_right y0, zero_add]`. This closes the current goal.",
+    "cited_symbols": [
+     "x",
+     "y",
+     "coeff",
+     "n",
+     "z.coeff",
+     "hx",
+     "hy",
+     "select_add_select_not",
+     "P",
+     "z",
+     "x.coeff",
+     "y.coeff",
+     "split_ifs",
+     "y0",
+     "add_zero",
+     "h",
+     "resolve_right",
+     "zero_add"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S1",
+    "Lean could neither prove nor refute `y.coeff (n) = 0` at S1."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 'this' from step S2 is not named in the prose."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S3",
+    "Lean could neither prove nor refute `z.coeff (n) = x.coeff (n)` at S3."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S3",
+    "Lean could neither prove nor refute `z.coeff (n) = y.coeff (n)` at S3."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S4",
+    "Introduced binder 'hx' from step S4 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S5",
+    "Introduced binder 'hy' from step S5 is not named in the prose."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S6",
+    "Lean could neither prove nor refute `coeff (n) = z.coeff (n) = x.coeff (n) + y.coeff (n)` at S6."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM",
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM"
+   ],
+   [
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM",
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM"
+   ],
+   [
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM",
+    "UNVERIFIED_CLAIM",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNVERIFIED_CLAIM"
+   ],
+   []
+  ],
+  "certificate": "bdf6c0a02f802a281ba308eaf0273a2b899fcb3cc0a85502aa82e8d466223b99",
+  "snapshot": "9c8b05101815ca5444607504126644e87d7d0a56ede54ae9209ca6cdec87f2ad",
+  "audit": [
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S1",
+    "lean": "let P : ℕ → Prop := fun n => y.coeff n = 0",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Define a predicate P(n) that is true if y.coeff(n) = 0.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S2",
+    "lean": "have : DecidablePred P := Classical.decPred P",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\nP : ℕ → Prop := fun n => y.coeff n = 0\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Prove that P is decidable.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S3",
+    "lean": "set z := mk p fun n => if P n then x.coeff n else y.coeff n",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\nP : ℕ → Prop := fun n => y.coeff n = 0\nthis : DecidablePred P\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Define z as a new element of the ring where z.coeff(n) = x.coeff(n) if P(n) is true, otherwise z.coeff(n) = y.coeff(n).",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S4",
+    "lean": "have hx : select P z = x := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · rfl · rw [(h n).resolve_right hn]",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\nP : ℕ → Prop := fun n => y.coeff n = 0\nthis : DecidablePred P\nz : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Prove that select(P, z) = x.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S5",
+    "lean": "have hy : select (fun i => ¬P i) z = y := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · exact hn.symm · rfl",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\nP : ℕ → Prop := fun n => y.coeff n = 0\nthis : DecidablePred P\nz : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n\nhx : select P z = x\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Prove that select(¬P, z) = y.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/b06d139e2ce9.lean",
+    "theorem": "coeff_add_of_disjoint",
+    "step_id": "S6",
+    "lean": "calc (x + y).coeff n = z.coeff n := by rw [← hx, ← hy, select_add_select_not P z] _ = x.coeff n + y.coeff n := by simp only [z] split_ifs with y0 · rw [y0, add_zero] · rw [h n |>.resolve_right y0, zero_add]",
+    "goal_before": "p n : ℕ\nR : Type u_1\ninst✝ : CommRing R\nhp : Fact (Nat.Prime p)\nx y : 𝕎 R\nh : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0\nP : ℕ → Prop := fun n => y.coeff n = 0\nthis : DecidablePred P\nz : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n\nhx : select P z = x\nhy : select (fun i => ¬P i) z = y\n⊢ (x + y).coeff n = x.coeff n + y.coeff n",
+    "prose": "Calculate (x + y).coeff(n) = z.coeff(n) = x.coeff(n) + y.coeff(n) by using the properties of select and the given hypothesis h.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/3e7acff3cd6c.lean",
+  "name": "autEmbedding_range_isClosed",
+  "family": "rewriting",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Galois/Topology.lean",
+  "time": 296.929200067,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "We rewrite the goal using the definition of `autEmbedding_range`.",
+    "cited_symbols": [
+     "autEmbedding_range"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "We use the fact that the intersection of closed sets is closed, and apply it to the sets defined by the condition `F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom` for all `f`.",
+    "cited_symbols": [
+     "isClosed_iInter",
+     "f",
+     "isClosed_eq",
+     "fun_prop"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using autEmbedding_range (`rw [autEmbedding_range]`). The goal becomes `IsClosed (⋂ f, {a | F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom})`.",
+    "cited_symbols": [
+     "autEmbedding_range"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "Discharge the goal directly with exact term isClosed_iInter, f, isClosed_eq, fun_prop (`exact isClosed_iInter (fun f ↦ isClosed_eq (by fun_prop) (by fun_prop))`). This closes the current goal.",
+    "cited_symbols": [
+     "isClosed_iInter",
+     "f",
+     "isClosed_eq",
+     "fun_prop"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S2",
+    "Lean could neither prove nor refute `F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom` at S2."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM"
+   ],
+   []
+  ],
+  "certificate": "4df2806d6bb28f4d09a1d1731130dbe08aed14a812d4c1f81ab8aceeeb35877a",
+  "snapshot": "7d1e9774ef5f6468fdc35d30f77b3facd1d022dff454d39837d5b937b8320a96",
+  "audit": [
+   {
+    "file": "corpus_real/3e7acff3cd6c.lean",
+    "theorem": "autEmbedding_range_isClosed",
+    "step_id": "S1",
+    "lean": "rw [autEmbedding_range]",
+    "goal_before": "C : Type u₁\ninst✝ : Category.{u₂, u₁} C\nF : C ⥤ FintypeCat\n⊢ IsClosed (Set.range ⇑(autEmbedding F))",
+    "prose": "We rewrite the goal using the definition of `autEmbedding_range`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/3e7acff3cd6c.lean",
+    "theorem": "autEmbedding_range_isClosed",
+    "step_id": "S2",
+    "lean": "exact isClosed_iInter (fun f ↦ isClosed_eq (by fun_prop) (by fun_prop))",
+    "goal_before": "C : Type u₁\ninst✝ : Category.{u₂, u₁} C\nF : C ⥤ FintypeCat\n⊢ IsClosed (⋂ f, {a | F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom})",
+    "prose": "We use the fact that the intersection of closed sets is closed, and apply it to the sets defined by the condition `F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom` for all `f`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d010dacbe2e7.lean",
+  "name": "count_pow",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/UniqueFactorizationDomain/FactorSet.lean",
+  "time": 324.46337676100006,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the natural number k.",
+    "cited_symbols": [
+     "k"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We simplify the goal by rewriting using the properties of powers and factors.",
+    "cited_symbols": [
+     "pow_zero",
+     "factors_one",
+     "zero_mul",
+     "count_zero",
+     "hp"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We simplify the goal further by rewriting using the properties of powers and factors.",
+    "cited_symbols": [
+     "pow_succ'",
+     "count_mul",
+     "ha",
+     "pow_ne_zero",
+     "hp"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "ring",
+    "prose": "We use ring arithmetic to simplify the goal, showing that the left-hand side equals the right-hand side.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the natural number k.",
+    "cited_symbols": [
+     "k"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We simplify the goal by rewriting using the properties of powers and factors.",
+    "cited_symbols": [
+     "pow_zero",
+     "factors_one",
+     "zero_mul",
+     "count_zero",
+     "hp"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "[Branch `succ n h`] Rewrite the active expression using pow_succ', count_mul, ha, pow_ne_zero, hp (`rw [pow_succ', count_mul ha (pow_ne_zero _ ha) hp, h]`). The goal becomes `p.count a.factors + n * p.count a.factors = (n + 1) * p.count a.factors`.",
+    "cited_symbols": [
+     "n",
+     "h",
+     "pow_succ'",
+     "count_mul",
+     "ha",
+     "pow_ne_zero",
+     "hp"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "ring",
+    "prose": "We use ring arithmetic to simplify the goal, showing that the left-hand side equals the right-hand side.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'n' from step S3 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'h' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "b0be7b6f1b724cc483c57c2ec0f583d392f39d78318518f21415a6e75b7bc3a0",
+  "snapshot": "e2245289856a7887eedd289157a60995b9b92c5f06bf193694eb3ad99431ef8f",
+  "audit": [
+   {
+    "file": "corpus_real/d010dacbe2e7.lean",
+    "theorem": "count_pow",
+    "step_id": "S1",
+    "lean": "induction k with",
+    "goal_before": "α : Type u_1\ninst✝⁴ : CommMonoidWithZero α\ninst✝³ : UniqueFactorizationMonoid α\ninst✝² : DecidableEq (Associates α)\ninst✝¹ : (p : Associates α) → Decidable (Irreducible p)\ninst✝ : Nontrivial α\na : Associates α\nha : a ≠ 0\np : Associates α\nhp : Irreducible p\nk : ℕ\n⊢ p.count (a ^ k).factors = k * p.count a.factors",
+    "prose": "We perform induction on the natural number k.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/d010dacbe2e7.lean",
+    "theorem": "count_pow",
+    "step_id": "S2",
+    "lean": "rw [pow_zero, factors_one, zero_mul, count_zero hp]",
+    "goal_before": "case zero\nα : Type u_1\ninst✝⁴ : CommMonoidWithZero α\ninst✝³ : UniqueFactorizationMonoid α\ninst✝² : DecidableEq (Associates α)\ninst✝¹ : (p : Associates α) → Decidable (Irreducible p)\ninst✝ : Nontrivial α\na : Associates α\nha : a ≠ 0\np : Associates α\nhp : Irreducible p\n⊢ p.count (a ^ 0).factors = 0 * p.count a.factors",
+    "prose": "We simplify the goal by rewriting using the properties of powers and factors.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/d010dacbe2e7.lean",
+    "theorem": "count_pow",
+    "step_id": "S3",
+    "lean": "rw [pow_succ', count_mul ha (pow_ne_zero _ ha) hp, h]",
+    "goal_before": "case succ\nα : Type u_1\ninst✝⁴ : CommMonoidWithZero α\ninst✝³ : UniqueFactorizationMonoid α\ninst✝² : DecidableEq (Associates α)\ninst✝¹ : (p : Associates α) → Decidable (Irreducible p)\ninst✝ : Nontrivial α\na : Associates α\nha : a ≠ 0\np : Associates α\nhp : Irreducible p\nn : ℕ\nh : p.count (a ^ n).factors = n * p.count a.factors\n⊢ p.count (a ^ (n + 1)).factors = (n + 1) * p.count a.factors",
+    "prose": "We simplify the goal further by rewriting using the properties of powers and factors.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/d010dacbe2e7.lean",
+    "theorem": "count_pow",
+    "step_id": "S4",
+    "lean": "ring",
+    "goal_before": "case succ\nα : Type u_1\ninst✝⁴ : CommMonoidWithZero α\ninst✝³ : UniqueFactorizationMonoid α\ninst✝² : DecidableEq (Associates α)\ninst✝¹ : (p : Associates α) → Decidable (Irreducible p)\ninst✝ : Nontrivial α\na : Associates α\nha : a ≠ 0\np : Associates α\nhp : Irreducible p\nn : ℕ\nh : p.count (a ^ n).factors = n * p.count a.factors\n⊢ p.count a.factors + n * p.count a.factors = (n + 1) * p.count a.factors",
+    "prose": "We use ring arithmetic to simplify the goal, showing that the left-hand side equals the right-hand side.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/023287b17bb6.lean",
+  "name": "B_two",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+  "time": 156.4434800910003,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "decide",
+    "prose": "The goal is a boolean equation, and since it is a tautology, it evaluates to true.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "decide",
+    "prose": "The goal is a boolean equation, and since it is a tautology, it evaluates to true.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "293d06a1b1412a100c7e0a68b700244f054fabd758fc9f1ecf5b14e9accf890a",
+  "snapshot": "2caba3d230911cb45d4b1126e714d7d200b942489e75eacfa599e9451e19e256",
+  "audit": [
+   {
+    "file": "corpus_real/023287b17bb6.lean",
+    "theorem": "B_two",
+    "step_id": "S1",
+    "lean": "decide",
+    "goal_before": "⊢ B 2 = !![2, -2; -1, 2]",
+    "prose": "The goal is a boolean equation, and since it is a tautology, it evaluates to true.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/10261f5f04ea.lean",
+  "name": "map_id",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/TensorProduct/Map.lean",
+  "time": 143.37926033699978,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We apply the extensionality tactic to show that two linear maps are equal by proving they are equal at every point in their domain.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the given lemmas and properties of linear maps, showing that the two sides of the equation are indeed equal.",
+    "cited_symbols": [
+     "mk_apply",
+     "id_coe",
+     "compr₂ₛₗ_apply",
+     "_root_.id",
+     "map_tmul"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We apply the extensionality tactic to show that two linear maps are equal by proving they are equal at every point in their domain.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the given lemmas and properties of linear maps, showing that the two sides of the equation are indeed equal.",
+    "cited_symbols": [
+     "mk_apply",
+     "id_coe",
+     "compr₂ₛₗ_apply",
+     "_root_.id",
+     "map_tmul"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "ac920bb5cb5926a2b19d37be1f9abb12bee9d36afd5a0814528e64e28fd46370",
+  "snapshot": "b6359242e397a0ec2c3980d3724b4aac81e96d6dd0bc5f1a886ea3d15bee7d92",
+  "audit": [
+   {
+    "file": "corpus_real/10261f5f04ea.lean",
+    "theorem": "map_id",
+    "step_id": "S1",
+    "lean": "ext",
+    "goal_before": "R : Type u_1\ninst✝⁴ : CommSemiring R\nM : Type u_4\nN : Type u_5\ninst✝³ : AddCommMonoid M\ninst✝² : AddCommMonoid N\ninst✝¹ : Module R M\ninst✝ : Module R N\n⊢ map LinearMap.id LinearMap.id = LinearMap.id",
+    "prose": "We apply the extensionality tactic to show that two linear maps are equal by proving they are equal at every point in their domain.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/10261f5f04ea.lean",
+    "theorem": "map_id",
+    "step_id": "S2",
+    "lean": "simp only [mk_apply, id_coe, compr₂ₛₗ_apply, _root_.id, map_tmul]",
+    "goal_before": "R : Type u_1\ninst✝⁴ : CommSemiring R\nM : Type u_4\nN : Type u_5\ninst✝³ : AddCommMonoid M\ninst✝² : AddCommMonoid N\ninst✝¹ : Module R M\ninst✝ : Module R N\nx✝¹ : M\nx✝ : N\n⊢ (((mk R M N).compr₂ₛₗ (map LinearMap.id LinearMap.id)) x✝¹) x✝ = (((mk R M N).compr₂ₛₗ LinearMap.id) x✝¹) x✝",
+    "prose": "We simplify the expression using the given lemmas and properties of linear maps, showing that the two sides of the equation are indeed equal.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ }
+]
