@@ -329,6 +329,14 @@ if os.path.exists(a16p):
     for p in X['predictions']:          # verdicts computed by svamp/analyze_a16.py
         preds.append(dict(id=p['id'], round='A16', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A17: a gold-free unit check (CODI-Llama, SVAMP) ----------------
+a17p = os.path.join(ND, 'svamp_units', 'results', 'a17_heldout_results.json')
+if os.path.exists(a17p):
+    X = json.load(open(a17p))
+    R['rounds']['A17'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by svamp_units/analyze_a17.py
+        preds.append(dict(id=p['id'], round='A17', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

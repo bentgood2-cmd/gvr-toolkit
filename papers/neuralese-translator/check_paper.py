@@ -269,6 +269,20 @@ listed = {int(x) for x in re.findall(r'^\[(\d+)\]', refs, flags=re.M)}
 n += 1
 if not cited <= listed: fails.append(f'citations without a reference entry: {sorted(cited - listed)}')
 
+# ---- A17: unit check ----
+if 'A17' in RD:
+    a = RD['A17']
+    def f17(x): return f"{p(x)}% ({kn(x)})"
+    def o17(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    for key in ('mismatch_wrong', 'mismatch_right', 'mismatch_precision'):
+        need(paper, f"| {f17(a[key])} |", label=f'Table 14 {key}')
+    need(paper, f"| {a['auroc_v2']:.4f} / {a['auroc_v3']:.4f} |", label='Table 14 auroc')
+    need(paper, f"| {o17(a['mh_mismatch_steps'])} |", label='Table 14 mh mismatch')
+    need(paper, f"| {o17(a['mh_refuted_steps'])} |", label='Table 14 mh refuted')
+    need(paper, f"| {f17(a['distractor_wrong'])} / {f17(a['distractor_right'])} |", label='Table 14 distractor')
+    need(paper, f"one-sided Fisher p = {a['mismatch_fisher_p']:.2f}", label='A17 U1 p')
+    need(paper, f"p = {a['distractor_fisher_p']:.1e}", label='A17 distractor p')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

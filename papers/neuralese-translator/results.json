@@ -7942,6 +7942,204 @@
     ],
     "distractor_fisher_p": 0.000333934804453191
    }
+  },
+  "A17": {
+   "split": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 108,
+    "n": 200,
+    "pct": 54.0,
+    "ci": [
+     47.08,
+     60.77
+    ]
+   },
+   "mismatch_wrong": {
+    "k": 5,
+    "n": 25,
+    "pct": 20.0,
+    "ci": [
+     8.86,
+     39.13
+    ]
+   },
+   "mismatch_right": {
+    "k": 6,
+    "n": 27,
+    "pct": 22.22,
+    "ci": [
+     10.61,
+     40.76
+    ]
+   },
+   "mismatch_fisher_p": 0.7025060395261519,
+   "mismatch_precision": {
+    "k": 4,
+    "n": 11,
+    "pct": 36.36,
+    "ci": [
+     15.17,
+     64.62
+    ]
+   },
+   "distractor_wrong": {
+    "k": 14,
+    "n": 25,
+    "pct": 56.0,
+    "ci": [
+     37.07,
+     73.33
+    ]
+   },
+   "distractor_right": {
+    "k": 3,
+    "n": 27,
+    "pct": 11.11,
+    "ci": [
+     3.85,
+     28.06
+    ]
+   },
+   "distractor_fisher_p": 0.0006489446274145951,
+   "auroc_v2": 0.6947,
+   "auroc_v3": 0.7021,
+   "mh_mismatch_steps": {
+    "OR": 0.991,
+    "ci": [
+     0.299,
+     3.284
+    ]
+   },
+   "tables_mismatch_steps": {
+    "1": [
+     0,
+     5,
+     78,
+     62
+    ],
+    "2": [
+     6,
+     0,
+     24,
+     24
+    ],
+    "5": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "problems_with_mismatch": 11,
+   "mh_refuted_steps": {
+    "OR": 0.077,
+    "ci": [
+     0.036,
+     0.165
+    ]
+   },
+   "mismatch_examples": [
+    {
+     "problem": 99,
+     "value": 9.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(11 - 2)"
+     ]
+    },
+    {
+     "problem": 143,
+     "value": 75.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(24 + 51)"
+     ]
+    },
+    {
+     "problem": 241,
+     "value": 80.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(87 - 7)"
+     ]
+    },
+    {
+     "problem": 272,
+     "value": 17.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(13 + 4)"
+     ]
+    },
+    {
+     "problem": 300,
+     "value": 113.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(17 + 96)"
+     ]
+    },
+    {
+     "problem": 384,
+     "value": 58.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(19 + 39)"
+     ]
+    },
+    {
+     "problem": 448,
+     "value": 5.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(15 - 10)"
+     ]
+    },
+    {
+     "problem": 637,
+     "value": 66.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(21 + 45)"
+     ]
+    },
+    {
+     "problem": 646,
+     "value": 81.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(19 + 62)"
+     ]
+    },
+    {
+     "problem": 798,
+     "value": 80.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(106 - 26)"
+     ]
+    },
+    {
+     "problem": 902,
+     "value": 87.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(16 + 71)"
+     ]
+    }
+   ]
   }
  },
  "training": {
@@ -9851,11 +10049,116 @@
      64.17
     ]
    }
+  },
+  {
+   "id": "U1",
+   "round": "A17",
+   "text": "Unit mismatch more often on wrong than right answers (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.7025060395261519,
+    "wrong": {
+     "k": 5,
+     "n": 25,
+     "pct": 20.0,
+     "ci": [
+      8.86,
+      39.13
+     ]
+    },
+    "right": {
+     "k": 6,
+     "n": 27,
+     "pct": 22.22,
+     "ci": [
+      10.61,
+      40.76
+     ]
+    }
+   }
+  },
+  {
+   "id": "U2",
+   "round": "A17",
+   "text": "≥ 60% of mismatched units use a reference distractor",
+   "verdict": "falsified",
+   "observed": {
+    "k": 4,
+    "n": 11,
+    "pct": 36.36,
+    "ci": [
+     15.17,
+     64.62
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "round": "A17",
+   "text": "AUROC of v3 exceeds AUROC of v2",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.6947,
+    "v3": 0.7021
+   }
+  },
+  {
+   "id": "U4",
+   "round": "A17",
+   "text": "MH OR for a mismatched unit present < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.991,
+    "ci": [
+     0.299,
+     3.284
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "round": "A17",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 0.0006489446274145951,
+    "wrong": {
+     "k": 14,
+     "n": 25,
+     "pct": 56.0,
+     "ci": [
+      37.07,
+      73.33
+     ]
+    },
+    "right": {
+     "k": 3,
+     "n": 27,
+     "pct": 11.11,
+     "ci": [
+      3.85,
+      28.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "U6",
+   "round": "A17",
+   "text": "MH OR for refuted value present, CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.077,
+    "ci": [
+     0.036,
+     0.165
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 111,
-  "confirmed": 98,
-  "falsified": 13
+  "total": 117,
+  "confirmed": 102,
+  "falsified": 15
  }
 }

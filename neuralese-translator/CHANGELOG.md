@@ -2,6 +2,12 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.18.0 — Amendment 17: a gold-free unit check (did not transfer)
+- `svamp_units/`: word-overlap relevance rules (`relevance.py`, all weak on development text), a unit check of verified glosses
+  (`units.py`, unit-tested), monitor v3 (`monitor_v3.py`); 200 SVAMP problems reserved before development, never run through CODI-Llama.
+- Held-out: mismatch on wrong vs right answers 5/25 vs 6/27 (p = 0.70); precision 4/11.
+  U1, U2 falsified; U3, U4 held with nil effects; U5 (distractor contrast, p = 6.5e-04) and U6 (refuted OR 0.077) replicated.
+
 ## 0.17.0 — Amendment 16: SVAMP, both models
 - `svamp/`: SVAMP as GSM8k-format reference programs (998/1,000 verify), `audit16.py` (gate-free A11 loop, model-agnostic, identical to
   audit14), `distractor.py` (a gloss uses a question number the reference never uses).

@@ -185,6 +185,10 @@ def headline():
         b, c = RD["A16"]["gpt2"], RD["A16"]["llama"]
         s += (f"On SVAMP, which has distractor numbers, {pct(b['distractor_units_wrong'])}% of the thoughts verified on CODI-GPT2's wrong answers used a number "
               f"the question never needed, against {pct(b['distractor_units_right'])}% on right answers ({pct(c['distractor_units_wrong'])}% against {pct(c['distractor_units_right'])}% on CODI-Llama). ")
+    if "A17" in RD:
+        b = RD["A17"]
+        s += (f"A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on {pct(b['mismatch_wrong'])}% of verified units on wrong answers "
+              f"against {pct(b['mismatch_right'])}% on right ones). ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
