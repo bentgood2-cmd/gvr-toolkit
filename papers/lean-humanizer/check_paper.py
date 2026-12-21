@@ -182,7 +182,7 @@ for line in idx.splitlines():
     fals += sum(int(a) for a in re.findall(r"(\d+) ✘", cell))
     notrun += sum(int(a) for a in re.findall(r"(\d+) not run", cell))
 total = held + fals + notrun
-need(paper, f"Of {total} predictions, {held} held, {fals} were falsified, and {notrun} were not run", label="abstract predictions")
+need(paper, f"Of the {total} predictions for Tiers A–H, {held} held, {fals} were falsified, and {notrun} were not run", label="abstract predictions")
 need(paper, f"made {total} directional predictions. {held} held, {fals} were falsified, and {notrun} were not run",
      label="§5.6 predictions")
 need(paper, f"| A: kernel accepts 100 % | {T['A']['kernel']['k']}/{T['A']['kernel']['n']} |", label="Table 8 A kernel")
@@ -197,6 +197,62 @@ blk = idx.split("Defects found and fixed by the loop:")[1].split("\n\n")[0]
 ndef = sum(len([x for x in ln.split(":", 1)[1].replace("<;>", "<SEMI>").split(";") if x.strip()])
            for ln in blk.strip().splitlines())
 need(paper, f"found and fixed {ndef} defects", label="defect count")
+
+# Tier Q (deployment model)
+Q = R["tier_q"]
+own, fp, rs, cr = Q["own_certified"], Q["first_passed"], Q["repair_success"], Q["engine_crashes"]
+need(paper, f"certified on only {own['k']} of {own['n']} theorems", label="abstract Q own")
+need(paper, f"its repairs fixed {rs['k']} of {rs['n']} flagged answers", label="abstract Q repair")
+need(paper, f"on {Q['n']} fresh theorems", label="abstract Q n")
+need(paper, [f"| First answer usable (valid JSON, right steps) | {Q['first_usable']['k']} {c} |" for c in ci(Q["first_usable"]["ci"])], label="Table 9 usable")
+need(paper, f"| First answer certified as written | {fp['k']} ({fp['pct']} %) {ci(fp['ci'])[0]} |", label="Table 9 first")
+need(paper, f"| Certified after a model repair | {Q['own_after_repair']} |", label="Table 9 repaired")
+need(paper, f"| Model repairs failed; deterministic narrator certified | {Q['fallback_certified']['k']} |", label="Table 9 fallback")
+need(paper, f"| Not converged; engine crash | {Q['not_converged']}; {cr['k']} |", label="Table 9 nc/crash")
+need(paper, f"All {Q['kernel_verified']['k']} final explanations were kernel-verified", label="Q kernel")
+need(paper, [f"no crash, {cr['k']}/{cr['n']} {c}" for c in ci(cr["ci"])], label="P-Q1")
+need(paper, f"certified on {own['k']}/{own['n']} theorems ({own['pct']} % {ci(own['ci'])[0]})", label="P-Q2")
+bl, bf = Q["own_by_length"], Q["own_by_family"]
+need(paper, f"It survived on {bl['1'][0]}/{bl['1'][1]} one-step proofs and {bl['2-3'][0]}/{bl['2-3'][1]} two- to three-step proofs, "
+            f"but on {bl['4-7'][0]}/{bl['4-7'][1]} four- to seven-step proofs and {bf['rewriting'][0]}/{bf['rewriting'][1]} rewriting proofs", label="Q shape")
+tc = Q["first_error_codes_theorems"]
+need(paper, f"in the `tactic` field ({tc['TACTIC_MISMATCH']} theorems; the only error in {Q['rejected_only_tactic_field']})", label="Q tactic field")
+need(paper, f"binders not named ({tc['UNMENTIONED_BINDER']})", label="Q binder")
+need(paper, f"named results the step does not use ({tc['UNGROUNDED_CITATION']})", label="Q citation")
+need(paper, f"\"trivially true\" ({tc['UNGROUNDED_RHETORIC']})", label="Q rhetoric")
+need(paper, f"cited lemmas foreign to the proof ({tc['HALLUCINATED_SYMBOL']})", label="Q symbols")
+need(paper, ["Twelve first answers drew undecided-formula warnings"] if Q["first_warn_unverified"] == 12 else [f"{Q['first_warn_unverified']} first answers"], label="Q warnings")
+need(paper, f"the model fixed one: {rs['k']}/{rs['n']} ({rs['pct']} % {ci(rs['ci'])[0]})", label="Q repair rate")
+need(paper, f"In {Q['model_repair_unchanged']} of its {Q['model_repair_answers']} repair answers", label="Q repair unchanged")
+need(paper, f"{Q['model_repair_unchanged']} of its {Q['model_repair_answers']} repair answers repeated", label="Q discussion")
+need(paper, f"median of {Q['prompt_tokens_median']} tokens and a maximum of {thousands(Q['prompt_tokens_max'])}", label="Q prompt")
+need(paper, f"took {round(Q['call_s_median'])} s at the median on the CPU, and a theorem took {Q['theorem_s_median']} s", label="Q time")
+need(paper, f"Tier Q's {Q['audit_items']} blind rating items", label="Q audit items threats")
+need(paper, f"Tier Q's {Q['audit_items']} shuffled steps", label="Q audit items limits")
+need(paper, f"but the model's own text only on {own['k']} of {own['n']} theorems", label="Q conclusion")
+need(paper, f"Two chunks were cut short", label="Q interruptions") if Q["interrupted"] == 2 else fails.append("interruptions changed")
+
+# Tier Q numbers repeated in the docs and the tier report
+LH = os.path.join(REPO, "lean-humanizer")
+ig = open(os.path.join(LH, "docs", "INTEGRATION_GUIDE.md"), encoding="utf-8").read()
+ev = open(os.path.join(LH, "docs", "EVALUATION.md"), encoding="utf-8").read()
+rq = open(os.path.join(LH, "stress_test", "tier_q", "REPORT_TIER_Q.md"), encoding="utf-8").read()
+top = open(os.path.join(REPO, "README.md"), encoding="utf-8").read()
+need(ig, f"it passed the verifier as written {fp['k']} times", "INTEGRATION_GUIDE.md", "Q first")
+need(ig, f"repaired a flagged answer once in {rs['n']} tries", "INTEGRATION_GUIDE.md", "Q repair")
+need(ig, f"in {Q['model_repair_unchanged']} of {Q['model_repair_answers']} cases", "INTEGRATION_GUIDE.md", "Q unchanged")
+need(ev, f"Tier Q's {Q['audit_items']} rating items", "EVALUATION.md", "Q audit")
+need(ev, f"falsified, {own['k']}/{own['n']}", "EVALUATION.md", "P-Q2")
+need(top, f"certified on {own['k']}/{own['n']}", "README.md", "Q own")
+need(top, f"fixed {rs['k']} of {rs['n']}", "README.md", "Q repair")
+need(rq, f"{own['k']}/{own['n']} = {own['pct']} % {ci(own['ci'])[0]}", "REPORT_TIER_Q.md", "P-Q2")
+need(rq, f"{rs['k']}/{rs['n']} = {rs['pct']} % {ci(rs['ci'])[0]}", "REPORT_TIER_Q.md", "repair")
+need(rq, f"accepted {fp['k']}/{Q['n']} as written ({fp['pct']} % {ci(fp['ci'])[0]})", "REPORT_TIER_Q.md", "first passed")
+need(rq, f"{Q['audit_items']} items", "REPORT_TIER_Q.md", "audit items")
+need(rq, f"median {Q['prompt_tokens_median']} tokens, max {thousands(Q['prompt_tokens_max'])}", "REPORT_TIER_Q.md", "prompt")
+need(rq, f"median {Q['theorem_s_median']} s, max {thousands(Q['theorem_s_max'])} s; total {Q['hours_total']} h", "REPORT_TIER_Q.md", "time")
+need(rq, f"| Model calls | {Q['calls_kept']}:", "REPORT_TIER_Q.md", "calls")
+need(rq, f"{Q['first_warn_unverified']} first answers" if Q["first_warn_unverified"] != 12 else "Twelve first answers", "REPORT_TIER_Q.md", "warnings")
 
 print(f"{n_checks} checks, {len(fails)} failures")
 for f in fails:

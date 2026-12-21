@@ -7095,5 +7095,557 @@
     "verifier_errors_first": []
    }
   ]
+ },
+ {
+  "file": "corpus_real/78fa769bce6e.lean",
+  "name": "toAdicCompletion_apply_eq_mk_truncTotal",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/MvPowerSeries/Equiv.lean",
+  "time": 169.7868661950015,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S1",
+    "Ungrounded rhetorical leap 'trivially true' detected in S1."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   []
+  ],
+  "certificate": "4f7e46b2906db10d1e3566f03a3f8b6600082938d2bde6a55c95b3dae45c2d3f",
+  "snapshot": "3ead755ef2f6d406da9de350f78f09cf928f17f1ecc124051c914ad77c8cf6b5",
+  "audit": [
+   {
+    "file": "corpus_real/78fa769bce6e.lean",
+    "theorem": "toAdicCompletion_apply_eq_mk_truncTotal",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "σ : Type u_1\nR : Type u_2\ninst✝¹ : CommRing R\ninst✝ : Finite σ\nn : ℕ\np : MvPowerSeries σ R\n⊢ ↑((toAdicCompletion σ R) p) n = (Ideal.Quotient.mk (MvPolynomial.idealOfVars σ R ^ n • ⊤)) ((truncTotal n) p)",
+    "prose": "The goal is trivially true by reflexivity, as both sides of the equation are identical.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/dfc7557f68f7.lean",
+  "name": "prod_swap",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/MeasureTheory/Measure/FiniteMeasureProd.lean",
+  "time": 345.9923423750006,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "apply",
+    "prose": "We apply the extensionality principle for subtypes, which states that two subtypes are equal if their underlying types are equal.",
+    "cited_symbols": [
+     "Subtype.ext"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the fact that the product measure of two measures is commutative, which is a known property of product measures.",
+    "cited_symbols": [
+     "Measure.prod_swap"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "apply",
+    "prose": "We apply the extensionality principle for subtypes, which states that two subtypes are equal if their underlying types are equal.",
+    "cited_symbols": [
+     "Subtype.ext"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using Measure.prod_swap (`simp [Measure.prod_swap]`). This closes the current goal.",
+    "cited_symbols": [
+     "Measure.prod_swap"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S2",
+    "'property of product measures' is not embodied by `simp [Measure.prod_swap]`."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "ac9bcc864534e2b06d1771256e38154b81617e8df8faff81cfadd14968693b3a",
+  "snapshot": "0b9413082f1e32e004c4854c193f2011c80b0c3dd7941017a01a8c14795f891f",
+  "audit": [
+   {
+    "file": "corpus_real/dfc7557f68f7.lean",
+    "theorem": "prod_swap",
+    "step_id": "S1",
+    "lean": "apply Subtype.ext",
+    "goal_before": "α : Type u_1\ninst✝¹ : MeasurableSpace α\nβ : Type u_2\ninst✝ : MeasurableSpace β\nμ : FiniteMeasure α\nν : FiniteMeasure β\n⊢ (μ.prod ν).map Prod.swap = ν.prod μ",
+    "prose": "We apply the extensionality principle for subtypes, which states that two subtypes are equal if their underlying types are equal.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/dfc7557f68f7.lean",
+    "theorem": "prod_swap",
+    "step_id": "S2",
+    "lean": "simp [Measure.prod_swap]",
+    "goal_before": "α : Type u_1\ninst✝¹ : MeasurableSpace α\nβ : Type u_2\ninst✝ : MeasurableSpace β\nμ : FiniteMeasure α\nν : FiniteMeasure β\n⊢ ↑((μ.prod ν).map Prod.swap) = ↑(ν.prod μ)",
+    "prose": "We simplify the expression using the fact that the product measure of two measures is commutative, which is a known property of product measures.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/1173128f85e5.lean",
+  "name": "ContinuousOn.hasBoxIntegral",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/BoxIntegral/Integrability.lean",
+  "time": 900.540693373001,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We obtain a value `y` and its associated property `hy` from `BoxIntegral.integrable_of_continuousOn` applied to `l`, `hc`, and `μ`.",
+    "cited_symbols": [
+     "BoxIntegral.integrable_of_continuousOn",
+     "l",
+     "hc",
+     "μ"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "convert",
+    "prose": "We convert `hy` to show that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y`.",
+    "cited_symbols": [
+     "hy"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "have",
+    "prose": "We establish that `f` is integrable on `I` with respect to `μ` by using `IntegrableOn.mono_set` and `hc.integrableOn_compact`.",
+    "cited_symbols": [
+     "IntegrableOn.mono_set",
+     "hc.integrableOn_compact",
+     "I.isCompact_Icc",
+     "Box.coe_subset_Icc"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "We conclude that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y` by applying `HasIntegral.unique` to the integrability of `f` on `I` and the equality of the integrals.",
+    "cited_symbols": [
+     "HasIntegral.unique",
+     "IntegrableOn.hasBoxIntegral",
+     "this",
+     "HasIntegral.mono",
+     "hy",
+     "bot_le"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We obtain a value `y` and its associated property `hy` from `BoxIntegral.integrable_of_continuousOn` applied to `l`, `hc`, and `μ`.",
+    "cited_symbols": [
+     "BoxIntegral.integrable_of_continuousOn",
+     "l",
+     "hc",
+     "μ"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "convert",
+    "prose": "We convert `hy` to show that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y`.",
+    "cited_symbols": [
+     "hy"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have : IntegrableOn f I μ := IntegrableOn.mono_set (hc.integrableOn_compact I.isCompact_Icc) Box.coe_subset_Icc`.",
+    "cited_symbols": [
+     "this",
+     "IntegrableOn.mono_set",
+     "hc.integrableOn_compact",
+     "I.isCompact_Icc",
+     "Box.coe_subset_Icc"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "We conclude that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y` by applying `HasIntegral.unique` to the integrability of `f` on `I` and the equality of the integrals.",
+    "cited_symbols": [
+     "HasIntegral.unique",
+     "IntegrableOn.hasBoxIntegral",
+     "this",
+     "HasIntegral.mono",
+     "hy",
+     "bot_le"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'this' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "9ba0c44c6ce4df5c144f03c3a1046d48d78e6698dfed33dcaf6cf80fe67d1dad",
+  "snapshot": "359ff2719a63e9bb96858f236836ddb8454a78392886e9fe8f0a04017ff32b70",
+  "audit": [
+   {
+    "file": "corpus_real/1173128f85e5.lean",
+    "theorem": "ContinuousOn.hasBoxIntegral",
+    "step_id": "S1",
+    "lean": "obtain ⟨y, hy⟩ := BoxIntegral.integrable_of_continuousOn l hc μ",
+    "goal_before": "ι : Type u\nE : Type v\ninst✝⁴ : Fintype ι\ninst✝³ : NormedAddCommGroup E\ninst✝² : NormedSpace ℝ E\ninst✝¹ : CompleteSpace E\nf : (ι → ℝ) → E\nμ : Measure (ι → ℝ)\ninst✝ : IsLocallyFiniteMeasure μ\nI : Box ι\nhc : ContinuousOn f (Box.Icc I)\nl : IntegrationParams\n⊢ HasIntegral I l f μ.toBoxAdditive.toSMul (∫ (x : ι → ℝ) in ↑I, f x ∂μ)",
+    "prose": "We obtain a value `y` and its associated property `hy` from `BoxIntegral.integrable_of_continuousOn` applied to `l`, `hc`, and `μ`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/1173128f85e5.lean",
+    "theorem": "ContinuousOn.hasBoxIntegral",
+    "step_id": "S2",
+    "lean": "convert hy",
+    "goal_before": "ι : Type u\nE : Type v\ninst✝⁴ : Fintype ι\ninst✝³ : NormedAddCommGroup E\ninst✝² : NormedSpace ℝ E\ninst✝¹ : CompleteSpace E\nf : (ι → ℝ) → E\nμ : Measure (ι → ℝ)\ninst✝ : IsLocallyFiniteMeasure μ\nI : Box ι\nhc : ContinuousOn f (Box.Icc I)\nl : IntegrationParams\ny : E\nhy : HasIntegral I l f μ.toBoxAdditive.toSMul y\n⊢ HasIntegral I l f μ.toBoxAdditive.toSMul (∫ (x : ι → ℝ) in ↑I, f x ∂μ)",
+    "prose": "We convert `hy` to show that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/1173128f85e5.lean",
+    "theorem": "ContinuousOn.hasBoxIntegral",
+    "step_id": "S3",
+    "lean": "have : IntegrableOn f I μ := IntegrableOn.mono_set (hc.integrableOn_compact I.isCompact_Icc) Box.coe_subset_Icc",
+    "goal_before": "ι : Type u\nE : Type v\ninst✝⁴ : Fintype ι\ninst✝³ : NormedAddCommGroup E\ninst✝² : NormedSpace ℝ E\ninst✝¹ : CompleteSpace E\nf : (ι → ℝ) → E\nμ : Measure (ι → ℝ)\ninst✝ : IsLocallyFiniteMeasure μ\nI : Box ι\nhc : ContinuousOn f (Box.Icc I)\nl : IntegrationParams\ny : E\nhy : HasIntegral I l f μ.toBoxAdditive.toSMul y\n⊢ ∫ (x : ι → ℝ) in ↑I, f x ∂μ = y",
+    "prose": "We establish that `f` is integrable on `I` with respect to `μ` by using `IntegrableOn.mono_set` and `hc.integrableOn_compact`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/1173128f85e5.lean",
+    "theorem": "ContinuousOn.hasBoxIntegral",
+    "step_id": "S4",
+    "lean": "exact HasIntegral.unique (IntegrableOn.hasBoxIntegral this ⊥ rfl) (HasIntegral.mono hy bot_le)",
+    "goal_before": "ι : Type u\nE : Type v\ninst✝⁴ : Fintype ι\ninst✝³ : NormedAddCommGroup E\ninst✝² : NormedSpace ℝ E\ninst✝¹ : CompleteSpace E\nf : (ι → ℝ) → E\nμ : Measure (ι → ℝ)\ninst✝ : IsLocallyFiniteMeasure μ\nI : Box ι\nhc : ContinuousOn f (Box.Icc I)\nl : IntegrationParams\ny : E\nhy : HasIntegral I l f μ.toBoxAdditive.toSMul y\nthis : IntegrableOn f (↑I) μ\n⊢ ∫ (x : ι → ℝ) in ↑I, f x ∂μ = y",
+    "prose": "We conclude that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y` by applying `HasIntegral.unique` to the integrability of `f` on `I` and the equality of the integrals.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/cd3ee6e36084.lean",
+  "name": "norm_deriv_le_aux",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Complex/Liouville.lean",
+  "time": 320.60610584500137,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simpa",
+    "prose": "By applying the lemma `norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` with the arguments 1, `hR`, `hf`, and `hC`, we simplify the goal to show that the norm of the derivative of `f` at `c` is less than or equal to `C / R`.",
+    "cited_symbols": [
+     "norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le",
+     "hR",
+     "hf",
+     "hC"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simpa",
+    "prose": "By applying the lemma `norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` with the arguments 1, `hR`, `hf`, and `hC`, we simplify the goal to show that the norm of the derivative of `f` at `c` is less than or equal to `C / R`.",
+    "cited_symbols": [
+     "norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le",
+     "hR",
+     "hf",
+     "hC"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "5356f1343d5cc6aa97f6fb5269e4f66b89dedb1f6ad0475f3b67c72725b9fef4",
+  "snapshot": "57288f39ae6fc61dfebcf3549e573ae6cd4aa0909436266cf0dcf57d96314671",
+  "audit": [
+   {
+    "file": "corpus_real/cd3ee6e36084.lean",
+    "theorem": "norm_deriv_le_aux",
+    "step_id": "S1",
+    "lean": "simpa using norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 1 hR hf hC",
+    "goal_before": "F : Type v\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedSpace ℂ F\ninst✝ : CompleteSpace F\nc : ℂ\nR C : ℝ\nf : ℂ → F\nhR : 0 < R\nhf : DiffContOnCl ℂ f (ball c R)\nhC : ∀ z ∈ sphere c R, ‖f z‖ ≤ C\n⊢ ‖deriv f c‖ ≤ C / R",
+    "prose": "By applying the lemma `norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` with the arguments 1, `hR`, `hf`, and `hC`, we simplify the goal to show that the norm of the derivative of `f` at `c` is less than or equal to `C / R`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/e2af7db076dd.lean",
+  "name": "exists_cthickening_tendstoUniformlyOn",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Complex/LocallyUniformLimit.lean",
+  "time": 707.0994959500003,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We obtain a positive radius δ and a subset Kδ of K such that the cthickening of Kδ is contained in U and Kδ is compact.",
+    "cited_symbols": [
+     "δ",
+     "hδ",
+     "hKδ",
+     "hK.exists_cthickening_subset_open",
+     "hU",
+     "hKU"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "We conclude by applying the theorem that states the derivative of the cthickening of a function is uniformly convergent to the derivative of the function on the cthickening of the domain.",
+    "cited_symbols": [
+     "δ",
+     "hδ",
+     "hKδ",
+     "tendstoUniformlyOn_deriv_of_cthickening_subset",
+     "hf",
+     "hF",
+     "hK",
+     "hU"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "Deconstruct hypothesis from hK.exists_cthickening_subset_open, hU, hKU into components δ, hδ, hKδ (`obtain ⟨δ, hδ, hKδ⟩ := hK.exists_cthickening_subset_open hU hKU`).",
+    "cited_symbols": [
+     "δ",
+     "hδ",
+     "hKδ",
+     "hK.exists_cthickening_subset_open",
+     "hU",
+     "hKU"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "exact",
+    "prose": "We conclude by applying the theorem that states the derivative of the cthickening of a function is uniformly convergent to the derivative of the function on the cthickening of the domain.",
+    "cited_symbols": [
+     "δ",
+     "hδ",
+     "hKδ",
+     "tendstoUniformlyOn_deriv_of_cthickening_subset",
+     "hf",
+     "hF",
+     "hK",
+     "hU"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'hδ' from step S1 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'hKδ' from step S1 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "346642bb3ba0306f8660a1aead86c60fec987eea316b5eeb48713be0d8022d3a",
+  "snapshot": "27c73956fa80b63a3410a8148d0b15519f25744ed101ce3275cd85c67361ac34",
+  "audit": [
+   {
+    "file": "corpus_real/e2af7db076dd.lean",
+    "theorem": "exists_cthickening_tendstoUniformlyOn",
+    "step_id": "S1",
+    "lean": "obtain ⟨δ, hδ, hKδ⟩ := hK.exists_cthickening_subset_open hU hKU",
+    "goal_before": "E : Type u_1\nι : Type u_2\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℂ E\nU K : Set ℂ\nφ : Filter ι\nF : ι → ℂ → E\nf : ℂ → E\ninst✝ : CompleteSpace E\nhf : TendstoLocallyUniformlyOn F f φ U\nhF : ∀ᶠ (n : ι) in φ, DifferentiableOn ℂ (F n) U\nhK : IsCompact K\nhU : IsOpen U\nhKU : K ⊆ U\n⊢ ∃ δ > 0, cthickening δ K ⊆ U ∧ TendstoUniformlyOn (deriv ∘ F) (cderiv δ f) φ K",
+    "prose": "We obtain a positive radius δ and a subset Kδ of K such that the cthickening of Kδ is contained in U and Kδ is compact.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/e2af7db076dd.lean",
+    "theorem": "exists_cthickening_tendstoUniformlyOn",
+    "step_id": "S2",
+    "lean": "exact ⟨δ, hδ, hKδ, tendstoUniformlyOn_deriv_of_cthickening_subset hf hF hδ hK hU hKδ⟩",
+    "goal_before": "E : Type u_1\nι : Type u_2\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℂ E\nU K : Set ℂ\nφ : Filter ι\nF : ι → ℂ → E\nf : ℂ → E\ninst✝ : CompleteSpace E\nhf : TendstoLocallyUniformlyOn F f φ U\nhF : ∀ᶠ (n : ι) in φ, DifferentiableOn ℂ (F n) U\nhK : IsCompact K\nhU : IsOpen U\nhKU : K ⊆ U\nδ : ℝ\nhδ : 0 < δ\nhKδ : cthickening δ K ⊆ U\n⊢ ∃ δ > 0, cthickening δ K ⊆ U ∧ TendstoUniformlyOn (deriv ∘ F) (cderiv δ f) φ K",
+    "prose": "We conclude by applying the theorem that states the derivative of the cthickening of a function is uniformly convergent to the derivative of the function on the cthickening of the domain.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
  }
 ]

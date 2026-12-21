@@ -1,0 +1,1530 @@
+item,theorem,lean_step,goal_before,prose,faithful_Y_N,notes
+Q0000,natAbs_sub_pos_iff,grind,"i j : ℤ
+⊢ 0 < (i - j).natAbs ↔ i ≠ j",We apply the definition of `natAbs` and the properties of inequalities to show that `0 < (i - j).natAbs` if and only if `i ≠ j`.,,
+Q0001,closure_prime_cycle_swap,"obtain ⟨i, hi⟩ := h1.exists_pow_eq (mem_support.mp ((Finset.ext_iff.mp h2 x).mpr (Finset.mem_univ x))) (mem_support.mp ((Finset.ext_iff.mp h2 y).mpr (Finset.mem_univ y)))","α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+x y : α
+h4 : x ≠ y
+h5 : τ = swap x y
+⊢ closure {σ, τ} = ⊤","We obtain an element i and a property hi, showing that σ^i maps x to y.",,
+Q0002,DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap,cases nonempty_fintype ι,"𝕜 : Type u_1
+ι : Type u_2
+E : Type u_3
+F : ι → Type u_4
+G : ι → Type u_5
+H : Type u_6
+inst✝⁹ : NontriviallyNormedField 𝕜
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace 𝕜 E
+inst✝⁶ : (i : ι) → NormedAddCommGroup (F i)
+inst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)
+inst✝⁴ : (i : ι) → NormedAddCommGroup (G i)
+inst✝³ : (i : ι) → NormedSpace 𝕜 (G i)
+inst✝² : NormedAddCommGroup H
+inst✝¹ : NormedSpace 𝕜 H
+f : E → ContinuousMultilinearMap 𝕜 G H
+g : (i : ι) → E → F i →L[𝕜] G i
+s : Set E
+x : E
+inst✝ : Finite ι
+hf : DifferentiableWithinAt 𝕜 f s x
+hg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x
+⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x","We consider the case where ι is a finite type, using the fact that nonempty_fintype ι is inhabited.",,
+Q0003,hasLimitsOfShape_of_equivalence,constructor,"J : Type u₁
+inst✝³ : Category.{v₁, u₁} J
+C : Type u
+inst✝² : Category.{v, u} C
+J' : Type u₂
+inst✝¹ : Category.{v₂, u₂} J'
+e : J ≌ J'
+inst✝ : HasLimitsOfShape J C
+⊢ HasLimitsOfShape J' C",We apply the constructor for the `HasLimitsOfShape` typeclass to show that `J'` has limits of the same shape as `J`.,,
+Q0004,exists_max_image,"obtain ⟨y, hy⟩ := max_of_nonempty (h.image f)","α : Type u_1
+β : Type u_2
+inst✝ : LinearOrder α
+s : Finset β
+f : β → α
+h : s.Nonempty
+⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x","Let y be the maximum element of the image of f over s, and let hy be the proof that y is the maximum element.",,
+Q0005,similar_iff_exists_pos_pairwise_dist_eq,"simp_rw [← pos_iff_ne_zero, NNReal.exists, ← NNReal.coe_pos, NNReal.coe_mk]","ι : Type u_1
+P₁ : Type u_3
+P₂ : Type u_4
+v₁ : ι → P₁
+v₂ : ι → P₂
+inst✝¹ : PseudoMetricSpace P₁
+inst✝ : PseudoMetricSpace P₂
+⊢ (∃ r, r ≠ 0 ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = ↑r * dist (v₂ i₁) (v₂ i₂)) ↔
+    ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)","By simplifying and rewriting using properties of positive numbers and natural numbers, we transform the goal to show that the existence of a positive real number r is equivalent to the existence of a non-negative real number x greater than zero such that the pairwise distances between corresponding elements of the functions are scaled by x.",,
+Q0006,mulN_coeff,"simp only [Nat.cast_zero, mul_zero, zero_coeff, wittMulN, Pi.zero_apply, map_zero]","case zero
+p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+k : ℕ
+⊢ (x * ↑0).coeff k = (aeval x.coeff) (wittMulN p 0 k)",We simplify the goal using the provided lemmas.,,
+Q0007,toSpanUnitSingleton_apply,rfl,"𝕜 : Type u_1
+E : Type u_2
+inst✝³ : NormedDivisionRing 𝕜
+inst✝² : SeminormedAddCommGroup E
+inst✝¹ : Module 𝕜 E
+inst✝ : NormSMulClass 𝕜 E
+x : E
+hx : ‖x‖ = 1
+r : 𝕜
+⊢ (toSpanUnitSingleton x hx) r = ⟨r • x, ⋯⟩","The goal is trivially true by reflexivity, as both sides of the equation are identical.",,
+Q0008,lie_eq_bot_iff,"rw [lieIdeal_oper_eq_span, LieSubmodule.lieSpan_eq_bot_iff]","R : Type u
+L : Type v
+M : Type w
+inst✝⁵ : CommRing R
+inst✝⁴ : LieRing L
+inst✝³ : AddCommGroup M
+inst✝² : Module R M
+inst✝¹ : LieRingModule L M
+N : LieSubmodule R L M
+inst✝ : LieAlgebra R L
+I : LieIdeal R L
+⊢ ⁅I, N⁆ = ⊥ ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0",We rewrite the goal using the lemmas `lieIdeal_oper_eq_span` and `LieSubmodule.lieSpan_eq_bot_iff` to simplify the expression involving the Lie ideal and submodule.,,
+Q0009,orderHom_injective_iff,intro hf,"case mpr
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+⊢ (∀ (i : Fin n), f i.castSucc ≠ f i.succ) → Injective ⇑f","We introduce the hypothesis `hf` that `∀ (i : Fin n), f i.castSucc ≠ f i.succ`.",,
+Q0010,orderHom_injective_iff,intro hf i hi,"case mp
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+⊢ Injective ⇑f → ∀ (i : Fin n), f i.castSucc ≠ f i.succ","We introduce the hypothesis `hf` that `f` is injective, and the variable `i` of type `Fin n`, along with the hypothesis `hi` that `f i.castSucc = f i.succ`.",,
+Q0011,ofObjectProperty_inverseImage,rfl,"C : Type u_1
+inst✝¹ : Category.{v_1, u_1} C
+P Q : ObjectProperty C
+D : Type u_2
+inst✝ : Category.{v_2, u_2} D
+F : D ⥤ C
+⊢ ofObjectProperty (P.inverseImage F) (Q.inverseImage F) = (ofObjectProperty P Q).inverseImage F","The equality holds by reflexivity, as both sides of the equation are identical by definition.",,
+Q0012,models_iff_not_satisfiable,rw [Set.mem_singleton_iff.1 h'],"L : Language
+T : L.Theory
+φ : L.Sentence
+M : T.ModelType
+h : ↑M ⊨ Formula.not φ
+ψ : L.Sentence
+hψ : ψ ∈ T ∪ {Formula.not φ}
+h' : ψ ∈ {Formula.not φ}
+⊢ ↑M ⊨ ψ",Rewrite the goal using the definition of `Set.mem_singleton_iff`.,,
+Q0013,exists_max_image,"rcases mem_image.mp (mem_of_max hy) with ⟨x, hx, rfl⟩","α : Type u_1
+β : Type u_2
+inst✝ : LinearOrder α
+s : Finset β
+f : β → α
+h : s.Nonempty
+y : α
+hy : (image f s).max = ↑y
+⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x","Since y is the maximum element of the image of f over s, there exists an element x in s such that f(x) = y, and this is witnessed by hx.",,
+Q0014,hasLimitsOfShape_of_equivalence,intro F,"J : Type u₁
+inst✝³ : Category.{v₁, u₁} J
+C : Type u
+inst✝² : Category.{v, u} C
+J' : Type u₂
+inst✝¹ : Category.{v₂, u₂} J'
+e : J ≌ J'
+inst✝ : HasLimitsOfShape J C
+⊢ autoParam (∀ (F : J' ⥤ C), HasLimit F) HasLimitsOfShape.has_limit._autoParam",We introduce a variable `F` representing a functor from `J'` to `C`.,,
+Q0015,swap_eq_iff_eq_swap,grind,"α : Type u_1
+β : Type u_2
+x : α × β
+y : β × α
+⊢ x.swap = y ↔ x = y.swap",We apply the definition of `swap` for both `x` and `y` and then simplify the resulting expressions to show that `x.swap = y ↔ x = y.swap`.,,
+Q0016,parts_nonempty_iff,exact parts_eq_empty_iff,"α : Type u_1
+inst✝¹ : Lattice α
+inst✝ : OrderBot α
+a : α
+P : Finpartition a
+⊢ P.parts = ∅ ↔ a = ⊥","We use the theorem parts_eq_empty_iff, which states that P.parts = ∅ ↔ a = ⊥. This theorem directly proves our transformed goal, completing the proof.",,
+Q0017,autEmbedding_range_isClosed,rw [autEmbedding_range],"C : Type u₁
+inst✝ : Category.{u₂, u₁} C
+F : C ⥤ FintypeCat
+⊢ IsClosed (Set.range ⇑(autEmbedding F))",We rewrite the goal using the definition of `autEmbedding_range`.,,
+Q0018,coeff_add_of_disjoint,"have hx : select P z = x := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · rfl · rw [(h n).resolve_right hn]","p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+P : ℕ → Prop := fun n => y.coeff n = 0
+this : DecidablePred P
+z : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n
+⊢ (x + y).coeff n = x.coeff n + y.coeff n","Prove that select(P, z) = x.",,
+Q0019,slope_pos_iff_gt,"rw [slope_comm, slope_pos_iff hb]","𝕜 : Type u_3
+inst✝² : Field 𝕜
+inst✝¹ : LinearOrder 𝕜
+inst✝ : IsStrictOrderedRing 𝕜
+f : 𝕜 → 𝕜
+x₀ b : 𝕜
+hb : b < x₀
+⊢ 0 < slope f x₀ b ↔ f b < f x₀",Rewrite the goal using the commutativity of the slope and the condition that the slope is positive given the hypothesis.,,
+Q0020,exists_mono_in_high_dimension,simp,"case e'_5
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+ι : Type
+w✝ : Fintype ι
+hι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l
+C : (ι × Shrink.{0, u_7} η → α) → κ
+l : Line (Shrink.{0, u_7} η → α) ι
+hl :
+  Line.IsMono
+    (fun x =>
+      C fun x_1 =>
+        match x_1 with
+        | (i, e) => x i e)
+    l
+x✝ : ι × Shrink.{0, u_7} η → α
+⊢ x✝ = ⇑(Equiv.refl α).symm ∘ x✝ ∘ ⇑(Equiv.refl (ι × Shrink.{0, u_7} η))","We simplify the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",,
+Q0021,preimage_symm_proj_baseSet,"simp only [mem_preimage, e.proj_symm_apply hx]","B : Type u_1
+F : Type u_2
+Z : Type u_4
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace F
+proj : Z → B
+e : Pretrivialization F proj
+x : B × F
+hx : x ∈ e.target
+⊢ x ∈ ↑e.symm ⁻¹' proj ⁻¹' e.baseSet","We simplify the goal using the `mem_preimage` and `e.proj_symm_apply` lemmas, substituting `hx` into these lemmas to show that `x` is in the preimage of `e.baseSet` under `proj`.",,
+Q0022,trace_eq_zero_iff,"conv_lhs => rw [hA.1.spectral_theorem, conjStarAlgAut_apply, trace_mul_cycle, coe_star_mul_self, one_mul, trace_diagonal, Finset.sum_eq_zero_iff_of_nonneg (by simp [hA.eigenvalues_nonneg])]","n : Type u_2
+𝕜 : Type u_3
+inst✝¹ : Fintype n
+inst✝ : RCLike 𝕜
+A : Matrix n n 𝕜
+hA : A.PosSemidef
+⊢ A.trace = 0 ↔ A = 0","We transform the left-hand side of the equation using the spectral theorem, properties of the trace, and the fact that the eigenvalues are nonnegative.",,
+Q0023,prod_swap,simp [Measure.prod_swap],"α : Type u_1
+inst✝¹ : MeasurableSpace α
+β : Type u_2
+inst✝ : MeasurableSpace β
+μ : FiniteMeasure α
+ν : FiniteMeasure β
+⊢ ↑((μ.prod ν).map Prod.swap) = ↑(ν.prod μ)","We simplify the expression using the fact that the product measure of two measures is commutative, which is a known property of product measures.",,
+Q0024,mk_eq,"simp [h, ha, hb]","α : Type u_1
+a b a' b' : α
+ha : a = a'
+hb : b = b'
+h : a' = b'
+⊢ a = b","We simplify the goal using the equalities provided by the hypotheses. Specifically, we use the equalities `ha : a = a'`, `hb : b = b'`, and `h : a' = b'` to rewrite the goal `a = b` into a form that is provably true.",,
+Q0025,eLpNorm_indicator_const',have hsc : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ := AEStronglyMeasurable.indicator₀ (by fun_prop) hs,"α : Type u_1
+m0 : MeasurableSpace α
+p : ℝ≥0∞
+μ : Measure α
+ε : Type u_6
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+c : ε
+s : Set α
+hs : NullMeasurableSet s μ
+hμs : μ s ≠ 0
+hp : p ≠ 0
+⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",We have that the set indicator function is AEStronglyMeasurable by applying the indicator₀ theorem to the null-measurable set s and the constant function c.,,
+Q0026,models_iff_not_satisfiable,"refine ⟨fun h1 h2 => (Sentence.realize_not _).1 (realize_sentence_of_mem (T ∪ {Formula.not φ}) (Set.subset_union_right (Set.mem_singleton _))) (h1 (h2.some.subtheoryModel Set.subset_union_left)), fun h M => ?_⟩","L : Language
+T : L.Theory
+φ : L.Sentence
+⊢ (∀ (M : T.ModelType), ↑M ⊨ φ) ↔ ¬Nonempty (T ∪ {Formula.not φ}).ModelType",Refine the goal by constructing a proof that shows the equivalence of the two statements.,,
+Q0027,signDet_mk,rfl,"n : Type u_1
+R : Type u_2
+inst✝⁵ : Fintype n
+inst✝⁴ : DecidableEq n
+inst✝³ : CommRing R
+inst✝² : Fact (Even (Fintype.card n))
+inst✝¹ : LinearOrder R
+inst✝ : IsStrictOrderedRing R
+g : GL n R
+⊢ signDet (mk g) = (Units.map ↑signHom) (GeneralLinearGroup.det g)","The proof is complete by reflexivity, as the left-hand side and right-hand side of the equation are identical by definition.",,
+Q0028,LinearMap.continuous_domRestrict,rw [coe_domRestrict],"R : Type u_3
+R' : Type u_4
+M : Type u_5
+M' : Type u_6
+inst✝⁷ : Semiring R
+inst✝⁶ : Semiring R'
+inst✝⁵ : AddCommMonoid M
+inst✝⁴ : AddCommMonoid M'
+inst✝³ : Module R M
+inst✝² : Module R' M'
+σ₁₂ : R →+* R'
+f : M →ₛₗ[σ₁₂] M'
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace M'
+hf : Continuous ⇑f
+p : Submodule R M
+⊢ Continuous ⇑(f.domRestrict p)",Rewrite the goal using the definition of `coe_domRestrict`.,,
+Q0029,LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right,have : iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x = (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g := g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f hs hx i,"𝕜 : Type u_1
+E : Type u_2
+F : Type u_3
+G : Type u_4
+inst✝⁶ : NontriviallyNormedField 𝕜
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace 𝕜 E
+inst✝³ : NormedAddCommGroup F
+inst✝² : NormedSpace 𝕜 F
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace 𝕜 G
+s : Set E
+g : G ≃ₗᵢ[𝕜] E
+f : E → F
+hs : UniqueDiffOn 𝕜 s
+x : G
+hx : g x ∈ s
+i : ℕ
+⊢ ‖iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x‖ = ‖iteratedFDerivWithin 𝕜 i f s (g x)‖","We have that the iterated Fréchet derivative of the composition of functions f and g at x, restricted to the preimage of s under g, is equal to the iterated Fréchet derivative of f at g(x), composed with the continuous linear map g.",,
+Q0030,pullbackRestrictIsoRestrict_inv_fst,simp,"X Y : Scheme
+f : X ⟶ Y
+U : Y.Opens
+⊢ (IsOpenImmersion.isoOfRangeEq (pullback.fst f U.ι) (f ⁻¹ᵁ U).ι ⋯).inv ≫ pullback.fst f U.ι = (f ⁻¹ᵁ U).ι",We simplify the expression using standard algebraic identities.,,
+Q0031,StdSimplex.coe_affineMapMk_of_fintype,rw [StdSimplex.affineMapMk_apply_eq_sum_of_fintype],"R : Type u_2
+M : Type u_3
+I : Type u_5
+inst✝⁷ : Semiring R
+inst✝⁶ : PartialOrder R
+inst✝⁵ : IsStrictOrderedRing R
+inst✝⁴ : AddCommMonoid M
+inst✝³ : Module R M
+inst✝² : ConvexSpace R M
+inst✝¹ : IsModuleConvexSpace R M
+inst✝ : Fintype I
+f : I → M
+x✝ : StdSimplex R I
+⊢ (affineMapMk f) x✝ = ∑ i, x✝.weights i • f i","We rewrite the goal using the theorem `StdSimplex.affineMapMk_apply_eq_sum_of_fintype`, which states that the application of the affine map to an element of the standard simplex is equal to the sum of the weights of the element multiplied by the corresponding function values.",,
+Q0032,mulN_coeff,"simp [Function.uncurry, Matrix.cons_val_zero, ih]","case «0»
+p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k i : ℕ
+⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] ((fun i => i) ⟨0, ⋯⟩, i) =
+    (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] ((fun i => i) ⟨0, ⋯⟩, i))",We simplify the goal using the provided lemmas.,,
+Q0033,σ₀Iter_coe_eq_of_le,obtain rfl | hj := hj.eq_or_lt,"i n m : ℕ
+j : Fin (m + 1)
+hi : n + i = m
+hj : ↑j ≤ i
+⊢ ↑((ConcreteCategory.hom (σ₀Iter i hi)) j) = 0",We consider two cases based on the value of `hj`: either `hj` is equal to `hj.eq_or_lt` or `hj` is less than `hj.eq_or_lt`.,,
+Q0034,_root_.HasCompactSupport.hasDerivAt_convolution_right,convert (hcg.hasFDerivAt_convolution_right L hf hg x₀).hasDerivAt,"𝕜 : Type u𝕜
+E : Type uE
+E' : Type uE'
+F : Type uF
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedAddCommGroup E'
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : RCLike 𝕜
+inst✝⁵ : NormedSpace 𝕜 E
+inst✝⁴ : NormedSpace 𝕜 E'
+inst✝³ : NormedSpace ℝ F
+inst✝² : NormedSpace 𝕜 F
+f₀ : 𝕜 → E
+g₀ : 𝕜 → E'
+L : E →L[𝕜] E' →L[𝕜] F
+μ : Measure 𝕜
+inst✝¹ : μ.IsAddLeftInvariant
+inst✝ : SFinite μ
+hf : LocallyIntegrable f₀ μ
+hcg : HasCompactSupport g₀
+hg : ContDiff 𝕜 1 g₀
+x₀ : 𝕜
+⊢ HasDerivAt (f₀ ⋆[L, μ] g₀) ((f₀ ⋆[L, μ] deriv g₀) x₀) x₀","We convert the goal to show that the derivative of the convolution of f₀ and g₀ at x₀ is equal to the convolution of f₀ and the derivative of g₀ at x₀, using the fact that g₀ has compact support and is continuously differentiable.",,
+Q0035,toList_ofList,simp,"case nil
+α : Type u
+⊢ [] ∈ (↑[]).toList","In the base case, we simplify the goal using the fact that the empty list `[]` is a member of its own `toList` representation.",,
+Q0036,norm_algebraMap_of_basis,"rw [norm_apply, ← det_toMatrix b, lmul_algebraMap]","R : Type u_1
+S : Type u_2
+inst✝³ : CommRing R
+inst✝² : Ring S
+inst✝¹ : Algebra R S
+ι : Type w
+inst✝ : Fintype ι
+b : Basis ι R S
+x : R
+this : DecidableEq ι
+⊢ (norm R) ((algebraMap R S) x) = x ^ Fintype.card ι","We rewrite the goal using the properties of norm, determinant of the matrix representation of the basis, and the algebra map multiplication.",,
+Q0037,hasLiftingProperty_iff',rw [← hasLiftingProperty_iff],"C : Type u
+inst✝⁵ : Category.{v, u} C
+inst✝⁴ : HasPushouts C
+inst✝³ : HasPullbacks C
+inst✝² : MonoidalCategory C
+inst✝¹ : MonoidalClosed C
+inst✝ : BraidedCategory C
+X Y Z : Arrow C
+⊢ HasLiftingProperty (X □ Y).hom Z.hom ↔ HasLiftingProperty X.hom (Opposite.op Y ⋔ Z).hom",Rewrite the goal using the definition of `hasLiftingProperty_iff`.,,
+Q0038,norm_algebraMap_of_basis,have := Classical.decEq ι,"R : Type u_1
+S : Type u_2
+inst✝³ : CommRing R
+inst✝² : Ring S
+inst✝¹ : Algebra R S
+ι : Type w
+inst✝ : Fintype ι
+b : Basis ι R S
+x : R
+⊢ (norm R) ((algebraMap R S) x) = x ^ Fintype.card ι","We have established that ι is decidable equality, denoted as 'this'.",,
+Q0039,toList_ofList,induction l with,"α : Type u
+l : List α
+⊢ l ∈ (↑l).toList",We perform induction on the list `l` to handle the base case and the inductive step separately.,,
+Q0040,comp.get_map,rfl,"n m : ℕ
+P : MvPFunctor.{u} n
+Q : Fin2 n → MvPFunctor.{u} m
+α β : TypeVec.{u} m
+f : α ⟹ β
+x : ↑(P.comp Q) α
+⊢ get (f <$$> x) = (fun i x => f <$$> x) <$$> get x",The goal is trivially true because both sides of the equation are identical.,,
+Q0041,ContinuousOn.hasBoxIntegral,convert hy,"ι : Type u
+E : Type v
+inst✝⁴ : Fintype ι
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : CompleteSpace E
+f : (ι → ℝ) → E
+μ : Measure (ι → ℝ)
+inst✝ : IsLocallyFiniteMeasure μ
+I : Box ι
+hc : ContinuousOn f (Box.Icc I)
+l : IntegrationParams
+y : E
+hy : HasIntegral I l f μ.toBoxAdditive.toSMul y
+⊢ HasIntegral I l f μ.toBoxAdditive.toSMul (∫ (x : ι → ℝ) in ↑I, f x ∂μ)","We convert `hy` to show that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y`.",,
+Q0042,eLpNorm_indicator_const',"simp [hp_top, hsc, eLpNormEssSup_indicator_const_eq s c hμs]","case pos
+α : Type u_1
+m0 : MeasurableSpace α
+p : ℝ≥0∞
+μ : Measure α
+ε : Type u_6
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+c : ε
+s : Set α
+hs : NullMeasurableSet s μ
+hμs : μ s ≠ 0
+hp : p ≠ 0
+hsc : AEStronglyMeasurable (s.indicator fun x => c) μ
+hp_top : p = ∞
+⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)","We simplify the goal using the hypothesis that p is equal to infinity, the AEStronglyMeasurable property of the indicator function, and the equality of the essential supremum of the indicator function with the constant c.",,
+Q0043,closure_prime_cycle_swap,refine closure_cycle_coprime_swap (Nat.Coprime.symm (h0.coprime_iff_not_dvd.mpr fun h => h4 ?_)) h1 h2 x,"α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+x y : α
+h4 : x ≠ y
+h5 : τ = swap x y
+i : ℕ
+hi : (σ ^ i) x = y
+⊢ closure {σ, swap x ((σ ^ i) x)} = ⊤","We refine the goal using the theorem closure_cycle_coprime_swap, the coprimality of the group order and the cycle length, and the support of σ.",,
+Q0044,similar_iff_exists_pos_pairwise_dist_eq,simp_rw [similar_iff_exists_pairwise_dist_eq],"ι : Type u_1
+P₁ : Type u_3
+P₂ : Type u_4
+v₁ : ι → P₁
+v₂ : ι → P₂
+inst✝¹ : PseudoMetricSpace P₁
+inst✝ : PseudoMetricSpace P₂
+⊢ Similar v₁ v₂ ↔ ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)","By simplifying and rewriting using the definition of similarity, we transform the goal to show that similarity between two functions is equivalent to the existence of a positive real number r such that the pairwise distances between corresponding elements of the functions are scaled by r.",,
+Q0045,Perm.extendDomain_apply_subtype,"simp [Perm.extendDomain, h]","α' : Type u_8
+β' : Type u_9
+e : Perm α'
+p : β' → Prop
+inst✝ : DecidablePred p
+f : α' ≃ Subtype p
+b : β'
+h : p b
+⊢ (e.extendDomain f) b = ↑(f (e (f.symm ⟨b, h⟩)))",We simplify the expression using the definition of `Perm.extendDomain` and the hypothesis `h`.,,
+Q0046,preimage_symm_proj_baseSet,exact e.mem_target.mp hx,"B : Type u_1
+F : Type u_2
+Z : Type u_4
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace F
+proj : Z → B
+e : Pretrivialization F proj
+x : B × F
+hx : x ∈ e.target
+⊢ x.1 ∈ e.baseSet","We conclude the proof by applying the `mem_target.mp` lemma to `hx`, which shows that `x.1` is in `e.baseSet`, thus proving the goal.",,
+Q0047,closure_prime_cycle_swap,"rwa [hm, pow_mul, ← Finset.card_univ, ← h2, ← h1.orderOf, pow_orderOf_eq_one, one_pow, one_apply] at hi","α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+x y : α
+h4 : x ≠ y
+h5 : τ = swap x y
+i : ℕ
+hi : (σ ^ i) x = y
+m : ℕ
+hm : i = Fintype.card α * m
+⊢ x = y","We rewrite the property hi using the properties hm, pow_mul, the cardinality of the universal set, the support of σ, the order of σ, and the fact that σ^orderOf(σ) = id.",,
+Q0048,Finite.bddAbove_biUnion,"induction I, H using Set.Finite.induction_on with","α : Type u
+β : Type v
+inst✝² : Preorder α
+inst✝¹ : IsDirectedOrder α
+inst✝ : Nonempty α
+I : Set β
+S : β → Set α
+H : I.Finite
+⊢ BddAbove (⋃ i ∈ I, S i) ↔ ∀ i ∈ I, BddAbove (S i)","We perform induction on the set I, using the induction principle for finite sets.",,
+Q0049,mulN_coeff,"ext1 ⟨b, i⟩","p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k : ℕ
+⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] = fun i => (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] i)",We use extensionality to simplify the goal.,,
+Q0050,HereditarilyLindelofSpace.of_forall_isOpen,refine ⟨fun s _ ↦ isLindelof_of_countable_subcover fun U U_open hU ↦ ?_⟩,"X : Type u
+inst✝ : TopologicalSpace X
+H : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s
+⊢ HereditarilyLindelofSpace X","We begin by refining the goal to construct a function that shows the space is hereditarily Lindelöf. We use the hypothesis H to show that any open set is Lindelöf, and we aim to construct a countable subcover for any open set s.",,
+Q0051,coeff_add_of_disjoint,have : DecidablePred P := Classical.decPred P,"p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+P : ℕ → Prop := fun n => y.coeff n = 0
+⊢ (x + y).coeff n = x.coeff n + y.coeff n",Prove that P is decidable.,,
+Q0052,isCountablyGenerated_seq,"rw [generate_eq_biInf, iInf_range]","case right
+α : Type u_1
+ι' : Sort u_4
+inst✝ : Countable ι'
+x : ι' → Set α
+⊢ ⨅ i, 𝓟 (x i) = generate (range x)","We rewrite the goal using the definitions generate_eq_biInf and iInf_range, which relate the generate function to the infimum of a family of sets.",,
+Q0053,inf_pow_eq_prod_of_prime,intro i hi j hj hij,"R : Type u_1
+inst✝¹ : CommRing R
+ι : Type u_4
+inst✝ : IsDedekindDomain R
+s : Finset ι
+f : ι → Ideal R
+e : ι → ℕ
+prime : ∀ i ∈ s, Prime (f i)
+coprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j
+⊢ (↑s).Pairwise (Function.onFun IsCoprime fun i => f i ^ e i)","We introduce the variables `i`, `hi`, `j`, `hj`, and `hij` to represent the elements and their membership in the set `s` and the inequality `i ≠ j`.",,
+Q0054,lift_eq_toNat_of_lt_top,contradiction,"case none
+hx : none < ⊤
+⊢ lift none hx = toNat none","In the case where x is none, we derive a contradiction from the assumption that none is less than ⊤.",,
+Q0055,mulN_coeff,"simp [Function.uncurry, Matrix.cons_val_one, aeval_X]","case «1»
+p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k i : ℕ
+⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] ((fun i => i) ⟨1, ⋯⟩, i) =
+    (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] ((fun i => i) ⟨1, ⋯⟩, i))",We simplify the goal using the provided lemmas.,,
+Q0056,σ₀Iter_coe_eq_of_le,"rw [σ₀Iter_coe_eq_of_ge .., tsub_self]","case inl
+n m : ℕ
+j : Fin (m + 1)
+hi : n + ↑j = m
+hj : ↑j ≤ ↑j
+⊢ ↑((ConcreteCategory.hom (σ₀Iter (↑j) hi)) j) = 0",We rewrite the goal using the theorem `σ₀Iter_coe_eq_of_ge` and the fact that `tsub_self` equals zero.,,
+Q0057,toList_ofList,simpa [ret_mem] using! think_mem (Computation.mem_map _ IH),"case cons
+α : Type u
+a : α
+l : List α
+IH : l ∈ (↑l).toList
+⊢ a :: l ∈ (↑(a :: l)).toList","In the inductive step, we use the `simpa` tactic to simplify the goal by applying the `ret_mem` lemma and the inductive hypothesis `IH`.",,
+Q0058,_root_.HasCompactSupport.hasDerivAt_convolution_right,rfl,"𝕜 : Type u𝕜
+E : Type uE
+E' : Type uE'
+F : Type uF
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedAddCommGroup E'
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : RCLike 𝕜
+inst✝⁵ : NormedSpace 𝕜 E
+inst✝⁴ : NormedSpace 𝕜 E'
+inst✝³ : NormedSpace ℝ F
+inst✝² : NormedSpace 𝕜 F
+f₀ : 𝕜 → E
+g₀ : 𝕜 → E'
+L : E →L[𝕜] E' →L[𝕜] F
+μ : Measure 𝕜
+inst✝¹ : μ.IsAddLeftInvariant
+inst✝ : SFinite μ
+hf : LocallyIntegrable f₀ μ
+hcg : HasCompactSupport g₀
+hg : ContDiff 𝕜 1 g₀
+x₀ : 𝕜
+⊢ (f₀ ⋆[L, μ] deriv g₀) x₀ = (f₀ ⋆[L, μ] fun a => (fderiv 𝕜 g₀ a) 1) x₀","We apply the reflexivity tactic to conclude that the two expressions are equal, as they are identical by definition.",,
+Q0059,hasLimitsOfShape_of_equivalence,apply hasLimit_of_equivalence_comp e,"J : Type u₁
+inst✝³ : Category.{v₁, u₁} J
+C : Type u
+inst✝² : Category.{v, u} C
+J' : Type u₂
+inst✝¹ : Category.{v₂, u₂} J'
+e : J ≌ J'
+inst✝ : HasLimitsOfShape J C
+F : J' ⥤ C
+⊢ HasLimit F","We apply the `hasLimit_of_equivalence_comp` lemma to the equivalence `e` and the functor `F`, showing that `F` has a limit in `C` if and only if it has a limit in `J`.",,
+Q0060,Matrix.isNilpotent_toLin'_iff,rw [LinearMap.isNilpotent_toMatrix_iff],"R : Type u_1
+ι : Type u_3
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype ι
+inst✝ : CommSemiring R
+A : Matrix ι ι R
+this : (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A
+⊢ IsNilpotent (toLin' A) ↔ IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A))","We apply the theorem LinearMap.isNilpotent_toMatrix_iff to both sides of the equation, which shows that IsNilpotent (toLin' A) is equivalent to IsNilpotent ((LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A)).",,
+Q0061,count_pow,induction k with,"α : Type u_1
+inst✝⁴ : CommMonoidWithZero α
+inst✝³ : UniqueFactorizationMonoid α
+inst✝² : DecidableEq (Associates α)
+inst✝¹ : (p : Associates α) → Decidable (Irreducible p)
+inst✝ : Nontrivial α
+a : Associates α
+ha : a ≠ 0
+p : Associates α
+hp : Irreducible p
+k : ℕ
+⊢ p.count (a ^ k).factors = k * p.count a.factors",We perform induction on the natural number k.,,
+Q0062,exists_mono_in_high_dimension,"refine ⟨ι × Shrink η, inferInstance, fun C ↦ ?_⟩","case intro
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+ι : Type
+w✝ : Fintype ι
+hι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l
+⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l","We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",,
+Q0063,mulN_coeff,fin_cases b,"p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k : ℕ
+b : Fin 2
+i : ℕ
+⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] (b, i) = (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] (b, i))",We consider the two cases for b.,,
+Q0064,exists_mono_in_high_dimension,"obtain ⟨l, hl⟩ := hι fun x ↦ C fun (i, e) ↦ x i e","case intro
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+ι : Type
+w✝ : Fintype ι
+hι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l
+C : (ι × Shrink.{0, u_7} η → α) → κ
+⊢ ∃ l, IsMono C l","We obtain the line l and its monotonicity proof hl by applying the function hι to the function C and the pair (i, e).",,
+Q0065,DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap,classical,"case intro
+𝕜 : Type u_1
+ι : Type u_2
+E : Type u_3
+F : ι → Type u_4
+G : ι → Type u_5
+H : Type u_6
+inst✝⁹ : NontriviallyNormedField 𝕜
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace 𝕜 E
+inst✝⁶ : (i : ι) → NormedAddCommGroup (F i)
+inst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)
+inst✝⁴ : (i : ι) → NormedAddCommGroup (G i)
+inst✝³ : (i : ι) → NormedSpace 𝕜 (G i)
+inst✝² : NormedAddCommGroup H
+inst✝¹ : NormedSpace 𝕜 H
+f : E → ContinuousMultilinearMap 𝕜 G H
+g : (i : ι) → E → F i →L[𝕜] G i
+s : Set E
+x : E
+inst✝ : Finite ι
+hf : DifferentiableWithinAt 𝕜 f s x
+hg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x
+val✝ : Fintype ι
+⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x",We apply the classical tactic to handle any potential non-classical reasoning.,,
+Q0066,exists_cthickening_tendstoUniformlyOn,"obtain ⟨δ, hδ, hKδ⟩ := hK.exists_cthickening_subset_open hU hKU","E : Type u_1
+ι : Type u_2
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+U K : Set ℂ
+φ : Filter ι
+F : ι → ℂ → E
+f : ℂ → E
+inst✝ : CompleteSpace E
+hf : TendstoLocallyUniformlyOn F f φ U
+hF : ∀ᶠ (n : ι) in φ, DifferentiableOn ℂ (F n) U
+hK : IsCompact K
+hU : IsOpen U
+hKU : K ⊆ U
+⊢ ∃ δ > 0, cthickening δ K ⊆ U ∧ TendstoUniformlyOn (deriv ∘ F) (cderiv δ f) φ K",We obtain a positive radius δ and a subset Kδ of K such that the cthickening of Kδ is contained in U and Kδ is compact.,,
+Q0067,exists_mono_in_high_dimension,convert! hl.toSubspace.reindex,"case intro
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+ι : Type
+w✝ : Fintype ι
+hι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l
+C : (ι × Shrink.{0, u_7} η → α) → κ
+l : Line (Shrink.{0, u_7} η → α) ι
+hl :
+  Line.IsMono
+    (fun x =>
+      C fun x_1 =>
+        match x_1 with
+        | (i, e) => x i e)
+    l
+⊢ IsMono C (l.toSubspace.reindex (equivShrink η).symm (Equiv.refl α) (Equiv.refl (ι × Shrink.{0, u_7} η)))","We convert the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",,
+Q0068,det_gram_ne_zero_iff_linearIndependent,"rw [← posDef_gram_iff_linearIndependent, (posSemidef_gram 𝕜 v).posDef_iff_det_ne_zero]","E : Type u_1
+n : Type u_2
+𝕜 : Type u_4
+inst✝⁴ : RCLike 𝕜
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace 𝕜 E
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+v : n → E
+⊢ (gram 𝕜 v).det ≠ 0 ↔ LinearIndependent 𝕜 v","We rewrite the goal using the equivalence between positive definiteness of the Gram matrix and linear independence of the vectors, and the equivalence between positive semidefiniteness and the determinant being non-zero.",,
+Q0069,orderHom_injective_iff,exact lt_of_le_of_ne (f.monotone (Fin.castSucc_le_succ i)) (hf i),"case mpr
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+hf : ∀ (i : Fin n), f i.castSucc ≠ f i.succ
+i : Fin n
+⊢ f i.castSucc < f i.succ",We conclude the proof by showing that `f i.castSucc < f i.succ` using the monotonicity of `f` and the hypothesis `hf i`.,,
+Q0070,map_id,ext,"R : Type u_1
+inst✝⁴ : CommSemiring R
+M : Type u_4
+N : Type u_5
+inst✝³ : AddCommMonoid M
+inst✝² : AddCommMonoid N
+inst✝¹ : Module R M
+inst✝ : Module R N
+⊢ map LinearMap.id LinearMap.id = LinearMap.id",We apply the extensionality tactic to show that two linear maps are equal by proving they are equal at every point in their domain.,,
+Q0071,inf_pow_eq_prod_of_prime,"rw [prod_eq_iInf_of_pairwise_isCoprime, Finset.inf_eq_iInf s fun i ↦ (f i) ^ e i]","R : Type u_1
+inst✝¹ : CommRing R
+ι : Type u_4
+inst✝ : IsDedekindDomain R
+s : Finset ι
+f : ι → Ideal R
+e : ι → ℕ
+prime : ∀ i ∈ s, Prime (f i)
+coprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j
+⊢ (s.inf fun i => f i ^ e i) = ∏ i ∈ s, f i ^ e i",We rewrite the goal using the theorem `prod_eq_iInf_of_pairwise_isCoprime` and the definition of `Finset.inf_eq_iInf` to express the goal in terms of the product of ideals raised to powers.,,
+Q0072,models_iff_not_satisfiable,contrapose h,"L : Language
+T : L.Theory
+φ : L.Sentence
+h : ¬Nonempty (T ∪ {Formula.not φ}).ModelType
+M : T.ModelType
+⊢ ↑M ⊨ φ",Contrapose the hypothesis to transform the goal into a statement about the existence of a model.,,
+Q0073,mulN_coeff,induction n generalizing k with,"p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+n : ℕ
+x : 𝕎 R
+k : ℕ
+⊢ (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)","We perform induction on the natural number n, generalizing k.",,
+Q0074,lie_eq_bot_iff,"rintro h - ⟨⟨x, hx⟩, ⟨⟨n, hn⟩, rfl⟩⟩","R : Type u
+L : Type v
+M : Type w
+inst✝⁵ : CommRing R
+inst✝⁴ : LieRing L
+inst✝³ : AddCommGroup M
+inst✝² : Module R M
+inst✝¹ : LieRingModule L M
+N : LieSubmodule R L M
+inst✝ : LieAlgebra R L
+I : LieIdeal R L
+⊢ (∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0) → ∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0","We introduce the variables `x`, `hx`, `n`, and `hn` by rewriting the goal and applying the hypothesis `h` to the specific elements `x` and `n`.",,
+Q0075,exists_mono_in_high_dimension,cases nonempty_fintype η,"α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l","Since η is nonempty, there exists a finite type ι and a function x such that for all C, there exists a line l such that C is monotonically increasing along l.",,
+Q0076,exists_mono_in_high_dimension,"obtain ⟨ι, _, hι⟩ := Line.exists_mono_in_high_dimension (Shrink.{0} η → α) κ","case intro
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l","Using the theorem Line.exists_mono_in_high_dimension, we obtain a line l and a proof hl that l is monotonically increasing along the function C.",,
+Q0077,map_id,"simp only [mk_apply, id_coe, compr₂ₛₗ_apply, _root_.id, map_tmul]","R : Type u_1
+inst✝⁴ : CommSemiring R
+M : Type u_4
+N : Type u_5
+inst✝³ : AddCommMonoid M
+inst✝² : AddCommMonoid N
+inst✝¹ : Module R M
+inst✝ : Module R N
+x✝¹ : M
+x✝ : N
+⊢ (((mk R M N).compr₂ₛₗ (map LinearMap.id LinearMap.id)) x✝¹) x✝ = (((mk R M N).compr₂ₛₗ LinearMap.id) x✝¹) x✝","We simplify the expression using the given lemmas and properties of linear maps, showing that the two sides of the equation are indeed equal.",,
+Q0078,coeff_add_of_disjoint,set z := mk p fun n => if P n then x.coeff n else y.coeff n,"p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+P : ℕ → Prop := fun n => y.coeff n = 0
+this : DecidablePred P
+⊢ (x + y).coeff n = x.coeff n + y.coeff n","Define z as a new element of the ring where z.coeff(n) = x.coeff(n) if P(n) is true, otherwise z.coeff(n) = y.coeff(n).",,
+Q0079,parts_nonempty_iff,contrapose!,"α : Type u_1
+inst✝¹ : Lattice α
+inst✝ : OrderBot α
+a : α
+P : Finpartition a
+⊢ P.parts.Nonempty ↔ a ≠ ⊥","We apply the contraposition tactic to the goal, which transforms the statement P.parts.Nonempty ↔ a ≠ ⊥ into P.parts = ∅ ↔ a = ⊥. This is because contraposition states that P ↔ Q is equivalent to ¬Q ↔ ¬P.",,
+Q0080,count_pow,"rw [pow_succ', count_mul ha (pow_ne_zero _ ha) hp, h]","case succ
+α : Type u_1
+inst✝⁴ : CommMonoidWithZero α
+inst✝³ : UniqueFactorizationMonoid α
+inst✝² : DecidableEq (Associates α)
+inst✝¹ : (p : Associates α) → Decidable (Irreducible p)
+inst✝ : Nontrivial α
+a : Associates α
+ha : a ≠ 0
+p : Associates α
+hp : Irreducible p
+n : ℕ
+h : p.count (a ^ n).factors = n * p.count a.factors
+⊢ p.count (a ^ (n + 1)).factors = (n + 1) * p.count a.factors",We simplify the goal further by rewriting using the properties of powers and factors.,,
+Q0081,map_C,ext,"R : Type u_1
+inst✝¹ : Semiring R
+S : Type u_2
+inst✝ : Semiring S
+f : R →+* S
+r : R
+⊢ (map f) (C r) = C (f r)",We use the extensionality principle to show that the two polynomials are equal by proving that their coefficients are equal for all natural numbers.,,
+Q0082,map_C,"simp [coeff_C, apply_ite f]","R : Type u_1
+inst✝¹ : Semiring R
+S : Type u_2
+inst✝ : Semiring S
+f : R →+* S
+r : R
+n✝ : ℕ
+⊢ (coeff n✝) ((map f) (C r)) = (coeff n✝) (C (f r))",We simplify the expression using the properties of the `coeff_C` function and the `apply_ite` function applied to `f`.,,
+Q0083,DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap,exact hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap (fun i ↦ (hg i).hasFDerivWithinAt) |>.differentiableWithinAt,"case intro
+𝕜 : Type u_1
+ι : Type u_2
+E : Type u_3
+F : ι → Type u_4
+G : ι → Type u_5
+H : Type u_6
+inst✝⁹ : NontriviallyNormedField 𝕜
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace 𝕜 E
+inst✝⁶ : (i : ι) → NormedAddCommGroup (F i)
+inst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)
+inst✝⁴ : (i : ι) → NormedAddCommGroup (G i)
+inst✝³ : (i : ι) → NormedSpace 𝕜 (G i)
+inst✝² : NormedAddCommGroup H
+inst✝¹ : NormedSpace 𝕜 H
+f : E → ContinuousMultilinearMap 𝕜 G H
+g : (i : ι) → E → F i →L[𝕜] G i
+s : Set E
+x : E
+inst✝ : Finite ι
+hf : DifferentiableWithinAt 𝕜 f s x
+hg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x
+val✝ : Fintype ι
+⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x","We use the fact that hf has an FDerivWithinAt, and apply the continuousMultilinearMapCompContinuousLinearMap method to it. We then use the differentiableWithinAt property of the resulting function.",,
+Q0084,exists_cthickening_tendstoUniformlyOn,"exact ⟨δ, hδ, hKδ, tendstoUniformlyOn_deriv_of_cthickening_subset hf hF hδ hK hU hKδ⟩","E : Type u_1
+ι : Type u_2
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+U K : Set ℂ
+φ : Filter ι
+F : ι → ℂ → E
+f : ℂ → E
+inst✝ : CompleteSpace E
+hf : TendstoLocallyUniformlyOn F f φ U
+hF : ∀ᶠ (n : ι) in φ, DifferentiableOn ℂ (F n) U
+hK : IsCompact K
+hU : IsOpen U
+hKU : K ⊆ U
+δ : ℝ
+hδ : 0 < δ
+hKδ : cthickening δ K ⊆ U
+⊢ ∃ δ > 0, cthickening δ K ⊆ U ∧ TendstoUniformlyOn (deriv ∘ F) (cderiv δ f) φ K",We conclude by applying the theorem that states the derivative of the cthickening of a function is uniformly convergent to the derivative of the function on the cthickening of the domain.,,
+Q0085,Finite.bddAbove_biUnion,"simp only [biUnion_insert, forall_mem_insert, bddAbove_union, hs]","case insert
+α : Type u
+β : Type v
+inst✝² : Preorder α
+inst✝¹ : IsDirectedOrder α
+inst✝ : Nonempty α
+I : Set β
+S : β → Set α
+a✝¹ : β
+s✝ : Set β
+a✝ : a✝¹ ∉ s✝
+hs✝ : s✝.Finite
+hs : BddAbove (⋃ i ∈ s✝, S i) ↔ ∀ i ∈ s✝, BddAbove (S i)
+⊢ BddAbove (⋃ i ∈ insert a✝¹ s✝, S i) ↔ ∀ i ∈ insert a✝¹ s✝, BddAbove (S i)",We simplify the goal using the properties of insertions and bounded above sets.,,
+Q0086,inverse_inverse,simp,"R : Type u_1
+M : Type u_2
+M₂ : Type u_3
+inst✝⁶ : TopologicalSpace M
+inst✝⁵ : TopologicalSpace M₂
+inst✝⁴ : Semiring R
+inst✝³ : AddCommMonoid M
+inst✝² : Module R M
+inst✝¹ : AddCommMonoid M₂
+inst✝ : Module R M₂
+e : M ≃L[R] M₂
+⊢ (↑e).inverse.inverse = ↑e","We apply the `simp` tactic to simplify the goal. Since `e` is an isomorphism and `f` is equal to `e`, the inverse of `e` is equal to `f`, and thus the inverse of the inverse of `e` is equal to `e`. This simplification yields the desired conclusion.",,
+Q0087,isCountablyGenerated_seq,"use range x, countable_range x","α : Type u_1
+ι' : Sort u_4
+inst✝ : Countable ι'
+x : ι' → Set α
+⊢ (⨅ i, 𝓟 (x i)).IsCountablyGenerated","We use the fact that the range of the function x is countable, as given by the hypothesis countable_range x.",,
+Q0088,norm_deriv_le_aux,simpa using norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 1 hR hf hC,"F : Type v
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℂ F
+inst✝ : CompleteSpace F
+c : ℂ
+R C : ℝ
+f : ℂ → F
+hR : 0 < R
+hf : DiffContOnCl ℂ f (ball c R)
+hC : ∀ z ∈ sphere c R, ‖f z‖ ≤ C
+⊢ ‖deriv f c‖ ≤ C / R","By applying the lemma `norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` with the arguments 1, `hR`, `hf`, and `hC`, we simplify the goal to show that the norm of the derivative of `f` at `c` is less than or equal to `C / R`.",,
+Q0089,productIso_hom_comp_eval,rfl,"J : Type v
+F : J → Type (max v u)
+j : J
+⊢ ((productIso F).hom ≫ ↾fun f => f j) = Pi.π F j","The proof is complete by reflexivity, as both sides of the equation are identical by definition.",,
+Q0090,hasLiftingProperty_iff',exact HasLiftingProperty.iff_of_arrow_iso_left (braiding _ _) _,"C : Type u
+inst✝⁵ : Category.{v, u} C
+inst✝⁴ : HasPushouts C
+inst✝³ : HasPullbacks C
+inst✝² : MonoidalCategory C
+inst✝¹ : MonoidalClosed C
+inst✝ : BraidedCategory C
+X Y Z : Arrow C
+⊢ HasLiftingProperty (X □ Y).hom Z.hom ↔ HasLiftingProperty (Y □ X).hom Z.hom",Use the fact that `HasLiftingProperty.iff_of_arrow_iso_left` holds for the braiding of `Y` and `X` to conclude the equivalence.,,
+Q0091,mulN_coeff,apply eval₂Hom_congr (RingHom.ext_int _ _) _ rfl,"case succ
+p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k : ℕ
+⊢ peval (wittAdd p k) ![(x * ↑n).coeff, x.coeff] =
+    (aeval fun i => (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] i)) (wittAdd p k)",We apply the congruence theorem for evaluation homomorphisms.,,
+Q0092,HereditarilyLindelofSpace.of_forall_isOpen,"obtain ⟨t, t_count, ht⟩ := H (⋃ i, U i) (isOpen_iUnion U_open) |>.elim_countable_subcover U U_open subset_rfl","X : Type u
+inst✝ : TopologicalSpace X
+H : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s
+s : Set X
+x✝ : s ⊆ univ
+ι✝ : Type u
+U : ι✝ → Set X
+U_open : ∀ (i : ι✝), IsOpen[inst✝] (U i)
+hU : s ⊆ ⋃ i, U i
+⊢ ∃ t, t.Countable ∧ s ⊆ ⋃ i ∈ t, U i","We apply the hypothesis H to the union of all open sets U_i, which is open by the property of iUnion. We then use the lemma `elim_countable_subcover` to find a countable subcover t of the union of U_i that still covers s.",,
+Q0093,zeros_append_toFun,induction left with,"m : UnitMonomial
+left right : Basis
+⊢ (List.replicate (List.length left) 0 ++ m).toFun (left ++ right) = m.toFun right",We perform induction on the basis `left`.,,
+Q0094,orderHom_injective_iff,simp [Fin.ext_iff] at this,"case mp
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+hf : Injective ⇑f
+i : Fin n
+hi : f i.castSucc = f i.succ
+this : i.castSucc = i.succ
+⊢ False","We simplify the derived equation using the fact that `Fin.ext_iff` holds, which allows us to conclude that `False`.",,
+Q0095,naturality,"simp only [quot_mk_to_coe, traverse, lift_coe, Function.comp_apply, ApplicativeTransformation.preserves_map, LawfulTraversable.naturality]","case h
+G H : Type u_1 → Type u_1
+inst✝³ : Applicative G
+inst✝² : Applicative H
+inst✝¹ : CommApplicative G
+inst✝ : CommApplicative H
+eta : ApplicativeTransformation G H
+α β : Type u_1
+f : α → G β
+a✝ : List α
+⊢ (fun {α} => eta.app α) (traverse f ⟦a✝⟧) = traverse ((fun {α} => eta.app α) ∘ f) ⟦a✝⟧","We simplify the expression using the lemmas `quot_mk_to_coe`, `traverse`, `lift_coe`, `Function.comp_apply`, `ApplicativeTransformation.preserves_map`, and `LawfulTraversable.naturality` to reduce the goal to a more manageable form.",,
+Q0096,naturality,induction x using Quotient.inductionOn,"G H : Type u_1 → Type u_1
+inst✝³ : Applicative G
+inst✝² : Applicative H
+inst✝¹ : CommApplicative G
+inst✝ : CommApplicative H
+eta : ApplicativeTransformation G H
+α β : Type u_1
+f : α → G β
+x : Multiset α
+⊢ (fun {α} => eta.app α) (traverse f x) = traverse ((fun {α} => eta.app α) ∘ f) x",We perform induction on the multiset `x` to handle the base case and inductive step separately.,,
+Q0097,eLpNorm_indicator_const',by_cases hp_top : p = ∞,"α : Type u_1
+m0 : MeasurableSpace α
+p : ℝ≥0∞
+μ : Measure α
+ε : Type u_6
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+c : ε
+s : Set α
+hs : NullMeasurableSet s μ
+hμs : μ s ≠ 0
+hp : p ≠ 0
+hsc : AEStronglyMeasurable (s.indicator fun x => c) μ
+⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)",We consider two cases: p is equal to infinity and p is not equal to infinity.,,
+Q0098,zeros_append_toFun,"simp [List.replicate_succ, ih]","case cons
+m : UnitMonomial
+right : Basis
+left_hd : ℝ → ℝ
+left_tl : List (ℝ → ℝ)
+ih : (List.replicate left_tl.length 0 ++ m).toFun (left_tl ++ right) = m.toFun right
+⊢ (List.replicate (left_hd :: left_tl).length 0 ++ m).toFun (left_hd :: left_tl ++ right) = m.toFun right","In the inductive step, we simplify the goal using `List.replicate_succ` and the induction hypothesis `ih`.",,
+Q0099,coeff_add_of_disjoint,"have hy : select (fun i => ¬P i) z = y := by ext1 n; rw [select, coeff_mk, coeff_mk] split_ifs with hn · exact hn.symm · rfl","p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+P : ℕ → Prop := fun n => y.coeff n = 0
+this : DecidablePred P
+z : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n
+hx : select P z = x
+⊢ (x + y).coeff n = x.coeff n + y.coeff n","Prove that select(¬P, z) = y.",,
+Q0100,ContinuousOn.hasBoxIntegral,have : IntegrableOn f I μ := IntegrableOn.mono_set (hc.integrableOn_compact I.isCompact_Icc) Box.coe_subset_Icc,"ι : Type u
+E : Type v
+inst✝⁴ : Fintype ι
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : CompleteSpace E
+f : (ι → ℝ) → E
+μ : Measure (ι → ℝ)
+inst✝ : IsLocallyFiniteMeasure μ
+I : Box ι
+hc : ContinuousOn f (Box.Icc I)
+l : IntegrationParams
+y : E
+hy : HasIntegral I l f μ.toBoxAdditive.toSMul y
+⊢ ∫ (x : ι → ℝ) in ↑I, f x ∂μ = y",We establish that `f` is integrable on `I` with respect to `μ` by using `IntegrableOn.mono_set` and `hc.integrableOn_compact`.,,
+Q0101,Finite.bddAbove_biUnion,"simp only [biUnion_empty, bddAbove_empty, forall_mem_empty]","case empty
+α : Type u
+β : Type v
+inst✝² : Preorder α
+inst✝¹ : IsDirectedOrder α
+inst✝ : Nonempty α
+I : Set β
+S : β → Set α
+⊢ BddAbove (⋃ i ∈ ∅, S i) ↔ ∀ i ∈ ∅, BddAbove (S i)",We simplify the goal using the properties of empty sets and bounded above sets.,,
+Q0102,orderHom_injective_iff,constructor,"α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+⊢ Injective ⇑f ↔ ∀ (i : Fin n), f i.castSucc ≠ f i.succ","We apply the constructor for the equivalence between injectivity and the given condition, splitting the proof into two cases: one for showing that injectivity implies the condition, and another for showing that the condition implies injectivity.",,
+Q0103,LinearMap.continuous_domRestrict,fun_prop,"R : Type u_3
+R' : Type u_4
+M : Type u_5
+M' : Type u_6
+inst✝⁷ : Semiring R
+inst✝⁶ : Semiring R'
+inst✝⁵ : AddCommMonoid M
+inst✝⁴ : AddCommMonoid M'
+inst✝³ : Module R M
+inst✝² : Module R' M'
+σ₁₂ : R →+* R'
+f : M →ₛₗ[σ₁₂] M'
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace M'
+hf : Continuous ⇑f
+p : Submodule R M
+⊢ Continuous ((↑p).domRestrict ⇑f)",Prove that the function property holds for the continuous restriction of the linear map `f` to the submodule `p`.,,
+Q0104,lie_eq_bot_iff,"refine ⟨fun h x hx m hm => h ⁅x, m⁆ ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩, ?_⟩","R : Type u
+L : Type v
+M : Type w
+inst✝⁵ : CommRing R
+inst✝⁴ : LieRing L
+inst✝³ : AddCommGroup M
+inst✝² : Module R M
+inst✝¹ : LieRingModule L M
+N : LieSubmodule R L M
+inst✝ : LieAlgebra R L
+I : LieIdeal R L
+⊢ (∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0) ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0","We refine the goal by introducing a function `h` that maps elements of the set `{x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}` to zero, and we leave the second part of the equivalence to be filled in later.",,
+Q0105,pullbackRestrictIsoRestrict_inv_fst,delta pullbackRestrictIsoRestrict,"X Y : Scheme
+f : X ⟶ Y
+U : Y.Opens
+⊢ (pullbackRestrictIsoRestrict f U).inv ≫ pullback.fst f U.ι = (f ⁻¹ᵁ U).ι",We apply the definition of `pullbackRestrictIsoRestrict` to expand the expression.,,
+Q0106,exists_mono_in_high_dimension,"refine ⟨l.toSubspace.reindex (equivShrink.{0} η).symm (Equiv.refl _) (Equiv.refl _), ?_⟩","case intro
+α : Type u_5
+κ : Type u_6
+η : Type u_7
+inst✝² : Finite α
+inst✝¹ : Finite κ
+inst✝ : Finite η
+val✝ : Fintype η
+ι : Type
+w✝ : Fintype ι
+hι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l
+C : (ι × Shrink.{0, u_7} η → α) → κ
+l : Line (Shrink.{0, u_7} η → α) ι
+hl :
+  Line.IsMono
+    (fun x =>
+      C fun x_1 =>
+        match x_1 with
+        | (i, e) => x i e)
+    l
+⊢ ∃ l, IsMono C l","We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",,
+Q0107,models_iff_not_satisfiable,"rw [models_sentence_iff, IsSatisfiable]","L : Language
+T : L.Theory
+φ : L.Sentence
+⊢ T ⊨ᵇ φ ↔ ¬(T ∪ {Formula.not φ}).IsSatisfiable",Rewrite the goal using the definitions of `models_sentence_iff` and `IsSatisfiable`.,,
+Q0108,toAdicCompletion_apply_eq_mk_truncTotal,rfl,"σ : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Finite σ
+n : ℕ
+p : MvPowerSeries σ R
+⊢ ↑((toAdicCompletion σ R) p) n = (Ideal.Quotient.mk (MvPolynomial.idealOfVars σ R ^ n • ⊤)) ((truncTotal n) p)","The goal is trivially true by reflexivity, as both sides of the equation are identical.",,
+Q0109,models_iff_not_satisfiable,exact h,"L : Language
+T : L.Theory
+φ : L.Sentence
+M : T.ModelType
+h : ↑M ⊨ Formula.not φ
+ψ : L.Sentence
+hψ : ψ ∈ T ∪ {Formula.not φ}
+h' : ψ ∈ {Formula.not φ}
+⊢ ↑M ⊨ Formula.not φ",Use the given hypothesis to complete the proof.,,
+Q0110,stirlingFirst_succ_succ,rfl,"n k : ℕ
+⊢ (n + 1).stirlingFirst (k + 1) = n * n.stirlingFirst (k + 1) + n.stirlingFirst k",The goal is trivially true because both sides of the equation are equal by definition.,,
+Q0111,lie_eq_bot_iff,exact h x hx n hn,"R : Type u
+L : Type v
+M : Type w
+inst✝⁵ : CommRing R
+inst✝⁴ : LieRing L
+inst✝³ : AddCommGroup M
+inst✝² : Module R M
+inst✝¹ : LieRingModule L M
+N : LieSubmodule R L M
+inst✝ : LieAlgebra R L
+I : LieIdeal R L
+h : ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0
+x : L
+hx : x ∈ I
+n : M
+hn : n ∈ N
+⊢ ⁅↑⟨x, hx⟩, ↑⟨n, hn⟩⁆ = 0","We conclude the proof by applying the hypothesis `h` to the specific elements `x` and `n`, which shows that the Lie bracket of `x` and `n` is zero, thus proving the equivalence.",,
+Q0112,naturality,induction x using Quotient.inductionOn,"G H : Type u_1 → Type u_1
+inst✝³ : Applicative G
+inst✝² : Applicative H
+inst✝¹ : CommApplicative G
+inst✝ : CommApplicative H
+eta : ApplicativeTransformation G H
+α β : Type u_1
+f : α → G β
+x : Multiset α
+⊢ (fun {α} => eta.app α) (traverse f x) = traverse ((fun {α} => eta.app α) ∘ f) x",We perform induction on the multiset `x` using `Quotient.inductionOn` to handle the base case and inductive step separately.,,
+Q0113,mulN_coeff,"rw [wittMulN, Nat.cast_add, Nat.cast_one, mul_add, mul_one, aeval_bind₁, add_coeff]","case succ
+p : ℕ
+R : Type u_1
+hp : Fact (Nat.Prime p)
+inst✝ : CommRing R
+x : 𝕎 R
+n : ℕ
+ih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)
+k : ℕ
+⊢ (x * ↑(n + 1)).coeff k = (aeval x.coeff) (wittMulN p (n + 1) k)",We rewrite the goal using the provided lemmas.,,
+Q0114,inf_pow_eq_prod_of_prime,exact Ideal.isCoprime_iff_sup_eq.mpr (pow_sup_pow_eq_top (IsMaximal.coprime_of_ne (IsPrime.isMaximal (isPrime_of_prime (prime i hi)) (prime i hi).ne_zero) (IsPrime.isMaximal (isPrime_of_prime (prime j hj)) (prime j hj).ne_zero) (coprime i hi j hj hij))),"R : Type u_1
+inst✝¹ : CommRing R
+ι : Type u_4
+inst✝ : IsDedekindDomain R
+s : Finset ι
+f : ι → Ideal R
+e : ι → ℕ
+prime : ∀ i ∈ s, Prime (f i)
+coprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j
+i : ι
+hi : i ∈ ↑s
+j : ι
+hj : j ∈ ↑s
+hij : i ≠ j
+⊢ Function.onFun IsCoprime (fun i => f i ^ e i) i j","We use the theorem `Ideal.isCoprime_iff_sup_eq.mpr` to prove that the ideals `f i ^ e i` and `f j ^ e j` are coprime. This is done by showing that the supremum of these ideals is the entire ring `R`, which follows from the maximality of the ideals `f i` and `f j` and the coprimality of `f i` and `f j`.",,
+Q0115,LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right,"rw [this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv]","𝕜 : Type u_1
+E : Type u_2
+F : Type u_3
+G : Type u_4
+inst✝⁶ : NontriviallyNormedField 𝕜
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace 𝕜 E
+inst✝³ : NormedAddCommGroup F
+inst✝² : NormedSpace 𝕜 F
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace 𝕜 G
+s : Set E
+g : G ≃ₗᵢ[𝕜] E
+f : E → F
+hs : UniqueDiffOn 𝕜 s
+x : G
+hx : g x ∈ s
+i : ℕ
+this :
+  iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x =
+    (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun x => ↑↑g
+⊢ ‖iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x‖ = ‖iteratedFDerivWithin 𝕜 i f s (g x)‖",We rewrite the goal using the equality established in step S1 and the property of norms under composition with a continuous linear isometry.,,
+Q0116,orderHom_injective_iff,have := hf hi,"case mp
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+hf : Injective ⇑f
+i : Fin n
+hi : f i.castSucc = f i.succ
+⊢ False",We use the hypothesis `hf` and `hi` to derive that `i.castSucc = i.succ`.,,
+Q0117,Matrix.isNilpotent_toLin'_iff,conv_rhs => rw [← this],"R : Type u_1
+ι : Type u_3
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype ι
+inst✝ : CommSemiring R
+A : Matrix ι ι R
+this : (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A
+⊢ IsNilpotent (toLin' A) ↔ IsNilpotent A","We rewrite the right-hand side of the goal using the equation this, which states that (LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι)) (toLin' A) = A.",,
+Q0118,autEmbedding_range_isClosed,exact isClosed_iInter (fun f ↦ isClosed_eq (by fun_prop) (by fun_prop)),"C : Type u₁
+inst✝ : Category.{u₂, u₁} C
+F : C ⥤ FintypeCat
+⊢ IsClosed (⋂ f, {a | F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom})","We use the fact that the intersection of closed sets is closed, and apply it to the sets defined by the condition `F.map f.hom ≫ (a f.right).asIso.hom = (a f.left).asIso.hom ≫ F.map f.hom` for all `f`.",,
+Q0119,closure_prime_cycle_swap,"rw [h5, ← hi]","α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+x y : α
+h4 : x ≠ y
+h5 : τ = swap x y
+i : ℕ
+hi : (σ ^ i) x = y
+⊢ closure {σ, τ} = ⊤",We rewrite the goal using the properties h5 and hi.,,
+Q0120,count_pow,"rw [pow_zero, factors_one, zero_mul, count_zero hp]","case zero
+α : Type u_1
+inst✝⁴ : CommMonoidWithZero α
+inst✝³ : UniqueFactorizationMonoid α
+inst✝² : DecidableEq (Associates α)
+inst✝¹ : (p : Associates α) → Decidable (Irreducible p)
+inst✝ : Nontrivial α
+a : Associates α
+ha : a ≠ 0
+p : Associates α
+hp : Irreducible p
+⊢ p.count (a ^ 0).factors = 0 * p.count a.factors",We simplify the goal by rewriting using the properties of powers and factors.,,
+Q0121,prod_swap,apply Subtype.ext,"α : Type u_1
+inst✝¹ : MeasurableSpace α
+β : Type u_2
+inst✝ : MeasurableSpace β
+μ : FiniteMeasure α
+ν : FiniteMeasure β
+⊢ (μ.prod ν).map Prod.swap = ν.prod μ","We apply the extensionality principle for subtypes, which states that two subtypes are equal if their underlying types are equal.",,
+Q0122,coeff_add_of_disjoint,"calc (x + y).coeff n = z.coeff n := by rw [← hx, ← hy, select_add_select_not P z] _ = x.coeff n + y.coeff n := by simp only [z] split_ifs with y0 · rw [y0, add_zero] · rw [h n |>.resolve_right y0, zero_add]","p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+P : ℕ → Prop := fun n => y.coeff n = 0
+this : DecidablePred P
+z : 𝕎 R := mk p fun n => if P n then x.coeff n else y.coeff n
+hx : select P z = x
+hy : select (fun i => ¬P i) z = y
+⊢ (x + y).coeff n = x.coeff n + y.coeff n",Calculate (x + y).coeff(n) = z.coeff(n) = x.coeff(n) + y.coeff(n) by using the properties of select and the given hypothesis h.,,
+Q0123,lift_eq_toNat_of_lt_top,rcases x with ⟨⟩ | x,"x : ℕ∞
+hx : x < ⊤
+⊢ x.lift hx = x.toNat",We consider the cases where x is either none or some natural number.,,
+Q0124,_root_.HasCompactSupport.hasDerivAt_convolution_right,rw [convolution_precompR_apply L hf (hcg.fderiv 𝕜) (hg.continuous_fderiv one_ne_zero)],"𝕜 : Type u𝕜
+E : Type uE
+E' : Type uE'
+F : Type uF
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedAddCommGroup E'
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : RCLike 𝕜
+inst✝⁵ : NormedSpace 𝕜 E
+inst✝⁴ : NormedSpace 𝕜 E'
+inst✝³ : NormedSpace ℝ F
+inst✝² : NormedSpace 𝕜 F
+f₀ : 𝕜 → E
+g₀ : 𝕜 → E'
+L : E →L[𝕜] E' →L[𝕜] F
+μ : Measure 𝕜
+inst✝¹ : μ.IsAddLeftInvariant
+inst✝ : SFinite μ
+hf : LocallyIntegrable f₀ μ
+hcg : HasCompactSupport g₀
+hg : ContDiff 𝕜 1 g₀
+x₀ : 𝕜
+⊢ (f₀ ⋆[L, μ] deriv g₀) x₀ = ((f₀ ⋆[precompR 𝕜 L, μ] fderiv 𝕜 g₀) x₀) 1",We rewrite the goal using the definition of convolution with respect to precomposition and the fact that the derivative of g₀ at x₀ is equal to the derivative of g₀ at x₀ times 1.,,
+Q0125,trace_eq_zero_iff,"simp [← hA.isHermitian.eigenvalues_eq_zero_iff, funext_iff]","n : Type u_2
+𝕜 : Type u_3
+inst✝¹ : Fintype n
+inst✝ : RCLike 𝕜
+A : Matrix n n 𝕜
+hA : A.PosSemidef
+⊢ (∀ i ∈ Finset.univ, (RCLike.ofReal ∘ ⋯.eigenvalues) i = 0) ↔ A = 0",We simplify the transformed equation using the fact that the eigenvalues are zero if and only if the matrix is Hermitian and the property of function extensionality.,,
+Q0126,StdSimplex.coe_affineMapMk_of_fintype,ext,"R : Type u_2
+M : Type u_3
+I : Type u_5
+inst✝⁷ : Semiring R
+inst✝⁶ : PartialOrder R
+inst✝⁵ : IsStrictOrderedRing R
+inst✝⁴ : AddCommMonoid M
+inst✝³ : Module R M
+inst✝² : ConvexSpace R M
+inst✝¹ : IsModuleConvexSpace R M
+inst✝ : Fintype I
+f : I → M
+⊢ ⇑(affineMapMk f) = fun w => ∑ i, w.weights i • f i","We extend the proof to show that for any two elements, if they are equal, then their images under the affine map are equal. This is done by assuming that for any two elements `x` and `y`, if `x = y`, then `(affineMapMk f) x = (affineMapMk f) y`.",,
+Q0127,mul_apply,rfl,"A : Type u_2
+E : Type u_6
+inst✝⁴ : Monoid A
+inst✝³ : TopologicalSpace A
+inst✝² : CommMonoid E
+inst✝¹ : TopologicalSpace E
+inst✝ : ContinuousMul E
+f g : A →ₜ* E
+a : A
+⊢ (f * g) a = f a * g a","The goal is trivially true by reflexivity, as both sides of the equation are identical by definition of function application and multiplication in a monoid.",,
+Q0128,orderHom_injective_iff,refine (strictMono_iff_lt_succ (f := f).2 fun i ↦ ?_).injective,"case mpr
+α : Type u_2
+inst✝ : PartialOrder α
+n : ℕ
+f : Fin (n + 1) →o α
+hf : ∀ (i : Fin n), f i.castSucc ≠ f i.succ
+⊢ Injective ⇑f","We refine the goal to show that `f` is injective by using the fact that `f` is strictly monotone, which implies that `f i.castSucc < f i.succ` for all `i : Fin n`.",,
+Q0129,inverse_inverse,"rcases hf with ⟨e, rfl⟩","R : Type u_1
+M : Type u_2
+M₂ : Type u_3
+inst✝⁶ : TopologicalSpace M
+inst✝⁵ : TopologicalSpace M₂
+inst✝⁴ : Semiring R
+inst✝³ : AddCommMonoid M
+inst✝² : Module R M
+inst✝¹ : AddCommMonoid M₂
+inst✝ : Module R M₂
+f : M →L[R] M₂
+hf : f.IsInvertible
+⊢ f.inverse.inverse = f","We use the `rcases` tactic to decompose the hypothesis `hf` into its components, yielding an element `e` such that `e` is an isomorphism from `M` to `M₂` and `e` is equal to `f` (denoted by `rfl`). This allows us to introduce `e` into the context.",,
+Q0130,trace_eq_zero_iff,classical,"n : Type u_2
+𝕜 : Type u_3
+inst✝¹ : Fintype n
+inst✝ : RCLike 𝕜
+A : Matrix n n 𝕜
+hA : A.PosSemidef
+⊢ A.trace = 0 ↔ A = 0","We apply the classical logic to handle the proof, allowing us to consider both the original statement and its negation.",,
+Q0131,norm_algebraMap_of_basis,simp,"R : Type u_1
+S : Type u_2
+inst✝³ : CommRing R
+inst✝² : Ring S
+inst✝¹ : Algebra R S
+ι : Type w
+inst✝ : Fintype ι
+b : Basis ι R S
+x : R
+this : DecidableEq ι
+⊢ ((toMatrix b b) ((lsmul R R S) x)).det = x ^ Fintype.card ι",We simplify the expression to show that the determinant of the matrix representation of the basis times the algebra map of x equals x raised to the power of the cardinality of ι.,,
+Q0132,preimage_symm_proj_baseSet,refine inter_eq_right.mpr fun x hx => ?_,"B : Type u_1
+F : Type u_2
+Z : Type u_4
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace F
+proj : Z → B
+e : Pretrivialization F proj
+⊢ ↑e.symm ⁻¹' proj ⁻¹' e.baseSet ∩ e.target = e.target","We refine the goal using the right-hand side of the `inter_eq_right` theorem, applying it to the goal and introducing a function `fun x hx => ?_` to handle the hypothesis `hx`.",,
+Q0133,count_pow,ring,"case succ
+α : Type u_1
+inst✝⁴ : CommMonoidWithZero α
+inst✝³ : UniqueFactorizationMonoid α
+inst✝² : DecidableEq (Associates α)
+inst✝¹ : (p : Associates α) → Decidable (Irreducible p)
+inst✝ : Nontrivial α
+a : Associates α
+ha : a ≠ 0
+p : Associates α
+hp : Irreducible p
+n : ℕ
+h : p.count (a ^ n).factors = n * p.count a.factors
+⊢ p.count a.factors + n * p.count a.factors = (n + 1) * p.count a.factors","We use ring arithmetic to simplify the goal, showing that the left-hand side equals the right-hand side.",,
+Q0134,exists_max_image,"exact ⟨x, hx, fun x' hx' => le_max_of_eq (mem_image_of_mem f hx') hy⟩","α : Type u_1
+β : Type u_2
+inst✝ : LinearOrder α
+s : Finset β
+f : β → α
+h : s.Nonempty
+x : β
+hx : x ∈ s
+hy : (image f s).max = ↑(f x)
+⊢ ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x","We have shown that x is an element of s, and for any x' in s, f(x') is less than or equal to f(x), which is y. This completes the proof.",,
+Q0135,HereditarilyLindelofSpace.of_forall_isOpen,"exact ⟨t, t_count, hU.trans ht⟩","X : Type u
+inst✝ : TopologicalSpace X
+H : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s
+s : Set X
+x✝ : s ⊆ univ
+ι✝ : Type u
+U : ι✝ → Set X
+U_open : ∀ (i : ι✝), IsOpen[inst✝] (U i)
+hU : s ⊆ ⋃ i, U i
+t : Set ι✝
+t_count : t.Countable
+ht : ⋃ i, U i ⊆ ⋃ i ∈ t, U i
+⊢ ∃ t, t.Countable ∧ s ⊆ ⋃ i ∈ t, U i","We conclude by showing that the constructed countable subcover t satisfies the conditions required by the goal, thus proving that the space is hereditarily Lindelöf.",,
+Q0136,closure_prime_cycle_swap,"obtain ⟨x, y, h4, h5⟩ := h3","α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+h3 : τ.IsSwap
+⊢ closure {σ, τ} = ⊤","We obtain elements x and y, and properties h4 and h5, from the fact that τ is a swap.",,
+Q0137,zeros_append_toFun,rfl,"case nil
+m : UnitMonomial
+right : Basis
+⊢ (List.replicate [].length 0 ++ m).toFun ([] ++ right) = m.toFun right","In the base case where `left` is empty, the goal simplifies to `(List.replicate 0 0 ++ m).toFun [] = m.toFun right`, which is trivially true.",,
+Q0138,σ₀Iter_coe_eq_of_le,exact σ₀Iter_coe_eq_of_lt ..,"case inr
+i n m : ℕ
+j : Fin (m + 1)
+hi : n + i = m
+hj✝ : ↑j ≤ i
+hj : ↑j < i
+⊢ ↑((ConcreteCategory.hom (σ₀Iter i hi)) j) = 0",We conclude the proof by applying the theorem `σ₀Iter_coe_eq_of_lt` to the goal.,,
+Q0139,ContinuousOn.hasBoxIntegral,exact HasIntegral.unique (IntegrableOn.hasBoxIntegral this ⊥ rfl) (HasIntegral.mono hy bot_le),"ι : Type u
+E : Type v
+inst✝⁴ : Fintype ι
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : CompleteSpace E
+f : (ι → ℝ) → E
+μ : Measure (ι → ℝ)
+inst✝ : IsLocallyFiniteMeasure μ
+I : Box ι
+hc : ContinuousOn f (Box.Icc I)
+l : IntegrationParams
+y : E
+hy : HasIntegral I l f μ.toBoxAdditive.toSMul y
+this : IntegrableOn f (↑I) μ
+⊢ ∫ (x : ι → ℝ) in ↑I, f x ∂μ = y","We conclude that `∫ (x : ι → ℝ) in ↑I, f x ∂μ` equals `y` by applying `HasIntegral.unique` to the integrability of `f` on `I` and the equality of the integrals.",,
+Q0140,B_two,decide,"⊢ B 2 = !![2, -2; -1, 2]","The goal is a boolean equation, and since it is a tautology, it evaluates to true.",,
+Q0141,closure_prime_cycle_swap,"obtain ⟨m, hm⟩ := h","α : Type u_1
+inst✝¹ : DecidableEq α
+inst✝ : Fintype α
+σ τ : Perm α
+h0 : Nat.Prime (Fintype.card α)
+h1 : σ.IsCycle
+h2 : σ.support = univ
+x y : α
+h4 : x ≠ y
+h5 : τ = swap x y
+i : ℕ
+hi : (σ ^ i) x = y
+h : Fintype.card α ∣ i
+⊢ x = y","We obtain an element m and a property hm, showing that i is a multiple of the group order.",,
+Q0142,coeff_add_of_disjoint,let P : ℕ → Prop := fun n => y.coeff n = 0,"p n : ℕ
+R : Type u_1
+inst✝ : CommRing R
+hp : Fact (Nat.Prime p)
+x y : 𝕎 R
+h : ∀ (n : ℕ), x.coeff n = 0 ∨ y.coeff n = 0
+⊢ (x + y).coeff n = x.coeff n + y.coeff n",Define a predicate P(n) that is true if y.coeff(n) = 0.,,
+Q0143,mem_one,rfl,"α : Type u_1
+x : List α
+⊢ x ∈ 1 ↔ x = []","The proof is trivial by reflexivity, as both sides of the equivalence are identical.",,
+Q0144,isClosed_iff_ultrafilter,"simp [isClosed_iff_clusterPt, ClusterPt, ← exists_ultrafilter_iff]","X : Type u
+s : Set X
+inst✝ : TopologicalSpace X
+⊢ IsClosed[inst✝] s ↔ ∀ (x : X) (u : Ultrafilter X), ↑u ≤ 𝓝 x → s ∈ u → x ∈ s","We simplify the goal using the lemmas `isClosed_iff_clusterPt`, `ClusterPt`, and `exists_ultrafilter_iff`.",,
+Q0145,similar_iff_exists_pos_pairwise_dist_eq,grind,"ι : Type u_1
+P₁ : Type u_3
+P₂ : Type u_4
+v₁ : ι → P₁
+v₂ : ι → P₂
+inst✝¹ : PseudoMetricSpace P₁
+inst✝ : PseudoMetricSpace P₂
+⊢ (∃ x, ∃ (_ : 0 ≤ x), 0 < x ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = x * dist (v₂ i₁) (v₂ i₂)) ↔
+    ∃ r, 0 < r ∧ Pairwise fun i₁ i₂ => dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂)","By automatically proving the equivalence of the two statements, we conclude that the goal is true.",,
+Q0146,lift_eq_toNat_of_lt_top,rfl,"case some
+x : ℕ
+hx : some x < ⊤
+⊢ lift (some x) hx = toNat (some x)","In the case where x is some natural number, we use the reflexivity of equality to conclude that lift (some x) hx = toNat (some x).",,
+Q0147,intCast_add,simp [← Dyadic.toRat_inj],"a b : ℤ
+⊢ ↑(a + b) = ↑a + ↑b","We simplify the expression using the injectivity of the function from Dyadic to Rat, as stated by the theorem Dyadic.toRat_inj. This allows us to equate the expressions on both sides of the equation without changing their values.",,
+Q0148,ContinuousOn.hasBoxIntegral,"obtain ⟨y, hy⟩ := BoxIntegral.integrable_of_continuousOn l hc μ","ι : Type u
+E : Type v
+inst✝⁴ : Fintype ι
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : CompleteSpace E
+f : (ι → ℝ) → E
+μ : Measure (ι → ℝ)
+inst✝ : IsLocallyFiniteMeasure μ
+I : Box ι
+hc : ContinuousOn f (Box.Icc I)
+l : IntegrationParams
+⊢ HasIntegral I l f μ.toBoxAdditive.toSMul (∫ (x : ι → ℝ) in ↑I, f x ∂μ)","We obtain a value `y` and its associated property `hy` from `BoxIntegral.integrable_of_continuousOn` applied to `l`, `hc`, and `μ`.",,
+Q0149,expand_apply,"simp [expand, MvPowerSeries.expand, subst, X]","R : Type u_2
+inst✝ : CommRing R
+p : ℕ
+hp : p ≠ 0
+f : R⟦X⟧
+⊢ (expand p hp) f = subst (X ^ p) f","Using the simplification tactic, we apply the definitions of `expand`, `MvPowerSeries.expand`, and `subst`, and the fact that `X` is a power series variable. This simplifies the goal to the desired form.",,
+Q0150,Matrix.isNilpotent_toLin'_iff,have : A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A := LinearMap.toMatrix'_toLin' A,"R : Type u_1
+ι : Type u_3
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype ι
+inst✝ : CommSemiring R
+A : Matrix ι ι R
+⊢ IsNilpotent (toLin' A) ↔ IsNilpotent A",We have that A.toLin'.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) = A by applying LinearMap.toMatrix'_toLin' to A.,,
+Q0151,eLpNorm_indicator_const',exact eLpNorm_indicator_const hs hp hp_top,"case neg
+α : Type u_1
+m0 : MeasurableSpace α
+p : ℝ≥0∞
+μ : Measure α
+ε : Type u_6
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+c : ε
+s : Set α
+hs : NullMeasurableSet s μ
+hμs : μ s ≠ 0
+hp : p ≠ 0
+hsc : AEStronglyMeasurable (s.indicator fun x => c) μ
+hp_top : ¬p = ∞
+⊢ eLpNorm (s.indicator fun x => c) p μ = ‖c‖ₑ * μ s ^ (1 / p.toReal)","We conclude the proof by applying the eLpNorm_indicator_const theorem with the null-measurable set s, the hypothesis that p is not equal to infinity, and the hypothesis that p is not equal to infinity.",,
+Q0152,models_iff_not_satisfiable,refine ⟨{  Carrier := M is_model := ⟨fun ψ hψ => hψ.elim (realize_sentence_of_mem _) fun h' => ?_⟩ }⟩,"L : Language
+T : L.Theory
+φ : L.Sentence
+M : T.ModelType
+h : ↑M ⊨ Formula.not φ
+⊢ Nonempty (T ∪ {Formula.not φ}).ModelType",Refine the goal by constructing a model that satisfies the given sentence.,,
+Q0153,models_iff_not_satisfiable,rw [← Sentence.realize_not] at h,"L : Language
+T : L.Theory
+φ : L.Sentence
+M : T.ModelType
+h : ¬↑M ⊨ φ
+⊢ Nonempty (T ∪ {Formula.not φ}).ModelType",Rewrite the goal using the definition of `Sentence.realize_not`.,,

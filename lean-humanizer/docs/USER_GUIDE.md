@@ -8,7 +8,7 @@
 | Lean 4 (`lean`, `leanc`) | `--check-lean`: goal states, formula probes, kernel check, axiom audit | 4.36.0 |
 | Lake + a built project | proofs that import Mathlib or other packages | Lake 4.36.0, Mathlib v4.36.0 (commit `fc4f59e`) |
 | `leanexport` (lean4export) and `nanoda_bin` | the independent second kernel | lean4export 3.1.0, nanoda_bin 0.4.17 |
-| A local LLM server (Ollama or llama.cpp) | LLM narration (optional) | not yet measured; see `stress_test/tier_q` |
+| A local LLM server (Ollama or llama.cpp) | LLM narration (optional) | Ollama v0.40.25's llama-server with qwen2.5-coder 7B Q4_K_M (Tier Q) |
 
 The package has no Python dependencies. Without Lean it still runs, but only the structural and grounding checks apply.
 

@@ -41,7 +41,12 @@ The request asks for JSON matching `JSON_SEGMENT_SCHEMA` (Ollama `format`; OpenA
 
 On repair, the prompt adds the previous segments and each finding's code, step and hint.
 
-**Is the narrator's own text certified?** Check the result: if `LocalLLMHumanizerBackend.used_fallback` is true, the deterministic narrator wrote some or all segments. The model's success rate on Lean proofs has not yet been measured; that is Tier Q (below).
+**Is the narrator's own text certified?** Check the result: if `LocalLLMHumanizerBackend.used_fallback` is true, the deterministic narrator wrote some or all segments. On 60 fresh Mathlib theorems (Tier Q), qwen2.5-coder 7B at Q4_K_M did three things:
+- it wrote a usable first answer every time;
+- it passed the verifier as written 21 times;
+- it repaired a flagged answer once in 39 tries; its repair answers drew the same findings again in 76 of 77 cases.
+
+In practice, a 7B model contributes first drafts, and the deterministic narrator does the repairs. Its commonest faults were a prose sentence or `rewrite` in the `tactic` field, unmentioned binders, and named results the step does not use.
 
 **Other servers.** Pass `transport=callable(url, payload, timeout) -> dict` to `LocalLLMHumanizerBackend`. It must return the server's JSON, with the segments in `message.content` (Ollama) or `choices[0].message.content` (OpenAI style).
 
@@ -65,11 +70,11 @@ Commit the snapshot with the result. Its seal is in the certificate, so a review
 
 ## Running the Tier Q protocol (deployment model + human audit)
 
-`stress_test/tier_q/` holds a frozen, pre-registered protocol for the measurements this repository could not run without a GPU:
-- the deployment model (qwen2.5-coder:7b) narrating 60 fresh Mathlib theorems;
-- two human raters judging faithfulness.
+`stress_test/tier_q/` holds a frozen, pre-registered protocol with two halves:
+- the deployment model (qwen2.5-coder:7b) narrating 60 fresh Mathlib theorems. This half was run on 2026-12-21 on a 2-core CPU, under `AMENDMENT_Q2.md`: Ollama v0.40.25's own llama-server build with Ollama's launch flags and request body, resumable in chunks with `run_chunk.sh`. Results are in `REPORT_TIER_Q.md`;
+- two human raters judging faithfulness. This half is open: give each rater only `audit_blind.csv`, then run `kappa_q.py ratings_A.csv ratings_B.csv audit_key.json`.
 
-Open `stress_test/tier_q/lean_humanizer_tierQ_qwen.ipynb` in Google Colab with a GPU runtime. The notebook does three things:
+To rerun the model half on a GPU, open `stress_test/tier_q/lean_humanizer_tierQ_qwen.ipynb` in Google Colab with a GPU runtime. The notebook does three things:
 1. It clones this repository (or takes an uploaded zip) and checks every manifest hash before running.
 2. It installs Lean 4.36.0 and the Mathlib v4.36.0 cache, plus Ollama.
 3. It runs `runner_q.py` and writes the rating sheets.

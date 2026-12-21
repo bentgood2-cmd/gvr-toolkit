@@ -68,7 +68,7 @@ An operator applies only where its construction is possible: M1 needs a stated f
 | E | Mathlib, fresh files; semantic operators M9–M11 | 0.5.0 | `tier_e/` | `runner_e.py`, `analyze_e.py` |
 | F | Mathlib, fresh files; oracles | 0.5.1 | `tier_f/` | `runner_f.py`, `analyze_f.py` |
 | G, H | Mathlib, fresh files; fresh C2 narrations | 0.5.2, 0.5.3 | `tier_g/`, `tier_h/` | `runner_g.py` / `runner_h.py`, `analyze_*.py` |
-| Q | 60 fresh Mathlib theorems; qwen2.5-coder:7b; two human raters | 0.5.4 | `tier_q/` | notebook, `runner_q.py`, `analyze_q.py`, `kappa_q.py` — **not yet run** |
+| Q | 60 fresh Mathlib theorems; qwen2.5-coder 7B (Q4_K_M); two human raters | 0.5.4 | `tier_q/` | `run_chunk.sh` + `runner_q2.py` (AMENDMENT_Q2), `analyze_q.py`; `kappa_q.py` after rating. Model half run 2026-12-21; human half open |
 
 ## Reproducing a tier
 
@@ -106,7 +106,10 @@ cd papers/lean-humanizer && python3 compute_results.py && python3 check_paper.py
 
 ## What was not measured
 
-- **The deployment model.** qwen2.5-coder:7b was pre-registered in Tier B (P-B6) but not run: this workspace has no GPU, and the model registries were not reachable. All "LLM" narrations in Tiers A–H were written by Claude acting as the narrator.
-- **Human judgement of faithfulness.** All labels of "honest" and "erroneous" came from the same process that built the verifier.
+- **Human judgement of faithfulness.** Every label of "honest" and "erroneous" in Tiers A–H came from the same process that built the verifier. Tier Q's 154 rating items (`tier_q/audit_blind.csv`) are waiting for two human raters. Until they are rated, P-Q3 to P-Q5 stay open.
 
-Tier Q is the pre-registered remedy for both; see [INTEGRATION_GUIDE.md § Running the Tier Q protocol](INTEGRATION_GUIDE.md#running-the-tier-q-protocol-deployment-model--human-audit).
+**The deployment model.** In Tiers A–H, every "LLM" narration was written by Claude acting as the narrator; qwen2.5-coder:7b was pre-registered in Tier B (P-B6) but not run. Tier Q has since measured it in this workspace, once Hugging Face became reachable. The runtime substitutions are in `tier_q/AMENDMENT_Q2.md` and the results in `tier_q/REPORT_TIER_Q.md`:
+- P-Q1, no engine crash: held, 0/60.
+- P-Q2, the model's own text certified on at least half the theorems: falsified, 22/60.
+
+To reproduce Tier Q on a CPU, build Ollama v0.40.25's `ollama-llama-server-local` target, then run `tier_q/run_chunk.sh held_Q.json` until all 60 theorems are done. The Colab notebook remains an alternative on a GPU.
