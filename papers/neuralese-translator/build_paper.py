@@ -189,6 +189,9 @@ def headline():
         b = RD["A17"]
         s += (f"A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on {pct(b['mismatch_wrong'])}% of verified units on wrong answers "
               f"against {pct(b['mismatch_right'])}% on right ones). ")
+    if "A18" in RD:
+        b = RD["A18"]
+        s += (f"Repaired with a dependency parser, it pointed the right way ({pct(b['mismatch_wrong'])}% against {pct(b['mismatch_right'])}%) but flagged too few thoughts to confirm. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

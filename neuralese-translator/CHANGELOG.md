@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.19.0 — Amendment 18: the unit check with a dependency parser
+- `svamp_units_pos/units_pos.py` (unit-tested): unit = the noun the number modifies, from spaCy 3.8.21 / en_core_web_sm 3.8.0
+  (pinned by hash); A17's mismatch rules otherwise unchanged. 300 SVAMP problems never run through CODI-Llama, run once (resumed
+  after an environment shutdown, `RUNLOG_A18.md`).
+- Held-out: mismatch on wrong vs right units 8/44 vs 4/37 (p = 0.27); precision 7/12; AUROC gain +0.0212;
+  OR 0.312. V1, V2 falsified; V3–V6 confirmed.
+
 ## 0.18.0 — Amendment 17: a gold-free unit check (did not transfer)
 - `svamp_units/`: word-overlap relevance rules (`relevance.py`, all weak on development text), a unit check of verified glosses
   (`units.py`, unit-tested), monitor v3 (`monitor_v3.py`); 200 SVAMP problems reserved before development, never run through CODI-Llama.

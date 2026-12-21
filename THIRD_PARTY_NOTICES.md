@@ -29,3 +29,6 @@ the weights are not.
 
 Round A16 (`neuralese-translator/svamp/`) uses SVAMP (Patel, Bhattamishra and Goyal, NAACL 2021; MIT per the dataset card), downloaded from the
 Hugging Face dataset ChilleD/SVAMP; the rows it reads are not redistributed, only their hashes.
+
+Round A18 (`neuralese-translator/svamp_units_pos/`) uses spaCy (MIT) and its en_core_web_sm model, installed separately and
+not included; only their versions and a hash of the model files are recorded.

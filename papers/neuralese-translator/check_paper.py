@@ -283,6 +283,19 @@ if 'A17' in RD:
     need(paper, f"one-sided Fisher p = {a['mismatch_fisher_p']:.2f}", label='A17 U1 p')
     need(paper, f"p = {a['distractor_fisher_p']:.1e}", label='A17 distractor p')
 
+# ---- A18: parser unit check ----
+if 'A18' in RD:
+    a = RD['A18']; b = RD['A17']
+    def f18(x): return f"{p(x)}% ({kn(x)})"
+    def o18(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    for key in ('mismatch_wrong', 'mismatch_right', 'mismatch_precision'):
+        need(paper, f"| {f18(b[key])} | {f18(a[key])} |", label=f'Table 15 {key}')
+    need(paper, f"| {b['mismatch_fisher_p']:.2f} | {a['mismatch_fisher_p']:.2f} |", label='Table 15 p')
+    need(paper, f"| {b['auroc_v3'] - b['auroc_v2']:+.4f} | {a['auroc_gain']:+.4f} |", label='Table 15 gain')
+    need(paper, f"| {o18(b['mh_mismatch_steps'])} | {o18(a['mh_mismatch_steps'])} |", label='Table 15 OR')
+    need(paper, f"p = {a['distractor_fisher_p']:.1e}", label='A18 distractor p')
+    need(paper, f"accuracy {p(a['accuracy'])}%", label='Table 15 caption')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')
