@@ -6057,5 +6057,1043 @@
     ]
    }
   ]
+ },
+ {
+  "file": "corpus_real/c420508f99b3.lean",
+  "name": "mk_eq",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Tactic/CategoryTheory/Coherence/Basic.lean",
+  "time": 211.33848175500043,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify the goal using the given equalities.",
+    "prose": "We simplify the goal using the equalities provided by the hypotheses. Specifically, we use the equalities `ha : a = a'`, `hb : b = b'`, and `h : a' = b'` to rewrite the goal `a = b` into a form that is provably true.",
+    "cited_symbols": [
+     "ha",
+     "hb",
+     "h"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using h, ha, hb (`simp [h, ha, hb]`). This closes the current goal.",
+    "cited_symbols": [
+     "h",
+     "ha",
+     "hb"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify the goal using the given equalities.' mismatches ground-truth tactic 'simp'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "08d93446101a6945816d83d33a1c77a2c6d7187afdaa8efe5e788737c3de71df",
+  "snapshot": "bd04fb157adaf3ab77f4bef34c9f5d7325183a5d709b67e493edb7036f1daf02",
+  "audit": [
+   {
+    "file": "corpus_real/c420508f99b3.lean",
+    "theorem": "mk_eq",
+    "step_id": "S1",
+    "lean": "simp [h, ha, hb]",
+    "goal_before": "α : Type u_1\na b a' b' : α\nha : a = a'\nhb : b = b'\nh : a' = b'\n⊢ a = b",
+    "prose": "We simplify the goal using the equalities provided by the hypotheses. Specifically, we use the equalities `ha : a = a'`, `hb : b = b'`, and `h : a' = b'` to rewrite the goal `a = b` into a form that is provably true.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/78bca970f3b5.lean",
+  "name": "inverse_inverse",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Invertible.lean",
+  "time": 163.2830883890001,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rcases",
+    "prose": "We use the `rcases` tactic to decompose the hypothesis `hf` into its components, yielding an element `e` such that `e` is an isomorphism from `M` to `M₂` and `e` is equal to `f` (denoted by `rfl`). This allows us to introduce `e` into the context.",
+    "cited_symbols": [
+     "hf",
+     "e"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We apply the `simp` tactic to simplify the goal. Since `e` is an isomorphism and `f` is equal to `e`, the inverse of `e` is equal to `f`, and thus the inverse of the inverse of `e` is equal to `e`. This simplification yields the desired conclusion.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rcases",
+    "prose": "We use the `rcases` tactic to decompose the hypothesis `hf` into its components, yielding an element `e` such that `e` is an isomorphism from `M` to `M₂` and `e` is equal to `f` (denoted by `rfl`). This allows us to introduce `e` into the context.",
+    "cited_symbols": [
+     "hf",
+     "e"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We apply the `simp` tactic to simplify the goal. Since `e` is an isomorphism and `f` is equal to `e`, the inverse of `e` is equal to `f`, and thus the inverse of the inverse of `e` is equal to `e`. This simplification yields the desired conclusion.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "ff0eb60fcb83ef36112703998ad79d3bb90a5fbd9562e504c15989dba861e65f",
+  "snapshot": "0a416de90d529d69c94cac9c3cdb5dbf586f838a83853665f08c52ad4cdd757b",
+  "audit": [
+   {
+    "file": "corpus_real/78bca970f3b5.lean",
+    "theorem": "inverse_inverse",
+    "step_id": "S1",
+    "lean": "rcases hf with ⟨e, rfl⟩",
+    "goal_before": "R : Type u_1\nM : Type u_2\nM₂ : Type u_3\ninst✝⁶ : TopologicalSpace M\ninst✝⁵ : TopologicalSpace M₂\ninst✝⁴ : Semiring R\ninst✝³ : AddCommMonoid M\ninst✝² : Module R M\ninst✝¹ : AddCommMonoid M₂\ninst✝ : Module R M₂\nf : M →L[R] M₂\nhf : f.IsInvertible\n⊢ f.inverse.inverse = f",
+    "prose": "We use the `rcases` tactic to decompose the hypothesis `hf` into its components, yielding an element `e` such that `e` is an isomorphism from `M` to `M₂` and `e` is equal to `f` (denoted by `rfl`). This allows us to introduce `e` into the context.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/78bca970f3b5.lean",
+    "theorem": "inverse_inverse",
+    "step_id": "S2",
+    "lean": "simp",
+    "goal_before": "R : Type u_1\nM : Type u_2\nM₂ : Type u_3\ninst✝⁶ : TopologicalSpace M\ninst✝⁵ : TopologicalSpace M₂\ninst✝⁴ : Semiring R\ninst✝³ : AddCommMonoid M\ninst✝² : Module R M\ninst✝¹ : AddCommMonoid M₂\ninst✝ : Module R M₂\ne : M ≃L[R] M₂\n⊢ (↑e).inverse.inverse = ↑e",
+    "prose": "We apply the `simp` tactic to simplify the goal. Since `e` is an isomorphism and `f` is equal to `e`, the inverse of `e` is equal to `f`, and thus the inverse of the inverse of `e` is equal to `e`. This simplification yields the desired conclusion.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/a9c4062ede6d.lean",
+  "name": "natAbs_sub_pos_iff",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Order/Group/Unbundled/Int.lean",
+  "time": 58.9683545630005,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "grind",
+    "prose": "We apply the definition of `natAbs` and the properties of inequalities to show that `0 < (i - j).natAbs` if and only if `i ≠ j`.",
+    "cited_symbols": [
+     "natAbs",
+     "i",
+     "j"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "grind",
+    "prose": "We apply the definition of `natAbs` and the properties of inequalities to show that `0 < (i - j).natAbs` if and only if `i ≠ j`.",
+    "cited_symbols": [
+     "natAbs",
+     "i",
+     "j"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S1",
+    "Lean could neither prove nor refute `0 < (i - j).natAbs` at S1."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S1",
+    "Lean could neither prove nor refute `i ≠ j` at S1."
+   ]
+  ],
+  "first_passed": true,
+  "trace": [
+   [
+    "UNVERIFIED_CLAIM",
+    "UNVERIFIED_CLAIM"
+   ]
+  ],
+  "certificate": "aa55bedea01f19e62d516338e80ecd69a0837d833aeac4a7cbedc376cc8cb34b",
+  "snapshot": "d91442fe4a388703ebd0b820a585d1c17fefc575a78571e8a78f6a97fcce064d",
+  "audit": [
+   {
+    "file": "corpus_real/a9c4062ede6d.lean",
+    "theorem": "natAbs_sub_pos_iff",
+    "step_id": "S1",
+    "lean": "grind",
+    "goal_before": "i j : ℤ\n⊢ 0 < (i - j).natAbs ↔ i ≠ j",
+    "prose": "We apply the definition of `natAbs` and the properties of inequalities to show that `0 < (i - j).natAbs` if and only if `i ≠ j`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/b7f678eca539.lean",
+  "name": "HereditarilyLindelofSpace.of_forall_isOpen",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Topology/Compactness/Lindelof.lean",
+  "time": 473.4529601889999,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "refine",
+    "prose": "We begin by refining the goal to construct a function that shows the space is hereditarily Lindelöf. We use the hypothesis H to show that any open set is Lindelöf, and we aim to construct a countable subcover for any open set s.",
+    "cited_symbols": [
+     "H",
+     "isLindelof_of_countable_subcover"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "We apply the hypothesis H to the union of all open sets U_i, which is open by the property of iUnion. We then use the lemma `elim_countable_subcover` to find a countable subcover t of the union of U_i that still covers s.",
+    "cited_symbols": [
+     "H",
+     "isOpen_iUnion",
+     "elim_countable_subcover",
+     "subset_rfl"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude by showing that the constructed countable subcover t satisfies the conditions required by the goal, thus proving that the space is hereditarily Lindelöf.",
+    "cited_symbols": [
+     "t",
+     "t_count",
+     "hU.trans",
+     "ht"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "refine",
+    "prose": "We begin by refining the goal to construct a function that shows the space is hereditarily Lindelöf. We use the hypothesis H to show that any open set is Lindelöf, and we aim to construct a countable subcover for any open set s.",
+    "cited_symbols": [
+     "isLindelof_of_countable_subcover"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "Deconstruct hypothesis from H, i, U, isOpen_iUnion, U_open, elim_countable_subcover, subset_rfl into components t, t_count, ht (`obtain ⟨t, t_count, ht⟩ := H (⋃ i, U i) (isOpen_iUnion U_open) |>.elim_countable_subcover U U_open subset_rfl`).",
+    "cited_symbols": [
+     "t",
+     "t_count",
+     "ht",
+     "H",
+     "i",
+     "U",
+     "isOpen_iUnion",
+     "U_open",
+     "elim_countable_subcover",
+     "subset_rfl"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We conclude by showing that the constructed countable subcover t satisfies the conditions required by the goal, thus proving that the space is hereditarily Lindelöf.",
+    "cited_symbols": [
+     "t",
+     "t_count",
+     "hU.trans",
+     "ht"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "HALLUCINATED_SYMBOL",
+    "S2",
+    "Prose of S2 names U_i, which does not occur in the proof."
+   ],
+   [
+    "ERROR",
+    "HALLUCINATED_SYMBOL",
+    "S2",
+    "Prose of S2 names U_i, which does not occur in the proof."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S2",
+    "'property of iUnion' names an external result the proof does not use."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 't_count' from step S2 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 'ht' from step S2 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "HALLUCINATED_SYMBOL",
+    "HALLUCINATED_SYMBOL",
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "HALLUCINATED_SYMBOL",
+    "HALLUCINATED_SYMBOL",
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "HALLUCINATED_SYMBOL",
+    "HALLUCINATED_SYMBOL",
+    "UNGROUNDED_CITATION",
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "f8f9b0c8650faebfeeb4c2d660b97bbea003519de3b254191cffbcfe405093a2",
+  "snapshot": "06e7270cf3845976f0a0c634ca4d7f25663f39ebc0505467c1fe7538671c0f3b",
+  "audit": [
+   {
+    "file": "corpus_real/b7f678eca539.lean",
+    "theorem": "HereditarilyLindelofSpace.of_forall_isOpen",
+    "step_id": "S1",
+    "lean": "refine ⟨fun s _ ↦ isLindelof_of_countable_subcover fun U U_open hU ↦ ?_⟩",
+    "goal_before": "X : Type u\ninst✝ : TopologicalSpace X\nH : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s\n⊢ HereditarilyLindelofSpace X",
+    "prose": "We begin by refining the goal to construct a function that shows the space is hereditarily Lindelöf. We use the hypothesis H to show that any open set is Lindelöf, and we aim to construct a countable subcover for any open set s.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/b7f678eca539.lean",
+    "theorem": "HereditarilyLindelofSpace.of_forall_isOpen",
+    "step_id": "S2",
+    "lean": "obtain ⟨t, t_count, ht⟩ := H (⋃ i, U i) (isOpen_iUnion U_open) |>.elim_countable_subcover U U_open subset_rfl",
+    "goal_before": "X : Type u\ninst✝ : TopologicalSpace X\nH : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s\ns : Set X\nx✝ : s ⊆ univ\nι✝ : Type u\nU : ι✝ → Set X\nU_open : ∀ (i : ι✝), IsOpen[inst✝] (U i)\nhU : s ⊆ ⋃ i, U i\n⊢ ∃ t, t.Countable ∧ s ⊆ ⋃ i ∈ t, U i",
+    "prose": "We apply the hypothesis H to the union of all open sets U_i, which is open by the property of iUnion. We then use the lemma `elim_countable_subcover` to find a countable subcover t of the union of U_i that still covers s.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "HALLUCINATED_SYMBOL",
+     "HALLUCINATED_SYMBOL",
+     "UNGROUNDED_CITATION",
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/b7f678eca539.lean",
+    "theorem": "HereditarilyLindelofSpace.of_forall_isOpen",
+    "step_id": "S3",
+    "lean": "exact ⟨t, t_count, hU.trans ht⟩",
+    "goal_before": "X : Type u\ninst✝ : TopologicalSpace X\nH : ∀ (s : Set X), IsOpen[inst✝] s → IsLindelof s\ns : Set X\nx✝ : s ⊆ univ\nι✝ : Type u\nU : ι✝ → Set X\nU_open : ∀ (i : ι✝), IsOpen[inst✝] (U i)\nhU : s ⊆ ⋃ i, U i\nt : Set ι✝\nt_count : t.Countable\nht : ⋃ i, U i ⊆ ⋃ i ∈ t, U i\n⊢ ∃ t, t.Countable ∧ s ⊆ ⋃ i ∈ t, U i",
+    "prose": "We conclude by showing that the constructed countable subcover t satisfies the conditions required by the goal, thus proving that the space is hereditarily Lindelöf.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "name": "closure_prime_cycle_swap",
+  "family": "other",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/GroupTheory/Perm/Closure.lean",
+  "time": 339.0084233919997,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We obtain elements x and y, and properties h4 and h5, from the fact that τ is a swap.",
+    "cited_symbols": [
+     "h3"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "We obtain an element i and a property hi, showing that σ^i maps x to y.",
+    "cited_symbols": [
+     "h1.exists_pow_eq",
+     "mem_support.mp",
+     "Finset.ext_iff.mp",
+     "h2",
+     "x",
+     "mpr",
+     "Finset.mem_univ",
+     "y"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the properties h5 and hi.",
+    "cited_symbols": [
+     "h5",
+     "hi"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "refine",
+    "prose": "We refine the goal using the theorem closure_cycle_coprime_swap, the coprimality of the group order and the cycle length, and the support of σ.",
+    "cited_symbols": [
+     "closure_cycle_coprime_swap",
+     "Nat.Coprime.symm",
+     "h0.coprime_iff_not_dvd.mpr",
+     "h",
+     "h4",
+     "h1",
+     "h2",
+     "x"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "obtain",
+    "prose": "We obtain an element m and a property hm, showing that i is a multiple of the group order.",
+    "cited_symbols": [
+     "h"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "rwa",
+    "prose": "We rewrite the property hi using the properties hm, pow_mul, the cardinality of the universal set, the support of σ, the order of σ, and the fact that σ^orderOf(σ) = id.",
+    "cited_symbols": [
+     "hm",
+     "pow_mul",
+     "Finset.card_univ",
+     "h2",
+     "h1.orderOf",
+     "pow_orderOf_eq_one",
+     "one_pow",
+     "one_apply",
+     "hi"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "obtain",
+    "prose": "We obtain elements x and y, and properties h4 and h5, from the fact that τ is a swap.",
+    "cited_symbols": [
+     "h3"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "We obtain an element i and a property hi, showing that σ^i maps x to y.",
+    "cited_symbols": [
+     "h1.exists_pow_eq",
+     "mem_support.mp",
+     "Finset.ext_iff.mp",
+     "h2",
+     "x",
+     "mpr",
+     "Finset.mem_univ",
+     "y"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the properties h5 and hi.",
+    "cited_symbols": [
+     "h5",
+     "hi"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "refine",
+    "prose": "We refine the goal using the theorem closure_cycle_coprime_swap, the coprimality of the group order and the cycle length, and the support of σ.",
+    "cited_symbols": [
+     "closure_cycle_coprime_swap",
+     "Nat.Coprime.symm",
+     "h0.coprime_iff_not_dvd.mpr",
+     "h",
+     "h4",
+     "h1",
+     "h2",
+     "x"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "obtain",
+    "prose": "We obtain an element m and a property hm, showing that i is a multiple of the group order.",
+    "cited_symbols": [
+     "h"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "rwa",
+    "prose": "We rewrite the property hi using the properties hm, pow_mul, the cardinality of the universal set, the support of σ, the order of σ, and the fact that σ^orderOf(σ) = id.",
+    "cited_symbols": [
+     "hm",
+     "pow_mul",
+     "Finset.card_univ",
+     "h2",
+     "h1.orderOf",
+     "pow_orderOf_eq_one",
+     "one_pow",
+     "one_apply",
+     "hi"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "b821424cc924b579599caa5c9591f2be7af63a93b99f0fc3eeefc94256078105",
+  "snapshot": "2083194edeae6bcb00ff6b7dc3b1c1c1b4200a6863970c645984b31fcebc1087",
+  "audit": [
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S1",
+    "lean": "obtain ⟨x, y, h4, h5⟩ := h3",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nh3 : τ.IsSwap\n⊢ closure {σ, τ} = ⊤",
+    "prose": "We obtain elements x and y, and properties h4 and h5, from the fact that τ is a swap.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S2",
+    "lean": "obtain ⟨i, hi⟩ := h1.exists_pow_eq (mem_support.mp ((Finset.ext_iff.mp h2 x).mpr (Finset.mem_univ x))) (mem_support.mp ((Finset.ext_iff.mp h2 y).mpr (Finset.mem_univ y)))",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nx y : α\nh4 : x ≠ y\nh5 : τ = swap x y\n⊢ closure {σ, τ} = ⊤",
+    "prose": "We obtain an element i and a property hi, showing that σ^i maps x to y.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S3",
+    "lean": "rw [h5, ← hi]",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nx y : α\nh4 : x ≠ y\nh5 : τ = swap x y\ni : ℕ\nhi : (σ ^ i) x = y\n⊢ closure {σ, τ} = ⊤",
+    "prose": "We rewrite the goal using the properties h5 and hi.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S4",
+    "lean": "refine closure_cycle_coprime_swap (Nat.Coprime.symm (h0.coprime_iff_not_dvd.mpr fun h => h4 ?_)) h1 h2 x",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nx y : α\nh4 : x ≠ y\nh5 : τ = swap x y\ni : ℕ\nhi : (σ ^ i) x = y\n⊢ closure {σ, swap x ((σ ^ i) x)} = ⊤",
+    "prose": "We refine the goal using the theorem closure_cycle_coprime_swap, the coprimality of the group order and the cycle length, and the support of σ.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S5",
+    "lean": "obtain ⟨m, hm⟩ := h",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nx y : α\nh4 : x ≠ y\nh5 : τ = swap x y\ni : ℕ\nhi : (σ ^ i) x = y\nh : Fintype.card α ∣ i\n⊢ x = y",
+    "prose": "We obtain an element m and a property hm, showing that i is a multiple of the group order.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/4070a82ff2b4.lean",
+    "theorem": "closure_prime_cycle_swap",
+    "step_id": "S6",
+    "lean": "rwa [hm, pow_mul, ← Finset.card_univ, ← h2, ← h1.orderOf, pow_orderOf_eq_one, one_pow, one_apply] at hi",
+    "goal_before": "α : Type u_1\ninst✝¹ : DecidableEq α\ninst✝ : Fintype α\nσ τ : Perm α\nh0 : Nat.Prime (Fintype.card α)\nh1 : σ.IsCycle\nh2 : σ.support = univ\nx y : α\nh4 : x ≠ y\nh5 : τ = swap x y\ni : ℕ\nhi : (σ ^ i) x = y\nm : ℕ\nhm : i = Fintype.card α * m\n⊢ x = y",
+    "prose": "We rewrite the property hi using the properties hm, pow_mul, the cardinality of the universal set, the support of σ, the order of σ, and the fact that σ^orderOf(σ) = id.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/5dff28704f5e.lean",
+  "name": "expand_apply",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/PowerSeries/Expand.lean",
+  "time": 332.7021408549999,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify the expression using the given lemmas and definitions.",
+    "prose": "Using the simplification tactic, we apply the definitions of `expand`, `MvPowerSeries.expand`, and `subst`, and the fact that `X` is a power series variable. This simplifies the goal to the desired form.",
+    "cited_symbols": [
+     "expand",
+     "MvPowerSeries.expand",
+     "X"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using expand, MvPowerSeries.expand, X (`simp [expand, MvPowerSeries.expand, subst, X]`). This closes the current goal.",
+    "cited_symbols": [
+     "expand",
+     "MvPowerSeries.expand",
+     "X"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify the expression using the given lemmas and definitions.' mismatches ground-truth tactic 'simp'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "a3efc602592409af3918094042334f717206bfbd2a082e9ee1a7b65bfccc144c",
+  "snapshot": "8ef9ebe84332e09e4647deca85cb0977cae5f5ed4b5755794c6ef7bd23773093",
+  "audit": [
+   {
+    "file": "corpus_real/5dff28704f5e.lean",
+    "theorem": "expand_apply",
+    "step_id": "S1",
+    "lean": "simp [expand, MvPowerSeries.expand, subst, X]",
+    "goal_before": "R : Type u_2\ninst✝ : CommRing R\np : ℕ\nhp : p ≠ 0\nf : R⟦X⟧\n⊢ (expand p hp) f = subst (X ^ p) f",
+    "prose": "Using the simplification tactic, we apply the definitions of `expand`, `MvPowerSeries.expand`, and `subst`, and the fact that `X` is a power series variable. This simplifies the goal to the desired form.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "name": "exists_mono_in_high_dimension",
+  "family": "structural",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Combinatorics/HalesJewett.lean",
+  "time": 1159.5144905819998,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "cases",
+    "prose": "Since η is nonempty, there exists a finite type ι and a function x such that for all C, there exists a line l such that C is monotonically increasing along l.",
+    "cited_symbols": [
+     "nonempty_fintype",
+     "η"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "Using the theorem Line.exists_mono_in_high_dimension, we obtain a line l and a proof hl that l is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "Line.exists_mono_in_high_dimension",
+     "Shrink",
+     "η",
+     "α",
+     "κ"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "ι",
+     "Shrink",
+     "η",
+     "inferInstance",
+     "C"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "obtain",
+    "prose": "We obtain the line l and its monotonicity proof hl by applying the function hι to the function C and the pair (i, e).",
+    "cited_symbols": [
+     "hι",
+     "x",
+     "C",
+     "i",
+     "e"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "l.toSubspace.reindex",
+     "equivShrink",
+     "η",
+     "symm",
+     "Equiv.refl"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "convert!",
+    "prose": "We convert the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "hl.toSubspace.reindex"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "simp",
+    "prose": "We simplify the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "cases",
+    "prose": "Since η is nonempty, there exists a finite type ι and a function x such that for all C, there exists a line l such that C is monotonically increasing along l.",
+    "cited_symbols": [
+     "nonempty_fintype",
+     "η"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "obtain",
+    "prose": "Deconstruct hypothesis from Line.exists_mono_in_high_dimension, Shrink, η, α, κ into components ι, hι (`obtain ⟨ι, _, hι⟩ := Line.exists_mono_in_high_dimension (Shrink.{0} η → α) κ`).",
+    "cited_symbols": [
+     "ι",
+     "hι",
+     "Line.exists_mono_in_high_dimension",
+     "Shrink",
+     "η",
+     "α",
+     "κ"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "ι",
+     "Shrink",
+     "η",
+     "inferInstance",
+     "C"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "obtain",
+    "prose": "We obtain the line l and its monotonicity proof hl by applying the function hι to the function C and the pair (i, e).",
+    "cited_symbols": [
+     "hι",
+     "x",
+     "C",
+     "i",
+     "e"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "refine",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "l.toSubspace.reindex",
+     "equivShrink",
+     "η",
+     "symm",
+     "Equiv.refl"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "convert!",
+    "prose": "We convert the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": [
+     "hl.toSubspace.reindex"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "simp",
+    "prose": "We simplify the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 'ι' from step S2 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S2",
+    "Introduced binder 'hι' from step S2 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "c7e641f87b9e5246e4e63778dd2fdc90a691bd273e5a0f2423f00f047612c33e",
+  "snapshot": "66ebff63974d5914755bf1bd3ae90a2fe88db43795d3af2ed76c2346bd2c5f82",
+  "audit": [
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S1",
+    "lean": "cases nonempty_fintype η",
+    "goal_before": "α : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\n⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l",
+    "prose": "Since η is nonempty, there exists a finite type ι and a function x such that for all C, there exists a line l such that C is monotonically increasing along l.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S2",
+    "lean": "obtain ⟨ι, _, hι⟩ := Line.exists_mono_in_high_dimension (Shrink.{0} η → α) κ",
+    "goal_before": "case intro\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\n⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l",
+    "prose": "Using the theorem Line.exists_mono_in_high_dimension, we obtain a line l and a proof hl that l is monotonically increasing along the function C.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S3",
+    "lean": "refine ⟨ι × Shrink η, inferInstance, fun C ↦ ?_⟩",
+    "goal_before": "case intro\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\nι : Type\nw✝ : Fintype ι\nhι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l\n⊢ ∃ ι x, ∀ (C : (ι → α) → κ), ∃ l, IsMono C l",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S4",
+    "lean": "obtain ⟨l, hl⟩ := hι fun x ↦ C fun (i, e) ↦ x i e",
+    "goal_before": "case intro\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\nι : Type\nw✝ : Fintype ι\nhι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l\nC : (ι × Shrink.{0, u_7} η → α) → κ\n⊢ ∃ l, IsMono C l",
+    "prose": "We obtain the line l and its monotonicity proof hl by applying the function hι to the function C and the pair (i, e).",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S5",
+    "lean": "refine ⟨l.toSubspace.reindex (equivShrink.{0} η).symm (Equiv.refl _) (Equiv.refl _), ?_⟩",
+    "goal_before": "case intro\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\nι : Type\nw✝ : Fintype ι\nhι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l\nC : (ι × Shrink.{0, u_7} η → α) → κ\nl : Line (Shrink.{0, u_7} η → α) ι\nhl :\n  Line.IsMono\n    (fun x =>\n      C fun x_1 =>\n        match x_1 with\n        | (i, e) => x i e)\n    l\n⊢ ∃ l, IsMono C l",
+    "prose": "We refine the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S6",
+    "lean": "convert! hl.toSubspace.reindex",
+    "goal_before": "case intro\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\nι : Type\nw✝ : Fintype ι\nhι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l\nC : (ι × Shrink.{0, u_7} η → α) → κ\nl : Line (Shrink.{0, u_7} η → α) ι\nhl :\n  Line.IsMono\n    (fun x =>\n      C fun x_1 =>\n        match x_1 with\n        | (i, e) => x i e)\n    l\n⊢ IsMono C (l.toSubspace.reindex (equivShrink η).symm (Equiv.refl α) (Equiv.refl (ι × Shrink.{0, u_7} η)))",
+    "prose": "We convert the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6b4b74d28ab4.lean",
+    "theorem": "exists_mono_in_high_dimension",
+    "step_id": "S7",
+    "lean": "simp",
+    "goal_before": "case e'_5\nα : Type u_5\nκ : Type u_6\nη : Type u_7\ninst✝² : Finite α\ninst✝¹ : Finite κ\ninst✝ : Finite η\nval✝ : Fintype η\nι : Type\nw✝ : Fintype ι\nhι : ∀ (C : (ι → Shrink.{0, u_7} η → α) → κ), ∃ l, Line.IsMono C l\nC : (ι × Shrink.{0, u_7} η → α) → κ\nl : Line (Shrink.{0, u_7} η → α) ι\nhl :\n  Line.IsMono\n    (fun x =>\n      C fun x_1 =>\n        match x_1 with\n        | (i, e) => x i e)\n    l\nx✝ : ι × Shrink.{0, u_7} η → α\n⊢ x✝ = ⇑(Equiv.refl α).symm ∘ x✝ ∘ ⇑(Equiv.refl (ι × Shrink.{0, u_7} η))",
+    "prose": "We simplify the goal to show that the line l, when reindexed using the equivalence between η and Shrink η, is monotonically increasing along the function C.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
  }
 ]
