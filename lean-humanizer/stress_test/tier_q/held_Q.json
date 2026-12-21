@@ -2667,5 +2667,848 @@
     "verifier_errors_first": []
    }
   ]
+ },
+ {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "name": "models_iff_not_satisfiable",
+  "family": "other",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/ModelTheory/Satisfiability.lean",
+  "time": 677.4909408109997,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the definitions of `models_sentence_iff` and `IsSatisfiable`.",
+    "cited_symbols": [
+     "models_sentence_iff",
+     "IsSatisfiable"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "refine",
+    "prose": "Refine the goal by constructing a proof that shows the equivalence of the two statements.",
+    "cited_symbols": [
+     "h1",
+     "h2",
+     "Sentence.realize_not",
+     "realize_sentence_of_mem",
+     "T",
+     "Formula.not",
+     "φ",
+     "Set.subset_union_right",
+     "Set.mem_singleton",
+     "h2.some.subtheoryModel",
+     "Set.subset_union_left",
+     "h",
+     "M"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "contrapose",
+    "prose": "Contrapose the hypothesis to transform the goal into a statement about the existence of a model.",
+    "cited_symbols": [
+     "h"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the definition of `Sentence.realize_not`.",
+    "cited_symbols": [
+     "Sentence.realize_not",
+     "h"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "refine",
+    "prose": "Refine the goal by constructing a model that satisfies the given sentence.",
+    "cited_symbols": [
+     "Carrier",
+     "M",
+     "is_model",
+     "ψ",
+     "hψ",
+     "hψ.elim",
+     "realize_sentence_of_mem",
+     "h'"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the definition of `Set.mem_singleton_iff`.",
+    "cited_symbols": [
+     "Set.mem_singleton_iff.1",
+     "h'"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "exact",
+    "prose": "Use the given hypothesis to complete the proof.",
+    "cited_symbols": [
+     "h"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using models_sentence_iff, IsSatisfiable (`rw [models_sentence_iff, IsSatisfiable]`). The goal becomes `(∀ (M : T.ModelType), ↑M ⊨ φ) ↔ ¬Nonempty (T ∪ {Formula.not φ}).ModelType`.",
+    "cited_symbols": [
+     "models_sentence_iff",
+     "IsSatisfiable"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "refine",
+    "prose": "Refine the goal by constructing a proof that shows the equivalence of the two statements.",
+    "cited_symbols": [
+     "h1",
+     "h2",
+     "Sentence.realize_not",
+     "realize_sentence_of_mem",
+     "T",
+     "Formula.not",
+     "φ",
+     "Set.subset_union_right",
+     "Set.mem_singleton",
+     "h2.some.subtheoryModel",
+     "Set.subset_union_left",
+     "h",
+     "M"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "contrapose",
+    "prose": "Contrapose the hypothesis to transform the goal into a statement about the existence of a model.",
+    "cited_symbols": [
+     "h"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using Sentence.realize_not, h (`rw [← Sentence.realize_not] at h`).",
+    "cited_symbols": [
+     "Sentence.realize_not",
+     "h"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "refine",
+    "prose": "Refine the goal by constructing a model that satisfies the given sentence.",
+    "cited_symbols": [
+     "Carrier",
+     "M",
+     "is_model",
+     "ψ",
+     "hψ",
+     "hψ.elim",
+     "realize_sentence_of_mem",
+     "h'"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using Set.mem_singleton_iff.1, h' (`rw [Set.mem_singleton_iff.1 h']`). The goal becomes `↑M ⊨ Formula.not φ`.",
+    "cited_symbols": [
+     "Set.mem_singleton_iff.1",
+     "h'"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "exact",
+    "prose": "Use the given hypothesis to complete the proof.",
+    "cited_symbols": [
+     "h"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S4",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S6",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "597410da8a7c420aaf8edd9c0d77c4c7ef929b4adae4dea74b93027f413cab99",
+  "snapshot": "26d23fe792fcc37acbc8f74a3619d57efe66d26ae383e2f4f68247eff9ea67e9",
+  "audit": [
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S1",
+    "lean": "rw [models_sentence_iff, IsSatisfiable]",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\n⊢ T ⊨ᵇ φ ↔ ¬(T ∪ {Formula.not φ}).IsSatisfiable",
+    "prose": "Rewrite the goal using the definitions of `models_sentence_iff` and `IsSatisfiable`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S2",
+    "lean": "refine ⟨fun h1 h2 => (Sentence.realize_not _).1 (realize_sentence_of_mem (T ∪ {Formula.not φ}) (Set.subset_union_right (Set.mem_singleton _))) (h1 (h2.some.subtheoryModel Set.subset_union_left)), fun h M => ?_⟩",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\n⊢ (∀ (M : T.ModelType), ↑M ⊨ φ) ↔ ¬Nonempty (T ∪ {Formula.not φ}).ModelType",
+    "prose": "Refine the goal by constructing a proof that shows the equivalence of the two statements.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S3",
+    "lean": "contrapose h",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\nh : ¬Nonempty (T ∪ {Formula.not φ}).ModelType\nM : T.ModelType\n⊢ ↑M ⊨ φ",
+    "prose": "Contrapose the hypothesis to transform the goal into a statement about the existence of a model.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S4",
+    "lean": "rw [← Sentence.realize_not] at h",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\nM : T.ModelType\nh : ¬↑M ⊨ φ\n⊢ Nonempty (T ∪ {Formula.not φ}).ModelType",
+    "prose": "Rewrite the goal using the definition of `Sentence.realize_not`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S5",
+    "lean": "refine ⟨{  Carrier := M is_model := ⟨fun ψ hψ => hψ.elim (realize_sentence_of_mem _) fun h' => ?_⟩ }⟩",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\nM : T.ModelType\nh : ↑M ⊨ Formula.not φ\n⊢ Nonempty (T ∪ {Formula.not φ}).ModelType",
+    "prose": "Refine the goal by constructing a model that satisfies the given sentence.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S6",
+    "lean": "rw [Set.mem_singleton_iff.1 h']",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\nM : T.ModelType\nh : ↑M ⊨ Formula.not φ\nψ : L.Sentence\nhψ : ψ ∈ T ∪ {Formula.not φ}\nh' : ψ ∈ {Formula.not φ}\n⊢ ↑M ⊨ ψ",
+    "prose": "Rewrite the goal using the definition of `Set.mem_singleton_iff`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/7ebfc309e652.lean",
+    "theorem": "models_iff_not_satisfiable",
+    "step_id": "S7",
+    "lean": "exact h",
+    "goal_before": "L : Language\nT : L.Theory\nφ : L.Sentence\nM : T.ModelType\nh : ↑M ⊨ Formula.not φ\nψ : L.Sentence\nhψ : ψ ∈ T ∪ {Formula.not φ}\nh' : ψ ∈ {Formula.not φ}\n⊢ ↑M ⊨ Formula.not φ",
+    "prose": "Use the given hypothesis to complete the proof.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/781541d5fb9a.lean",
+  "name": "slope_pos_iff_gt",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/AffineSpace/Ordered.lean",
+  "time": 119.5639894269998,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "Rewrite the goal using the commutativity of the slope and the condition that the slope is positive given the hypothesis.",
+    "cited_symbols": [
+     "slope_comm",
+     "slope_pos_iff",
+     "hb"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using slope_comm, slope_pos_iff, hb (`rw [slope_comm, slope_pos_iff hb]`). This closes the current goal.",
+    "cited_symbols": [
+     "slope_comm",
+     "slope_pos_iff",
+     "hb"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "edc2f9d2a14180f95a6d940990799f87bd1317577814c5b8cab7838163fcc26a",
+  "snapshot": "031cfcbf80f1bc1cb1b4695f1b46e534dabc2a1fbb8292f14df16f6a80337abb",
+  "audit": [
+   {
+    "file": "corpus_real/781541d5fb9a.lean",
+    "theorem": "slope_pos_iff_gt",
+    "step_id": "S1",
+    "lean": "rw [slope_comm, slope_pos_iff hb]",
+    "goal_before": "𝕜 : Type u_3\ninst✝² : Field 𝕜\ninst✝¹ : LinearOrder 𝕜\ninst✝ : IsStrictOrderedRing 𝕜\nf : 𝕜 → 𝕜\nx₀ b : 𝕜\nhb : b < x₀\n⊢ 0 < slope f x₀ b ↔ f b < f x₀",
+    "prose": "Rewrite the goal using the commutativity of the slope and the condition that the slope is positive given the hypothesis.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/5c3a19daa16c.lean",
+  "name": "Finite.bddAbove_biUnion",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Set/Finite/Lattice.lean",
+  "time": 250.27066311099998,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the set I, using the induction principle for finite sets.",
+    "cited_symbols": [
+     "I",
+     "H",
+     "Set.Finite.induction_on"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the properties of empty sets and bounded above sets.",
+    "cited_symbols": [
+     "empty",
+     "biUnion_empty",
+     "bddAbove_empty",
+     "forall_mem_empty"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the properties of insertions and bounded above sets.",
+    "cited_symbols": [
+     "insert",
+     "biUnion_insert",
+     "forall_mem_insert",
+     "bddAbove_union",
+     "hs"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "Perform induction on I, H (`induction I, H using Set.Finite.induction_on with`).",
+    "cited_symbols": [
+     "I",
+     "H"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the properties of empty sets and bounded above sets.",
+    "cited_symbols": [
+     "empty",
+     "biUnion_empty",
+     "bddAbove_empty",
+     "forall_mem_empty"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "simp",
+    "prose": "[Branch `insert _ _ hs`] Apply restricted simplification (`simp`) using insert, biUnion_insert, forall_mem_insert, bddAbove_union (`simp only [biUnion_insert, forall_mem_insert, bddAbove_union, hs]`). This closes the current goal.",
+    "cited_symbols": [
+     "hs",
+     "insert",
+     "biUnion_insert",
+     "forall_mem_insert",
+     "bddAbove_union"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "HALLUCINATED_SYMBOL",
+    "S1",
+    "Cited identifier 'Set.Finite.induction_on' in S1 does not exist in proof context."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'hs' from step S3 is not named in the prose."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "HALLUCINATED_SYMBOL",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "HALLUCINATED_SYMBOL",
+    "UNMENTIONED_BINDER"
+   ],
+   [
+    "HALLUCINATED_SYMBOL",
+    "UNMENTIONED_BINDER"
+   ],
+   []
+  ],
+  "certificate": "cb23c9ec9f06c2c7331920c628d14529607150467fbcbb6675140e0a54e0835e",
+  "snapshot": "4f3eaa7d5962aa16d88621653e5e7dbae039bcaaf23f6e6fb74358aaf517403c",
+  "audit": [
+   {
+    "file": "corpus_real/5c3a19daa16c.lean",
+    "theorem": "Finite.bddAbove_biUnion",
+    "step_id": "S1",
+    "lean": "induction I, H using Set.Finite.induction_on with",
+    "goal_before": "α : Type u\nβ : Type v\ninst✝² : Preorder α\ninst✝¹ : IsDirectedOrder α\ninst✝ : Nonempty α\nI : Set β\nS : β → Set α\nH : I.Finite\n⊢ BddAbove (⋃ i ∈ I, S i) ↔ ∀ i ∈ I, BddAbove (S i)",
+    "prose": "We perform induction on the set I, using the induction principle for finite sets.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "file": "corpus_real/5c3a19daa16c.lean",
+    "theorem": "Finite.bddAbove_biUnion",
+    "step_id": "S2",
+    "lean": "simp only [biUnion_empty, bddAbove_empty, forall_mem_empty]",
+    "goal_before": "case empty\nα : Type u\nβ : Type v\ninst✝² : Preorder α\ninst✝¹ : IsDirectedOrder α\ninst✝ : Nonempty α\nI : Set β\nS : β → Set α\n⊢ BddAbove (⋃ i ∈ ∅, S i) ↔ ∀ i ∈ ∅, BddAbove (S i)",
+    "prose": "We simplify the goal using the properties of empty sets and bounded above sets.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/5c3a19daa16c.lean",
+    "theorem": "Finite.bddAbove_biUnion",
+    "step_id": "S3",
+    "lean": "simp only [biUnion_insert, forall_mem_insert, bddAbove_union, hs]",
+    "goal_before": "case insert\nα : Type u\nβ : Type v\ninst✝² : Preorder α\ninst✝¹ : IsDirectedOrder α\ninst✝ : Nonempty α\nI : Set β\nS : β → Set α\na✝¹ : β\ns✝ : Set β\na✝ : a✝¹ ∉ s✝\nhs✝ : s✝.Finite\nhs : BddAbove (⋃ i ∈ s✝, S i) ↔ ∀ i ∈ s✝, BddAbove (S i)\n⊢ BddAbove (⋃ i ∈ insert a✝¹ s✝, S i) ↔ ∀ i ∈ insert a✝¹ s✝, BddAbove (S i)",
+    "prose": "We simplify the goal using the properties of insertions and bounded above sets.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/101d37833e12.lean",
+  "name": "swap_eq_iff_eq_swap",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Prod/Basic.lean",
+  "time": 37.766632893000406,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "grind",
+    "prose": "We apply the definition of `swap` for both `x` and `y` and then simplify the resulting expressions to show that `x.swap = y ↔ x = y.swap`.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "grind",
+    "prose": "We apply the definition of `swap` for both `x` and `y` and then simplify the resulting expressions to show that `x.swap = y ↔ x = y.swap`.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "ffac2418f7ea8da6d40f6364d8299e8471e77755db2faa522d322f52cb5459f3",
+  "snapshot": "a2253e0ef97b2b771f309637c4e0e9306bfd76c7d47d3c5b1bf30b1ad82faa88",
+  "audit": [
+   {
+    "file": "corpus_real/101d37833e12.lean",
+    "theorem": "swap_eq_iff_eq_swap",
+    "step_id": "S1",
+    "lean": "grind",
+    "goal_before": "α : Type u_1\nβ : Type u_2\nx : α × β\ny : β × α\n⊢ x.swap = y ↔ x = y.swap",
+    "prose": "We apply the definition of `swap` for both `x` and `y` and then simplify the resulting expressions to show that `x.swap = y ↔ x = y.swap`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/6de90c646eee.lean",
+  "name": "hasLimitsOfShape_of_equivalence",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/CategoryTheory/Limits/HasLimits.lean",
+  "time": 112.7284115059997,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "constructor",
+    "prose": "We apply the constructor for the `HasLimitsOfShape` typeclass to show that `J'` has limits of the same shape as `J`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "intro",
+    "prose": "We introduce a variable `F` representing a functor from `J'` to `C`.",
+    "cited_symbols": [
+     "F"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "apply",
+    "prose": "We apply the `hasLimit_of_equivalence_comp` lemma to the equivalence `e` and the functor `F`, showing that `F` has a limit in `C` if and only if it has a limit in `J`.",
+    "cited_symbols": [
+     "hasLimit_of_equivalence_comp",
+     "e"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "constructor",
+    "prose": "We apply the constructor for the `HasLimitsOfShape` typeclass to show that `J'` has limits of the same shape as `J`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "intro",
+    "prose": "We introduce a variable `F` representing a functor from `J'` to `C`.",
+    "cited_symbols": [
+     "F"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "apply",
+    "prose": "We apply the `hasLimit_of_equivalence_comp` lemma to the equivalence `e` and the functor `F`, showing that `F` has a limit in `C` if and only if it has a limit in `J`.",
+    "cited_symbols": [
+     "hasLimit_of_equivalence_comp",
+     "e"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "0c9ab99e64648fd9792ab4c18ce0cd1d9bd5ab3d6a1fbe140c71bb2fe35954ae",
+  "snapshot": "ff4a53081a22010b9bfd9ab89746b42f173937a4c0c86dd64ccbecfcff7c86e0",
+  "audit": [
+   {
+    "file": "corpus_real/6de90c646eee.lean",
+    "theorem": "hasLimitsOfShape_of_equivalence",
+    "step_id": "S1",
+    "lean": "constructor",
+    "goal_before": "J : Type u₁\ninst✝³ : Category.{v₁, u₁} J\nC : Type u\ninst✝² : Category.{v, u} C\nJ' : Type u₂\ninst✝¹ : Category.{v₂, u₂} J'\ne : J ≌ J'\ninst✝ : HasLimitsOfShape J C\n⊢ HasLimitsOfShape J' C",
+    "prose": "We apply the constructor for the `HasLimitsOfShape` typeclass to show that `J'` has limits of the same shape as `J`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6de90c646eee.lean",
+    "theorem": "hasLimitsOfShape_of_equivalence",
+    "step_id": "S2",
+    "lean": "intro F",
+    "goal_before": "J : Type u₁\ninst✝³ : Category.{v₁, u₁} J\nC : Type u\ninst✝² : Category.{v, u} C\nJ' : Type u₂\ninst✝¹ : Category.{v₂, u₂} J'\ne : J ≌ J'\ninst✝ : HasLimitsOfShape J C\n⊢ autoParam (∀ (F : J' ⥤ C), HasLimit F) HasLimitsOfShape.has_limit._autoParam",
+    "prose": "We introduce a variable `F` representing a functor from `J'` to `C`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/6de90c646eee.lean",
+    "theorem": "hasLimitsOfShape_of_equivalence",
+    "step_id": "S3",
+    "lean": "apply hasLimit_of_equivalence_comp e",
+    "goal_before": "J : Type u₁\ninst✝³ : Category.{v₁, u₁} J\nC : Type u\ninst✝² : Category.{v, u} C\nJ' : Type u₂\ninst✝¹ : Category.{v₂, u₂} J'\ne : J ≌ J'\ninst✝ : HasLimitsOfShape J C\nF : J' ⥤ C\n⊢ HasLimit F",
+    "prose": "We apply the `hasLimit_of_equivalence_comp` lemma to the equivalence `e` and the functor `F`, showing that `F` has a limit in `C` if and only if it has a limit in `J`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0f6230eb3352.lean",
+  "name": "_root_.HasCompactSupport.hasDerivAt_convolution_right",
+  "family": "other",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Calculus/ContDiff/Convolution.lean",
+  "time": 387.6000426390001,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "convert",
+    "prose": "We convert the goal to show that the derivative of the convolution of f₀ and g₀ at x₀ is equal to the convolution of f₀ and the derivative of g₀ at x₀, using the fact that g₀ has compact support and is continuously differentiable.",
+    "cited_symbols": [
+     "hcg.hasFDerivAt_convolution_right",
+     "L",
+     "hf",
+     "hg",
+     "x₀",
+     "hasDerivAt"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the definition of convolution with respect to precomposition and the fact that the derivative of g₀ at x₀ is equal to the derivative of g₀ at x₀ times 1.",
+    "cited_symbols": [
+     "convolution_precompR_apply",
+     "L",
+     "hf",
+     "hcg.fderiv",
+     "𝕜",
+     "hg.continuous_fderiv",
+     "one_ne_zero"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rfl",
+    "prose": "We apply the reflexivity tactic to conclude that the two expressions are equal, as they are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "convert",
+    "prose": "We convert the goal to show that the derivative of the convolution of f₀ and g₀ at x₀ is equal to the convolution of f₀ and the derivative of g₀ at x₀, using the fact that g₀ has compact support and is continuously differentiable.",
+    "cited_symbols": [
+     "hcg.hasFDerivAt_convolution_right",
+     "L",
+     "hf",
+     "hg",
+     "x₀",
+     "hasDerivAt"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the definition of convolution with respect to precomposition and the fact that the derivative of g₀ at x₀ is equal to the derivative of g₀ at x₀ times 1.",
+    "cited_symbols": [
+     "convolution_precompR_apply",
+     "L",
+     "hf",
+     "hcg.fderiv",
+     "𝕜",
+     "hg.continuous_fderiv",
+     "one_ne_zero"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rfl",
+    "prose": "We apply the reflexivity tactic to conclude that the two expressions are equal, as they are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "4908ba34f5787dc44e04f606135483ed72d652d1cdf0ec9541a4762d88d17e1e",
+  "snapshot": "942447d763b2426142760075e9ff7389309f80604101199479c10fb27509e983",
+  "audit": [
+   {
+    "file": "corpus_real/0f6230eb3352.lean",
+    "theorem": "_root_.HasCompactSupport.hasDerivAt_convolution_right",
+    "step_id": "S1",
+    "lean": "convert (hcg.hasFDerivAt_convolution_right L hf hg x₀).hasDerivAt",
+    "goal_before": "𝕜 : Type u𝕜\nE : Type uE\nE' : Type uE'\nF : Type uF\ninst✝⁹ : NormedAddCommGroup E\ninst✝⁸ : NormedAddCommGroup E'\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : RCLike 𝕜\ninst✝⁵ : NormedSpace 𝕜 E\ninst✝⁴ : NormedSpace 𝕜 E'\ninst✝³ : NormedSpace ℝ F\ninst✝² : NormedSpace 𝕜 F\nf₀ : 𝕜 → E\ng₀ : 𝕜 → E'\nL : E →L[𝕜] E' →L[𝕜] F\nμ : Measure 𝕜\ninst✝¹ : μ.IsAddLeftInvariant\ninst✝ : SFinite μ\nhf : LocallyIntegrable f₀ μ\nhcg : HasCompactSupport g₀\nhg : ContDiff 𝕜 1 g₀\nx₀ : 𝕜\n⊢ HasDerivAt (f₀ ⋆[L, μ] g₀) ((f₀ ⋆[L, μ] deriv g₀) x₀) x₀",
+    "prose": "We convert the goal to show that the derivative of the convolution of f₀ and g₀ at x₀ is equal to the convolution of f₀ and the derivative of g₀ at x₀, using the fact that g₀ has compact support and is continuously differentiable.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/0f6230eb3352.lean",
+    "theorem": "_root_.HasCompactSupport.hasDerivAt_convolution_right",
+    "step_id": "S2",
+    "lean": "rw [convolution_precompR_apply L hf (hcg.fderiv 𝕜) (hg.continuous_fderiv one_ne_zero)]",
+    "goal_before": "𝕜 : Type u𝕜\nE : Type uE\nE' : Type uE'\nF : Type uF\ninst✝⁹ : NormedAddCommGroup E\ninst✝⁸ : NormedAddCommGroup E'\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : RCLike 𝕜\ninst✝⁵ : NormedSpace 𝕜 E\ninst✝⁴ : NormedSpace 𝕜 E'\ninst✝³ : NormedSpace ℝ F\ninst✝² : NormedSpace 𝕜 F\nf₀ : 𝕜 → E\ng₀ : 𝕜 → E'\nL : E →L[𝕜] E' →L[𝕜] F\nμ : Measure 𝕜\ninst✝¹ : μ.IsAddLeftInvariant\ninst✝ : SFinite μ\nhf : LocallyIntegrable f₀ μ\nhcg : HasCompactSupport g₀\nhg : ContDiff 𝕜 1 g₀\nx₀ : 𝕜\n⊢ (f₀ ⋆[L, μ] deriv g₀) x₀ = ((f₀ ⋆[precompR 𝕜 L, μ] fderiv 𝕜 g₀) x₀) 1",
+    "prose": "We rewrite the goal using the definition of convolution with respect to precomposition and the fact that the derivative of g₀ at x₀ is equal to the derivative of g₀ at x₀ times 1.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/0f6230eb3352.lean",
+    "theorem": "_root_.HasCompactSupport.hasDerivAt_convolution_right",
+    "step_id": "S3",
+    "lean": "rfl",
+    "goal_before": "𝕜 : Type u𝕜\nE : Type uE\nE' : Type uE'\nF : Type uF\ninst✝⁹ : NormedAddCommGroup E\ninst✝⁸ : NormedAddCommGroup E'\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : RCLike 𝕜\ninst✝⁵ : NormedSpace 𝕜 E\ninst✝⁴ : NormedSpace 𝕜 E'\ninst✝³ : NormedSpace ℝ F\ninst✝² : NormedSpace 𝕜 F\nf₀ : 𝕜 → E\ng₀ : 𝕜 → E'\nL : E →L[𝕜] E' →L[𝕜] F\nμ : Measure 𝕜\ninst✝¹ : μ.IsAddLeftInvariant\ninst✝ : SFinite μ\nhf : LocallyIntegrable f₀ μ\nhcg : HasCompactSupport g₀\nhg : ContDiff 𝕜 1 g₀\nx₀ : 𝕜\n⊢ (f₀ ⋆[L, μ] deriv g₀) x₀ = (f₀ ⋆[L, μ] fun a => (fderiv 𝕜 g₀ a) 1) x₀",
+    "prose": "We apply the reflexivity tactic to conclude that the two expressions are equal, as they are identical by definition.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
  }
 ]
