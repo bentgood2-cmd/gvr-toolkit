@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.21.0 — Amendment 20: inserted distractors (GSM-Plus, CODI-GPT2)
+- `gsmplus/`: GSM-Plus distraction insertion as GSM8k-format items mapped to their seeds; inserted numbers from the seed
+  (`inserted.py`); `monitor_stats_v2.py` fixes A19's zero-odds-ratio defect (regression test on A19's tables; earlier rounds unchanged);
+  `eval_units_gp.py` (A18's evaluator loaded the SVAMP shim, a defect found on dev).
+- Held-out: 512 items whose GSM8k original CODI-GPT2 had solved; flip rate 79.49%; inserted-number use 39/407 flipped vs
+  5/105 still correct (p = 0.079). Y1, Y3 confirmed; Y2, Y4, Y5, Y6 falsified.
+
 ## 0.20.0 — Amendment 19: the unit check with a category lexicon
 - `svamp_units_lex/`: `lexicon.py` (noun hypernym closure from Open English WordNet 2023, Hugging Face copy, pinned by hash) and
   `units_lex.py` (A18's check; + or − across different units allowed when a question noun is a hypernym of both). All 280 remaining

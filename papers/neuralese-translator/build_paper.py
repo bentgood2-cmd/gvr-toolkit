@@ -196,6 +196,10 @@ def headline():
         b = RD["A19"]
         s += (f"With a WordNet category lexicon added, on the last fresh set it flagged {pct(b['mismatch_wrong'])}% of verified units on wrong answers and "
               f"{pct(b['mismatch_right'])}% on right ones. ")
+    if "A20" in RD:
+        b = RD["A20"]
+        s += (f"An inserted irrelevant sentence flipped {pct(b['flip_rate'])}% of CODI-GPT2's solved GSM8k problems to wrong answers; its verified thoughts often took up "
+              f"the inserted number, but the signals separated flipped from intact answers only weakly. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

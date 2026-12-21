@@ -307,6 +307,15 @@ if 'A19' in RD:
     n += 1
     if x19['mh_mismatch_steps'] is None and 'undefined |' not in paper: fails.append('Table 16: undefined OR not shown')
 
+# ---- A20: GSM-Plus ----
+if 'A20' in RD:
+    x20 = RD['A20']
+    def f20(x): return f"| {p(x)}% ({kn(x)}) |"
+    for key in ('flip_rate', 'verified_flipped', 'verified_still_correct', 'uses_flipped', 'uses_still_correct', 'flipped_given_uses', 'flipped_given_mismatch'):
+        need(paper, f20(x20[key]), label=f'Table 17 {key}')
+    o = x20['mh_refuted_steps']; need(paper, f"| {o['OR']:g} (95% CI {o['ci'][0]:g}–{o['ci'][1]:g}) |", label='Table 17 OR')
+    need(paper, f"p = {x20['uses_fisher_p']:.3f}", label='A20 p')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

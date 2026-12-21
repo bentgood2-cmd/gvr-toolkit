@@ -35,3 +35,6 @@ not included; only their versions and a hash of the model files are recorded.
 
 Round A19 (`neuralese-translator/svamp_units_lex/`) reads Open English WordNet 2023 (CC BY 4.0; McCrae et al., GWC 2019) from
 the Hugging Face copy jon-tow/open-english-wordnet-synset-2023. The data are not included; `lexicon.py` records its hash.
+
+Round A20 (`neuralese-translator/gsmplus/`) reads GSM-Plus (Li et al., ACL 2024; new contributions CC BY-SA 4.0) from the
+Hugging Face dataset qintongli/GSM-Plus. Its text is not included; only item indices, results and a hash of the file are.
