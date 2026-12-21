@@ -3510,5 +3510,729 @@
     "verifier_errors_first": []
    }
   ]
+ },
+ {
+  "file": "corpus_real/905b35fd043a.lean",
+  "name": "det_gram_ne_zero_iff_linearIndependent",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/InnerProductSpace/GramMatrix.lean",
+  "time": 591.9469060700001,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "We rewrite the goal using the equivalence between positive definiteness of the Gram matrix and linear independence of the vectors, and the equivalence between positive semidefiniteness and the determinant being non-zero.",
+    "cited_symbols": [
+     "posDef_gram_iff_linearIndependent",
+     "posSemidef_gram",
+     "𝕜",
+     "v",
+     "posDef_iff_det_ne_zero"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using posDef_gram_iff_linearIndependent, posSemidef_gram, 𝕜, v, posDef_iff_det_ne_zero (`rw [← posDef_gram_iff_linearIndependent, (posSemidef_gram 𝕜 v).posDef_iff_det_ne_zero]`). This closes the current goal.",
+    "cited_symbols": [
+     "posDef_gram_iff_linearIndependent",
+     "posSemidef_gram",
+     "𝕜",
+     "v",
+     "posDef_iff_det_ne_zero"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "91018cdbf206ed9cfca96ba4e164c3790159c67d94464814b865961723e0f8a0",
+  "snapshot": "33b24945aff37bc820da639da20501848399437d0facbaaf98863c823c57adbe",
+  "audit": [
+   {
+    "file": "corpus_real/905b35fd043a.lean",
+    "theorem": "det_gram_ne_zero_iff_linearIndependent",
+    "step_id": "S1",
+    "lean": "rw [← posDef_gram_iff_linearIndependent, (posSemidef_gram 𝕜 v).posDef_iff_det_ne_zero]",
+    "goal_before": "E : Type u_1\nn : Type u_2\n𝕜 : Type u_4\ninst✝⁴ : RCLike 𝕜\ninst✝³ : NormedAddCommGroup E\ninst✝² : InnerProductSpace 𝕜 E\ninst✝¹ : Fintype n\ninst✝ : DecidableEq n\nv : n → E\n⊢ (gram 𝕜 v).det ≠ 0 ↔ LinearIndependent 𝕜 v",
+    "prose": "We rewrite the goal using the equivalence between positive definiteness of the Gram matrix and linear independence of the vectors, and the equivalence between positive semidefiniteness and the determinant being non-zero.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/91b7c6a7857a.lean",
+  "name": "naturality",
+  "family": "structural",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Multiset/Functor.lean",
+  "time": 222.701532134,
+  "llm_calls": 2,
+  "converged": true,
+  "iterations": 1,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the multiset `x` using `Quotient.inductionOn` to handle the base case and inductive step separately.",
+    "cited_symbols": [
+     "Quotient.inductionOn"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the lemmas `quot_mk_to_coe`, `traverse`, `lift_coe`, `Function.comp_apply`, `ApplicativeTransformation.preserves_map`, and `LawfulTraversable.naturality` to reduce the goal to a more manageable form.",
+    "cited_symbols": [
+     "quot_mk_to_coe",
+     "traverse",
+     "lift_coe",
+     "Function.comp_apply",
+     "ApplicativeTransformation.preserves_map",
+     "LawfulTraversable.naturality"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the multiset `x` to handle the base case and inductive step separately.",
+    "cited_symbols": [
+     "x"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the lemmas `quot_mk_to_coe`, `traverse`, `lift_coe`, `Function.comp_apply`, `ApplicativeTransformation.preserves_map`, and `LawfulTraversable.naturality` to reduce the goal to a more manageable form.",
+    "cited_symbols": [
+     "quot_mk_to_coe",
+     "traverse",
+     "lift_coe",
+     "Function.comp_apply",
+     "ApplicativeTransformation.preserves_map",
+     "LawfulTraversable.naturality"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "HALLUCINATED_SYMBOL",
+    "S1",
+    "Cited identifier 'Quotient.inductionOn' in S1 does not exist in proof context."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "HALLUCINATED_SYMBOL"
+   ],
+   []
+  ],
+  "certificate": "ccc700b431cc05df96a0e04048a9157f2427f4423916d7e85920f40a374b8eaf",
+  "snapshot": "56f3a3c496f392bb58678f0f79d5e943415729c2bd55eb04f9e6381a855cf4d3",
+  "audit": [
+   {
+    "file": "corpus_real/91b7c6a7857a.lean",
+    "theorem": "naturality",
+    "step_id": "S1",
+    "lean": "induction x using Quotient.inductionOn",
+    "goal_before": "G H : Type u_1 → Type u_1\ninst✝³ : Applicative G\ninst✝² : Applicative H\ninst✝¹ : CommApplicative G\ninst✝ : CommApplicative H\neta : ApplicativeTransformation G H\nα β : Type u_1\nf : α → G β\nx : Multiset α\n⊢ (fun {α} => eta.app α) (traverse f x) = traverse ((fun {α} => eta.app α) ∘ f) x",
+    "prose": "We perform induction on the multiset `x` using `Quotient.inductionOn` to handle the base case and inductive step separately.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "HALLUCINATED_SYMBOL"
+    ]
+   },
+   {
+    "file": "corpus_real/91b7c6a7857a.lean",
+    "theorem": "naturality",
+    "step_id": "S2",
+    "lean": "simp only [quot_mk_to_coe, traverse, lift_coe, Function.comp_apply, ApplicativeTransformation.preserves_map, LawfulTraversable.naturality]",
+    "goal_before": "case h\nG H : Type u_1 → Type u_1\ninst✝³ : Applicative G\ninst✝² : Applicative H\ninst✝¹ : CommApplicative G\ninst✝ : CommApplicative H\neta : ApplicativeTransformation G H\nα β : Type u_1\nf : α → G β\na✝ : List α\n⊢ (fun {α} => eta.app α) (traverse f ⟦a✝⟧) = traverse ((fun {α} => eta.app α) ∘ f) ⟦a✝⟧",
+    "prose": "We simplify the expression using the lemmas `quot_mk_to_coe`, `traverse`, `lift_coe`, `Function.comp_apply`, `ApplicativeTransformation.preserves_map`, and `LawfulTraversable.naturality` to reduce the goal to a more manageable form.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/91b7c6a7857a.lean",
+    "theorem": "naturality",
+    "step_id": "S1",
+    "lean": "induction x using Quotient.inductionOn",
+    "goal_before": "G H : Type u_1 → Type u_1\ninst✝³ : Applicative G\ninst✝² : Applicative H\ninst✝¹ : CommApplicative G\ninst✝ : CommApplicative H\neta : ApplicativeTransformation G H\nα β : Type u_1\nf : α → G β\nx : Multiset α\n⊢ (fun {α} => eta.app α) (traverse f x) = traverse ((fun {α} => eta.app α) ∘ f) x",
+    "prose": "We perform induction on the multiset `x` to handle the base case and inductive step separately.",
+    "conditions": [
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/302270d49f6a.lean",
+  "name": "stirlingFirst_succ_succ",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Combinatorics/Enumerative/Stirling.lean",
+  "time": 123.32402461299989,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The goal is trivially true because both sides of the equation are equal by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "Close the equality goal by definitional reflexivity (`rfl`). This closes the current goal.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_RHETORIC",
+    "S1",
+    "Ungrounded rhetorical leap 'trivially true' detected in S1."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   [
+    "UNGROUNDED_RHETORIC"
+   ],
+   []
+  ],
+  "certificate": "c18986bbd62c11114d6de9e64dea6c7090c499d4ec95a5e85e36632f78df7c94",
+  "snapshot": "d4f77f2204d1f6f78e5df88fa90d4a715d2b933b01692af9f4e7a99250a7cd96",
+  "audit": [
+   {
+    "file": "corpus_real/302270d49f6a.lean",
+    "theorem": "stirlingFirst_succ_succ",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "n k : ℕ\n⊢ (n + 1).stirlingFirst (k + 1) = n * n.stirlingFirst (k + 1) + n.stirlingFirst k",
+    "prose": "The goal is trivially true because both sides of the equation are equal by definition.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_RHETORIC"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fcd45cd463d8.lean",
+  "name": "lie_eq_bot_iff",
+  "family": "goalbuild",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Algebra/Lie/IdealOperations.lean",
+  "time": 744.012103691,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "We rewrite the goal using the lemmas `lieIdeal_oper_eq_span` and `LieSubmodule.lieSpan_eq_bot_iff` to simplify the expression involving the Lie ideal and submodule.",
+    "cited_symbols": [
+     "lieIdeal_oper_eq_span",
+     "LieSubmodule.lieSpan_eq_bot_iff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "refine",
+    "prose": "We refine the goal by introducing a function `h` that maps elements of the set `{x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}` to zero, and we leave the second part of the equivalence to be filled in later.",
+    "cited_symbols": [
+     "h"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "introduce by rewriting",
+    "prose": "We introduce the variables `x`, `hx`, `n`, and `hn` by rewriting the goal and applying the hypothesis `h` to the specific elements `x` and `n`.",
+    "cited_symbols": [
+     "h",
+     "x",
+     "hx",
+     "n",
+     "hn"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the hypothesis `h` to the specific elements `x` and `n`, which shows that the Lie bracket of `x` and `n` is zero, thus proving the equivalence.",
+    "cited_symbols": [
+     "h",
+     "x",
+     "hx",
+     "n",
+     "hn"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using lieIdeal_oper_eq_span, LieSubmodule.lieSpan_eq_bot_iff (`rw [lieIdeal_oper_eq_span, LieSubmodule.lieSpan_eq_bot_iff]`). The goal becomes `(∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0) ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0`.",
+    "cited_symbols": [
+     "lieIdeal_oper_eq_span",
+     "LieSubmodule.lieSpan_eq_bot_iff"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "refine",
+    "prose": "Execute proof step `refine ⟨fun h x hx m hm => h ⁅x, m⁆ ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩, ?_⟩`. The goal becomes `(∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0) → ∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0`.",
+    "cited_symbols": [
+     "h",
+     "x",
+     "hx",
+     "m",
+     "hm"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rintro",
+    "prose": "Introduce h, x, hx, n, hn into the local proof context. The goal becomes `⁅↑⟨x, hx⟩, ↑⟨n, hn⟩⁆ = 0`.",
+    "cited_symbols": [
+     "h",
+     "x",
+     "hx",
+     "n",
+     "hn"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "exact",
+    "prose": "We conclude the proof by applying the hypothesis `h` to the specific elements `x` and `n`, which shows that the Lie bracket of `x` and `n` is zero, thus proving the equivalence.",
+    "cited_symbols": [
+     "h",
+     "x",
+     "hx",
+     "n",
+     "hn"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S2",
+    "Lean could neither prove nor refute `{x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}` at S2."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S3",
+    "Segment tactic 'introduce by rewriting' mismatches ground-truth tactic 'rintro'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "UNVERIFIED_CLAIM",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "67d9bff0d326c4e4d1959313745a44f63297010f39ef5553574313f4a0d1cb48",
+  "snapshot": "da4e53bb79e5e7455e61c4b1c11ec06aeaa58e76b8683b9efd5f796226a161f0",
+  "audit": [
+   {
+    "file": "corpus_real/fcd45cd463d8.lean",
+    "theorem": "lie_eq_bot_iff",
+    "step_id": "S1",
+    "lean": "rw [lieIdeal_oper_eq_span, LieSubmodule.lieSpan_eq_bot_iff]",
+    "goal_before": "R : Type u\nL : Type v\nM : Type w\ninst✝⁵ : CommRing R\ninst✝⁴ : LieRing L\ninst✝³ : AddCommGroup M\ninst✝² : Module R M\ninst✝¹ : LieRingModule L M\nN : LieSubmodule R L M\ninst✝ : LieAlgebra R L\nI : LieIdeal R L\n⊢ ⁅I, N⁆ = ⊥ ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0",
+    "prose": "We rewrite the goal using the lemmas `lieIdeal_oper_eq_span` and `LieSubmodule.lieSpan_eq_bot_iff` to simplify the expression involving the Lie ideal and submodule.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/fcd45cd463d8.lean",
+    "theorem": "lie_eq_bot_iff",
+    "step_id": "S2",
+    "lean": "refine ⟨fun h x hx m hm => h ⁅x, m⁆ ⟨⟨x, hx⟩, ⟨m, hm⟩, rfl⟩, ?_⟩",
+    "goal_before": "R : Type u\nL : Type v\nM : Type w\ninst✝⁵ : CommRing R\ninst✝⁴ : LieRing L\ninst✝³ : AddCommGroup M\ninst✝² : Module R M\ninst✝¹ : LieRingModule L M\nN : LieSubmodule R L M\ninst✝ : LieAlgebra R L\nI : LieIdeal R L\n⊢ (∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0) ↔ ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0",
+    "prose": "We refine the goal by introducing a function `h` that maps elements of the set `{x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}` to zero, and we leave the second part of the equivalence to be filled in later.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/fcd45cd463d8.lean",
+    "theorem": "lie_eq_bot_iff",
+    "step_id": "S3",
+    "lean": "rintro h - ⟨⟨x, hx⟩, ⟨⟨n, hn⟩, rfl⟩⟩",
+    "goal_before": "R : Type u\nL : Type v\nM : Type w\ninst✝⁵ : CommRing R\ninst✝⁴ : LieRing L\ninst✝³ : AddCommGroup M\ninst✝² : Module R M\ninst✝¹ : LieRingModule L M\nN : LieSubmodule R L M\ninst✝ : LieAlgebra R L\nI : LieIdeal R L\n⊢ (∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0) → ∀ m ∈ {x | ∃ x_1 n, ⁅↑x_1, ↑n⁆ = x}, m = 0",
+    "prose": "We introduce the variables `x`, `hx`, `n`, and `hn` by rewriting the goal and applying the hypothesis `h` to the specific elements `x` and `n`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/fcd45cd463d8.lean",
+    "theorem": "lie_eq_bot_iff",
+    "step_id": "S4",
+    "lean": "exact h x hx n hn",
+    "goal_before": "R : Type u\nL : Type v\nM : Type w\ninst✝⁵ : CommRing R\ninst✝⁴ : LieRing L\ninst✝³ : AddCommGroup M\ninst✝² : Module R M\ninst✝¹ : LieRingModule L M\nN : LieSubmodule R L M\ninst✝ : LieAlgebra R L\nI : LieIdeal R L\nh : ∀ x ∈ I, ∀ m ∈ N, ⁅x, m⁆ = 0\nx : L\nhx : x ∈ I\nn : M\nhn : n ∈ N\n⊢ ⁅↑⟨x, hx⟩, ↑⟨n, hn⟩⁆ = 0",
+    "prose": "We conclude the proof by applying the hypothesis `h` to the specific elements `x` and `n`, which shows that the Lie bracket of `x` and `n` is zero, thus proving the equivalence.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/259b7f0acd14.lean",
+  "name": "inf_pow_eq_prod_of_prime",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+  "time": 680.072541906,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rewrite",
+    "prose": "We rewrite the goal using the theorem `prod_eq_iInf_of_pairwise_isCoprime` and the definition of `Finset.inf_eq_iInf` to express the goal in terms of the product of ideals raised to powers.",
+    "cited_symbols": [
+     "prod_eq_iInf_of_pairwise_isCoprime",
+     "Finset.inf_eq_iInf"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "introduce",
+    "prose": "We introduce the variables `i`, `hi`, `j`, `hj`, and `hij` to represent the elements and their membership in the set `s` and the inequality `i ≠ j`.",
+    "cited_symbols": [
+     "i",
+     "hi",
+     "j",
+     "hj",
+     "hij"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We use the theorem `Ideal.isCoprime_iff_sup_eq.mpr` to prove that the ideals `f i ^ e i` and `f j ^ e j` are coprime. This is done by showing that the supremum of these ideals is the entire ring `R`, which follows from the maximality of the ideals `f i` and `f j` and the coprimality of `f i` and `f j`.",
+    "cited_symbols": [
+     "Ideal.isCoprime_iff_sup_eq.mpr",
+     "pow_sup_pow_eq_top",
+     "IsMaximal.coprime_of_ne",
+     "IsPrime.isMaximal",
+     "isPrime_of_prime",
+     "prime",
+     "i",
+     "hi",
+     "ne_zero",
+     "j",
+     "hj",
+     "coprime",
+     "hij"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using prod_eq_iInf_of_pairwise_isCoprime, Finset.inf_eq_iInf, s, i, f, e (`rw [prod_eq_iInf_of_pairwise_isCoprime, Finset.inf_eq_iInf s fun i ↦ (f i) ^ e i]`). The goal becomes `(↑s).Pairwise (Function.onFun IsCoprime fun i => f i ^ e i)`.",
+    "cited_symbols": [
+     "prod_eq_iInf_of_pairwise_isCoprime",
+     "Finset.inf_eq_iInf",
+     "s",
+     "i",
+     "f",
+     "e"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "intro",
+    "prose": "Introduce i, hi, j, hj, hij into the local proof context. The goal becomes `Function.onFun IsCoprime (fun i => f i ^ e i) i j`.",
+    "cited_symbols": [
+     "i",
+     "hi",
+     "j",
+     "hj",
+     "hij"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We use the theorem `Ideal.isCoprime_iff_sup_eq.mpr` to prove that the ideals `f i ^ e i` and `f j ^ e j` are coprime. This is done by showing that the supremum of these ideals is the entire ring `R`, which follows from the maximality of the ideals `f i` and `f j` and the coprimality of `f i` and `f j`.",
+    "cited_symbols": [
+     "Ideal.isCoprime_iff_sup_eq.mpr",
+     "pow_sup_pow_eq_top",
+     "IsMaximal.coprime_of_ne",
+     "IsPrime.isMaximal",
+     "isPrime_of_prime",
+     "prime",
+     "i",
+     "hi",
+     "ne_zero",
+     "j",
+     "hj",
+     "coprime",
+     "hij"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'rewrite' mismatches ground-truth tactic 'rw'."
+   ],
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S2",
+    "Segment tactic 'introduce' mismatches ground-truth tactic 'intro'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH",
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "92c3845831471cc42f09bde219a96088bc2e8921c29f331ea3564a50378746fb",
+  "snapshot": "c2c9d7007b53982aec9daaa49e67a64cd1fe0b6ce6ca0e43e09c420ff9b9ee72",
+  "audit": [
+   {
+    "file": "corpus_real/259b7f0acd14.lean",
+    "theorem": "inf_pow_eq_prod_of_prime",
+    "step_id": "S1",
+    "lean": "rw [prod_eq_iInf_of_pairwise_isCoprime, Finset.inf_eq_iInf s fun i ↦ (f i) ^ e i]",
+    "goal_before": "R : Type u_1\ninst✝¹ : CommRing R\nι : Type u_4\ninst✝ : IsDedekindDomain R\ns : Finset ι\nf : ι → Ideal R\ne : ι → ℕ\nprime : ∀ i ∈ s, Prime (f i)\ncoprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j\n⊢ (s.inf fun i => f i ^ e i) = ∏ i ∈ s, f i ^ e i",
+    "prose": "We rewrite the goal using the theorem `prod_eq_iInf_of_pairwise_isCoprime` and the definition of `Finset.inf_eq_iInf` to express the goal in terms of the product of ideals raised to powers.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/259b7f0acd14.lean",
+    "theorem": "inf_pow_eq_prod_of_prime",
+    "step_id": "S2",
+    "lean": "intro i hi j hj hij",
+    "goal_before": "R : Type u_1\ninst✝¹ : CommRing R\nι : Type u_4\ninst✝ : IsDedekindDomain R\ns : Finset ι\nf : ι → Ideal R\ne : ι → ℕ\nprime : ∀ i ∈ s, Prime (f i)\ncoprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j\n⊢ (↑s).Pairwise (Function.onFun IsCoprime fun i => f i ^ e i)",
+    "prose": "We introduce the variables `i`, `hi`, `j`, `hj`, and `hij` to represent the elements and their membership in the set `s` and the inequality `i ≠ j`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   },
+   {
+    "file": "corpus_real/259b7f0acd14.lean",
+    "theorem": "inf_pow_eq_prod_of_prime",
+    "step_id": "S3",
+    "lean": "exact Ideal.isCoprime_iff_sup_eq.mpr (pow_sup_pow_eq_top (IsMaximal.coprime_of_ne (IsPrime.isMaximal (isPrime_of_prime (prime i hi)) (prime i hi).ne_zero) (IsPrime.isMaximal (isPrime_of_prime (prime j hj)) (prime j hj).ne_zero) (coprime i hi j hj hij)))",
+    "goal_before": "R : Type u_1\ninst✝¹ : CommRing R\nι : Type u_4\ninst✝ : IsDedekindDomain R\ns : Finset ι\nf : ι → Ideal R\ne : ι → ℕ\nprime : ∀ i ∈ s, Prime (f i)\ncoprime : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≠ f j\ni : ι\nhi : i ∈ ↑s\nj : ι\nhj : j ∈ ↑s\nhij : i ≠ j\n⊢ Function.onFun IsCoprime (fun i => f i ^ e i) i j",
+    "prose": "We use the theorem `Ideal.isCoprime_iff_sup_eq.mpr` to prove that the ideals `f i ^ e i` and `f j ^ e j` are coprime. This is done by showing that the supremum of these ideals is the entire ring `R`, which follows from the maximality of the ideals `f i` and `f j` and the coprimality of `f i` and `f j`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/9901a3b5726f.lean",
+  "name": "intCast_add",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Data/Dyadic/Basic.lean",
+  "time": 182.770278383,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify the expression using the injectivity of the function from Dyadic to Rat.",
+    "prose": "We simplify the expression using the injectivity of the function from Dyadic to Rat, as stated by the theorem Dyadic.toRat_inj. This allows us to equate the expressions on both sides of the equation without changing their values.",
+    "cited_symbols": [
+     "Dyadic.toRat_inj"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using Dyadic.toRat_inj (`simp [← Dyadic.toRat_inj]`). This closes the current goal.",
+    "cited_symbols": [
+     "Dyadic.toRat_inj"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify the expression using the injectivity of the function from Dyadic to Rat.' mismatches ground-truth tactic 'simp'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "b4739abc748f2cad376973b66274fd2226b572ac85b76b902b238fa670d8fdfd",
+  "snapshot": "205d4f57498c6a377eec81f7ae445ac51452526fe90d2b817c8b076ac08568d4",
+  "audit": [
+   {
+    "file": "corpus_real/9901a3b5726f.lean",
+    "theorem": "intCast_add",
+    "step_id": "S1",
+    "lean": "simp [← Dyadic.toRat_inj]",
+    "goal_before": "a b : ℤ\n⊢ ↑(a + b) = ↑a + ↑b",
+    "prose": "We simplify the expression using the injectivity of the function from Dyadic to Rat, as stated by the theorem Dyadic.toRat_inj. This allows us to equate the expressions on both sides of the equation without changing their values.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
  }
 ]
