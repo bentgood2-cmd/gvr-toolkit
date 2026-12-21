@@ -4,7 +4,7 @@ Run compute_results.py and build_paper.py first. Exit 1 on any mismatch. Each ch
 computed results and requires it to occur in the document; numbers are never copied into this file by hand.
 Modelled on papers/lean-humanizer/check_paper.py.
 """
-import json
+import json, re
 import os
 import sys
 
@@ -248,6 +248,26 @@ if 'A15' in RD:
     for key in ('mh_verified_steps', 'mh_refuted_steps', 'mh_verified_occ'):
         x = a[key]; need(paper, f"| {x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g}) |", label=f'Table 12 {key}')
     need(paper, f"run once; {a['correct']} answered correctly)", label='Table 12 caption')
+
+# ---- A16: SVAMP ----
+if 'A16' in RD:
+    a = RD['A16']; g, l = a['gpt2'], a['llama']
+    def f16(x): return f"{p(x)}% ({kn(x)})"
+    def o16(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    for key in ('accuracy', 'distractor_units_wrong', 'distractor_units_right'):
+        need(paper, f"| {f16(g[key])} | {f16(l[key])} |", label=f'Table 13 {key}')
+    for key in ('auroc_v2', 'auroc_difficulty_occ'):
+        need(paper, f"| {g[key]:.4f} | {l[key]:.4f} |", label=f'Table 13 {key}')
+    for key in ('mh_verified_steps', 'mh_refuted_steps'):
+        need(paper, f"| {o16(g[key])} | {o16(l[key])} |", label=f'Table 13 {key}')
+    need(paper, f"p = {g['distractor_fisher_p']:.1e} (GPT-2) and {l['distractor_fisher_p']:.1e} (Llama)", label='A16 Fisher')
+    need(paper, f"{p(g['distractor_units_wrong'])}% of the thoughts it verified on CODI-GPT2's wrong answers", label='abstract A16')
+# every bracketed citation in the body resolves to a reference entry
+body, _, refs = paper.partition('## References')
+cited = {int(x) for grp in re.findall(r'\[(\d+(?:,\s*\d+)*)\]', body) for x in grp.split(',')}
+listed = {int(x) for x in re.findall(r'^\[(\d+)\]', refs, flags=re.M)}
+n += 1
+if not cited <= listed: fails.append(f'citations without a reference entry: {sorted(cited - listed)}')
 
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])

@@ -26,3 +26,6 @@ zen-E/CODI-llama3.2-1b-Instruct model (MIT). The model weights themselves are no
 Round A13 (`neuralese-translator/codi_gpt2/`) runs the released zen-E/CODI-gpt2 checkpoint (MIT) with the GPT-2
 configuration and tokenizer from openai-community/gpt2 (MIT). Only `config.json` (derived) and a checkpoint hash are included;
 the weights are not.
+
+Round A16 (`neuralese-translator/svamp/`) uses SVAMP (Patel, Bhattamishra and Goyal, NAACL 2021; MIT per the dataset card), downloaded from the
+Hugging Face dataset ChilleD/SVAMP; the rows it reads are not redistributed, only their hashes.

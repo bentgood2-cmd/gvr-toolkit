@@ -7664,6 +7664,284 @@
    },
    "strat_auroc_v2_steps": 0.7354,
    "strat_auroc_v2_occ": 0.7054
+  },
+  "A16": {
+   "gpt2": {
+    "n": 900,
+    "accuracy": {
+     "k": 374,
+     "n": 900,
+     "pct": 41.56,
+     "ci": [
+      38.38,
+      44.8
+     ]
+    },
+    "auroc_v2": 0.6403,
+    "auroc_u": 0.489,
+    "auroc_minus_refuted": 0.6845,
+    "auroc_difficulty_occ": 0.7658,
+    "acc_with_unit": {
+     "k": 87,
+     "n": 222,
+     "pct": 39.19,
+     "ci": [
+      33.0,
+      45.74
+     ]
+    },
+    "acc_without_unit": {
+     "k": 287,
+     "n": 678,
+     "pct": 42.33,
+     "ci": [
+      38.66,
+      46.08
+     ]
+    },
+    "mh_verified_steps": {
+     "OR": 0.727,
+     "ci": [
+      0.526,
+      1.005
+     ]
+    },
+    "mh_refuted_steps": {
+     "OR": 0.255,
+     "ci": [
+      0.192,
+      0.34
+     ]
+    },
+    "distractor_units_all": {
+     "k": 84,
+     "n": 229,
+     "pct": 36.68,
+     "ci": [
+      30.71,
+      43.1
+     ]
+    },
+    "distractor_units_wrong": {
+     "k": 79,
+     "n": 138,
+     "pct": 57.25,
+     "ci": [
+      48.91,
+      65.19
+     ]
+    },
+    "distractor_units_right": {
+     "k": 5,
+     "n": 91,
+     "pct": 5.49,
+     "ci": [
+      2.37,
+      12.22
+     ]
+    },
+    "distractor_examples": [
+     {
+      "problem": 6,
+      "value": 75.0,
+      "correct": false
+     },
+     {
+      "problem": 10,
+      "value": 86.0,
+      "correct": false
+     },
+     {
+      "problem": 39,
+      "value": 59.0,
+      "correct": false
+     },
+     {
+      "problem": 51,
+      "value": 94.0,
+      "correct": false
+     },
+     {
+      "problem": 52,
+      "value": 52.0,
+      "correct": false
+     },
+     {
+      "problem": 55,
+      "value": 11.0,
+      "correct": false
+     },
+     {
+      "problem": 56,
+      "value": 26.0,
+      "correct": false
+     },
+     {
+      "problem": 62,
+      "value": 6.0,
+      "correct": false
+     },
+     {
+      "problem": 72,
+      "value": 157.0,
+      "correct": false
+     },
+     {
+      "problem": 121,
+      "value": 12.0,
+      "correct": false
+     },
+     {
+      "problem": 130,
+      "value": 41.0,
+      "correct": false
+     },
+     {
+      "problem": 133,
+      "value": 7.0,
+      "correct": false
+     }
+    ],
+    "distractor_fisher_p": 2.1400787406030723e-17
+   },
+   "llama": {
+    "n": 120,
+    "accuracy": {
+     "k": 65,
+     "n": 120,
+     "pct": 54.17,
+     "ci": [
+      45.26,
+      62.81
+     ]
+    },
+    "auroc_v2": 0.6308,
+    "auroc_u": 0.4565,
+    "auroc_minus_refuted": 0.6887,
+    "auroc_difficulty_occ": 0.7369,
+    "acc_with_unit": {
+     "k": 19,
+     "n": 39,
+     "pct": 48.72,
+     "ci": [
+      33.86,
+      63.8
+     ]
+    },
+    "acc_without_unit": {
+     "k": 46,
+     "n": 81,
+     "pct": 56.79,
+     "ci": [
+      45.94,
+      67.03
+     ]
+    },
+    "mh_verified_steps": {
+     "OR": 0.574,
+     "ci": [
+      0.257,
+      1.278
+     ]
+    },
+    "mh_refuted_steps": {
+     "OR": 0.163,
+     "ci": [
+      0.069,
+      0.383
+     ]
+    },
+    "distractor_units_all": {
+     "k": 22,
+     "n": 44,
+     "pct": 50.0,
+     "ci": [
+      35.83,
+      64.17
+     ]
+    },
+    "distractor_units_wrong": {
+     "k": 18,
+     "n": 24,
+     "pct": 75.0,
+     "ci": [
+      55.1,
+      88.0
+     ]
+    },
+    "distractor_units_right": {
+     "k": 4,
+     "n": 20,
+     "pct": 20.0,
+     "ci": [
+      8.07,
+      41.6
+     ]
+    },
+    "distractor_examples": [
+     {
+      "problem": 33,
+      "value": 8.0,
+      "correct": false
+     },
+     {
+      "problem": 224,
+      "value": 41.0,
+      "correct": false
+     },
+     {
+      "problem": 325,
+      "value": 3.0,
+      "correct": false
+     },
+     {
+      "problem": 325,
+      "value": 13.0,
+      "correct": false
+     },
+     {
+      "problem": 329,
+      "value": 66.0,
+      "correct": true
+     },
+     {
+      "problem": 451,
+      "value": 9.0,
+      "correct": false
+     },
+     {
+      "problem": 451,
+      "value": 14.0,
+      "correct": false
+     },
+     {
+      "problem": 497,
+      "value": 132.0,
+      "correct": false
+     },
+     {
+      "problem": 542,
+      "value": 19.0,
+      "correct": false
+     },
+     {
+      "problem": 552,
+      "value": 104.0,
+      "correct": false
+     },
+     {
+      "problem": 563,
+      "value": 128.0,
+      "correct": false
+     },
+     {
+      "problem": 589,
+      "value": 22.0,
+      "correct": false
+     }
+    ],
+    "distractor_fisher_p": 0.000333934804453191
+   }
   }
  },
  "training": {
@@ -9467,11 +9745,117 @@
      9.002
     ]
    }
+  },
+  {
+   "id": "S1",
+   "round": "A16",
+   "text": "GPT-2: AUROC of v2 ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.6403
+  },
+  {
+   "id": "S2",
+   "round": "A16",
+   "text": "GPT-2: MH OR (refuted, by steps) CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.255,
+    "ci": [
+     0.192,
+     0.34
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "round": "A16",
+   "text": "GPT-2: MH OR (verified, by steps) < 2",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.727,
+    "ci": [
+     0.526,
+     1.005
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "round": "A16",
+   "text": "GPT-2: difficulty proxy AUROC exceeds v2",
+   "verdict": "confirmed",
+   "observed": {
+    "occ": 0.7658,
+    "v2": 0.6403
+   }
+  },
+  {
+   "id": "S5",
+   "round": "A16",
+   "text": "GPT-2: ≥ 30% of verified units use a distractor",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 84,
+    "n": 229,
+    "pct": 36.68,
+    "ci": [
+     30.71,
+     43.1
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "round": "A16",
+   "text": "GPT-2: distractor share higher on wrong than right answers",
+   "verdict": "confirmed",
+   "observed": {
+    "wrong": {
+     "k": 79,
+     "n": 138,
+     "pct": 57.25,
+     "ci": [
+      48.91,
+      65.19
+     ]
+    },
+    "right": {
+     "k": 5,
+     "n": 91,
+     "pct": 5.49,
+     "ci": [
+      2.37,
+      12.22
+     ]
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "round": "A16",
+   "text": "Llama: AUROC of v2 ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.6308
+  },
+  {
+   "id": "S8",
+   "round": "A16",
+   "text": "Llama: ≥ 20% of verified units use a distractor",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 22,
+    "n": 44,
+    "pct": 50.0,
+    "ci": [
+     35.83,
+     64.17
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 103,
-  "confirmed": 90,
+  "total": 111,
+  "confirmed": 98,
   "falsified": 13
  }
 }
