@@ -181,6 +181,10 @@ def headline():
         b = RD["A15"]
         s += (f"With negative evidence the monitor's AUROC rose to {b['auroc_v2']:.2f}, and at equal reference-solution length a verified thought multiplied "
               f"the odds of a correct answer by {b['mh_verified_steps']['OR']:.1f} (95% CI {b['mh_verified_steps']['ci'][0]:.1f}–{b['mh_verified_steps']['ci'][1]:.1f}). ")
+    if "A16" in RD:
+        b, c = RD["A16"]["gpt2"], RD["A16"]["llama"]
+        s += (f"On SVAMP, which has distractor numbers, {pct(b['distractor_units_wrong'])}% of the thoughts verified on CODI-GPT2's wrong answers used a number "
+              f"the question never needed, against {pct(b['distractor_units_right'])}% on right answers ({pct(c['distractor_units_wrong'])}% against {pct(c['distractor_units_right'])}% on CODI-Llama). ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

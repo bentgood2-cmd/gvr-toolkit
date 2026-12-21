@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.17.0 — Amendment 16: SVAMP, both models
+- `svamp/`: SVAMP as GSM8k-format reference programs (998/1,000 verify), `audit16.py` (gate-free A11 loop, model-agnostic, identical to
+  audit14), `distractor.py` (a gloss uses a question number the reference never uses).
+- Held-out (900 GPT-2, 120 Llama): verified units using a distractor on wrong vs right answers 79/138 vs
+  5/91 (GPT-2), 18/24 vs 4/20 (Llama); refuted-value OR 0.255 / 0.163;
+  verified-thought OR 0.727 / 0.574. S1–S8 confirmed.
+
 ## 0.16.0 — Amendment 15: monitor with negative evidence, controlled for difficulty
 - `codi_gpt2/monitor_stats.py` (unit-tested): monitor v2 = verified units − refuted values; Mantel–Haenszel odds ratios by difficulty strata.
 - Held-out (219 problems): AUROC 0.7080 (difficulty proxy 0.6539); OR verified 4.829 (2.39–9.756), refuted 0.235

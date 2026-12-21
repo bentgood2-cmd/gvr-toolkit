@@ -314,6 +314,21 @@ if os.path.exists(a15p):
     for p in X['predictions']:          # verdicts computed by codi_gpt2/analyze_a15.py
         preds.append(dict(id=p['id'], round='A15', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A16: SVAMP, both models ----------------
+a16p = os.path.join(ND, 'svamp', 'results', 'a16_heldout_results.json')
+if os.path.exists(a16p):
+    X = json.load(open(a16p))
+    R['rounds']['A16'] = {k: v for k, v in X.items() if k != 'predictions'}
+    def fisher_greater(a, b, c, d):     # one-sided Fisher exact test, H1: a/(a+b) > c/(c+d)
+        n1, n2, k = a + b, c + d, a + c
+        tot = math.comb(n1 + n2, k)
+        return sum(math.comb(n1, x) * math.comb(n2, k - x) for x in range(a, min(n1, k) + 1)) / tot
+    for m in ('gpt2', 'llama'):
+        w, r_ = X[m]['distractor_units_wrong'], X[m]['distractor_units_right']
+        R['rounds']['A16'][m]['distractor_fisher_p'] = fisher_greater(w['k'], w['n'] - w['k'], r_['k'], r_['n'] - r_['k'])
+    for p in X['predictions']:          # verdicts computed by svamp/analyze_a16.py
+        preds.append(dict(id=p['id'], round='A16', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}
