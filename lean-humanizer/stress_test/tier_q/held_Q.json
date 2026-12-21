@@ -5104,5 +5104,958 @@
     "verifier_errors_first": []
    }
   ]
+ },
+ {
+  "file": "corpus_real/5e46de1d214b.lean",
+  "name": "signDet_mk",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Projective.lean",
+  "time": 130.01541653100003,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is complete by reflexivity, as the left-hand side and right-hand side of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is complete by reflexivity, as the left-hand side and right-hand side of the equation are identical by definition.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "935e54735df551f75f133351f336e0e7c93882f84afe03b74bdf3d3725a5497a",
+  "snapshot": "37e2af259a68b6973bb18bf2a718a43d20f30569eecc768e7167a3c4b86c8342",
+  "audit": [
+   {
+    "file": "corpus_real/5e46de1d214b.lean",
+    "theorem": "signDet_mk",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "n : Type u_1\nR : Type u_2\ninst✝⁵ : Fintype n\ninst✝⁴ : DecidableEq n\ninst✝³ : CommRing R\ninst✝² : Fact (Even (Fintype.card n))\ninst✝¹ : LinearOrder R\ninst✝ : IsStrictOrderedRing R\ng : GL n R\n⊢ signDet (mk g) = (Units.map ↑signHom) (GeneralLinearGroup.det g)",
+    "prose": "The proof is complete by reflexivity, as the left-hand side and right-hand side of the equation are identical by definition.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/9f4435397c59.lean",
+  "name": "map_C",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/PowerSeries/Basic.lean",
+  "time": 123.74737472600009,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We use the extensionality principle to show that the two polynomials are equal by proving that their coefficients are equal for all natural numbers.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the properties of the `coeff_C` function and the `apply_ite` function applied to `f`.",
+    "cited_symbols": [
+     "coeff_C",
+     "apply_ite",
+     "f"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We use the extensionality principle to show that the two polynomials are equal by proving that their coefficients are equal for all natural numbers.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the expression using the properties of the `coeff_C` function and the `apply_ite` function applied to `f`.",
+    "cited_symbols": [
+     "coeff_C",
+     "apply_ite",
+     "f"
+    ]
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "be1b216ae1d5bae420fb9a49ce923ecae530c2ef423ba1462c21c5ba0a1341ae",
+  "snapshot": "ca6ce11aa1cb91fb22204b7745eedcf05d353a14da80b6d16c934b6dc6b36de9",
+  "audit": [
+   {
+    "file": "corpus_real/9f4435397c59.lean",
+    "theorem": "map_C",
+    "step_id": "S1",
+    "lean": "ext",
+    "goal_before": "R : Type u_1\ninst✝¹ : Semiring R\nS : Type u_2\ninst✝ : Semiring S\nf : R →+* S\nr : R\n⊢ (map f) (C r) = C (f r)",
+    "prose": "We use the extensionality principle to show that the two polynomials are equal by proving that their coefficients are equal for all natural numbers.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/9f4435397c59.lean",
+    "theorem": "map_C",
+    "step_id": "S2",
+    "lean": "simp [coeff_C, apply_ite f]",
+    "goal_before": "R : Type u_1\ninst✝¹ : Semiring R\nS : Type u_2\ninst✝ : Semiring S\nf : R →+* S\nr : R\nn✝ : ℕ\n⊢ (coeff n✝) ((map f) (C r)) = (coeff n✝) (C (f r))",
+    "prose": "We simplify the expression using the properties of the `coeff_C` function and the `apply_ite` function applied to `f`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/d31cd371aa71.lean",
+  "name": "LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Calculus/ContDiff/Basic.lean",
+  "time": 437.7321143619997,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "We have that the iterated Fréchet derivative of the composition of functions f and g at x, restricted to the preimage of s under g, is equal to the iterated Fréchet derivative of f at g(x), composed with the continuous linear map g.",
+    "cited_symbols": [
+     "g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right",
+     "f",
+     "hs",
+     "hx",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the equality established in step S1 and the property of norms under composition with a continuous linear isometry.",
+    "cited_symbols": [
+     "this",
+     "ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "have",
+    "prose": "Establish intermediate claim this via `have : iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x = (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g := g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f hs hx i`.",
+    "cited_symbols": [
+     "this",
+     "g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right",
+     "f",
+     "hs",
+     "hx",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "Rewrite the active expression using this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv (`rw [this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv]`). This closes the current goal.",
+    "cited_symbols": [
+     "this",
+     "ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S1",
+    "Introduced binder 'this' from step S1 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S2",
+    "'property of norms under composition' is not embodied by `rw [this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv]`."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "33150f9f8248169381890f68404b439b7af90f6b4906ab328df9321b6e4df647",
+  "snapshot": "03a4fff6264bb4588b8c1871ceb08b9650d39d9daa1e5000d187bbd0431eb9a2",
+  "audit": [
+   {
+    "file": "corpus_real/d31cd371aa71.lean",
+    "theorem": "LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right",
+    "step_id": "S1",
+    "lean": "have : iteratedFDerivWithin 𝕜 i (f ∘ g) (g ⁻¹' s) x = (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun _ => g := g.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f hs hx i",
+    "goal_before": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\ninst✝⁶ : NontriviallyNormedField 𝕜\ninst✝⁵ : NormedAddCommGroup E\ninst✝⁴ : NormedSpace 𝕜 E\ninst✝³ : NormedAddCommGroup F\ninst✝² : NormedSpace 𝕜 F\ninst✝¹ : NormedAddCommGroup G\ninst✝ : NormedSpace 𝕜 G\ns : Set E\ng : G ≃ₗᵢ[𝕜] E\nf : E → F\nhs : UniqueDiffOn 𝕜 s\nx : G\nhx : g x ∈ s\ni : ℕ\n⊢ ‖iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x‖ = ‖iteratedFDerivWithin 𝕜 i f s (g x)‖",
+    "prose": "We have that the iterated Fréchet derivative of the composition of functions f and g at x, restricted to the preimage of s under g, is equal to the iterated Fréchet derivative of f at g(x), composed with the continuous linear map g.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/d31cd371aa71.lean",
+    "theorem": "LinearIsometryEquiv.norm_iteratedFDerivWithin_comp_right",
+    "step_id": "S2",
+    "lean": "rw [this, ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv]",
+    "goal_before": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\ninst✝⁶ : NontriviallyNormedField 𝕜\ninst✝⁵ : NormedAddCommGroup E\ninst✝⁴ : NormedSpace 𝕜 E\ninst✝³ : NormedAddCommGroup F\ninst✝² : NormedSpace 𝕜 F\ninst✝¹ : NormedAddCommGroup G\ninst✝ : NormedSpace 𝕜 G\ns : Set E\ng : G ≃ₗᵢ[𝕜] E\nf : E → F\nhs : UniqueDiffOn 𝕜 s\nx : G\nhx : g x ∈ s\ni : ℕ\nthis :\n  iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x =\n    (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun x => ↑↑g\n⊢ ‖iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x‖ = ‖iteratedFDerivWithin 𝕜 i f s (g x)‖",
+    "prose": "We rewrite the goal using the equality established in step S1 and the property of norms under composition with a continuous linear isometry.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/fcce45069459.lean",
+  "name": "Perm.extendDomain_apply_subtype",
+  "family": "rewriting",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Logic/Equiv/Basic.lean",
+  "time": 145.29109527799983,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "Simplify the expression using the given hypotheses.",
+    "prose": "We simplify the expression using the definition of `Perm.extendDomain` and the hypothesis `h`.",
+    "cited_symbols": [
+     "Perm.extendDomain",
+     "h"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "simp",
+    "prose": "Apply simplification (`simp`) using Perm.extendDomain, h (`simp [Perm.extendDomain, h]`). This closes the current goal.",
+    "cited_symbols": [
+     "Perm.extendDomain",
+     "h"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "TACTIC_MISMATCH",
+    "S1",
+    "Segment tactic 'Simplify the expression using the given hypotheses.' mismatches ground-truth tactic 'simp'."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   [
+    "TACTIC_MISMATCH"
+   ],
+   []
+  ],
+  "certificate": "cd006833e14d11ee4c64558c4b3cf503b25e35583455561a56c46b876274a1dc",
+  "snapshot": "ed3d15714c58927cb877f2bb966fe6b44704d333d79b2e4342d3b757ef1cc3db",
+  "audit": [
+   {
+    "file": "corpus_real/fcce45069459.lean",
+    "theorem": "Perm.extendDomain_apply_subtype",
+    "step_id": "S1",
+    "lean": "simp [Perm.extendDomain, h]",
+    "goal_before": "α' : Type u_8\nβ' : Type u_9\ne : Perm α'\np : β' → Prop\ninst✝ : DecidablePred p\nf : α' ≃ Subtype p\nb : β'\nh : p b\n⊢ (e.extendDomain f) b = ↑(f (e (f.symm ⟨b, h⟩)))",
+    "prose": "We simplify the expression using the definition of `Perm.extendDomain` and the hypothesis `h`.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "TACTIC_MISMATCH"
+    ]
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/683ca85c9803.lean",
+  "name": "mulN_coeff",
+  "family": "structural",
+  "length": "8+",
+  "source": "Mathlib",
+  "path": "Mathlib/RingTheory/WittVector/MulP.lean",
+  "time": 1050.831640669,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the natural number n, generalizing k.",
+    "cited_symbols": [
+     "n"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Nat.cast_zero",
+     "mul_zero",
+     "zero_coeff",
+     "wittMulN",
+     "Pi.zero_apply",
+     "map_zero"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the provided lemmas.",
+    "cited_symbols": [
+     "wittMulN",
+     "Nat.cast_add",
+     "Nat.cast_one",
+     "mul_add",
+     "mul_one",
+     "aeval_bind₁",
+     "add_coeff"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "apply",
+    "prose": "We apply the congruence theorem for evaluation homomorphisms.",
+    "cited_symbols": [
+     "eval₂Hom_congr",
+     "RingHom.ext_int"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "ext1",
+    "prose": "We use extensionality to simplify the goal.",
+    "cited_symbols": [
+     "b",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "fin_cases",
+    "prose": "We consider the two cases for b.",
+    "cited_symbols": [
+     "b"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Function.uncurry",
+     "Matrix.cons_val_zero",
+     "ih"
+    ]
+   },
+   {
+    "step_id": "S8",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Function.uncurry",
+     "Matrix.cons_val_one",
+     "aeval_X"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "induction",
+    "prose": "We perform induction on the natural number n, generalizing k.",
+    "cited_symbols": [
+     "n"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Nat.cast_zero",
+     "mul_zero",
+     "zero_coeff",
+     "wittMulN",
+     "Pi.zero_apply",
+     "map_zero"
+    ]
+   },
+   {
+    "step_id": "S3",
+    "tactic": "rw",
+    "prose": "[Branch `succ n ih`] Rewrite the active expression using wittMulN, Nat.cast_add, Nat.cast_one, mul_add, mul_one, aeval_bind₁, add_coeff (`rw [wittMulN, Nat.cast_add, Nat.cast_one, mul_add, mul_one, aeval_bind₁, add_coeff]`).",
+    "cited_symbols": [
+     "n",
+     "ih",
+     "wittMulN",
+     "Nat.cast_add",
+     "Nat.cast_one",
+     "mul_add",
+     "mul_one",
+     "aeval_bind₁",
+     "add_coeff"
+    ]
+   },
+   {
+    "step_id": "S4",
+    "tactic": "apply",
+    "prose": "[Branch `succ n ih`] Apply lemma or hypothesis eval₂Hom_congr, RingHom.ext_int to reduce the current goal. The goal becomes `Function.uncurry ![(x * ↑n).coeff, x.coeff] = fun i => (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] i)`.",
+    "cited_symbols": [
+     "eval₂Hom_congr",
+     "RingHom.ext_int"
+    ]
+   },
+   {
+    "step_id": "S5",
+    "tactic": "ext1",
+    "prose": "We use extensionality to simplify the goal.",
+    "cited_symbols": [
+     "b",
+     "i"
+    ]
+   },
+   {
+    "step_id": "S6",
+    "tactic": "fin_cases",
+    "prose": "We consider the two cases for b.",
+    "cited_symbols": [
+     "b"
+    ]
+   },
+   {
+    "step_id": "S7",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Function.uncurry",
+     "Matrix.cons_val_zero",
+     "ih"
+    ]
+   },
+   {
+    "step_id": "S8",
+    "tactic": "simp",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "cited_symbols": [
+     "Function.uncurry",
+     "Matrix.cons_val_one",
+     "aeval_X"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'n' from step S3 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNMENTIONED_BINDER",
+    "S3",
+    "Introduced binder 'ih' from step S3 is not named in the prose."
+   ],
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S4",
+    "'the congruence theorem' is not embodied by `apply eval₂Hom_congr (RingHom.ext_int _ _) _ rfl`."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNMENTIONED_BINDER",
+    "UNMENTIONED_BINDER",
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "9e424ab51b12bcfad7c0ee2c296ee44960936a9c6cf89a034b45f0a0ef57ab93",
+  "snapshot": "12943342347779772ed0dd724a850b5f39031b3e261718afabfc676720ffa384",
+  "audit": [
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S1",
+    "lean": "induction n generalizing k with",
+    "goal_before": "p : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nn : ℕ\nx : 𝕎 R\nk : ℕ\n⊢ (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)",
+    "prose": "We perform induction on the natural number n, generalizing k.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S2",
+    "lean": "simp only [Nat.cast_zero, mul_zero, zero_coeff, wittMulN, Pi.zero_apply, map_zero]",
+    "goal_before": "case zero\np : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nk : ℕ\n⊢ (x * ↑0).coeff k = (aeval x.coeff) (wittMulN p 0 k)",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S3",
+    "lean": "rw [wittMulN, Nat.cast_add, Nat.cast_one, mul_add, mul_one, aeval_bind₁, add_coeff]",
+    "goal_before": "case succ\np : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk : ℕ\n⊢ (x * ↑(n + 1)).coeff k = (aeval x.coeff) (wittMulN p (n + 1) k)",
+    "prose": "We rewrite the goal using the provided lemmas.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNMENTIONED_BINDER",
+     "UNMENTIONED_BINDER"
+    ]
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S4",
+    "lean": "apply eval₂Hom_congr (RingHom.ext_int _ _) _ rfl",
+    "goal_before": "case succ\np : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk : ℕ\n⊢ peval (wittAdd p k) ![(x * ↑n).coeff, x.coeff] =\n    (aeval fun i => (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] i)) (wittAdd p k)",
+    "prose": "We apply the congruence theorem for evaluation homomorphisms.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S5",
+    "lean": "ext1 ⟨b, i⟩",
+    "goal_before": "p : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk : ℕ\n⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] = fun i => (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] i)",
+    "prose": "We use extensionality to simplify the goal.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S6",
+    "lean": "fin_cases b",
+    "goal_before": "p : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk : ℕ\nb : Fin 2\ni : ℕ\n⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] (b, i) = (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] (b, i))",
+    "prose": "We consider the two cases for b.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S7",
+    "lean": "simp [Function.uncurry, Matrix.cons_val_zero, ih]",
+    "goal_before": "case «0»\np : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk i : ℕ\n⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] ((fun i => i) ⟨0, ⋯⟩, i) =\n    (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] ((fun i => i) ⟨0, ⋯⟩, i))",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/683ca85c9803.lean",
+    "theorem": "mulN_coeff",
+    "step_id": "S8",
+    "lean": "simp [Function.uncurry, Matrix.cons_val_one, aeval_X]",
+    "goal_before": "case «1»\np : ℕ\nR : Type u_1\nhp : Fact (Nat.Prime p)\ninst✝ : CommRing R\nx : 𝕎 R\nn : ℕ\nih : ∀ (k : ℕ), (x * ↑n).coeff k = (aeval x.coeff) (wittMulN p n k)\nk i : ℕ\n⊢ Function.uncurry ![(x * ↑n).coeff, x.coeff] ((fun i => i) ⟨1, ⋯⟩, i) =\n    (aeval x.coeff) (Function.uncurry ![wittMulN p n, X] ((fun i => i) ⟨1, ⋯⟩, i))",
+    "prose": "We simplify the goal using the provided lemmas.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/0671025c9e0c.lean",
+  "name": "mem_one",
+  "family": "decision",
+  "length": "1",
+  "source": "Mathlib",
+  "path": "Mathlib/Computability/Language.lean",
+  "time": 62.096654066000156,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is trivial by reflexivity, as both sides of the equivalence are identical.",
+    "cited_symbols": []
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "rfl",
+    "prose": "The proof is trivial by reflexivity, as both sides of the equivalence are identical.",
+    "cited_symbols": []
+   }
+  ],
+  "first_findings": [],
+  "first_passed": true,
+  "trace": [
+   []
+  ],
+  "certificate": "2ac89b1ca08b0a9c289072e48a73129b47c977f092b59d1aae02dcc226152699",
+  "snapshot": "01c3e2da2a5703ee9b46ed126195918d51ed2fedb0c2cf1b9549bbe0f2a1841f",
+  "audit": [
+   {
+    "file": "corpus_real/0671025c9e0c.lean",
+    "theorem": "mem_one",
+    "step_id": "S1",
+    "lean": "rfl",
+    "goal_before": "α : Type u_1\nx : List α\n⊢ x ∈ 1 ↔ x = []",
+    "prose": "The proof is trivial by reflexivity, as both sides of the equivalence are identical.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/eac17e102d9f.lean",
+  "name": "StdSimplex.coe_affineMapMk_of_fintype",
+  "family": "goalbuild",
+  "length": "2-3",
+  "source": "Mathlib",
+  "path": "Mathlib/Geometry/Convex/ConvexSpace/Module.lean",
+  "time": 316.4772029549995,
+  "llm_calls": 1,
+  "converged": true,
+  "iterations": 0,
+  "kernel_verified": true,
+  "used_fallback": false,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We extend the proof to show that for any two elements, if they are equal, then their images under the affine map are equal. This is done by assuming that for any two elements `x` and `y`, if `x = y`, then `(affineMapMk f) x = (affineMapMk f) y`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the theorem `StdSimplex.affineMapMk_apply_eq_sum_of_fintype`, which states that the application of the affine map to an element of the standard simplex is equal to the sum of the weights of the element multiplied by the corresponding function values.",
+    "cited_symbols": [
+     "StdSimplex.affineMapMk_apply_eq_sum_of_fintype"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "ext",
+    "prose": "We extend the proof to show that for any two elements, if they are equal, then their images under the affine map are equal. This is done by assuming that for any two elements `x` and `y`, if `x = y`, then `(affineMapMk f) x = (affineMapMk f) y`.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S2",
+    "tactic": "rw",
+    "prose": "We rewrite the goal using the theorem `StdSimplex.affineMapMk_apply_eq_sum_of_fintype`, which states that the application of the affine map to an element of the standard simplex is equal to the sum of the weights of the element multiplied by the corresponding function values.",
+    "cited_symbols": [
+     "StdSimplex.affineMapMk_apply_eq_sum_of_fintype"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S1",
+    "Lean could neither prove nor refute `x = y` at S1."
+   ],
+   [
+    "WARN",
+    "UNVERIFIED_CLAIM",
+    "S1",
+    "Lean could neither prove nor refute `(affineMapMk f) x = (affineMapMk f) y` at S1."
+   ]
+  ],
+  "first_passed": true,
+  "trace": [
+   [
+    "UNVERIFIED_CLAIM",
+    "UNVERIFIED_CLAIM"
+   ]
+  ],
+  "certificate": "0cbd33aeb9412cb54be49103931dfa030295452ee65ecb1f4b8100ffc6d1b9b8",
+  "snapshot": "3232eb53c11d9740f3a4bd79891ba5d5a7f35e2243c8b50cf19a5c9d89b22512",
+  "audit": [
+   {
+    "file": "corpus_real/eac17e102d9f.lean",
+    "theorem": "StdSimplex.coe_affineMapMk_of_fintype",
+    "step_id": "S1",
+    "lean": "ext",
+    "goal_before": "R : Type u_2\nM : Type u_3\nI : Type u_5\ninst✝⁷ : Semiring R\ninst✝⁶ : PartialOrder R\ninst✝⁵ : IsStrictOrderedRing R\ninst✝⁴ : AddCommMonoid M\ninst✝³ : Module R M\ninst✝² : ConvexSpace R M\ninst✝¹ : IsModuleConvexSpace R M\ninst✝ : Fintype I\nf : I → M\n⊢ ⇑(affineMapMk f) = fun w => ∑ i, w.weights i • f i",
+    "prose": "We extend the proof to show that for any two elements, if they are equal, then their images under the affine map are equal. This is done by assuming that for any two elements `x` and `y`, if `x = y`, then `(affineMapMk f) x = (affineMapMk f) y`.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/eac17e102d9f.lean",
+    "theorem": "StdSimplex.coe_affineMapMk_of_fintype",
+    "step_id": "S2",
+    "lean": "rw [StdSimplex.affineMapMk_apply_eq_sum_of_fintype]",
+    "goal_before": "R : Type u_2\nM : Type u_3\nI : Type u_5\ninst✝⁷ : Semiring R\ninst✝⁶ : PartialOrder R\ninst✝⁵ : IsStrictOrderedRing R\ninst✝⁴ : AddCommMonoid M\ninst✝³ : Module R M\ninst✝² : ConvexSpace R M\ninst✝¹ : IsModuleConvexSpace R M\ninst✝ : Fintype I\nf : I → M\nx✝ : StdSimplex R I\n⊢ (affineMapMk f) x✝ = ∑ i, x✝.weights i • f i",
+    "prose": "We rewrite the goal using the theorem `StdSimplex.affineMapMk_apply_eq_sum_of_fintype`, which states that the application of the affine map to an element of the standard simplex is equal to the sum of the weights of the element multiplied by the corresponding function values.",
+    "conditions": [
+     "first",
+     "certified"
+    ],
+    "verifier_errors_first": []
+   }
+  ]
+ },
+ {
+  "file": "corpus_real/311ca9153f93.lean",
+  "name": "DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+  "family": "other",
+  "length": "4-7",
+  "source": "Mathlib",
+  "path": "Mathlib/Analysis/Calculus/FDeriv/ContinuousMultilinearMap.lean",
+  "time": 764.5348729939997,
+  "llm_calls": 3,
+  "converged": true,
+  "iterations": 3,
+  "kernel_verified": true,
+  "used_fallback": true,
+  "first_unusable": false,
+  "first_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "cases",
+    "prose": "We consider the case where ι is a finite type, using the fact that nonempty_fintype ι is inhabited.",
+    "cited_symbols": [
+     "nonempty_fintype",
+     "ι"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "classical",
+    "prose": "We apply the classical tactic to handle any potential non-classical reasoning.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "We use the fact that hf has an FDerivWithinAt, and apply the continuousMultilinearMapCompContinuousLinearMap method to it. We then use the differentiableWithinAt property of the resulting function.",
+    "cited_symbols": [
+     "hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+     "i",
+     "hg",
+     "hasFDerivWithinAt",
+     "differentiableWithinAt"
+    ]
+   }
+  ],
+  "final_segments": [
+   {
+    "step_id": "S1",
+    "tactic": "cases",
+    "prose": "We consider the case where ι is a finite type, using the fact that nonempty_fintype ι is inhabited.",
+    "cited_symbols": [
+     "nonempty_fintype",
+     "ι"
+    ]
+   },
+   {
+    "step_id": "S2",
+    "tactic": "classical",
+    "prose": "We apply the classical tactic to handle any potential non-classical reasoning.",
+    "cited_symbols": []
+   },
+   {
+    "step_id": "S3",
+    "tactic": "exact",
+    "prose": "Discharge the goal directly with exact term hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap, i, hg, hasFDerivWithinAt, differentiableWithinAt (`exact hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap (fun i ↦ (hg i).hasFDerivWithinAt) |>.differentiableWithinAt`). This closes the current goal.",
+    "cited_symbols": [
+     "hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+     "i",
+     "hg",
+     "hasFDerivWithinAt",
+     "differentiableWithinAt"
+    ]
+   }
+  ],
+  "first_findings": [
+   [
+    "ERROR",
+    "UNGROUNDED_CITATION",
+    "S3",
+    "'the differentiableWithinAt property of the resulting function' names an external result the proof does not use."
+   ]
+  ],
+  "first_passed": false,
+  "trace": [
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   [
+    "UNGROUNDED_CITATION"
+   ],
+   []
+  ],
+  "certificate": "094dff83a9c65ec81111a4812689f5ac59c716b4e2fbb5ecd50176bde1c8a043",
+  "snapshot": "eb3694eefc06a9da35fd99c925d18fb6907240fb95031f6a12ecc62f20a53960",
+  "audit": [
+   {
+    "file": "corpus_real/311ca9153f93.lean",
+    "theorem": "DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+    "step_id": "S1",
+    "lean": "cases nonempty_fintype ι",
+    "goal_before": "𝕜 : Type u_1\nι : Type u_2\nE : Type u_3\nF : ι → Type u_4\nG : ι → Type u_5\nH : Type u_6\ninst✝⁹ : NontriviallyNormedField 𝕜\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedSpace 𝕜 E\ninst✝⁶ : (i : ι) → NormedAddCommGroup (F i)\ninst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)\ninst✝⁴ : (i : ι) → NormedAddCommGroup (G i)\ninst✝³ : (i : ι) → NormedSpace 𝕜 (G i)\ninst✝² : NormedAddCommGroup H\ninst✝¹ : NormedSpace 𝕜 H\nf : E → ContinuousMultilinearMap 𝕜 G H\ng : (i : ι) → E → F i →L[𝕜] G i\ns : Set E\nx : E\ninst✝ : Finite ι\nhf : DifferentiableWithinAt 𝕜 f s x\nhg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x\n⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x",
+    "prose": "We consider the case where ι is a finite type, using the fact that nonempty_fintype ι is inhabited.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/311ca9153f93.lean",
+    "theorem": "DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+    "step_id": "S2",
+    "lean": "classical",
+    "goal_before": "case intro\n𝕜 : Type u_1\nι : Type u_2\nE : Type u_3\nF : ι → Type u_4\nG : ι → Type u_5\nH : Type u_6\ninst✝⁹ : NontriviallyNormedField 𝕜\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedSpace 𝕜 E\ninst✝⁶ : (i : ι) → NormedAddCommGroup (F i)\ninst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)\ninst✝⁴ : (i : ι) → NormedAddCommGroup (G i)\ninst✝³ : (i : ι) → NormedSpace 𝕜 (G i)\ninst✝² : NormedAddCommGroup H\ninst✝¹ : NormedSpace 𝕜 H\nf : E → ContinuousMultilinearMap 𝕜 G H\ng : (i : ι) → E → F i →L[𝕜] G i\ns : Set E\nx : E\ninst✝ : Finite ι\nhf : DifferentiableWithinAt 𝕜 f s x\nhg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x\nval✝ : Fintype ι\n⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x",
+    "prose": "We apply the classical tactic to handle any potential non-classical reasoning.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": []
+   },
+   {
+    "file": "corpus_real/311ca9153f93.lean",
+    "theorem": "DifferentiableWithinAt.continuousMultilinearMapCompContinuousLinearMap",
+    "step_id": "S3",
+    "lean": "exact hf.hasFDerivWithinAt.continuousMultilinearMapCompContinuousLinearMap (fun i ↦ (hg i).hasFDerivWithinAt) |>.differentiableWithinAt",
+    "goal_before": "case intro\n𝕜 : Type u_1\nι : Type u_2\nE : Type u_3\nF : ι → Type u_4\nG : ι → Type u_5\nH : Type u_6\ninst✝⁹ : NontriviallyNormedField 𝕜\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedSpace 𝕜 E\ninst✝⁶ : (i : ι) → NormedAddCommGroup (F i)\ninst✝⁵ : (i : ι) → NormedSpace 𝕜 (F i)\ninst✝⁴ : (i : ι) → NormedAddCommGroup (G i)\ninst✝³ : (i : ι) → NormedSpace 𝕜 (G i)\ninst✝² : NormedAddCommGroup H\ninst✝¹ : NormedSpace 𝕜 H\nf : E → ContinuousMultilinearMap 𝕜 G H\ng : (i : ι) → E → F i →L[𝕜] G i\ns : Set E\nx : E\ninst✝ : Finite ι\nhf : DifferentiableWithinAt 𝕜 f s x\nhg : ∀ (i : ι), DifferentiableWithinAt 𝕜 (g i) s x\nval✝ : Fintype ι\n⊢ DifferentiableWithinAt 𝕜 (fun x => (f x).compContinuousLinearMap fun x_1 => g x_1 x) s x",
+    "prose": "We use the fact that hf has an FDerivWithinAt, and apply the continuousMultilinearMapCompContinuousLinearMap method to it. We then use the differentiableWithinAt property of the resulting function.",
+    "conditions": [
+     "first"
+    ],
+    "verifier_errors_first": [
+     "UNGROUNDED_CITATION"
+    ]
+   }
+  ]
  }
 ]
