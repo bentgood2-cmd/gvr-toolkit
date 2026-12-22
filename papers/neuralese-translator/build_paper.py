@@ -204,6 +204,10 @@ def headline():
         b = RD["A21"]
         s += (f"On a third released model trained by a different method (Coconut), the frozen translator identified {b['identified']['k']}/{b['identified']['n']} gloss units and "
               f"rejected every decoy, but the gold-free monitor did not transfer (AUROC {b['auroc_v2']:.2f}). ")
+    if "A22" in RD:
+        b = RD["A22"]
+        s += (f"A monitor built for Coconut from positive evidence held on fresh problems: at equal solution length an explained thought multiplied the odds of a "
+              f"correct answer by {b['mh_c1_steps']['OR']:.1f}, and with one lens feature its AUROC was {b['auroc_c2']:.2f}. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

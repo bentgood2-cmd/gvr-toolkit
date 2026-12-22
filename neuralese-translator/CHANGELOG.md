@@ -2,6 +2,12 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.23.0 — Amendment 22: a monitor for Coconut
+- `coconut/analyze_a22.py`: c1 = thought values that are not copied question numbers and have a Tier R gloss; c2 = c1 + answer-in-thoughts.
+  Frozen A21 runner (byte-identical), 400 further GSM8k problems unseen by Coconut, run once.
+- Held-out: OR 3.575 (2.183–5.853) at equal reference length; within-stratum AUROC 0.6683 (c1), 0.7003 (c2);
+  overall AUROC 0.7097 (c2) vs 0.6547 (difficulty). T1–T7 confirmed.
+
 ## 0.22.0 — Amendment 21: a third released model, Coconut (GPT-2)
 - `coconut/latent_runner.py`: an explicit model adapter (prefix / latent loop / decode / lens copied from `audit.py`) and audit11's
   loop copied to call it; no module substitution. Tests: identical to A14's frozen rows with a CODI-GPT2 adapter; within 2e-5 of an

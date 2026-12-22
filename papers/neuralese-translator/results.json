@@ -9476,6 +9476,159 @@
     "n": 40,
     "p": 4.267600335041588e-12
    }
+  },
+  "A22": {
+   "split": "heldout",
+   "n": 400,
+   "accuracy": {
+    "k": 129,
+    "n": 400,
+    "pct": 32.25,
+    "ci": [
+     27.86,
+     36.98
+    ]
+   },
+   "auroc_c1": 0.6352,
+   "auroc_c2": 0.7097,
+   "auroc_difficulty_occ": 0.6547,
+   "strat_auc_c1_steps": 0.6683,
+   "strat_auc_c1_occ": 0.6413,
+   "strat_auc_c2_steps": 0.7003,
+   "strat_auc_c2_occ": 0.7082,
+   "mh_c1_steps": {
+    "OR": 3.575,
+    "ci": [
+     2.183,
+     5.853
+    ]
+   },
+   "tables_c1_steps": {
+    "1": [
+     2,
+     0,
+     2,
+     8
+    ],
+    "2": [
+     38,
+     6,
+     29,
+     39
+    ],
+    "3": [
+     20,
+     27,
+     15,
+     53
+    ],
+    "4": [
+     8,
+     30,
+     5,
+     38
+    ],
+    "5": [
+     5,
+     25,
+     5,
+     45
+    ]
+   },
+   "mh_c1_occ": {
+    "OR": 2.751,
+    "ci": [
+     1.743,
+     4.342
+    ]
+   },
+   "tables_c1_occ": {
+    "0": [
+     0,
+     0,
+     4,
+     7
+    ],
+    "1": [
+     7,
+     8,
+     4,
+     14
+    ],
+    "2": [
+     25,
+     12,
+     15,
+     27
+    ],
+    "3": [
+     25,
+     23,
+     22,
+     45
+    ],
+    "4": [
+     12,
+     19,
+     5,
+     41
+    ],
+    "5": [
+     0,
+     15,
+     5,
+     20
+    ],
+    "6": [
+     4,
+     11,
+     1,
+     29
+    ]
+   },
+   "acc_c1_present": {
+    "k": 73,
+    "n": 161,
+    "pct": 45.34,
+    "ci": [
+     37.85,
+     53.05
+    ]
+   },
+   "acc_c1_absent": {
+    "k": 56,
+    "n": 239,
+    "pct": 23.43,
+    "ci": [
+     18.51,
+     29.2
+    ]
+   },
+   "mh_refuted_steps": {
+    "OR": 0.718,
+    "ci": [
+     0.313,
+     1.646
+    ]
+   },
+   "identified": {
+    "k": 170,
+    "n": 170,
+    "pct": 100.0,
+    "ci": [
+     97.79,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 144,
+    "n": 144,
+    "pct": 100.0,
+    "ci": [
+     97.4,
+     100.0
+    ]
+   }
   }
  },
  "training": {
@@ -11903,11 +12056,94 @@
      3.115
     ]
    }
+  },
+  {
+   "id": "T1",
+   "round": "A22",
+   "text": "Within-stratum AUROC of c1 (reference steps) ≥ 0.58",
+   "verdict": "confirmed",
+   "observed": 0.6683
+  },
+  {
+   "id": "T2",
+   "round": "A22",
+   "text": "MH OR (c1 > 0, by reference steps) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 3.575,
+    "ci": [
+     2.183,
+     5.853
+    ]
+   }
+  },
+  {
+   "id": "T3",
+   "round": "A22",
+   "text": "MH OR (c1 > 0, by number count) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 2.751,
+    "ci": [
+     1.743,
+     4.342
+    ]
+   }
+  },
+  {
+   "id": "T4",
+   "round": "A22",
+   "text": "Within-stratum AUROC of c2 (reference steps) ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.7003
+  },
+  {
+   "id": "T5",
+   "round": "A22",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 170,
+    "n": 170,
+    "pct": 100.0,
+    "ci": [
+     97.79,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "T6",
+   "round": "A22",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 144,
+    "n": 144,
+    "pct": 100.0,
+    "ci": [
+     97.4,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "T7",
+   "round": "A22",
+   "text": "MH OR (refuted present, by steps) CI contains 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.718,
+    "ci": [
+     0.313,
+     1.646
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 142,
-  "confirmed": 118,
+  "total": 149,
+  "confirmed": 125,
   "falsified": 24
  }
 }

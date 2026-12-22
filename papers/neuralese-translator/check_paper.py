@@ -329,6 +329,18 @@ if 'A21' in RD:
     o = x21['mh_refuted_steps']; need(paper, f"{o['OR']:g} (95% CI {o['ci'][0]:g}–{o['ci'][1]:g})", label='A21 refuted OR')
     need(paper, f"Its AUROC was {x21['auroc_v2']:.2f}", label='A21 AUROC')
 
+# ---- A22: Coconut monitor ----
+if 'A22' in RD:
+    x22 = RD['A22']
+    def f22(x): return f"{p(x)}% ({kn(x)})"
+    def o22(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    need(paper, f"| {f22(x22['acc_c1_present'])} / {f22(x22['acc_c1_absent'])} |", label='Table 19 acc')
+    for key in ('mh_c1_steps', 'mh_c1_occ', 'mh_refuted_steps'):
+        need(paper, f"| {o22(x22[key])} |", label=f'Table 19 {key}')
+    need(paper, f"| {x22['strat_auc_c1_steps']:.4f} / {x22['strat_auc_c2_steps']:.4f} |", label='Table 19 strat')
+    need(paper, f"| {x22['auroc_c1']:.4f} / {x22['auroc_c2']:.4f} / {x22['auroc_difficulty_occ']:.4f} |", label='Table 19 auroc')
+    need(paper, f"| {f22(x22['identified'])} / {f22(x22['decoys_rejected'])} |", label='Table 19 ident')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')
