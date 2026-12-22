@@ -360,6 +360,31 @@ if 'A23' in RD:
     need(paper, f"by {x23['mh_refuted_steps']['OR']:g} at equal solution length", label='A23 refuted OR text')
     need(paper, f"{p(x23['distractor_wrong'])}% of Coconut's verified thoughts on wrong answers", label='abstract A23 distractor')
 
+# ---- A24: Coconut monitor on both datasets; repair ----
+if 'A24' in RD:
+    x24 = RD['A24']; g24, s24 = x24['gsm8k'], x24['svamp']
+    def f24(x): return f"{p(x)}% ({kn(x)})"
+    def o24(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    need(paper, f"| Accuracy | {f24(g24['accuracy'])} | {f24(s24['accuracy'])} |", label='Table 21 acc')
+    need(paper, f"| {g24['strat_c2']:.4f} / {g24['strat_c2_minus_ref']:.4f} | {s24['strat_c2']:.4f} / {s24['strat_c2_minus_ref']:.4f} |", label='Table 21 strat')
+    need(paper, f"| {g24['auroc_c2']:.4f} / {g24['auroc_difficulty_occ']:.4f} | {s24['auroc_c2']:.4f} / {s24['auroc_difficulty_occ']:.4f} |", label='Table 21 auroc')
+    need(paper, f"| {o24(g24['mh_c1_steps'])} | {o24(s24['mh_c1_steps'])} |", label='Table 21 OR')
+    gr, sr = g24['repair_rf'], s24['repair_rf']
+    need(paper, f"| {gr['w2r']} / {gr['r2w']} | {sr['w2r']} / {sr['r2w']} |", label='Table 21 repair')
+    need(paper, f"| {f24(gr['acc_after'])} | {f24(sr['acc_after'])} |", label='Table 21 acc after')
+    need(paper, f"| {f24(g24['gold_in_thoughts_wrong'])} | {f24(s24['gold_in_thoughts_wrong'])} |", label='Table 21 gold in thoughts')
+    need(paper, f"{f24(x24['identified'])} of gloss units were identified and {f24(x24['decoys_rejected'])} of testable decoys", label='Table 21 pooled')
+    need(paper, f"broke {gr['r2w']} correct answers and fixed none (sign test p = {gr['sign_p_break']:.1e}, X5)", label='A24 X5 text')
+    need(paper, f"fixed {sr['w2r']} answers and broke {sr['r2w']} (X4)", label='A24 X4 text')
+    need(paper, f"with p = {sr['sign_p_fix']:.2f} the gain", label='A24 X4 p')
+    need(paper, f"accuracy fell from {p(gr['acc_before'])}% to {p(gr['acc_after'])}%", label='A24 acc drop')
+    need(paper, f"only {p(g24['gold_in_thoughts_wrong'])}% of the time on GSM8k and {p(s24['gold_in_thoughts_wrong'])}% on SVAMP", label='A24 X6 text')
+    need(paper, f"only {p(g24['gold_in_thoughts_wrong'])}% (GSM8k) and {p(s24['gold_in_thoughts_wrong'])}% (SVAMP)", label='abstract A24')
+    need(paper, f"broke {gr['r2w']} correct GSM8k answers and fixed none", label='abstract A24 repair')
+    e = x24['exploratory_codi']; dr = x24['dev_repair']
+    need(paper, f"scored {e['gsm8k']['c2']['strat']:g} on GSM8k and {e['svamp']['c2']['strat']:g} on SVAMP, against {e['gsm8k']['v2']['strat']:g} and {e['svamp']['v2']['strat']:g}", label='A24 CODI exploratory')
+    need(paper, f"gained {dr['svamp']['net']} of {dr['svamp']['n']} SVAMP answers and lost {-dr['gsm8k']['net']} of {dr['gsm8k']['n']} GSM8k answers", label='A24 dev repair')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

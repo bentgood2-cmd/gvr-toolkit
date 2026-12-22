@@ -391,6 +391,17 @@ if os.path.exists(a23p):
     for p in X['predictions']:          # verdicts computed by coconut_svamp/analyze_a23.py
         preds.append(dict(id=p['id'], round='A23', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A24: Coconut monitor on both datasets; answer repair ----------------
+a24p = os.path.join(ND, 'coconut_repair', 'results', 'a24_heldout_results.json')
+if os.path.exists(a24p):
+    X = json.load(open(a24p))
+    R['rounds']['A24'] = {k: v for k, v in X.items() if k != 'predictions'}
+    R['rounds']['A24']['exploratory_codi'] = json.load(open(os.path.join(ND, 'coconut_repair', 'a24_exploratory_codi.json')))
+    R['rounds']['A24']['dev_repair'] = {d: v['rules']['Rf_max_c1_if_not_in'] | dict(n=v['n'])
+                                        for d, v in json.load(open(os.path.join(ND, 'coconut_repair', 'a24_exploratory_repair.json'))).items()}
+    for p in X['predictions']:          # verdicts computed by coconut_repair/analyze_a24.py
+        preds.append(dict(id=p['id'], round='A24', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

@@ -212,6 +212,11 @@ def headline():
         b = RD["A23"]
         s += (f"Run unchanged on SVAMP, out of distribution, that monitor held (AUROC {b['auroc_c2']:.2f} against {b['auroc_difficulty_occ']:.2f} for difficulty), and "
               f"{pct(b['distractor_wrong'])}% of Coconut's verified thoughts on wrong answers used a needless number, against {pct(b['distractor_right'])}% on right ones. ")
+    if "A24" in RD:
+        b = RD["A24"]; gr = b["gsm8k"]["repair_rf"]
+        s += (f"On Coconut's last fresh problems the monitor held on both datasets, but answers could not be repaired from the thoughts: the right answer was in a thought "
+              f"on only {pct(b['gsm8k']['gold_in_thoughts_wrong'])}% (GSM8k) and {pct(b['svamp']['gold_in_thoughts_wrong'])}% (SVAMP) of wrong answers, and answering with a verified "
+              f"thought value broke {gr['r2w']} GSM8k answers and fixed {gr['w2r']}. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

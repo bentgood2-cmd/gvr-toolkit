@@ -2,6 +2,14 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.25.0 — Amendment 24: the last fresh Coconut problems; answer repair
+- `coconut_repair/`: development exploration on rows already seen (combined monitors, A19's unit check, Coconut's monitor on CODI-GPT2,
+  six repair rules and a number-count gate; all listed in the pre-registration with their numbers). Repair rule Rf: if the decoded
+  answer equals no thought reading, answer with the largest c1 value. `analyze_a24.py check` reproduces every development number.
+- Held-out (the last 219 GSM8k and 300 SVAMP problems unseen by Coconut, run once): within-stratum AUROC of c2 0.6451 / 0.7673;
+  repair fixed 0 / broke 25 on GSM8k (p = 3.0e-08), fixed 5 / broke 3 on SVAMP (p = 0.36); right answer among the thoughts on
+  8.11% / 13.99% of wrong answers; 214/214 units identified, decoys 204/204. X1–X8 confirmed (X4 in direction only).
+
 ## 0.24.0 — Amendment 23: Coconut's monitor on SVAMP
 - `coconut_svamp/`: A22's c1/c2 and the frozen A21 runner (byte-identical) on SVAMP, passed to `translate()` as its data loader
   (no module replaced); `analyze_a23.py` reproduces A22's numbers exactly on A22's rows. Predictions written before any Coconut
