@@ -361,6 +361,20 @@ if os.path.exists(a20p):
     for p in X['predictions']:          # verdicts computed by gsmplus/analyze_a20.py
         preds.append(dict(id=p['id'], round='A20', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A21: a third released model, Coconut (GPT-2) ----------------
+a21p = os.path.join(ND, 'coconut', 'results', 'a21_heldout_results.json')
+if os.path.exists(a21p):
+    X = json.load(open(a21p))
+    R['rounds']['A21'] = {k: v for k, v in X.items() if k != 'predictions'}
+    units = {}
+    for m in X['misses']: units.setdefault((m['problem'], m['value']), []).append(m['route'])
+    if units:
+        k, n = sum(any(v) for v in units.values()), len(units)
+        pc = X['route_control']['k'] / max(1, X['route_control']['n'])
+        R['rounds']['A21']['miss_units'] = dict(k=k, n=n, p=sum(math.comb(n, i) * pc ** i * (1 - pc) ** (n - i) for i in range(k, n + 1)))
+    for p in X['predictions']:          # verdicts computed by coconut/analyze_a21.py
+        preds.append(dict(id=p['id'], round='A21', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

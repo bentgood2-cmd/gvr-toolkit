@@ -38,3 +38,6 @@ the Hugging Face copy jon-tow/open-english-wordnet-synset-2023. The data are not
 
 Round A20 (`neuralese-translator/gsmplus/`) reads GSM-Plus (Li et al., ACL 2024; new contributions CC BY-SA 4.0) from the
 Hugging Face dataset qintongli/GSM-Plus. Its text is not included; only item indices, results and a hash of the file are.
+
+Round A21 (`neuralese-translator/coconut/`) runs the released ModalityDance/latent-tts-coconut checkpoint (Coconut on GPT-2,
+MIT; LatentTTS, arXiv:2510.07745). The weights are not included; a hash is. Its reference code is facebookresearch/coconut (MIT).

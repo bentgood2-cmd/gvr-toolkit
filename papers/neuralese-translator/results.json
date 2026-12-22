@@ -8760,6 +8760,722 @@
      ]
     }
    ]
+  },
+  "A21": {
+   "split": "heldout",
+   "n": 400,
+   "accuracy": {
+    "k": 143,
+    "n": 400,
+    "pct": 35.75,
+    "ci": [
+     31.21,
+     40.56
+    ]
+   },
+   "tierR_glosses": 399,
+   "tierC_glosses": 128,
+   "problems_tierC": {
+    "k": 60,
+    "n": 143,
+    "pct": 41.96,
+    "ci": [
+     34.18,
+     50.15
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 86,
+    "n": 104,
+    "pct": 82.69,
+    "ci": [
+     74.29,
+     88.76
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 181,
+    "n": 278,
+    "pct": 65.11,
+    "ci": [
+     59.33,
+     70.47
+    ]
+   },
+   "identified": {
+    "k": 168,
+    "n": 168,
+    "pct": 100.0,
+    "ci": [
+     97.76,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 162,
+    "n": 162,
+    "pct": 100.0,
+    "ci": [
+     97.68,
+     100.0
+    ]
+   },
+   "route_misses": {
+    "k": 94,
+    "n": 94,
+    "pct": 100.0,
+    "ci": [
+     96.07,
+     100.0
+    ]
+   },
+   "route_control": {
+    "k": 1691,
+    "n": 3580,
+    "pct": 47.23,
+    "ci": [
+     45.6,
+     48.87
+    ]
+   },
+   "binomial_p": 2.4015664601581187e-31,
+   "misses": [
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "7",
+     "route": true
+    },
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "((7 + 7) - 7)",
+     "route": true
+    },
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "((7 * 7) / 7)",
+     "route": true
+    },
+    {
+     "problem": 366,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "50",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "((50 + 50) - 50)",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "((50 * 50) / 50)",
+     "route": true
+    },
+    {
+     "problem": 381,
+     "value": 9.0,
+     "expr": "9",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "21",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 + 21) - 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 * 21) / 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 + 21) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((2° * 21) - 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(2° + (21 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(2° * (21 / 2°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(7° + (21 - 7°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(7° * (21 / 7°))",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 + 3) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 48.0,
+     "expr": "((12 * 3) + 12)",
+     "route": true
+    },
+    {
+     "problem": 543,
+     "value": 10.0,
+     "expr": "(0.5 * 20)",
+     "route": true
+    },
+    {
+     "problem": 560,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 571,
+     "value": 4.0,
+     "expr": "4",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 700,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 717,
+     "value": 6.0,
+     "expr": "6",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 730,
+     "value": 30.0,
+     "expr": "30",
+     "route": true
+    },
+    {
+     "problem": 770,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 786,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "10",
+     "route": null
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": null
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": null
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 839,
+     "value": 25.0,
+     "expr": "25",
+     "route": true
+    },
+    {
+     "problem": 839,
+     "value": 25.0,
+     "expr": "((25 + 25) - 25)",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "((5 + 5) - 5)",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "((5 * 5) / 5)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 + 20) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((2° * 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "(2° + (20 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "6",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "((6 + 6) - 6)",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "((6 * 6) / 6)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "13",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 + 13) - 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 * 13) / 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 + 13) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((2° * 13) - 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "(2° + (13 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 20.0,
+     "expr": "(13 + 7)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((13 + 7) + 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((13 + 13) + 7)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((2° * 13) + 7)",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 + 15) - 15)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 * 15) / 15)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 + 15) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((2° * 15) - 15)",
+     "route": true
+    },
+    {
+     "problem": 1108,
+     "value": 7.0,
+     "expr": "7",
+     "route": true
+    },
+    {
+     "problem": 1114,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 + 20) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((2° * 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "(2° + (20 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 1150,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 1184,
+     "value": 18.0,
+     "expr": "18",
+     "route": true
+    },
+    {
+     "problem": 1184,
+     "value": 18.0,
+     "expr": "((18 + 18) - 18)",
+     "route": true
+    },
+    {
+     "problem": 1185,
+     "value": 32.0,
+     "expr": "(4 * 8)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 12.0,
+     "expr": "12",
+     "route": true
+    },
+    {
+     "problem": 1257,
+     "value": 2.0,
+     "expr": "2",
+     "route": true
+    },
+    {
+     "problem": 1281,
+     "value": 20.0,
+     "expr": "(60° * (4 / 12°))",
+     "route": true
+    }
+   ],
+   "auroc_v2": 0.5809,
+   "auroc_difficulty_occ": 0.633,
+   "mh_refuted_steps": {
+    "OR": 1.212,
+    "ci": [
+     0.471,
+     3.115
+    ]
+   },
+   "tables_refuted_steps": {
+    "1": [
+     8,
+     15,
+     0,
+     2
+    ],
+    "2": [
+     48,
+     44,
+     5,
+     3
+    ],
+    "3": [
+     45,
+     66,
+     1,
+     2
+    ],
+    "4": [
+     28,
+     54,
+     2,
+     6
+    ],
+    "5": [
+     6,
+     64,
+     0,
+     1
+    ]
+   },
+   "mh_verified_steps": {
+    "OR": 2.004,
+    "ci": [
+     1.268,
+     3.167
+    ]
+   },
+   "miss_units": {
+    "k": 39,
+    "n": 40,
+    "p": 4.267600335041588e-12
+   }
   }
  },
  "training": {
@@ -11080,11 +11796,118 @@
      86.32
     ]
    }
+  },
+  {
+   "id": "Z1",
+   "round": "A21",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 168,
+    "n": 168,
+    "pct": 100.0,
+    "ci": [
+     97.76,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "Z2",
+   "round": "A21",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 162,
+    "n": 162,
+    "pct": 100.0,
+    "ci": [
+     97.68,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "Z3",
+   "round": "A21",
+   "text": "Concept precision of scorable Tier C glosses ≥ 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 86,
+    "n": 104,
+    "pct": 82.69,
+    "ci": [
+     74.29,
+     88.76
+    ]
+   }
+  },
+  {
+   "id": "Z4",
+   "round": "A21",
+   "text": "Tier C glosses on ≥ 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 60,
+    "n": 143,
+    "pct": 41.96,
+    "ci": [
+     34.18,
+     50.15
+    ]
+   }
+  },
+  {
+   "id": "Z5",
+   "round": "A21",
+   "text": "Misses route-valid more often than the control (binomial p < 0.01, ≥ 5 misses)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 2.4015664601581187e-31,
+    "misses": {
+     "k": 94,
+     "n": 94,
+     "pct": 100.0,
+     "ci": [
+      96.07,
+      100.0
+     ]
+    },
+    "control": {
+     "k": 1691,
+     "n": 3580,
+     "pct": 47.23,
+     "ci": [
+      45.6,
+      48.87
+     ]
+    }
+   }
+  },
+  {
+   "id": "Z6",
+   "round": "A21",
+   "text": "Monitor v2 AUROC ≥ 0.60",
+   "verdict": "falsified",
+   "observed": 0.5809
+  },
+  {
+   "id": "Z7",
+   "round": "A21",
+   "text": "MH OR (refuted, by steps) CI upper < 1",
+   "verdict": "falsified",
+   "observed": {
+    "OR": 1.212,
+    "ci": [
+     0.471,
+     3.115
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 135,
-  "confirmed": 113,
-  "falsified": 22
+  "total": 142,
+  "confirmed": 118,
+  "falsified": 24
  }
 }

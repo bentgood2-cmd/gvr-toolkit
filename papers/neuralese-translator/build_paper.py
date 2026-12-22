@@ -200,6 +200,10 @@ def headline():
         b = RD["A20"]
         s += (f"An inserted irrelevant sentence flipped {pct(b['flip_rate'])}% of CODI-GPT2's solved GSM8k problems to wrong answers; its verified thoughts often took up "
               f"the inserted number, but the signals separated flipped from intact answers only weakly. ")
+    if "A21" in RD:
+        b = RD["A21"]
+        s += (f"On a third released model trained by a different method (Coconut), the frozen translator identified {b['identified']['k']}/{b['identified']['n']} gloss units and "
+              f"rejected every decoy, but the gold-free monitor did not transfer (AUROC {b['auroc_v2']:.2f}). ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

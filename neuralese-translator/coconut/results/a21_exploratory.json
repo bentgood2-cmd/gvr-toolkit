@@ -1,0 +1,25 @@
+{
+ "miss_units": 40,
+ "copy_units": 34,
+ "other_units": 6,
+ "other_route_valid": 6,
+ "other_p": 0.011106148745716775,
+ "tierR_bare": 52,
+ "tierR_total": 399,
+ "refuted_correct": [
+  135,
+  143
+ ],
+ "refuted_wrong": [
+  243,
+  257
+ ],
+ "verified_correct": [
+  60,
+  143
+ ],
+ "verified_wrong": [
+  65,
+  257
+ ]
+}

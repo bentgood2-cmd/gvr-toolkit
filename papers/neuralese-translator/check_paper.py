@@ -4,7 +4,7 @@ Run compute_results.py and build_paper.py first. Exit 1 on any mismatch. Each ch
 computed results and requires it to occur in the document; numbers are never copied into this file by hand.
 Modelled on papers/lean-humanizer/check_paper.py.
 """
-import json, re
+import json, os, re
 import os
 import sys
 
@@ -315,6 +315,19 @@ if 'A20' in RD:
         need(paper, f20(x20[key]), label=f'Table 17 {key}')
     o = x20['mh_refuted_steps']; need(paper, f"| {o['OR']:g} (95% CI {o['ci'][0]:g}–{o['ci'][1]:g}) |", label='Table 17 OR')
     need(paper, f"p = {x20['uses_fisher_p']:.3f}", label='A20 p')
+
+# ---- A21: Coconut ----
+if 'A21' in RD:
+    x21 = RD['A21']; x13 = RD['A13']
+    ex21 = json.load(open(os.path.join(ND, 'coconut', 'results', 'a21_exploratory.json')))
+    def f21(x): return f"{p(x)}% ({kn(x)})"
+    for key in ('accuracy', 'identified', 'decoys_rejected', 'problems_tierC', 'concept_precision_tierC', 'route_misses', 'route_control'):
+        need(paper, f"| {f21(x13[key])} | {f21(x21[key])} |", label=f'Table 18 {key}')
+    need(paper, f"p = {x21['binomial_p']:.1e}", label='A21 route p')
+    need(paper, f"Of the {ex21['miss_units']} missed quantities, {ex21['copy_units']} are a thought holding a number", label='A21 copies')
+    need(paper, f"gives p = {ex21['other_p']:.3f}", label='A21 other p')
+    o = x21['mh_refuted_steps']; need(paper, f"{o['OR']:g} (95% CI {o['ci'][0]:g}–{o['ci'][1]:g})", label='A21 refuted OR')
+    need(paper, f"Its AUROC was {x21['auroc_v2']:.2f}", label='A21 AUROC')
 
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])

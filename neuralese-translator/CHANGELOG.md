@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.22.0 — Amendment 21: a third released model, Coconut (GPT-2)
+- `coconut/latent_runner.py`: an explicit model adapter (prefix / latent loop / decode / lens copied from `audit.py`) and audit11's
+  loop copied to call it; no module substitution. Tests: identical to A14's frozen rows with a CODI-GPT2 adapter; within 2e-5 of an
+  independent no-cache Coconut implementation. Dev accuracy 34.0% (paper 34.1%).
+- Held-out (400 GSM8k problems): 168/168 units identified, decoys 162/162, Tier C on 41.96% of correct problems,
+  concept precision 86/104; monitor AUROC 0.5809, refuted OR 1.212. Z1–Z5 confirmed; Z6, Z7 falsified.
+
 ## 0.21.0 — Amendment 20: inserted distractors (GSM-Plus, CODI-GPT2)
 - `gsmplus/`: GSM-Plus distraction insertion as GSM8k-format items mapped to their seeds; inserted numbers from the seed
   (`inserted.py`); `monitor_stats_v2.py` fixes A19's zero-odds-ratio defect (regression test on A19's tables; earlier rounds unchanged);
