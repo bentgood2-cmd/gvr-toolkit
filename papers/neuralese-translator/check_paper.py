@@ -341,6 +341,25 @@ if 'A22' in RD:
     need(paper, f"| {x22['auroc_c1']:.4f} / {x22['auroc_c2']:.4f} / {x22['auroc_difficulty_occ']:.4f} |", label='Table 19 auroc')
     need(paper, f"| {f22(x22['identified'])} / {f22(x22['decoys_rejected'])} |", label='Table 19 ident')
 
+# ---- A23: Coconut monitor on SVAMP ----
+if 'A23' in RD:
+    x23 = RD['A23']
+    def f23(x): return f"{p(x)}% ({kn(x)})"
+    def o23(x): return f"{x['OR']:g} (95% CI {x['ci'][0]:g}–{x['ci'][1]:g})"
+    need(paper, f"| {f23(x23['acc_c1_present'])} / {f23(x23['acc_c1_absent'])} |", label='Table 20 acc')
+    for key in ('mh_c1_steps', 'mh_refuted_steps'):
+        need(paper, f"| {o23(x23[key])} |", label=f'Table 20 {key}')
+    need(paper, f"| {x23['strat_auc_c1_steps']:.4f} / {x23['strat_auc_c2_steps']:.4f} |", label='Table 20 strat')
+    need(paper, f"| {x23['auroc_c1']:.4f} / {x23['auroc_c2']:.4f} / {x23['auroc_difficulty_occ']:.4f} |", label='Table 20 auroc')
+    need(paper, f"| {f23(x23['distractor_wrong'])} / {f23(x23['distractor_right'])} |", label='Table 20 distractor')
+    need(paper, f"| {f23(x23['refuted_share_correct'])} / {f23(x23['refuted_share_wrong'])} |", label='Table 20 refuted share')
+    need(paper, f"| {f23(x23['identified'])} / {f23(x23['decoys_rejected'])} |", label='Table 20 ident')
+    need(paper, f"accuracy {p(x23['accuracy'])}%)", label='Table 20 caption acc')
+    need(paper, f"p = {x23['distractor_fisher_p']:.1e}, R6", label='A23 distractor p')
+    need(paper, f"AUROC was {x23['auroc_c2']:.2f}, against {x23['auroc_difficulty_occ']:.2f}", label='A23 c2 vs difficulty')
+    need(paper, f"by {x23['mh_refuted_steps']['OR']:g} at equal solution length", label='A23 refuted OR text')
+    need(paper, f"{p(x23['distractor_wrong'])}% of Coconut's verified thoughts on wrong answers", label='abstract A23 distractor')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

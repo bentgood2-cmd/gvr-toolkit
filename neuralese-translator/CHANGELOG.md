@@ -2,6 +2,14 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.24.0 — Amendment 23: Coconut's monitor on SVAMP
+- `coconut_svamp/`: A22's c1/c2 and the frozen A21 runner (byte-identical) on SVAMP, passed to `translate()` as its data loader
+  (no module replaced); `analyze_a23.py` reproduces A22's numbers exactly on A22's rows. Predictions written before any Coconut
+  output on SVAMP; 600 held-out problems, run once.
+- Held-out: accuracy 34.83%; OR 3.23 (2.252–4.633) for c1 at equal reference length; AUROC c2 0.8070 vs 0.7330 (difficulty);
+  distractor use on verified units 35/117 wrong vs 4/107 right (p = 6.9e-08); 252/252 units identified, decoys 187/187.
+  R1–R6 confirmed; R7 falsified (refuted-value OR 0.197, CI 0.124–0.313: informative on SVAMP, unlike GSM8k).
+
 ## 0.23.0 — Amendment 22: a monitor for Coconut
 - `coconut/analyze_a22.py`: c1 = thought values that are not copied question numbers and have a Tier R gloss; c2 = c1 + answer-in-thoughts.
   Frozen A21 runner (byte-identical), 400 further GSM8k problems unseen by Coconut, run once.

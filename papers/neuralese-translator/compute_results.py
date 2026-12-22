@@ -383,6 +383,14 @@ if os.path.exists(a22p):
     for p in X['predictions']:          # verdicts computed by coconut/analyze_a22.py
         preds.append(dict(id=p['id'], round='A22', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A23: Coconut's monitor on SVAMP ----------------
+a23p = os.path.join(ND, 'coconut_svamp', 'results', 'a23_heldout_results.json')
+if os.path.exists(a23p):
+    X = json.load(open(a23p))
+    R['rounds']['A23'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by coconut_svamp/analyze_a23.py
+        preds.append(dict(id=p['id'], round='A23', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

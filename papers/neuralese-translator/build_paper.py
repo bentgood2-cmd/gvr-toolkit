@@ -208,6 +208,10 @@ def headline():
         b = RD["A22"]
         s += (f"A monitor built for Coconut from positive evidence held on fresh problems: at equal solution length an explained thought multiplied the odds of a "
               f"correct answer by {b['mh_c1_steps']['OR']:.1f}, and with one lens feature its AUROC was {b['auroc_c2']:.2f}. ")
+    if "A23" in RD:
+        b = RD["A23"]
+        s += (f"Run unchanged on SVAMP, out of distribution, that monitor held (AUROC {b['auroc_c2']:.2f} against {b['auroc_difficulty_occ']:.2f} for difficulty), and "
+              f"{pct(b['distractor_wrong'])}% of Coconut's verified thoughts on wrong answers used a needless number, against {pct(b['distractor_right'])}% on right ones. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
