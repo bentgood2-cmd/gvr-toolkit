@@ -406,6 +406,34 @@ if 'A25' in RD:
     need(paper, f"from {p(c25['accuracy'])}% to {p(c25['acc_answered'])}% for Coconut (on {p(c25['coverage'])}% of items) and from {p(d25['accuracy'])}% to {p(d25['acc_answered'])}% for CODI-GPT2 (on {p(d25['coverage'])}%)", label='abstract A25')
     assert c25['ct_correct'] == 0 and d25['ct_correct'] == 0
 
+# ---- A26: isotropic thoughts (SIGReg) ----
+if 'A26' in RD:
+    x26 = RD['A26']; rd26 = x26['readability']
+    def q26(x): return f"{100 * x:.2f}".rstrip('0').rstrip('.')
+    def t26(m, key): return ' / '.join(q26(v) for v in rd26[m][key])
+    need(paper, "| Normality statistic, latents 1 / 2 / 3 (Gaussian samples ≈ 1.0) | " + " | ".join(' / '.join(f"{v:.1f}" for v in rd26[m]['ep']) for m in ('M1', 'M2', 'M7', 'M8')) + " |", label='Table 23 EP')
+    need(paper, "| Logit-lens top-1 (%) | " + " | ".join(t26(m, 'lens_top1') for m in ('M1', 'M2', 'M7', 'M8')) + " |", label='Table 23 lens')
+    need(paper, "| Linear probe fit on dev (%) | " + " | ".join(t26(m, 'probe') for m in ('M1', 'M2', 'M7', 'M8')) + " |", label='Table 23 probe')
+    need(paper, "| Model accuracy | " + " | ".join(q26(rd26[m]['acc']) + '%' for m in ('M1', 'M2', 'M7', 'M8')) + " |", label='Table 23 acc')
+    for key, lab in (('coverage', 'Translation coverage'), ('precision', 'Translation precision')):
+        need(paper, f"| {lab} | — | — | {p(x26['m7'][key])}% ({kn(x26['m7'][key])}) | {p(x26['m8'][key])}% ({kn(x26['m8'][key])}) |", label=f'Table 23 {key}')
+    f7, f8 = x26['m7']['faults'], x26['m8']['faults']
+    need(paper, f"| — | — | {p(f7['random'])}% / {p(f7['off_by_one'])}% | {p(f8['random'])}% / {p(f8['off_by_one'])}% |", label='Table 23 faults')
+    need(paper, f"| Correct glosses rejected | — | — | {p(f7['clean'])}% ({kn(f7['clean'])}) | {p(f8['clean'])}% ({kn(f8['clean'])}) |", label='Table 23 clean')
+    eps = [v for m in ('M7', 'M8') for v in rd26[m]['ep']]
+    need(paper, f"down to {min(eps):.1f}–{max(eps):.1f}, against about 1.0", label='A26 EP range')
+    need(paper, f"from {round(min(rd26['M1']['ep']))}–{round(max(rd26['M1']['ep']))} for M1 and {c(round(min(rd26['M2']['ep'])))}–{c(round(max(rd26['M2']['ep'])))} for M2", label='A26 base EP')
+    for t in ('m7', 'm8'):
+        need(paper, f"{c(x26[t]['precision']['k'])} of {c(x26[t]['precision']['n'])}", label=f'A26 {t} precision text')
+    pr = [v for m in ('M7', 'M8') for v in rd26[m]['probe']]
+    need(paper, f"read {q26(min(pr))}–{q26(max(pr))}% of held-out thoughts", label='A26 probe range')
+    need(paper, f"a linear probe still read {q26(min(pr))}–{q26(max(pr))}% of their thoughts", label='abstract A26 probe')
+    need(paper, f"reading {q26(min(rd26['M7']['lens_top1']))}–{q26(max(rd26['M7']['lens_top1']))}% of thoughts", label='A26 M7 lens')
+    TRUE26 = {'1': '(a o1 b)', '2': '((a o1 b) o2 c)', '3': '(((a o1 b) o2 c) o3 d)'}
+    for t in ('m7', 'm8'):
+        n += 1
+        if x26[t]['vocabulary'] != TRUE26: fails.append(f'A26 {t} discovered vocabulary is not the true chain: {x26[t]["vocabulary"]}')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

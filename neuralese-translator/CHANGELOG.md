@@ -2,6 +2,14 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.27.0 — Amendment 26: isotropic thoughts (SIGReg)
+- `sigreg/`: SIGReg written from LeJEPA's definition (`sigreg.py`; reference code CC BY-NC, not copied); `train_sig.py` fine-tunes
+  M1 → M7 (SIGReg) and M2 → M8 (SIGReg + A1's lens obfuscation); `readability.py` (lens, linear probe, class means, Epps–Pulley);
+  `data/heldout8.json` (1,500 fresh chain problems). Frozen A6 scorer, run once.
+- Held-out: normality statistic 5.2–6.6 (M1 153–426, M2 1,053–1,201; Gaussian ≈ 1.0); M8 lens 0–0.07%, M7 lens 99.07–100%;
+  linear probe 99.67–100% on both; translation 4,454/4,454 (M7) and 4,478/4,479 (M8) correct at 99.38% / 99.8% coverage.
+  SG1–SG8 confirmed. Run defect logged in `sigreg/RUNLOG_A26.md` (freeze check from the wrong directory skipped M7's first run).
+
 ## 0.26.0 — Amendment 25: GSM-Plus, selective answering, unanswerable questions
 - `gsmplus_selective/`: all GSM-Plus items as a GSM8k-format frame (`gsmplus_all.py`; critical-thinking items carry the gold `#### nan`,
   which no answer equals); seed-grouped split (60 dev, 200 held-out seeds × 3 types); Coconut and CODI-GPT2 run once on 600 items each.

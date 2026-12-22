@@ -410,6 +410,20 @@ if os.path.exists(a25p):
     for p in X['predictions']:          # verdicts computed by gsmplus_selective/analyze_a25.py
         preds.append(dict(id=p['id'], round='A25', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A26: isotropic thoughts (SIGReg; M7, M8; heldout8) ----------------
+a26p = os.path.join(ND, 'sigreg', 'results', 'a26_heldout8_results.json')
+if os.path.exists(a26p) and os.path.exists(os.path.join(RES, 'a6_heldout8_m7.json')):
+    X = json.load(open(a26p)); A26 = dict(split='heldout8', readability=X['readability'])
+    for tag in ('m7', 'm8'):
+        g = J(f'a6_heldout8_{tag}.json'); n = g['verifier_new']['translation_correct_items']; o = g['verifier_old']['translation_correct_items']['all']
+        A26[tag] = dict(accuracy=r(g['model_accuracy']), coverage=r(n['all']['coverage']), precision=r(n['all']['precision']),
+                        faults={c: r(f) for c, f in g['verifier_new']['faults'].items()},
+                        old=dict(coverage=r(o['coverage']), precision=r(o['precision'])),
+                        vocabulary={k: (None if v is None else v['E']) for k, v in J(f'a6_dev_{tag}.json')['vocabulary'].items()})
+    R['rounds']['A26'] = A26
+    for p in X['predictions']:          # verdicts computed by sigreg/analyze_a26.py
+        preds.append(dict(id=p['id'], round='A26', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

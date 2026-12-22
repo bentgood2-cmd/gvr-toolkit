@@ -36,8 +36,12 @@ not included; only their versions and a hash of the model files are recorded.
 Round A19 (`neuralese-translator/svamp_units_lex/`) reads Open English WordNet 2023 (CC BY 4.0; McCrae et al., GWC 2019) from
 the Hugging Face copy jon-tow/open-english-wordnet-synset-2023. The data are not included; `lexicon.py` records its hash.
 
-Round A20 (`neuralese-translator/gsmplus/`) reads GSM-Plus (Li et al., ACL 2024; new contributions CC BY-SA 4.0) from the
+Rounds A20 (`neuralese-translator/gsmplus/`) and A25 (`neuralese-translator/gsmplus_selective/`) read GSM-Plus (Li et al., ACL 2024; new contributions CC BY-SA 4.0) from the
 Hugging Face dataset qintongli/GSM-Plus. Its text is not included; only item indices, results and a hash of the file are.
 
 Round A21 (`neuralese-translator/coconut/`) runs the released ModalityDance/latent-tts-coconut checkpoint (Coconut on GPT-2,
 MIT; LatentTTS, arXiv:2510.07745). The weights are not included; a hash is. Its reference code is facebookresearch/coconut (MIT).
+
+Round A26 (`neuralese-translator/sigreg/`) implements SIGReg from its definition in LeJEPA (Balestriero & LeCun,
+arXiv:2511.08544). The reference implementation (rbalestr-lab/lejepa) is licensed CC BY-NC 4.0; it was read, and none of its code
+is included.

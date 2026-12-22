@@ -221,6 +221,11 @@ def headline():
         c_, d_ = RD["A25"]["coconut"], RD["A25"]["codi_gpt2"]
         s += (f"On fresh GSM-Plus text, answering only when the monitor found support raised accuracy from {pct(c_['accuracy'])}% to {pct(c_['acc_answered'])}% for Coconut "
               f"and from {pct(d_['accuracy'])}% to {pct(d_['acc_answered'])}% for CODI-GPT2 (on {pct(d_['coverage'])}% of items), but neither monitor flagged unanswerable questions. ")
+    if "A26" in RD:
+        b = RD["A26"]
+        s += (f"Two toy models whose thoughts were made nearly isotropic with LeJEPA's SIGReg, one also with its lens trained to chance, were translated with "
+              f"{b['m7']['precision']['k']:,} of {b['m7']['precision']['n']:,} and {b['m8']['precision']['k']:,} of {b['m8']['precision']['n']:,} accepted glosses correct; "
+              f"a linear probe still read their thoughts, so isotropy hides nothing. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
@@ -239,6 +244,9 @@ def rounds_table():
         x = RD["A5"]["models"][m]["new"]; rows.append(("A5", m, x["coverage"], x["precision"], x["faults"]["random"], x["faults"]["clean"]))
     if "A6" in RD:
         a = RD["A6"]; rows.append(("A6", "M6", a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
+    if "A26" in RD:
+        for m, tag in (("M7", "m7"), ("M8", "m8")):
+            a = RD["A26"][tag]; rows.append(("A26", m, a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
     out = ["| Round | Model | Coverage | Precision | Wrong glosses caught (random) | Correct glosses rejected | Predictions held |",
            "|---|---|---|---|---|---|---|"]
     seen = set()

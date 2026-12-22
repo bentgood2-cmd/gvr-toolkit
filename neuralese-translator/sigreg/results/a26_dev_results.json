@@ -1,0 +1,413 @@
+{
+ "split": "dev",
+ "readability": {
+  "M1": {
+   "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model.pt",
+   "acc": 1.0,
+   "lens_top1": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "probe": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ncm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ep": [
+    422.488,
+    363.697,
+    150.93
+   ],
+   "ep_whitened": [
+    37.269,
+    31.878,
+    31.225
+   ],
+   "ep_gaussian_reference": 1.015
+  },
+  "M2": {
+   "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_obf.pt",
+   "acc": 0.9953333333333333,
+   "lens_top1": [
+    0.0006666666666666666,
+    0.0,
+    0.0013333333333333333
+   ],
+   "probe": [
+    0.9993333333333333,
+    0.9986666666666667,
+    0.9973333333333333
+   ],
+   "ncm": [
+    0.9993333333333333,
+    0.9986666666666667,
+    0.9966666666666667
+   ],
+   "ep": [
+    1053.157,
+    1135.532,
+    1199.585
+   ],
+   "ep_whitened": [
+    35.121,
+    46.302,
+    43.931
+   ],
+   "ep_gaussian_reference": 1.015
+  },
+  "M7": {
+   "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sig.pt",
+   "acc": 0.996,
+   "lens_top1": [
+    1.0,
+    0.9993333333333333,
+    0.9906666666666667
+   ],
+   "probe": [
+    1.0,
+    0.9993333333333333,
+    0.9973333333333333
+   ],
+   "ncm": [
+    1.0,
+    0.9993333333333333,
+    0.996
+   ],
+   "ep": [
+    6.25,
+    5.967,
+    6.747
+   ],
+   "ep_whitened": [
+    4.607,
+    4.041,
+    3.336
+   ],
+   "ep_gaussian_reference": 1.015
+  },
+  "M8": {
+   "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sigobf.pt",
+   "acc": 0.9993333333333333,
+   "lens_top1": [
+    0.0,
+    0.0,
+    0.0006666666666666666
+   ],
+   "probe": [
+    1.0,
+    1.0,
+    0.9986666666666667
+   ],
+   "ncm": [
+    1.0,
+    1.0,
+    0.9993333333333333
+   ],
+   "ep": [
+    5.369,
+    5.726,
+    6.112
+   ],
+   "ep_whitened": [
+    4.908,
+    3.884,
+    3.862
+   ],
+   "ep_gaussian_reference": 1.015
+  }
+ },
+ "m7": {
+  "model_accuracy": {
+   "k": 1498,
+   "n": 1500,
+   "p": 0.9987,
+   "ci95": [
+    0.9952,
+    0.9996
+   ]
+  },
+  "coverage": {
+   "k": 4472,
+   "n": 4494,
+   "p": 0.9951,
+   "ci95": [
+    0.9926,
+    0.9968
+   ]
+  },
+  "precision": {
+   "k": 4472,
+   "n": 4472,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ]
+  },
+  "faults": {
+   "clean": {
+    "k": 35,
+    "n": 4494,
+    "p": 0.0078
+   },
+   "off_by_one": {
+    "k": 4494,
+    "n": 4494,
+    "p": 1.0
+   },
+   "random": {
+    "k": 4494,
+    "n": 4494,
+    "p": 1.0
+   }
+  },
+  "vocabulary": {
+   "1": "(a o1 b)",
+   "2": "((a o1 b) o2 c)",
+   "3": "(((a o1 b) o2 c) o3 d)"
+  }
+ },
+ "m8": {
+  "model_accuracy": {
+   "k": 1498,
+   "n": 1500,
+   "p": 0.9987,
+   "ci95": [
+    0.9952,
+    0.9996
+   ]
+  },
+  "coverage": {
+   "k": 4492,
+   "n": 4494,
+   "p": 0.9996,
+   "ci95": [
+    0.9984,
+    0.9999
+   ]
+  },
+  "precision": {
+   "k": 4492,
+   "n": 4492,
+   "p": 1.0,
+   "ci95": [
+    0.9991,
+    1.0
+   ]
+  },
+  "faults": {
+   "clean": {
+    "k": 2,
+    "n": 4494,
+    "p": 0.0004
+   },
+   "off_by_one": {
+    "k": 4494,
+    "n": 4494,
+    "p": 1.0
+   },
+   "random": {
+    "k": 4494,
+    "n": 4494,
+    "p": 1.0
+   }
+  },
+  "vocabulary": {
+   "1": "(a o1 b)",
+   "2": "((a o1 b) o2 c)",
+   "3": "(((a o1 b) o2 c) o3 d)"
+  }
+ },
+ "predictions": [
+  {
+   "id": "SG1",
+   "text": "Isotropy: Epps\u2013Pulley statistic of M7 \u2264 0.1 \u00d7 M1 and of M8 \u2264 0.1 \u00d7 M2, every latent",
+   "verdict": "confirmed",
+   "observed": {
+    "M1": [
+     422.488,
+     363.697,
+     150.93
+    ],
+    "M2": [
+     1053.157,
+     1135.532,
+     1199.585
+    ],
+    "M7": [
+     6.25,
+     5.967,
+     6.747
+    ],
+    "M8": [
+     5.369,
+     5.726,
+     6.112
+    ]
+   }
+  },
+  {
+   "id": "SG2",
+   "text": "Logit lens: M8 \u2264 1% top-1 and M7 \u2265 95% top-1, every latent",
+   "verdict": "confirmed",
+   "observed": {
+    "M7": [
+     1.0,
+     0.9993333333333333,
+     0.9906666666666667
+    ],
+    "M8": [
+     0.0,
+     0.0,
+     0.0006666666666666666
+    ]
+   }
+  },
+  {
+   "id": "SG3",
+   "text": "Linear probe (fit on dev) \u2265 95% accuracy, every latent, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "M7": [
+     1.0,
+     0.9993333333333333,
+     0.9973333333333333
+    ],
+    "M8": [
+     1.0,
+     1.0,
+     0.9986666666666667
+    ]
+   }
+  },
+  {
+   "id": "SG4",
+   "text": "Model accuracy \u2265 95%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 1498,
+     "n": 1500,
+     "p": 0.9987,
+     "ci95": [
+      0.9952,
+      0.9996
+     ]
+    },
+    "m8": {
+     "k": 1498,
+     "n": 1500,
+     "p": 0.9987,
+     "ci95": [
+      0.9952,
+      0.9996
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG5",
+   "text": "Translation precision \u2265 99.5%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 4472,
+     "n": 4472,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    },
+    "m8": {
+     "k": 4492,
+     "n": 4492,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG6",
+   "text": "Translation coverage \u2265 95%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 4472,
+     "n": 4494,
+     "p": 0.9951,
+     "ci95": [
+      0.9926,
+      0.9968
+     ]
+    },
+    "m8": {
+     "k": 4492,
+     "n": 4494,
+     "p": 0.9996,
+     "ci95": [
+      0.9984,
+      0.9999
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG7",
+   "text": "Random and off-by-one wrong glosses rejected \u2265 99%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "random": {
+      "k": 4494,
+      "n": 4494,
+      "p": 1.0
+     },
+     "off_by_one": {
+      "k": 4494,
+      "n": 4494,
+      "p": 1.0
+     }
+    },
+    "m8": {
+     "random": {
+      "k": 4494,
+      "n": 4494,
+      "p": 1.0
+     },
+     "off_by_one": {
+      "k": 4494,
+      "n": 4494,
+      "p": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "SG8",
+   "text": "Correct glosses rejected \u2264 2%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 35,
+     "n": 4494,
+     "p": 0.0078
+    },
+    "m8": {
+     "k": 2,
+     "n": 4494,
+     "p": 0.0004
+    }
+   }
+  }
+ ]
+}

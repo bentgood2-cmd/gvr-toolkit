@@ -1,0 +1,14 @@
+M1 {"model": "/home/claude/gvr-toolkit/neuralese-translator/results/model.pt", "acc": 1.0, "lens_top1": [1.0, 1.0, 1.0], "probe": [1.0, 1.0, 1.0], "ncm": [1.0, 1.0, 1.0], "ep": [426.156, 356.079, 152.697], "ep_whitened": [36.817, 31.621, 31.562], "ep_gaussian_reference": 1.015}
+M2 {"model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_obf.pt", "acc": 0.9946666666666667, "lens_top1": [0.0006666666666666666, 0.0, 0.0], "probe": [0.9986666666666667, 0.9966666666666667, 0.996], "ncm": [0.9966666666666667, 0.996, 0.996], "ep": [1053.103, 1140.351, 1200.56], "ep_whitened": [35.583, 44.868, 44.216], "ep_gaussian_reference": 1.015}
+M7 {"model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sig.pt", "acc": 0.996, "lens_top1": [1.0, 0.9993333333333333, 0.9906666666666667], "probe": [1.0, 1.0, 0.9966666666666667], "ncm": [1.0, 1.0, 0.9953333333333333], "ep": [5.726, 5.639, 5.246], "ep_whitened": [4.383, 3.836, 3.162], "ep_gaussian_reference": 1.015}
+M8 {"model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sigobf.pt", "acc": 0.9973333333333333, "lens_top1": [0.0, 0.0, 0.0006666666666666666], "probe": [1.0, 1.0, 0.998], "ncm": [1.0, 0.9993333333333333, 0.9986666666666667], "ep": [5.468, 6.434, 6.589], "ep_whitened": [4.684, 3.939, 4.158], "ep_gaussian_reference": 1.015}
+m7 {"model_accuracy": {"k": 1494, "n": 1500, "p": 0.996, "ci95": [0.9913, 0.9982]}, "coverage": {"k": 4454, "n": 4482, "p": 0.9938, "ci95": [0.991, 0.9957]}, "precision": {"k": 4454, "n": 4454, "p": 1.0, "ci95": [0.9991, 1.0]}, "faults": {"clean": {"k": 38, "n": 4482, "p": 0.0085}, "off_by_one": {"k": 4482, "n": 4482, "p": 1.0}, "random": {"k": 4482, "n": 4482, "p": 1.0}}}
+m8 {"model_accuracy": {"k": 1496, "n": 1500, "p": 0.9973, "ci95": [0.9932, 0.999]}, "coverage": {"k": 4479, "n": 4488, "p": 0.998, "ci95": [0.9962, 0.9989]}, "precision": {"k": 4478, "n": 4479, "p": 0.9998, "ci95": [0.9987, 1.0]}, "faults": {"clean": {"k": 9, "n": 4488, "p": 0.002}, "off_by_one": {"k": 4487, "n": 4488, "p": 0.9998}, "random": {"k": 4488, "n": 4488, "p": 1.0}}}
+SG1 confirmed
+SG2 confirmed
+SG3 confirmed
+SG4 confirmed
+SG5 confirmed
+SG6 confirmed
+SG7 confirmed
+SG8 confirmed
