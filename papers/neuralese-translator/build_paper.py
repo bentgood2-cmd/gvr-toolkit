@@ -217,6 +217,10 @@ def headline():
         s += (f"On Coconut's last fresh problems the monitor held on both datasets, but answers could not be repaired from the thoughts: the right answer was in a thought "
               f"on only {pct(b['gsm8k']['gold_in_thoughts_wrong'])}% (GSM8k) and {pct(b['svamp']['gold_in_thoughts_wrong'])}% (SVAMP) of wrong answers, and answering with a verified "
               f"thought value broke {gr['r2w']} GSM8k answers and fixed {gr['w2r']}. ")
+    if "A25" in RD:
+        c_, d_ = RD["A25"]["coconut"], RD["A25"]["codi_gpt2"]
+        s += (f"On fresh GSM-Plus text, answering only when the monitor found support raised accuracy from {pct(c_['accuracy'])}% to {pct(c_['acc_answered'])}% for Coconut "
+              f"and from {pct(d_['accuracy'])}% to {pct(d_['acc_answered'])}% for CODI-GPT2 (on {pct(d_['coverage'])}% of items), but neither monitor flagged unanswerable questions. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

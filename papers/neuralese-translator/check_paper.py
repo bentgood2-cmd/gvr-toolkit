@@ -385,6 +385,27 @@ if 'A24' in RD:
     need(paper, f"scored {e['gsm8k']['c2']['strat']:g} on GSM8k and {e['svamp']['c2']['strat']:g} on SVAMP, against {e['gsm8k']['v2']['strat']:g} and {e['svamp']['v2']['strat']:g}", label='A24 CODI exploratory')
     need(paper, f"gained {dr['svamp']['net']} of {dr['svamp']['n']} SVAMP answers and lost {-dr['gsm8k']['net']} of {dr['gsm8k']['n']} GSM8k answers", label='A24 dev repair')
 
+# ---- A25: GSM-Plus selective answering ----
+if 'A25' in RD:
+    x25 = RD['A25']; c25, d25 = x25['coconut'], x25['codi_gpt2']
+    def f25(x): return f"{p(x)}% ({kn(x)})"
+    need(paper, f"| Accuracy on answerable items | {f25(c25['accuracy'])} | {f25(d25['accuracy'])} |", label='Table 22 acc')
+    need(paper, f"| {c25['strat_c2']:.4f} / {c25['strat_v2']:.4f} | {d25['strat_v2']:.4f} / {d25['strat_c2']:.4f} |", label='Table 22 strat')
+    need(paper, f"| {f25(c25['coverage'])} | {f25(d25['coverage'])} |", label='Table 22 coverage')
+    need(paper, f"| {f25(c25['acc_answered'])} / {f25(c25['acc_abstained'])} | {f25(d25['acc_answered'])} / {f25(d25['acc_abstained'])} |", label='Table 22 answered')
+    need(paper, f"| {f25(c25['acc_baseline'])} | {f25(d25['acc_baseline'])} |", label='Table 22 baseline')
+    def m25(x): return f"{x:g}".replace('-', '−')   # the paper prints a typographic minus
+    need(paper, f"| {m25(c25['diff_boot_ci'][0])} to {m25(c25['diff_boot_ci'][1])} | {m25(d25['diff_boot_ci'][0])} to {m25(d25['diff_boot_ci'][1])} |", label='Table 22 CI')
+    need(paper, f"| {f25(c25['ct_answered'])} | {f25(d25['ct_answered'])} |", label='Table 22 CT answered')
+    need(paper, f"| {c25['auroc_answerable_vs_ct']:.4f} | {d25['auroc_answerable_vs_ct']:.4f} |", label='Table 22 CT auroc')
+    need(paper, f"{f25(x25['identified'])} of gloss units were identified and {f25(x25['decoys_rejected'])} of testable decoys", label='Table 22 pooled')
+    need(paper, f"(p = {c25['fisher_p']:.1e}, I2)", label='A25 I2 p'); need(paper, f"(p = {d25['fisher_p']:.1e}, I4)", label='A25 I4 p')
+    need(paper, f"beat it by {d25['diff_boot_ci'][0]:g} to {d25['diff_boot_ci'][1]:g} points", label='A25 CODI CI text')
+    need(paper, f"Coconut's beat it by {c25['diff_vs_baseline']:g} points", label='A25 Coconut diff')
+    need(paper, f"Coconut answered {p(c25['ct_answered'])}% of them and CODI-GPT2 {p(d25['ct_answered'])}%", label='A25 CT text')
+    need(paper, f"from {p(c25['accuracy'])}% to {p(c25['acc_answered'])}% for Coconut (on {p(c25['coverage'])}% of items) and from {p(d25['accuracy'])}% to {p(d25['acc_answered'])}% for CODI-GPT2 (on {p(d25['coverage'])}%)", label='abstract A25')
+    assert c25['ct_correct'] == 0 and d25['ct_correct'] == 0
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

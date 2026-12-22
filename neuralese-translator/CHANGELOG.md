@@ -2,6 +2,14 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.26.0 — Amendment 25: GSM-Plus, selective answering, unanswerable questions
+- `gsmplus_selective/`: all GSM-Plus items as a GSM8k-format frame (`gsmplus_all.py`; critical-thinking items carry the gold `#### nan`,
+  which no answer equals); seed-grouped split (60 dev, 200 held-out seeds × 3 types); Coconut and CODI-GPT2 run once on 600 items each.
+- Held-out: answering only when the own monitor ≥ 1 gave 48.6% vs 20.97% (Coconut, coverage 53.5%, p = 5.2e-09) and 72.92% vs
+  30.59% (CODI-GPT2, coverage 24%, p = 2.3e-13); over the fewest-numbers baseline +3.27 (CI −2.62 to 9.45) and 11.72–36.11 points;
+  own monitor beats the other model's on both; unanswerable items not flagged (AUROC 0.5022 / 0.4903). I1–I9 confirmed (I3 in
+  direction only).
+
 ## 0.25.0 — Amendment 24: the last fresh Coconut problems; answer repair
 - `coconut_repair/`: development exploration on rows already seen (combined monitors, A19's unit check, Coconut's monitor on CODI-GPT2,
   six repair rules and a number-count gate; all listed in the pre-registration with their numbers). Repair rule Rf: if the decoded

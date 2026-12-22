@@ -402,6 +402,14 @@ if os.path.exists(a24p):
     for p in X['predictions']:          # verdicts computed by coconut_repair/analyze_a24.py
         preds.append(dict(id=p['id'], round='A24', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A25: GSM-Plus, selective answering, unanswerable items ----------------
+a25p = os.path.join(ND, 'gsmplus_selective', 'results', 'a25_heldout_results.json')
+if os.path.exists(a25p):
+    X = json.load(open(a25p))
+    R['rounds']['A25'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by gsmplus_selective/analyze_a25.py
+        preds.append(dict(id=p['id'], round='A25', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}
