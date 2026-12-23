@@ -1,0 +1,58 @@
+{
+ "gsm8k": {
+  "n": 619,
+  "acc": 275,
+  "c1": {
+   "strat": 0.6315,
+   "overall": 0.5985
+  },
+  "c2": {
+   "strat": 0.625,
+   "overall": 0.5914
+  },
+  "v2": {
+   "strat": 0.685,
+   "overall": 0.6942
+  },
+  "v2+ans_in": {
+   "strat": 0.683,
+   "overall": 0.6929
+  },
+  "c2-ref": {
+   "strat": 0.6439,
+   "overall": 0.6221
+  },
+  "ans_in": {
+   "strat": 0.4995,
+   "overall": 0.496
+  }
+ },
+ "svamp": {
+  "n": 1000,
+  "acc": 411,
+  "c1": {
+   "strat": 0.417,
+   "overall": 0.4816
+  },
+  "c2": {
+   "strat": 0.4782,
+   "overall": 0.5279
+  },
+  "v2": {
+   "strat": 0.6013,
+   "overall": 0.6414
+  },
+  "v2+ans_in": {
+   "strat": 0.6398,
+   "overall": 0.6705
+  },
+  "c2-ref": {
+   "strat": 0.6149,
+   "overall": 0.6457
+  },
+  "ans_in": {
+   "strat": 0.5725,
+   "overall": 0.5521
+  }
+ }
+}

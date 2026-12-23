@@ -1,0 +1,274 @@
+{
+ "coconut": {
+  "n_answerable": 120,
+  "acc": {
+   "critical thinking": [
+    0,
+    60
+   ],
+   "numerical substitution": [
+    21,
+    60
+   ],
+   "problem understanding": [
+    18,
+    60
+   ]
+  },
+  "c1": {
+   "strat_occ": 0.6171,
+   "overall": 0.5768
+  },
+  "c2": {
+   "strat_occ": 0.7126,
+   "overall": 0.6572
+  },
+  "v2": {
+   "strat_occ": 0.6022,
+   "overall": 0.5804
+  },
+  "u": {
+   "strat_occ": 0.6404,
+   "overall": 0.5977
+  },
+  "ans_in": {
+   "strat_occ": 0.706,
+   "overall": 0.6828
+  },
+  "difficulty": 0.5296,
+  "sel_c2>=1": {
+   "coverage": [
+    66,
+    120
+   ],
+   "acc_answered": [
+    27,
+    66
+   ],
+   "acc_abstained": [
+    12,
+    54
+   ],
+   "ct_answered": [
+    34,
+    60
+   ]
+  },
+  "sel_c2>=2": {
+   "coverage": [
+    23,
+    120
+   ],
+   "acc_answered": [
+    13,
+    23
+   ],
+   "acc_abstained": [
+    26,
+    97
+   ],
+   "ct_answered": [
+    11,
+    60
+   ]
+  },
+  "sel_v2>=0": {
+   "coverage": [
+    28,
+    120
+   ],
+   "acc_answered": [
+    13,
+    28
+   ],
+   "acc_abstained": [
+    26,
+    92
+   ],
+   "ct_answered": [
+    14,
+    60
+   ]
+  },
+  "sel_v2>=1": {
+   "coverage": [
+    10,
+    120
+   ],
+   "acc_answered": [
+    5,
+    10
+   ],
+   "acc_abstained": [
+    34,
+    110
+   ],
+   "ct_answered": [
+    6,
+    60
+   ]
+  },
+  "sel_u>=1": {
+   "coverage": [
+    46,
+    120
+   ],
+   "acc_answered": [
+    20,
+    46
+   ],
+   "acc_abstained": [
+    19,
+    74
+   ],
+   "ct_answered": [
+    16,
+    60
+   ]
+  },
+  "ct_vs_answerable_c2": 0.5008,
+  "ct_vs_correct_c2": 0.6122,
+  "ct_vs_answerable_v2": 0.4644,
+  "ct_vs_correct_v2": 0.5263,
+  "ct_vs_answerable_u": 0.5545,
+  "ct_vs_correct_u": 0.6188,
+  "ct_vs_answerable_c1": 0.5488,
+  "ct_vs_correct_c1": 0.5981
+ },
+ "codi_gpt2": {
+  "n_answerable": 120,
+  "acc": {
+   "critical thinking": [
+    0,
+    60
+   ],
+   "numerical substitution": [
+    20,
+    60
+   ],
+   "problem understanding": [
+    23,
+    60
+   ]
+  },
+  "c1": {
+   "strat_occ": 0.5617,
+   "overall": 0.5406
+  },
+  "c2": {
+   "strat_occ": 0.5936,
+   "overall": 0.5693
+  },
+  "v2": {
+   "strat_occ": 0.5862,
+   "overall": 0.5741
+  },
+  "u": {
+   "strat_occ": 0.5765,
+   "overall": 0.5519
+  },
+  "ans_in": {
+   "strat_occ": 0.5453,
+   "overall": 0.5438
+  },
+  "difficulty": 0.5782,
+  "sel_c2>=1": {
+   "coverage": [
+    55,
+    120
+   ],
+   "acc_answered": [
+    23,
+    55
+   ],
+   "acc_abstained": [
+    20,
+    65
+   ],
+   "ct_answered": [
+    19,
+    60
+   ]
+  },
+  "sel_c2>=2": {
+   "coverage": [
+    16,
+    120
+   ],
+   "acc_answered": [
+    8,
+    16
+   ],
+   "acc_abstained": [
+    35,
+    104
+   ],
+   "ct_answered": [
+    6,
+    60
+   ]
+  },
+  "sel_v2>=0": {
+   "coverage": [
+    37,
+    120
+   ],
+   "acc_answered": [
+    15,
+    37
+   ],
+   "acc_abstained": [
+    28,
+    83
+   ],
+   "ct_answered": [
+    19,
+    60
+   ]
+  },
+  "sel_v2>=1": {
+   "coverage": [
+    24,
+    120
+   ],
+   "acc_answered": [
+    12,
+    24
+   ],
+   "acc_abstained": [
+    31,
+    96
+   ],
+   "ct_answered": [
+    7,
+    60
+   ]
+  },
+  "sel_u>=1": {
+   "coverage": [
+    37,
+    120
+   ],
+   "acc_answered": [
+    16,
+    37
+   ],
+   "acc_abstained": [
+    27,
+    83
+   ],
+   "ct_answered": [
+    13,
+    60
+   ]
+  },
+  "ct_vs_answerable_c2": 0.5694,
+  "ct_vs_correct_c2": 0.6118,
+  "ct_vs_answerable_v2": 0.4963,
+  "ct_vs_correct_v2": 0.5452,
+  "ct_vs_answerable_u": 0.5478,
+  "ct_vs_correct_u": 0.5812,
+  "ct_vs_answerable_c1": 0.5694,
+  "ct_vs_correct_c1": 0.595
+ }
+}

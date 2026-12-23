@@ -1,0 +1,243 @@
+{
+ "mode": "heldout",
+ "gsm8k": {
+  "n": 219,
+  "accuracy": {
+   "k": 71,
+   "n": 219,
+   "pct": 32.42,
+   "ci": [
+    26.57,
+    38.88
+   ]
+  },
+  "strat_c2": 0.6451,
+  "strat_c2_minus_ref": 0.6403,
+  "strat_c1": 0.6321,
+  "auroc_c2": 0.6715,
+  "auroc_difficulty_occ": 0.5841,
+  "mh_c1_steps": {
+   "OR": 2.606,
+   "ci": [
+    1.403,
+    4.838
+   ]
+  },
+  "gold_in_thoughts_wrong": {
+   "k": 12,
+   "n": 148,
+   "pct": 8.11,
+   "ci": [
+    4.7,
+    13.64
+   ]
+  },
+  "repair_rf": {
+   "changed": 62,
+   "w2r": 0,
+   "r2w": 25,
+   "w2w": 37,
+   "net": -25,
+   "sign_p_fix": 1.0,
+   "sign_p_break": 2.9802322387695312e-08,
+   "acc_before": {
+    "k": 71,
+    "n": 219,
+    "pct": 32.42,
+    "ci": [
+     26.57,
+     38.88
+    ]
+   },
+   "acc_after": {
+    "k": 46,
+    "n": 219,
+    "pct": 21.0,
+    "ci": [
+     16.13,
+     26.88
+    ]
+   }
+  }
+ },
+ "svamp": {
+  "n": 300,
+  "accuracy": {
+   "k": 107,
+   "n": 300,
+   "pct": 35.67,
+   "ci": [
+    30.46,
+    41.24
+   ]
+  },
+  "strat_c2": 0.7673,
+  "strat_c2_minus_ref": 0.7625,
+  "strat_c1": 0.5913,
+  "auroc_c2": 0.7882,
+  "auroc_difficulty_occ": 0.7478,
+  "mh_c1_steps": {
+   "OR": 3.13,
+   "ci": [
+    1.895,
+    5.171
+   ]
+  },
+  "gold_in_thoughts_wrong": {
+   "k": 27,
+   "n": 193,
+   "pct": 13.99,
+   "ci": [
+    9.8,
+    19.59
+   ]
+  },
+  "repair_rf": {
+   "changed": 28,
+   "w2r": 5,
+   "r2w": 3,
+   "w2w": 20,
+   "net": 2,
+   "sign_p_fix": 0.36328125,
+   "sign_p_break": 0.85546875,
+   "acc_before": {
+    "k": 107,
+    "n": 300,
+    "pct": 35.67,
+    "ci": [
+     30.46,
+     41.24
+    ]
+   },
+   "acc_after": {
+    "k": 109,
+    "n": 300,
+    "pct": 36.33,
+    "ci": [
+     31.1,
+     41.92
+    ]
+   }
+  }
+ },
+ "identified": {
+  "k": 214,
+  "n": 214,
+  "pct": 100.0,
+  "ci": [
+   98.24,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 204,
+  "n": 204,
+  "pct": 100.0,
+  "ci": [
+   98.15,
+   100.0
+  ]
+ },
+ "predictions": [
+  {
+   "id": "X1",
+   "text": "GSM8k: within-stratum AUROC of c2 \u2265 0.60",
+   "verdict": "confirmed",
+   "observed": 0.6451
+  },
+  {
+   "id": "X2",
+   "text": "SVAMP: within-stratum AUROC of c2 \u2265 0.65",
+   "verdict": "confirmed",
+   "observed": 0.7673
+  },
+  {
+   "id": "X3",
+   "text": "c2 \u2212 [refuted] \u2264 c2 + 0.02 (within-stratum AUROC), each dataset",
+   "verdict": "confirmed",
+   "observed": {
+    "gsm8k": [
+     0.6451,
+     0.6403
+    ],
+    "svamp": [
+     0.7673,
+     0.7625
+    ]
+   }
+  },
+  {
+   "id": "X4",
+   "text": "SVAMP: repair Rf fixes more than it breaks",
+   "verdict": "confirmed",
+   "observed": {
+    "fixed": 5,
+    "broken": 3,
+    "p": 0.36328125
+   }
+  },
+  {
+   "id": "X5",
+   "text": "GSM8k: repair Rf breaks more than it fixes",
+   "verdict": "confirmed",
+   "observed": {
+    "fixed": 0,
+    "broken": 25,
+    "p": 2.9802322387695312e-08
+   }
+  },
+  {
+   "id": "X6",
+   "text": "Gold among thought readings on \u2264 25% of wrong answers, each dataset",
+   "verdict": "confirmed",
+   "observed": {
+    "gsm8k": {
+     "k": 12,
+     "n": 148,
+     "pct": 8.11,
+     "ci": [
+      4.7,
+      13.64
+     ]
+    },
+    "svamp": {
+     "k": 27,
+     "n": 193,
+     "pct": 13.99,
+     "ci": [
+      9.8,
+      19.59
+     ]
+    }
+   }
+  },
+  {
+   "id": "X7",
+   "text": "Pooled: \u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 214,
+    "n": 214,
+    "pct": 100.0,
+    "ci": [
+     98.24,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "X8",
+   "text": "Pooled: testable decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 204,
+    "n": 204,
+    "pct": 100.0,
+    "ci": [
+     98.15,
+     100.0
+    ]
+   }
+  }
+ ]
+}
