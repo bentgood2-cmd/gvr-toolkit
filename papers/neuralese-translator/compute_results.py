@@ -424,6 +424,19 @@ if os.path.exists(a26p) and os.path.exists(os.path.join(RES, 'a6_heldout8_m7.jso
     for p in X['predictions']:          # verdicts computed by sigreg/analyze_a26.py
         preds.append(dict(id=p['id'], round='A26', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A27: the uniqueness rule (M1-M8; heldout9) ----------------
+a27p = os.path.join(ND, 'uniqueness', 'results', 'a27_heldout9_results.json')
+if os.path.exists(a27p):
+    X = json.load(open(a27p)); A27 = dict(split='heldout9', models={}, pooled=X['pooled'])
+    for m, o in X['models'].items():
+        A27['models'][m] = dict(accuracy=r(o['accuracy']), **{v: dict(coverage=r(o[v]['coverage']), precision=r(o[v]['precision']), wrong=o[v]['wrong'],
+                                random=r(o[v]['random']), off_by_one=r(o[v]['off_by_one']), clean=r(o[v]['clean'])) for v in ('uniq', 'new', 'old')})
+    A27['dev'] = json.load(open(os.path.join(ND, 'uniqueness', 'results', 'a27_dev_results.json')))['pooled']
+    A27['probes'] = json.load(open(os.path.join(ND, 'uniqueness', 'results', 'probes_200_hosts.json')))
+    R['rounds']['A27'] = A27
+    for p in X['predictions']:          # verdicts computed by uniqueness/analyze_a27.py
+        preds.append(dict(id=p['id'], round='A27', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}
