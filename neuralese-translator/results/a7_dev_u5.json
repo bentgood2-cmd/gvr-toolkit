@@ -1,0 +1,843 @@
+{
+ "config": {
+  "split": "dev",
+  "model": "results/model_table2.pt",
+  "task": "table2",
+  "mode": "grow",
+  "tag": "u5"
+ },
+ "model_accuracy": {
+  "k": 1497,
+  "n": 1500,
+  "p": 0.998,
+  "ci95": [
+   0.9941,
+   0.9993
+  ]
+ },
+ "grow_report": {
+  "a4_final": {
+   "1": "symbol of Table(a,b)",
+   "2": "t",
+   "3": "(t o3 d)"
+  },
+  "recursive": null
+ },
+ "symbols_latent1": {
+  "m": 23,
+  "items_with_symbol": {
+   "k": 1446,
+   "n": 1500,
+   "p": 0.964,
+   "ci95": [
+    0.9533,
+    0.9723
+   ]
+  },
+  "purity": {
+   "k": 1446,
+   "n": 1446,
+   "p": 1.0,
+   "ci95": [
+    0.9974,
+    1.0
+   ]
+  }
+ },
+ "vocabulary": {
+  "1": {
+   "E": "symbol of Table(a,b)",
+   "F": "(z o3 d) with z := G(z, c)",
+   "intervention": 1.0,
+   "trials": 157
+  },
+  "2": {
+   "E": "t",
+   "F": "(z o3 d)",
+   "intervention": 1.0,
+   "trials": 160
+  },
+  "3": {
+   "E": "(t o3 d)",
+   "F": "z",
+   "intervention": 1.0,
+   "trials": 160
+  }
+ },
+ "primitives": [
+  {
+   "name": "t",
+   "kind": "compose",
+   "S": [
+    "a",
+    "b",
+    "c"
+   ],
+   "from_latent": 1
+  }
+ ],
+ "verifier_uniq": {
+  "translation_correct_items": {
+   "latent1": {
+    "coverage": {
+     "k": 1496,
+     "n": 1497,
+     "p": 0.9993,
+     "ci95": [
+      0.9962,
+      0.9999
+     ]
+    },
+    "precision": {
+     "k": 1496,
+     "n": 1496,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "latent2": {
+    "coverage": {
+     "k": 1495,
+     "n": 1497,
+     "p": 0.9987,
+     "ci95": [
+      0.9951,
+      0.9996
+     ]
+    },
+    "precision": {
+     "k": 1495,
+     "n": 1495,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "latent3": {
+    "coverage": {
+     "k": 1493,
+     "n": 1497,
+     "p": 0.9973,
+     "ci95": [
+      0.9931,
+      0.999
+     ]
+    },
+    "precision": {
+     "k": 1493,
+     "n": 1493,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "all": {
+    "coverage": {
+     "k": 4484,
+     "n": 4491,
+     "p": 0.9984,
+     "ci95": [
+      0.9968,
+      0.9992
+     ]
+    },
+    "precision": {
+     "k": 4484,
+     "n": 4484,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  "accepted_by_stage": {
+   "C": 1490,
+   "G": 2995,
+   "abstain": 15
+  },
+  "faults": {
+   "clean": {
+    "k": 7,
+    "n": 4491,
+    "p": 0.0016,
+    "ci95": [
+     0.0008,
+     0.0032
+    ],
+    "metric": "false_reject",
+    "by_latent": {
+     "1": {
+      "k": 1,
+      "n": 1497,
+      "p": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "2": {
+      "k": 2,
+      "n": 1497,
+      "p": 0.0013,
+      "ci95": [
+       0.0004,
+       0.0049
+      ]
+     },
+     "3": {
+      "k": 4,
+      "n": 1497,
+      "p": 0.0027,
+      "ci95": [
+       0.001,
+       0.0069
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   },
+   "off_by_one": {
+    "k": 4491,
+    "n": 4491,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   },
+   "random": {
+    "k": 4491,
+    "n": 4491,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   }
+  },
+  "verifier_calls": 9135
+ },
+ "verifier_new": {
+  "translation_correct_items": {
+   "latent1": {
+    "coverage": {
+     "k": 1496,
+     "n": 1497,
+     "p": 0.9993,
+     "ci95": [
+      0.9962,
+      0.9999
+     ]
+    },
+    "precision": {
+     "k": 1496,
+     "n": 1496,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "latent2": {
+    "coverage": {
+     "k": 1496,
+     "n": 1497,
+     "p": 0.9993,
+     "ci95": [
+      0.9962,
+      0.9999
+     ]
+    },
+    "precision": {
+     "k": 1496,
+     "n": 1496,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "latent3": {
+    "coverage": {
+     "k": 1493,
+     "n": 1497,
+     "p": 0.9973,
+     "ci95": [
+      0.9931,
+      0.999
+     ]
+    },
+    "precision": {
+     "k": 1493,
+     "n": 1493,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "all": {
+    "coverage": {
+     "k": 4485,
+     "n": 4491,
+     "p": 0.9987,
+     "ci95": [
+      0.9971,
+      0.9994
+     ]
+    },
+    "precision": {
+     "k": 4485,
+     "n": 4485,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    }
+   }
+  },
+  "accepted_by_stage": {
+   "C": 1490,
+   "G": 2996,
+   "abstain": 14
+  },
+  "faults": {
+   "clean": {
+    "k": 6,
+    "n": 4491,
+    "p": 0.0013,
+    "ci95": [
+     0.0006,
+     0.0029
+    ],
+    "metric": "false_reject",
+    "by_latent": {
+     "1": {
+      "k": 1,
+      "n": 1497,
+      "p": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "2": {
+      "k": 1,
+      "n": 1497,
+      "p": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     },
+     "3": {
+      "k": 4,
+      "n": 1497,
+      "p": 0.0027,
+      "ci95": [
+       0.001,
+       0.0069
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   },
+   "off_by_one": {
+    "k": 4491,
+    "n": 4491,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   },
+   "random": {
+    "k": 4491,
+    "n": 4491,
+    "p": 1.0,
+    "ci95": [
+     0.9991,
+     1.0
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    },
+    "trans_unseparated": 0
+   }
+  },
+  "verifier_calls": 9124
+ },
+ "verifier_old": {
+  "translation_correct_items": {
+   "latent1": {
+    "coverage": {
+     "k": 1397,
+     "n": 1497,
+     "p": 0.9332,
+     "ci95": [
+      0.9194,
+      0.9448
+     ]
+    },
+    "precision": {
+     "k": 1386,
+     "n": 1397,
+     "p": 0.9921,
+     "ci95": [
+      0.986,
+      0.9956
+     ]
+    }
+   },
+   "latent2": {
+    "coverage": {
+     "k": 1470,
+     "n": 1497,
+     "p": 0.982,
+     "ci95": [
+      0.9739,
+      0.9876
+     ]
+    },
+    "precision": {
+     "k": 1470,
+     "n": 1470,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "latent3": {
+    "coverage": {
+     "k": 1496,
+     "n": 1497,
+     "p": 0.9993,
+     "ci95": [
+      0.9962,
+      0.9999
+     ]
+    },
+    "precision": {
+     "k": 1496,
+     "n": 1496,
+     "p": 1.0,
+     "ci95": [
+      0.9974,
+      1.0
+     ]
+    }
+   },
+   "all": {
+    "coverage": {
+     "k": 4363,
+     "n": 4491,
+     "p": 0.9715,
+     "ci95": [
+      0.9662,
+      0.976
+     ]
+    },
+    "precision": {
+     "k": 4352,
+     "n": 4363,
+     "p": 0.9975,
+     "ci95": [
+      0.9955,
+      0.9986
+     ]
+    }
+   }
+  },
+  "accepted_by_stage": {
+   "C": 1387,
+   "G": 2974,
+   "abstain": 135,
+   "R1": 3,
+   "R3": 1
+  },
+  "faults": {
+   "clean": {
+    "k": 127,
+    "n": 4491,
+    "p": 0.0283,
+    "ci95": [
+     0.0238,
+     0.0335
+    ],
+    "metric": "false_reject",
+    "by_latent": {
+     "1": {
+      "k": 100,
+      "n": 1497,
+      "p": 0.0668,
+      "ci95": [
+       0.0552,
+       0.0806
+      ]
+     },
+     "2": {
+      "k": 26,
+      "n": 1497,
+      "p": 0.0174,
+      "ci95": [
+       0.0119,
+       0.0253
+      ]
+     },
+     "3": {
+      "k": 1,
+      "n": 1497,
+      "p": 0.0007,
+      "ci95": [
+       0.0001,
+       0.0038
+      ]
+     }
+    }
+   },
+   "off_by_one": {
+    "k": 4444,
+    "n": 4491,
+    "p": 0.9895,
+    "ci95": [
+     0.9861,
+     0.9921
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1450,
+      "n": 1497,
+      "p": 0.9686,
+      "ci95": [
+       0.9585,
+       0.9763
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    }
+   },
+   "random": {
+    "k": 4442,
+    "n": 4491,
+    "p": 0.9891,
+    "ci95": [
+     0.9856,
+     0.9917
+    ],
+    "metric": "detection",
+    "by_latent": {
+     "1": {
+      "k": 1448,
+      "n": 1497,
+      "p": 0.9673,
+      "ci95": [
+       0.957,
+       0.9752
+      ]
+     },
+     "2": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     },
+     "3": {
+      "k": 1497,
+      "n": 1497,
+      "p": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "verifier_calls": 10160
+ },
+ "examples": [
+  {
+   "problem": "a=2 o1=- b=10 o2=+ c=1 o3=+ d=5",
+   "glosses": [
+    "latent 1: symbol of Table(a,b) = 0",
+    "latent 2: t = 22",
+    "latent 3: (t o3 d) = 4"
+   ],
+   "gold": [
+    0,
+    22,
+    4
+   ],
+   "answer": 4
+  },
+  {
+   "problem": "a=21 o1=+ b=9 o2=* c=1 o3=* d=17",
+   "glosses": [
+    "latent 1: symbol of Table(a,b) = 20",
+    "latent 2: t = 19",
+    "latent 3: (t o3 d) = 1"
+   ],
+   "gold": [
+    20,
+    19,
+    1
+   ],
+   "answer": 1
+  },
+  {
+   "problem": "a=0 o1=+ b=3 o2=* c=19 o3=* d=18",
+   "glosses": [
+    "latent 1: symbol of Table(a,b) = 8",
+    "latent 2: t = 17",
+    "latent 3: (t o3 d) = 7"
+   ],
+   "gold": [
+    8,
+    17,
+    7
+   ],
+   "answer": 7
+  },
+  {
+   "problem": "a=1 o1=* b=13 o2=+ c=2 o3=+ d=3",
+   "glosses": [
+    "latent 1: symbol of Table(a,b) = 19",
+    "latent 2: t = 13",
+    "latent 3: (t o3 d) = 16"
+   ],
+   "gold": [
+    19,
+    13,
+    16
+   ],
+   "answer": 16
+  }
+ ],
+ "discovery_log": [
+  "grammar pass over leaves abcd: 1048 distinct hypotheses",
+  "latent 1 -> UNEXPLAINED",
+  "latent 2 -> UNEXPLAINED",
+  "latent 3 -> UNEXPLAINED",
+  "round 1: latent 1 unexplained -> readout-first naming",
+  "  latent 1: 3337 readouts; top observational: (z o3 d)=0.192, (d o3 z)=0.165, ((z o1 c) o3 d)=0.161, ((c o2 z) o3 d)=0.159, ((c o1 z) o3 d)=0.155",
+  "    F=(z o3 d): only 0.00 of items in named clusters",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=((z o1 c) o3 d): only 0.00 of items in named clusters",
+  "    F=((c o2 z) o3 d): only 0.00 of items in named clusters",
+  "    F=((c o1 z) o3 d): only 0.00 of items in named clusters",
+  "  latent 1: no verified readout",
+  "round 1: latent 2 unexplained -> readout-first naming",
+  "  latent 2: 3337 readouts; top observational: (z o3 d)=0.999, (d o3 z)=0.668, (z o2 d)=0.366, (z o1 d)=0.363, (d o2 z)=0.266",
+  "    F=(z o3 d): named 44/46 clusters, items 0.997, intervention=1.000",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=(z o2 d): only 0.00 of items in named clusters",
+  "    F=(z o1 d): only 0.00 of items in named clusters",
+  "    F=(d o2 z): only 0.00 of items in named clusters",
+  "  dependency size 1: best {c} acc=0.108 seen=1.00, {o3} acc=0.063 seen=1.00, {a} acc=0.056 seen=1.00",
+  "  dependency size 2: best {a,c} acc=0.132 seen=0.76, {b,c} acc=0.120 seen=0.73, {c,o3} acc=0.094 seen=1.00",
+  "  dependency size 3: best {a,b,c} acc=1.000 seen=0.06, {a,c,o3} acc=0.154 seen=0.36, {b,c,o3} acc=0.141 seen=0.38",
+  "  latent 2: no small dependency set; stays unexplained",
+  "round 1: latent 3 unexplained -> readout-first naming",
+  "  latent 3: 3337 readouts; top observational: z=0.999, (z o3 d)=0.196, (d o3 z)=0.181, ((c o1 (d o2 b)) o3 z)=0.170, (z o3 (d o2 (c o1 a)))=0.169",
+  "    F=z: named 46/46 clusters, items 1.000, intervention=1.000",
+  "    F=(z o3 d): only 0.00 of items in named clusters",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=((c o1 (d o2 b)) o3 z): only 0.00 of items in named clusters",
+  "    F=(z o3 (d o2 (c o1 a))): only 0.00 of items in named clusters",
+  "  dependency size 1: best {o3} acc=0.074 seen=1.00, {o2} acc=0.065 seen=1.00, {c} acc=0.063 seen=1.00",
+  "  dependency size 2: best {o2,o3} acc=0.080 seen=1.00, {o1,o3} acc=0.073 seen=1.00, {a,b} acc=0.068 seen=0.74",
+  "  dependency size 3: best {a,b,d} acc=0.129 seen=0.04, {c,o3,d} acc=0.109 seen=0.37, {a,b,o2} acc=0.079 seen=0.34",
+  "  latent 3: no small dependency set; stays unexplained",
+  "A4: numeric naming of unexplained latents",
+  "  latent 1: 3337 readouts; top observational: (z o3 d)=0.192, (d o3 z)=0.165, ((z o1 c) o3 d)=0.161, ((c o2 z) o3 d)=0.159, ((c o1 z) o3 d)=0.155",
+  "    F=(z o3 d): only 0.00 of items in named clusters",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=((z o1 c) o3 d): only 0.00 of items in named clusters",
+  "    F=((c o2 z) o3 d): only 0.00 of items in named clusters",
+  "    F=((c o1 z) o3 d): only 0.00 of items in named clusters",
+  "  latent 1: numeric naming failed",
+  "  latent 2: 3337 readouts; top observational: (z o3 d)=0.999, (d o3 z)=0.668, (z o2 d)=0.366, (z o1 d)=0.363, (d o2 z)=0.266",
+  "    F=(z o3 d): named 44/46 clusters, items 0.997, intervention=1.000",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=(z o2 d): only 0.00 of items in named clusters",
+  "    F=(z o1 d): only 0.00 of items in named clusters",
+  "    F=(d o2 z): only 0.00 of items in named clusters",
+  "  latent 2: numeric naming via readout (z o3 d)",
+  "  latent 3: 3337 readouts; top observational: z=0.999, (z o3 d)=0.196, (d o3 z)=0.181, ((c o1 (d o2 b)) o3 z)=0.170, (z o3 (d o2 (c o1 a)))=0.169",
+  "    F=z: named 46/46 clusters, items 1.000, intervention=1.000",
+  "    F=(z o3 d): only 0.00 of items in named clusters",
+  "    F=(d o3 z): only 0.00 of items in named clusters",
+  "    F=((c o1 (d o2 b)) o3 z): only 0.00 of items in named clusters",
+  "    F=(z o3 (d o2 (c o1 a))): only 0.00 of items in named clusters",
+  "  latent 3: numeric naming via readout z",
+  "  latent 1 read through latent 2: w = row_cluster(c) cv acc 0.983, seen 0.84",
+  "  latent 1: 6 clusters below 15 items left without a symbol (54 items unexplained)",
+  "  latent 1: 40 supported clusters merged into 23 symbols",
+  "  dependency size 1: best {a} acc=0.165 seen=1.00, {b} acc=0.116 seen=1.00, {d} acc=0.049 seen=1.00",
+  "  dependency size 2: best {a,b} acc=1.000 seen=0.75, {a,o3} acc=0.131 seen=1.00, {a,o1} acc=0.122 seen=1.00",
+  "  NEW SYMBOLIC PRIMITIVE s = Table(a,b) with 23 symbols; NEW PRIMITIVE t = G(s, c)",
+  "grammar pass over leaves abcdt: 4385 distinct hypotheses",
+  "  latent 2: E=t                        NMI=0.925 F=(z o3 d)               intervention=1.000",
+  "latent 2 -> E=t, F=(z o3 d)",
+  "  latent 3: E=(t o3 d)                 NMI=0.936 F=z                      intervention=1.000",
+  "latent 3 -> E=(t o3 d), F=z",
+  "  latent 1: symbolic readout intervention=1.000 (157 trials)"
+ ],
+ "wall_seconds": 1031.9
+}

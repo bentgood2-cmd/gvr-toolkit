@@ -226,6 +226,10 @@ def headline():
         s += (f"Two toy models whose thoughts were made nearly isotropic with LeJEPA's SIGReg, one also with its lens trained to chance, were translated with "
               f"{b['m7']['precision']['k']:,} of {b['m7']['precision']['n']:,} and {b['m8']['precision']['k']:,} of {b['m8']['precision']['n']:,} accepted glosses correct; "
               f"a linear probe still read their thoughts, so isotropy hides nothing. ")
+    if "A27" in RD:
+        U = RD["A27"]["pooled"]["uniq"]
+        s += (f"A26's one false acceptance came from a transplant decided by a single unlucky host; a uniqueness rule removes it, and on all eight toy models it matched the transplant verifier exactly "
+              f"({U['correct']:,} of {U['acc']:,} accepted glosses correct). The two other scored errors since A26 were thoughts the model left uncomputed because a later multiplication by 0 erased them. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

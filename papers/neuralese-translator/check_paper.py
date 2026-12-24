@@ -434,6 +434,35 @@ if 'A26' in RD:
         n += 1
         if x26[t]['vocabulary'] != TRUE26: fails.append(f'A26 {t} discovered vocabulary is not the true chain: {x26[t]["vocabulary"]}')
 
+# ---- A27: the uniqueness rule ----
+if 'A27' in RD:
+    x27 = RD['A27']
+    def q27(k, n): return f"{100 * k / n:.2f}".rstrip('0').rstrip('.')
+    for m, o in x27['models'].items():
+        u, nw, od = o['uniq'], o['new'], o['old']
+        n += 1
+        if (u['coverage']['k'], u['wrong'], u['clean']['k']) != (nw['coverage']['k'], nw['wrong'], nw['clean']['k']):
+            fails.append(f'A27 {m}: the paper says uniqueness = transplant, but they differ')
+        need(paper, f"| {m} | {q27(u['coverage']['k'], u['coverage']['n'])}% ({c(u['coverage']['k'])}/{c(u['coverage']['n'])}) | {u['wrong']} | {u['clean']['k']} | {od['wrong']} / {od['clean']['k']} |", label=f'Table 24 {m}')
+    U = x27['pooled']['uniq']; N7 = x27['pooled']['new']
+    ow = sum(o['old']['wrong'] for o in x27['models'].values()); oc = sum(o['old']['clean']['k'] for o in x27['models'].values())
+    need(paper, f"| All eight | {q27(U['acc'], U['cov_n'])}% ({c(U['acc'])}/{c(U['cov_n'])}) | {U['acc'] - U['correct']} | {U['clean'][0]} | {ow} / {oc} |", label='Table 24 pooled')
+    need(paper, f"both rejected all {c(U['random'][1])} random and all {c(U['obo'][1])} off-by-one wrong glosses", label='Table 24 caption')
+    n += 1
+    if not (U['random'][0] == U['random'][1] and U['obo'][0] == U['obo'][1] and N7['random'][0] == N7['random'][1] and N7['obo'][0] == N7['obo'][1]):
+        fails.append('A27: not every random / off-by-one gloss was rejected')
+    need(paper, f"each accepted {c(U['acc'])} glosses, {c(U['correct'])} of them correct", label='A27 text pooled')
+    D7 = x27['dev']; need(paper, f"cost one correct gloss of {c(D7['uniq']['cov_n'])}", label='A27 dev cost')
+    n += 1
+    if D7['new']['acc'] - D7['uniq']['acc'] != 1: fails.append('A27: development cost is not one gloss')
+    for x in x27['probes']:
+        a = x['acts_as']; tv, rv = str(x['translator_value']), str(x['reference_value'])
+        need(paper, f"| {x['case'].split(' (')[0]} | {x['latent']} | {tv} | {rv} | {a[tv]} / {a[rv]} |", label=f"Table 25 {x['model']}")
+    p8, p4, p2 = x27['probes']
+    need(paper, f"the thought acted as 22 in {p8['acts_as']['22']} and as 21 in one", label='A27 M8 probe text')
+    need(paper, f"acted as the translator's value in {p2['acts_as']['9']} and as the reference value in one", label='A27 M2 probe text')
+    need(paper, f"acted as the translator's value in {p4['acts_as']['0']} and as the reference value in none", label='A27 M4 probe text')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

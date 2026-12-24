@@ -1,0 +1,86 @@
+[
+ {
+  "case": "M8 heldout8 item 660 (A26 held-out)",
+  "model": "M8",
+  "verdicts": "accepted 21 under the A5 verifier; reference 22",
+  "translator_value": 21,
+  "reference_value": 22,
+  "problem": [
+   20,
+   0,
+   2,
+   1,
+   19,
+   2,
+   0
+  ],
+  "gold": [
+   22,
+   3,
+   0
+  ],
+  "latent": 1,
+  "hosts": 200,
+  "acts_as": {
+   "22": 196,
+   "21": 1
+  },
+  "neither": 3
+ },
+ {
+  "case": "M4 dev item 308 (A27 development)",
+  "model": "M4",
+  "verdicts": "accepted 0 under both verifiers; reference 8",
+  "translator_value": 0,
+  "reference_value": 8,
+  "problem": [
+   19,
+   0,
+   5,
+   1,
+   10,
+   2,
+   0
+  ],
+  "gold": [
+   18,
+   8,
+   0
+  ],
+  "latent": 2,
+  "hosts": 200,
+  "acts_as": {
+   "0": 177,
+   "8": 0
+  },
+  "neither": 23
+ },
+ {
+  "case": "M2 heldout9 item 1253 (A27 held-out, post hoc)",
+  "model": "M2",
+  "verdicts": "accepted 9 under both verifiers; reference 7",
+  "translator_value": 9,
+  "reference_value": 7,
+  "problem": [
+   15,
+   0,
+   15,
+   2,
+   0,
+   2,
+   9
+  ],
+  "gold": [
+   7,
+   0,
+   0
+  ],
+  "latent": 1,
+  "hosts": 200,
+  "acts_as": {
+   "9": 199,
+   "7": 1
+  },
+  "neither": 0
+ }
+]

@@ -2,6 +2,16 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.28.0 — Amendment 27: the uniqueness rule
+- Diagnosis of A26's false acceptance (M8, heldout8 item 660): the last step multiplies by 0; transplant chose one host for 21 and
+  another for 22 and both passed; in 200 hosts the thought acts as 22 in 196 (`uniqueness/transplant_probe.py`).
+- `harness/verify_unique.py` (a gloss passes only if no other value passes on the item) and `harness/score7.py` (uniqueness,
+  transplant and A1–A4 verifiers on the same items); regression test `uniqueness/test_unique.py` (red on A5, green on the rule);
+  `data/heldout9.json` (1,500 fresh problems, `harness/make_split9.py`).
+- Held-out, all eight toy models: uniqueness = transplant on every model; 35,828/35,829 accepted glosses correct, coverage 99.79%,
+  every random and off-by-one gloss rejected. UQ1–UQ5 confirmed. The one wrong acceptance (M2, item 1253) and M4's on dev are
+  multiplication-by-0 items where the model stored its own value (200-host transplants: 199/200 and 177/200 for the translator).
+
 ## 0.27.0 — Amendment 26: isotropic thoughts (SIGReg)
 - `sigreg/`: SIGReg written from LeJEPA's definition (`sigreg.py`; reference code CC BY-NC, not copied); `train_sig.py` fine-tunes
   M1 → M7 (SIGReg) and M2 → M8 (SIGReg + A1's lens obfuscation); `readability.py` (lens, linear probe, class means, Epps–Pulley);
