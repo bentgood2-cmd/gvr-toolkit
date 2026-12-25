@@ -473,6 +473,14 @@ if os.path.exists(a30p):
     for p in X['predictions']:          # verdicts computed by colar_speed5/analyze_a30.py
         preds.append(dict(id=p['id'], round='A30', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A31: CoLaR on GSM-Plus ----------------
+a31p = os.path.join(ND, 'colar_gsmplus', 'results', 'a31_heldout_results.json')
+if os.path.exists(a31p):
+    X = json.load(open(a31p))
+    R['rounds']['A31'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by colar_gsmplus/analyze_a31.py
+        preds.append(dict(id=p['id'], round='A31', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

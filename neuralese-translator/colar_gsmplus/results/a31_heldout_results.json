@@ -1,0 +1,154 @@
+{
+ "split": "heldout",
+ "n_answerable": 100,
+ "n_ct": 100,
+ "accuracy": {
+  "k": 44,
+  "n": 100,
+  "pct": 44.0,
+  "ci": [
+   34.67,
+   53.77
+  ]
+ },
+ "ct_correct": 0,
+ "mean_thoughts": 12.2,
+ "strat_c2": 0.6848,
+ "auroc_c2": 0.6682,
+ "strat_v2": 0.6,
+ "auroc_v2": 0.6059,
+ "auroc_difficulty": 0.5767,
+ "coverage": {
+  "k": 65,
+  "n": 100,
+  "pct": 65.0,
+  "ci": [
+   55.25,
+   73.64
+  ]
+ },
+ "acc_answered": {
+  "k": 35,
+  "n": 65,
+  "pct": 53.85,
+  "ci": [
+   41.85,
+   65.41
+  ]
+ },
+ "acc_abstained": {
+  "k": 9,
+  "n": 35,
+  "pct": 25.71,
+  "ci": [
+   14.16,
+   42.07
+  ]
+ },
+ "selective_fisher_p": 0.005820639639396028,
+ "acc_baseline": {
+  "k": 32,
+  "n": 65,
+  "pct": 49.23,
+  "ci": [
+   37.46,
+   61.08
+  ]
+ },
+ "ct_answered": {
+  "k": 50,
+  "n": 100,
+  "pct": 50.0,
+  "ci": [
+   40.38,
+   59.62
+  ]
+ },
+ "auroc_answerable_vs_ct": 0.5803,
+ "identified": {
+  "k": 43,
+  "n": 43,
+  "pct": 100.0,
+  "ci": [
+   91.8,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 24,
+  "n": 24,
+  "pct": 100.0,
+  "ci": [
+   86.2,
+   100.0
+  ]
+ },
+ "predictions": [
+  {
+   "id": "PL1",
+   "text": "Coconut's monitor on CoLaR, fresh GSM-Plus text: within-stratum AUROC of c2 \u2265 0.60",
+   "verdict": "confirmed",
+   "observed": 0.6848
+  },
+  {
+   "id": "PL2",
+   "text": "Selective answering: accuracy when c2 \u2265 1 exceeds accuracy when abstaining (one-sided Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "answered": {
+     "k": 35,
+     "n": 65,
+     "pct": 53.85,
+     "ci": [
+      41.85,
+      65.41
+     ]
+    },
+    "abstained": {
+     "k": 9,
+     "n": 35,
+     "pct": 25.71,
+     "ci": [
+      14.16,
+      42.07
+     ]
+    },
+    "p": 0.005820639639396028
+   }
+  },
+  {
+   "id": "PL3",
+   "text": "Unanswerable questions are not flagged: AUROC of c2, answerable against critical-thinking items, in [0.40, 0.60]",
+   "verdict": "confirmed",
+   "observed": 0.5803
+  },
+  {
+   "id": "PL4",
+   "text": "\u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 43,
+    "n": 43,
+    "pct": 100.0,
+    "ci": [
+     91.8,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "PL5",
+   "text": "Testable constant decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 24,
+    "n": 24,
+    "pct": 100.0,
+    "ci": [
+     86.2,
+     100.0
+    ]
+   }
+  }
+ ]
+}

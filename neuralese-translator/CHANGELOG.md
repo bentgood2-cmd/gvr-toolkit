@@ -2,6 +2,12 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.32.0 — Amendment 31: CoLaR on GSM-Plus
+- `colar_gsmplus/`: A28's adapter with A25's GSM-Plus frame; thresholds set from earlier rounds only (development checked the pipeline).
+- Held-out (100 seeds × numerical substitution + critical thinking, run once): accuracy 44% on answerable items; within-stratum AUROC
+  c2 0.6848, v2 0.6; c2 ≥ 1 answers 65% at 53.85% vs 25.71% abstaining (p = 0.0058); unanswerable items answered 50%, AUROC
+  answerable vs unanswerable 0.5803; units 43/43, decoys 24/24. PL1–PL5 confirmed.
+
 ## 0.31.0 — Amendment 30: compression as a stress (CoLaR at thinking speed 5)
 - `colar_speed5/`: A28's adapter with speed 5; analysis and prediction scoring frozen together; comparisons with A28's speed-2 held-out.
 - Predictions revised before the freeze on a 40-problem development run (7 correct) that showed translation collapsing; both versions

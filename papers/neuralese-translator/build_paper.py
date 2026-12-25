@@ -244,6 +244,10 @@ def headline():
         b = RD["A30"]
         s += (f"Prompted to compress more reasoning into each thought, CoLaR lost accuracy ({pct(b['accuracy'])}% against {pct(b['speed2']['accuracy'])}%) and lens readability, but every gloss "
               f"unit was still identified and every decoy rejected; two predictions revised on a too-small development sample failed. ")
+    if "A31" in RD:
+        b = RD["A31"]
+        s += (f"On CoLaR as well, the monitor did not flag unanswerable questions (AUROC {b['auroc_answerable_vs_ct']:.2f}), while selective answering on fresh GSM-Plus text gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

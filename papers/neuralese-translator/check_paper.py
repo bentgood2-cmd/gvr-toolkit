@@ -523,6 +523,23 @@ if 'A30' in RD:
     if not (x30['identified']['pct'] >= 95 and x30['decoys_rejected']['pct'] >= 97 and x30['concept_operand_aware']['pct'] >= 85 and x30['strat_c2'] >= 0.55 and x30['problems_tierC']['pct'] >= 25):
         fails.append('A30: the paper says every first-draft prediction would have held, but one would not')
 
+# ---- A31: CoLaR on GSM-Plus ----
+if 'A31' in RD:
+    x31 = RD['A31']
+    def f31(x): return f"{p(x)}% ({kn(x)})"
+    need(paper, f"| Accuracy on answerable items / mean thoughts | {f31(x31['accuracy'])} / {x31['mean_thoughts']} |", label='Table 29 acc')
+    need(paper, f"| {x31['strat_c2']:.4f} / {x31['strat_v2']:.4f} |", label='Table 29 strat')
+    need(paper, f"| Selective answering (c2 ≥ 1): coverage | {f31(x31['coverage'])} |", label='Table 29 coverage')
+    need(paper, f"| {f31(x31['acc_answered'])} / {f31(x31['acc_abstained'])} / {f31(x31['acc_baseline'])} |", label='Table 29 selective')
+    need(paper, f"| Unanswerable items answered (c2 ≥ 1) | {f31(x31['ct_answered'])} |", label='Table 29 CT')
+    need(paper, f"| AUROC, answerable against unanswerable items | {x31['auroc_answerable_vs_ct']:.4f} |", label='Table 29 CT auroc')
+    need(paper, f"| {f31(x31['identified'])} / {f31(x31['decoys_rejected'])} |", label='Table 29 ident')
+    need(paper, f"(p = {x31['selective_fisher_p']:.1e}, PL2)", label='A31 PL2 p')
+    need(paper, f"the monitor did not flag questions that could not be answered (AUROC {x31['auroc_answerable_vs_ct']:.2f})", label='abstract A31')
+    need(paper, f"nearly so for CoLaR ({x31['auroc_answerable_vs_ct']:.2f}). With selective answering, Coconut still answered 57% of them and CoLaR {p(x31['ct_answered'])}%", label='A31 limitation')
+    n += 1
+    if x31['ct_correct'] != 0: fails.append('A31: an unanswerable item was scored correct')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

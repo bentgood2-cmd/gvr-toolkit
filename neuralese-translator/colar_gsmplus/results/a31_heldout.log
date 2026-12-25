@@ -1,0 +1,236 @@
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:17,  1.87it/s]Loading weights:  40%|████      | 59/146 [00:00<00:00, 117.80it/s]Loading weights:  60%|█████▉    | 87/146 [00:00<00:00, 134.21it/s]Loading weights:  75%|███████▌  | 110/146 [00:01<00:00, 59.80it/s]Loading weights:  86%|████████▌ | 125/146 [00:02<00:00, 37.44it/s]Loading weights:  93%|█████████▎| 136/146 [00:02<00:00, 34.49it/s]Loading weights:  99%|█████████▊| 144/146 [00:03<00:00, 30.39it/s]Loading weights: 100%|██████████| 146/146 [00:03<00:00, 42.97it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/claude/colar_ckpt
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lt_head.mean.weight         | UNEXPECTED |  | 
+lt_head.mean.bias           | UNEXPECTED |  | 
+lt_head.fc.{0, 2, 3}.bias   | UNEXPECTED |  | 
+lt_head.fc.{0, 2, 3}.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+0 296 55 s
+1 303 97 s
+2 440 119 s
+3 447 126 s
+4 608 161 s
+5 615 185 s
+6 616 197 s
+7 623 205 s
+8 728 208 s
+9 735 210 s
+shard 0 done
+0 776 17 s
+1 783 25 s
+2 792 62 s
+3 799 78 s
+4 832 90 s
+5 839 93 s
+6 872 115 s
+7 879 125 s
+8 936 145 s
+9 943 156 s
+shard 10 done
+0 1128 7 s
+1 1135 9 s
+2 1360 23 s
+3 1367 26 s
+4 1416 130 s
+5 1423 181 s
+6 1440 196 s
+7 1447 216 s
+8 1496 243 s
+9 1503 258 s
+shard 20 done
+0 1536 65 s
+1 1543 99 s
+2 1576 118 s
+3 1583 130 s
+4 1592 162 s
+5 1599 170 s
+6 1880 195 s
+7 1887 207 s
+8 1928 209 s
+9 1935 212 s
+shard 30 done
+0 2056 40 s
+1 2063 42 s
+2 2104 61 s
+3 2111 69 s
+4 2168 118 s
+5 2175 137 s
+6 2208 210 s
+7 2215 255 s
+8 2224 269 s
+9 2231 271 s
+shard 40 done
+0 2272 46 s
+1 2279 60 s
+2 2296 99 s
+3 2303 137 s
+4 2384 160 s
+5 2391 161 s
+6 2456 178 s
+7 2463 179 s
+8 2488 190 s
+9 2495 209 s
+shard 50 done
+0 2544 36 s
+1 2551 55 s
+2 3192 84 s
+3 3199 102 s
+4 3240 152 s
+5 3247 189 s
+6 3256 215 s
+7 3263 229 s
+8 3328 239 s
+9 3335 245 s
+shard 60 done
+0 3352 18 s
+1 3359 28 s
+2 3424 41 s
+3 3431 52 s
+4 3480 69 s
+5 3487 71 s
+6 3512 80 s
+7 3519 89 s
+8 3544 131 s
+9 3551 161 s
+shard 70 done
+0 3576 30 s
+1 3583 46 s
+2 3744 95 s
+3 3751 117 s
+4 3864 130 s
+5 3871 150 s
+6 3976 170 s
+7 3983 185 s
+8 4048 205 s
+9 4055 211 s
+shard 80 done
+0 4184 35 s
+1 4191 65 s
+2 4256 101 s
+3 4263 121 s
+4 4288 144 s
+5 4295 157 s
+6 4440 196 s
+7 4447 226 s
+8 4488 262 s
+9 4495 280 s
+shard 90 done
+0 4576 29 s
+1 4583 48 s
+2 4960 73 s
+3 4967 83 s
+4 4968 105 s
+5 4975 118 s
+6 4992 154 s
+7 4999 185 s
+8 5096 217 s
+9 5103 239 s
+shard 100 done
+0 5152 25 s
+1 5159 48 s
+2 5320 74 s
+3 5327 87 s
+4 5392 116 s
+5 5399 127 s
+6 5512 178 s
+7 5519 214 s
+8 5632 238 s
+9 5639 251 s
+shard 110 done
+0 5680 175 s
+1 5687 296 s
+2 5792 362 s
+3 5799 383 s
+4 6016 393 s
+5 6023 400 s
+6 6200 448 s
+7 6207 479 s
+8 6312 514 s
+9 6319 544 s
+shard 120 done
+0 6360 22 s
+1 6367 49 s
+2 6504 77 s
+3 6511 109 s
+4 6528 137 s
+5 6535 162 s
+6 6560 170 s
+7 6567 173 s
+8 6776 187 s
+9 6783 200 s
+shard 130 done
+0 6872 34 s
+1 6879 51 s
+2 6896 110 s
+3 6903 138 s
+4 7056 245 s
+5 7063 338 s
+6 7224 391 s
+7 7231 428 s
+8 7240 445 s
+9 7247 448 s
+shard 140 done
+0 7344 25 s
+1 7351 46 s
+2 7504 110 s
+3 7511 165 s
+4 7816 189 s
+5 7823 206 s
+6 8048 245 s
+7 8055 286 s
+8 8104 329 s
+9 8111 370 s
+shard 150 done
+0 8192 85 s
+1 8199 119 s
+2 8208 166 s
+3 8215 188 s
+4 8336 216 s
+5 8343 237 s
+6 8456 250 s
+7 8463 257 s
+8 8552 272 s
+9 8559 280 s
+shard 160 done
+0 8656 18 s
+1 8663 31 s
+2 8744 93 s
+3 8751 165 s
+4 8792 191 s
+5 8799 223 s
+6 8936 237 s
+7 8943 239 s
+8 9040 285 s
+9 9047 339 s
+shard 170 done
+0 9056 30 s
+1 9063 43 s
+2 9232 58 s
+3 9239 77 s
+4 9584 106 s
+5 9591 130 s
+6 9768 140 s
+7 9775 144 s
+8 9792 155 s
+9 9799 160 s
+shard 180 done
+0 9816 25 s
+1 9823 54 s
+2 10040 94 s
+3 10047 125 s
+4 10384 178 s
+5 10391 211 s
+6 10464 224 s
+7 10471 229 s
+8 10472 258 s
+9 10479 269 s
+shard 190 done
+all 200
