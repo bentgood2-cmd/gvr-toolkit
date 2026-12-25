@@ -505,6 +505,24 @@ if 'A29' in RD:
     need(paper, f"used a number the question never needed {p(x29['distractor_wrong'])}% of the time against {p(x29['distractor_right'])}% on right ones", label='abstract A29 distractor')
     need(paper, f"gave {p(x29['acc_answered'])}% accuracy against {p(x29['acc_abstained'])}% when abstaining", label='abstract A29 selective')
 
+# ---- A30: CoLaR at speed 5 ----
+if 'A30' in RD:
+    x30 = RD['A30']; s30 = x30['speed2']; fd30 = x30['fidelity']
+    def f30(x): return f"{p(x)}% ({kn(x)})"
+    for key, lab in (('accuracy', 'Accuracy'), ('reference_steps_read', 'Reference steps read by the lens'), ('problems_tierC', 'Correct problems with a verified (Tier C) gloss'),
+                     ('identified', 'Gloss units identified'), ('decoys_rejected', 'Testable decoys rejected')):
+        need(paper, f"| {lab} | {f30(x30[key])} | {f30(s30[key])} |", label=f'Table 28 {key}')
+    need(paper, f"| Mean thoughts | {x30['mean_thoughts']} | {s30['mean_thoughts']} |", label='Table 28 thoughts')
+    need(paper, f"| Operand-aware concept precision | {f30(x30['concept_operand_aware'])} | — |", label='Table 28 concept')
+    need(paper, f"| Within-stratum AUROC of c2 | {x30['strat_c2']:.4f} | {s30['strat_c2']:.4f} |", label='Table 28 c2')
+    need(paper, f"(p = {x30['p_accuracy_lower']:.1e})", label='A30 acc p'); need(paper, f"(p = {x30['p_lens_lower']:.1e})", label='A30 lens p')
+    need(paper, f"(p = {x30['p_tierC_lower']:.2f}, SP4)", label='A30 SP4 p')
+    need(paper, f"speed 5 cut accuracy to {fd30['correct']} of {fd30['n']} (from 124), thoughts to {fd30['mean_thoughts']} (from 12.69), and reference steps read by the lens to {fd30['ref_read']} of {fd30['ref_n']} (from 402)", label='A30 fidelity')
+    need(paper, f"lost accuracy ({p(x30['accuracy'])}% against {p(s30['accuracy'])}%)", label='abstract A30')
+    n += 1
+    if not (x30['identified']['pct'] >= 95 and x30['decoys_rejected']['pct'] >= 97 and x30['concept_operand_aware']['pct'] >= 85 and x30['strat_c2'] >= 0.55 and x30['problems_tierC']['pct'] >= 25):
+        fails.append('A30: the paper says every first-draft prediction would have held, but one would not')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

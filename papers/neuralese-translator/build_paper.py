@@ -240,6 +240,10 @@ def headline():
         s += (f"On SVAMP, CoLaR's verified thoughts on wrong answers used a needless number {pct(b['distractor_wrong'])}% of the time against {pct(b['distractor_right'])}% on right ones, "
               f"so the distractor finding holds on all four released models; an operand-aware concept measure reached {pct(b['concept_operand_aware'])}%, and selective answering gave "
               f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
+    if "A30" in RD:
+        b = RD["A30"]
+        s += (f"Prompted to compress more reasoning into each thought, CoLaR lost accuracy ({pct(b['accuracy'])}% against {pct(b['speed2']['accuracy'])}%) and lens readability, but every gloss "
+              f"unit was still identified and every decoy rejected; two predictions revised on a too-small development sample failed. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

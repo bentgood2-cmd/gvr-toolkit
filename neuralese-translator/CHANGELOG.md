@@ -2,6 +2,15 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.31.0 — Amendment 30: compression as a stress (CoLaR at thinking speed 5)
+- `colar_speed5/`: A28's adapter with speed 5; analysis and prediction scoring frozen together; comparisons with A28's speed-2 held-out.
+- Predictions revised before the freeze on a 40-problem development run (7 correct) that showed translation collapsing; both versions
+  are in the pre-registration.
+- Held-out (200 GSM8k test problems, run once): accuracy 25.5% vs 44% (p = 7.4e-05); lens reads 24.32% vs 42.36% of reference steps
+  (p = 6.4e-12); 5.45 thoughts vs 12.84; units identified 28/28, decoys 17/17, operand-aware concept 56/56; Tier C on 39.22% of
+  correct problems vs 51.14% (p = 0.12); c2 0.6787. SP1–SP3, SP6 confirmed; SP4, SP5 falsified. The first-draft predictions would
+  all have held (post hoc).
+
 ## 0.30.0 — Amendment 29: CoLaR on SVAMP
 - `colar_svamp/`: A28's adapter unchanged with SVAMP as the data loader; analysis and prediction scoring frozen together
   (`analyze_a29.py`); operand-aware concept measure (a verified value equal to a reference operand also counts).
