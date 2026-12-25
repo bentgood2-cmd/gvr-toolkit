@@ -463,6 +463,29 @@ if 'A27' in RD:
     need(paper, f"acted as the translator's value in {p2['acts_as']['9']} and as the reference value in one", label='A27 M2 probe text')
     need(paper, f"acted as the translator's value in {p4['acts_as']['0']} and as the reference value in none", label='A27 M4 probe text')
 
+# ---- A28: CoLaR ----
+if 'A28' in RD:
+    x28 = RD['A28']; fd28 = x28['fidelity']; cm = x28['concept_misses']
+    def f28(x): return f"{p(x)}% ({kn(x)})"
+    need(paper, f"| Accuracy / mean thoughts | {f28(x28['accuracy'])} / {x28['mean_thoughts']} |", label='Table 26 acc')
+    need(paper, f"| Reference steps read by the lens | {f28(x28['reference_steps_read'])} |", label='Table 26 lens')
+    need(paper, f"| {f28(x28['identified'])} / {f28(x28['decoys_rejected'])} |", label='Table 26 ident')
+    need(paper, f"| Correct problems with a verified (Tier C) gloss | {f28(x28['problems_tierC'])} |", label='Table 26 tierC')
+    need(paper, f"| Verified glosses matching a reference result | {f28(x28['concept_precision_tierC'])} |", label='Table 26 concept')
+    need(paper, f"| {x28['strat_c2']:.4f} / {x28['strat_v2']:.4f} |", label='Table 26 strat')
+    need(paper, f"| Overall AUROC: c2 / difficulty proxy | {x28['auroc_c2']:.4f} / {x28['auroc_difficulty_occ']:.4f} |", label='Table 26 overall')
+    o28 = x28['mh_verified_steps']; need(paper, f"| {o28['OR']:g} (95% CI {o28['ci'][0]:g}–{o28['ci'][1]:g}) |", label='Table 26 OR')
+    need(paper, f"read a number in {fd28['readable']} and read {fd28['ref_read']} of {fd28['ref_n']} reference steps", label='A28 fidelity lens')
+    need(paper, f"Accuracy there was {round(100 * fd28['correct'] / fd28['n'], 1)}%, with {fd28['mean_thoughts']} thoughts", label='A28 fidelity acc')
+    need(paper, f"Of the {sum(cm.values())} verified glosses that missed, {cm['copy of a question number']} hold a number copied from the question", label='A28 concept breakdown')
+    n += 1
+    if cm.get('digit chunk of a reference result') != 1 or cm.get('other') != 1: fails.append(f'A28 concept breakdown text does not match {cm}')
+    ce = x28['concept_precision_tierC']
+    need(paper, f"Excluding copied numbers, {ce['k']} of {ce['n'] - cm['copy of a question number']} matched", label='A28 excluding copies')
+    need(paper, f"Within strata it scored {x28['strat_c2']:.2f}, against {x28['strat_v2']:.2f} for CODI's monitor", label='A28 monitor text')
+    need(paper, f"Coconut's monitor transferred to it (within-stratum AUROC {x28['strat_c2']:.2f})", label='abstract A28')
+    need(paper, f"multiplied the odds of a correct answer by {o28['OR']:.1f}", label='A28 OR text')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

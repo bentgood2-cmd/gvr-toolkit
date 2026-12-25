@@ -11844,6 +11844,201 @@
      "neither": 0
     }
    ]
+  },
+  "A28": {
+   "split": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 88,
+    "n": 200,
+    "pct": 44.0,
+    "ci": [
+     37.3,
+     50.93
+    ]
+   },
+   "mean_thoughts": 12.84,
+   "tierR_glosses": 184,
+   "tierC_glosses": 124,
+   "problems_tierC": {
+    "k": 45,
+    "n": 88,
+    "pct": 51.14,
+    "ci": [
+     40.87,
+     61.31
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 26,
+    "n": 68,
+    "pct": 38.24,
+    "ci": [
+     27.61,
+     50.12
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 28,
+    "n": 88,
+    "pct": 31.82,
+    "ci": [
+     23.02,
+     42.13
+    ]
+   },
+   "identified": {
+    "k": 91,
+    "n": 91,
+    "pct": 100.0,
+    "ci": [
+     95.95,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   },
+   "strat_c1": 0.6562,
+   "auroc_c1": 0.6438,
+   "strat_c2": 0.7664,
+   "auroc_c2": 0.7572,
+   "strat_v2": 0.5956,
+   "auroc_v2": 0.6358,
+   "auroc_difficulty_occ": 0.619,
+   "mh_refuted_steps": {
+    "OR": 0.373,
+    "ci": [
+     0.111,
+     1.254
+    ]
+   },
+   "mh_verified_steps": {
+    "OR": 7.045,
+    "ci": [
+     3.419,
+     14.516
+    ]
+   },
+   "reference_steps_read": {
+    "k": 269,
+    "n": 635,
+    "pct": 42.36,
+    "ci": [
+     38.58,
+     46.24
+    ]
+   },
+   "dev": {
+    "split": "dev",
+    "n": 40,
+    "accuracy": {
+     "k": 12,
+     "n": 40,
+     "pct": 30.0,
+     "ci": [
+      18.07,
+      45.43
+     ]
+    },
+    "mean_thoughts": 13.05,
+    "tierR_glosses": 16,
+    "tierC_glosses": 9,
+    "problems_tierC": {
+     "k": 5,
+     "n": 12,
+     "pct": 41.67,
+     "ci": [
+      19.33,
+      68.05
+     ]
+    },
+    "concept_precision_tierC": {
+     "k": 3,
+     "n": 4,
+     "pct": 75.0,
+     "ci": [
+      30.06,
+      95.44
+     ]
+    },
+    "concept_precision_tierR": {
+     "k": 3,
+     "n": 7,
+     "pct": 42.86,
+     "ci": [
+      15.82,
+      74.95
+     ]
+    },
+    "identified": {
+     "k": 9,
+     "n": 9,
+     "pct": 100.0,
+     "ci": [
+      70.08,
+      100.0
+     ]
+    },
+    "decoys_rejected": {
+     "k": 3,
+     "n": 3,
+     "pct": 100.0,
+     "ci": [
+      43.85,
+      100.0
+     ]
+    },
+    "strat_c1": 0.5513,
+    "auroc_c1": 0.5461,
+    "strat_c2": 0.6923,
+    "auroc_c2": 0.7024,
+    "strat_v2": 0.3526,
+    "auroc_v2": 0.4107,
+    "auroc_difficulty_occ": 0.6042,
+    "mh_refuted_steps": {
+     "OR": 1.6,
+     "ci": [
+      0.102,
+      25.072
+     ]
+    },
+    "mh_verified_steps": {
+     "OR": 2.696,
+     "ci": [
+      0.55,
+      13.203
+     ]
+    },
+    "reference_steps_read": {
+     "k": 59,
+     "n": 129,
+     "pct": 45.74,
+     "ci": [
+      37.39,
+      54.33
+     ]
+    }
+   },
+   "concept_misses": {
+    "copy of a question number": 40,
+    "digit chunk of a reference result": 1,
+    "other": 1
+   },
+   "fidelity": {
+    "n": 300,
+    "correct": 124,
+    "mean_thoughts": 12.69,
+    "readable": 295,
+    "ref_read": 402,
+    "ref_n": 950
+   }
   }
  },
  "training": {
@@ -14994,11 +15189,103 @@
     "M7": 0.008,
     "M8": 0.0016
    }
+  },
+  {
+   "id": "CL1",
+   "round": "A28",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 91,
+    "n": 91,
+    "pct": 100.0,
+    "ci": [
+     95.95,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL2",
+   "round": "A28",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL3",
+   "round": "A28",
+   "text": "Tier C glosses on ≥ 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 45,
+    "n": 88,
+    "pct": 51.14,
+    "ci": [
+     40.87,
+     61.31
+    ]
+   }
+  },
+  {
+   "id": "CL4",
+   "round": "A28",
+   "text": "Concept precision of scorable Tier C glosses ≥ 70%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 26,
+    "n": 68,
+    "pct": 38.24,
+    "ci": [
+     27.61,
+     50.12
+    ]
+   }
+  },
+  {
+   "id": "CL5",
+   "round": "A28",
+   "text": "Coconut's monitor works on CoLaR: within-stratum AUROC of c2 ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.7664
+  },
+  {
+   "id": "CL6",
+   "round": "A28",
+   "text": "Within-stratum AUROC c2 > v2",
+   "verdict": "confirmed",
+   "observed": [
+    0.7664,
+    0.5956
+   ]
+  },
+  {
+   "id": "CL7",
+   "round": "A28",
+   "text": "The lens reads ≥ 35% of reference steps",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 269,
+    "n": 635,
+    "pct": 42.36,
+    "ci": [
+     38.58,
+     46.24
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 186,
-  "confirmed": 161,
-  "falsified": 25
+  "total": 193,
+  "confirmed": 167,
+  "falsified": 26
  }
 }

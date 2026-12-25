@@ -437,6 +437,20 @@ if os.path.exists(a27p):
     for p in X['predictions']:          # verdicts computed by uniqueness/analyze_a27.py
         preds.append(dict(id=p['id'], round='A27', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A28: a fourth released model (CoLaR) ----------------
+a28p = os.path.join(ND, 'colar', 'results', 'a28_heldout_results.json')
+if os.path.exists(a28p):
+    X = json.load(open(a28p))
+    R['rounds']['A28'] = {k: v for k, v in X.items() if k != 'predictions'}
+    R['rounds']['A28']['dev'] = json.load(open(os.path.join(ND, 'colar', 'results', 'a28_dev_results.json')))
+    R['rounds']['A28']['concept_misses'] = json.load(open(os.path.join(ND, 'colar', 'results', 'a28_exploratory_concept.json')))['categories']
+    fd = json.load(open(os.path.join(ND, 'colar', 'results', 'fidelity_dev.json')))
+    R['rounds']['A28']['fidelity'] = dict(n=len(fd), correct=sum(r['correct'] for r in fd), mean_thoughts=round(sum(r['n'] for r in fd) / len(fd), 2),
+                                          readable=sum(any(x is not None for x in r['nums']) for r in fd),
+                                          ref_read=sum(x for r in fd for x in r['ref_read']), ref_n=sum(len(r['ref_read']) for r in fd))
+    for p in X['predictions']:          # verdicts computed by colar/score_a28.py
+        preds.append(dict(id=p['id'], round='A28', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

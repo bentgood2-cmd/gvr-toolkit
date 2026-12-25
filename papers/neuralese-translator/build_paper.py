@@ -230,6 +230,11 @@ def headline():
         U = RD["A27"]["pooled"]["uniq"]
         s += (f"A26's one false acceptance came from a transplant decided by a single unlucky host; a uniqueness rule removes it, and on all eight toy models it matched the transplant verifier exactly "
               f"({U['correct']:,} of {U['acc']:,} accepted glosses correct). The two other scored errors since A26 were thoughts the model left uncomputed because a later multiplication by 0 erased them. ")
+    if "A28" in RD:
+        b = RD["A28"]
+        s += (f"A fourth released model, CoLaR, trained by compressing written reasoning into latents, was translated with every gloss unit identified ({b['identified']['k']}/{b['identified']['n']}) "
+              f"and every decoy rejected, and Coconut's monitor transferred to it (within-stratum AUROC {b['strat_c2']:.2f} against {b['strat_v2']:.2f} for CODI's); "
+              f"only {pct(b['concept_precision_tierC'])}% of its verified glosses matched a reference result, because its thoughts also hold the question's numbers. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

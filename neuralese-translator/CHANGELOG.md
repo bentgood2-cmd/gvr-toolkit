@@ -2,6 +2,15 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.29.0 — Amendment 28: a fourth released model, CoLaR
+- `colar/`: CoLaR adapter (`colar_runner.py`, ModalityDance/latent-tts-colar on Llama-3.2-1B, bf16, thinking speed 2, following
+  LatentTTS) and `translate_dyn` (the copied translator loop with each problem's thought count fixed from its free original run).
+  Tests: cached adapter vs an independent no-cache rule (PASS), `translate_dyn` = `translate` on Coconut (PASS).
+- Held-out (200 GSM8k test problems, run once): accuracy 44%, 12.84 thoughts; units identified 91/91, decoys 49/49; verified glosses
+  on 51.14% of correct problems; within-stratum AUROC c2 0.7664 vs v2 0.5956. CL1–CL3, CL5–CL7 confirmed; CL4 falsified (38.24% of
+  verified glosses equal a reference result; 40 of 42 misses are copied question numbers, post hoc). Scoring script written after the
+  freeze and before any held-out output (`colar/RUNLOG_A28.md`).
+
 ## 0.28.0 — Amendment 27: the uniqueness rule
 - Diagnosis of A26's false acceptance (M8, heldout8 item 660): the last step multiplies by 0; transplant chose one host for 21 and
   another for 22 and both passed; in 200 hosts the thought acts as 22 in 196 (`uniqueness/transplant_probe.py`).
