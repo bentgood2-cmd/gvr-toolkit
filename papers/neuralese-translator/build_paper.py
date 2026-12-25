@@ -235,6 +235,11 @@ def headline():
         s += (f"A fourth released model, CoLaR, trained by compressing written reasoning into latents, was translated with every gloss unit identified ({b['identified']['k']}/{b['identified']['n']}) "
               f"and every decoy rejected, and Coconut's monitor transferred to it (within-stratum AUROC {b['strat_c2']:.2f} against {b['strat_v2']:.2f} for CODI's); "
               f"only {pct(b['concept_precision_tierC'])}% of its verified glosses matched a reference result, because its thoughts also hold the question's numbers. ")
+    if "A29" in RD:
+        b = RD["A29"]
+        s += (f"On SVAMP, CoLaR's verified thoughts on wrong answers used a needless number {pct(b['distractor_wrong'])}% of the time against {pct(b['distractor_right'])}% on right ones, "
+              f"so the distractor finding holds on all four released models; an operand-aware concept measure reached {pct(b['concept_operand_aware'])}%, and selective answering gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

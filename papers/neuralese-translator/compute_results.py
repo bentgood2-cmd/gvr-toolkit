@@ -451,6 +451,17 @@ if os.path.exists(a28p):
     for p in X['predictions']:          # verdicts computed by colar/score_a28.py
         preds.append(dict(id=p['id'], round='A28', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A29: CoLaR on SVAMP ----------------
+a29p = os.path.join(ND, 'colar_svamp', 'results', 'a29_heldout_results.json')
+if os.path.exists(a29p):
+    X = json.load(open(a29p))
+    R['rounds']['A29'] = {k: v for k, v in X.items() if k != 'predictions'}
+    R['rounds']['A29']['a28_dev'] = json.load(open(os.path.join(ND, 'colar_svamp', 'results', 'a29_a28_results.json')))
+    fs = json.load(open(os.path.join(ND, 'colar_svamp', 'results', 'fidelity_svamp_dev.json')))
+    R['rounds']['A29']['fidelity'] = dict(n=len(fs), correct=sum(r['correct'] for r in fs), mean_thoughts=round(sum(r['n'] for r in fs) / len(fs), 2))
+    for p in X['predictions']:          # verdicts computed by colar_svamp/analyze_a29.py
+        preds.append(dict(id=p['id'], round='A29', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

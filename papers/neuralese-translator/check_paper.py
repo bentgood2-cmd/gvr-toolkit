@@ -486,6 +486,25 @@ if 'A28' in RD:
     need(paper, f"Coconut's monitor transferred to it (within-stratum AUROC {x28['strat_c2']:.2f})", label='abstract A28')
     need(paper, f"multiplied the odds of a correct answer by {o28['OR']:.1f}", label='A28 OR text')
 
+# ---- A29: CoLaR on SVAMP ----
+if 'A29' in RD:
+    x29 = RD['A29']
+    def f29(x): return f"{p(x)}% ({kn(x)})"
+    need(paper, f"| Accuracy / mean thoughts | {f29(x29['accuracy'])} / {x29['mean_thoughts']} |", label='Table 27 acc')
+    need(paper, f"| {f29(x29['identified'])} / {f29(x29['decoys_rejected'])} |", label='Table 27 ident')
+    need(paper, f"| Correct problems with a verified (Tier C) gloss | {f29(x29['problems_tierC'])} |", label='Table 27 tierC')
+    need(paper, f"| {f29(x29['concept'])} / {f29(x29['concept_operand_aware'])} |", label='Table 27 concept')
+    need(paper, f"| {f29(x29['distractor_wrong'])} / {f29(x29['distractor_right'])} |", label='Table 27 distractor')
+    need(paper, f"| {x29['strat_c2']:.4f} / {x29['strat_v2']:.4f} |", label='Table 27 strat')
+    need(paper, f"| Overall AUROC: c2 / difficulty proxy | {x29['auroc_c2']:.4f} / {x29['auroc_difficulty_occ']:.4f} |", label='Table 27 overall')
+    need(paper, f"| Selective answering (c2 ≥ 1): coverage | {f29(x29['coverage'])} |", label='Table 27 coverage')
+    need(paper, f"| {f29(x29['acc_answered'])} / {f29(x29['acc_abstained'])} / {f29(x29['acc_baseline'])} |", label='Table 27 selective')
+    need(paper, f"(p = {x29['distractor_fisher_p']:.1e}, SV3)", label='A29 SV3 p'); need(paper, f"(p = {x29['selective_fisher_p']:.1e}, SV7)", label='A29 SV7 p')
+    oa = x29['a28_dev']['concept_operand_aware']; need(paper, f"the operand-aware measure accepted {oa['k']} of {oa['n']} glosses", label='A29 dev concept')
+    fs = x29['fidelity']; need(paper, f"CoLaR answered {fs['correct']} of {fs['n']} SVAMP development problems correctly, with {fs['mean_thoughts']} thoughts", label='A29 fidelity')
+    need(paper, f"used a number the question never needed {p(x29['distractor_wrong'])}% of the time against {p(x29['distractor_right'])}% on right ones", label='abstract A29 distractor')
+    need(paper, f"gave {p(x29['acc_answered'])}% accuracy against {p(x29['acc_abstained'])}% when abstaining", label='abstract A29 selective')
+
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])
 need(paper, f"{min(v['pct'] for v in accs):.1f}–{p(max(accs, key=lambda v: v['pct']))}% of held-out problems correctly", label='accuracy range')

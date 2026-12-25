@@ -2,6 +2,13 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.30.0 — Amendment 29: CoLaR on SVAMP
+- `colar_svamp/`: A28's adapter unchanged with SVAMP as the data loader; analysis and prediction scoring frozen together
+  (`analyze_a29.py`); operand-aware concept measure (a verified value equal to a reference operand also counts).
+- Held-out (200 SVAMP problems, run once): accuracy 50.5%; units identified 83/83, decoys 63/63; distractor units 34.09% on wrong vs
+  3.7% on right answers (p = 8.8e-06); operand-aware concept precision 95.65% (original 53.04%); within-stratum AUROC c2 0.8078,
+  v2 0.6545; c2 ≥ 1 answers 71% at 67.61% vs 8.62% abstaining (p = 2.6e-15). SV1–SV7 confirmed.
+
 ## 0.29.0 — Amendment 28: a fourth released model, CoLaR
 - `colar/`: CoLaR adapter (`colar_runner.py`, ModalityDance/latent-tts-colar on Llama-3.2-1B, bf16, thinking speed 2, following
   LatentTTS) and `translate_dyn` (the copied translator loop with each problem's thought count fixed from its free original run).
