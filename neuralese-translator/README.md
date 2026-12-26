@@ -84,6 +84,13 @@ python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # re
 The paper, *Checking What a Latent Thought Means*, is in [`papers/neuralese-translator/`](../papers/neuralese-translator/)
 ([Markdown](../papers/neuralese-translator/neuralese-translator-paper.md), [PDF](../papers/neuralese-translator/neuralese-translator-paper.pdf)).
 
+## Related: mindtwin
+
+[`mindtwin/`](../mindtwin/) is a live monitor for an ordinary model that reasons in text (gpt-oss-20b). It reads each
+layer with a logit lens and lets you poke a dormant twin of the model while it talks. It follows the same rule as the
+translator: a reading counts only when an intervention confirms it against matched controls. It shares no code with the
+translator.
+
 ## Design references
 
 The latent reasoner follows the Coconut design (facebookresearch/coconut: a continuous thought is the last-layer hidden
