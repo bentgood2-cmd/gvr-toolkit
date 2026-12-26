@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""mindtwin - watch a local model think, and poke a dormant copy of it while it talks.
+
+  mindtwin                 build and download on first use, then open the monitor in your browser
+  mindtwin --model F.gguf  use another model (gpt-oss, Llama, Qwen and others with a GGUF file)
+
+Everything it downloads or builds goes in one folder: /mnt/comfystorage/mindtwin if you can write there,
+or the folder given with --home.
+"""
+import argparse, collections, glob, http.server, json, os, queue, shutil, struct, subprocess, sys, threading, webbrowser
+HERE = os.path.dirname(os.path.realpath(__file__))
+COMMIT = '3eb48dc7ea7bfedc76724ce88c37ac02825f268d'
+REPO = 'https://github.com/ggml-org/llama.cpp'
+MODEL_URL = 'https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-mxfp4.gguf'
+
+
+def die(m):
+    sys.exit('mindtwin: ' + m)
+
+
+def run(*cmd, **kw):
+    if subprocess.run(cmd, **kw).returncode:
+        die('this step failed: ' + ' '.join(cmd[:4]) + ' ...')
+
+
+def build(home):
+    exe, stamp = os.path.join(home, 'build', 'engine'), os.path.join(home, 'build', '.built')
+    with open(os.path.join(HERE, 'engine.cpp')) as f:
+        want = COMMIT + str(hash_text(f.read()))
+    if os.path.exists(exe) and os.path.exists(stamp) and open(stamp).read() == want:
+        return exe
+    need = [p for p, t in (('git', 'git'), ('cmake', 'cmake'), ('build-essential', 'g++')) if not shutil.which(t)]
+    if need:
+        die('install these first:  sudo apt install ' + ' '.join(need))
+    src = os.path.join(home, 'llama.cpp')
+    if not os.path.isdir(os.path.join(src, '.git')):
+        run('git', 'init', '-q', src)
+    have = subprocess.run(['git', '-C', src, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    if have != COMMIT:
+        print('Downloading llama.cpp...', flush=True)
+        run('git', '-C', src, 'fetch', '-q', '--depth', '1', REPO, COMMIT)
+        run('git', '-C', src, 'checkout', '-q', '-f', 'FETCH_HEAD')
+    print('Building the engine. This happens once and takes several minutes...', flush=True)
+    b = os.path.join(home, 'build')
+    run('cmake', '-S', HERE, '-B', b, '-DLLAMA_DIR=' + src, '-DCMAKE_BUILD_TYPE=Release', stdout=subprocess.DEVNULL)
+    run('cmake', '--build', b, '-j', str(os.cpu_count() or 2), '--target', 'engine')
+    with open(stamp, 'w') as f:
+        f.write(want)
+    return exe
+
+
+def hash_text(s):
+    import hashlib
+    return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+
+def ollama_blob():
+    """Ollama's own copy of gpt-oss, if it is in the format llama.cpp reads (some releases are not)."""
+    for d in ('/mnt/comfystorage/ollama', '/mnt/comfystorage/ollama-brett', '/usr/share/ollama/.ollama/models', os.path.expanduser('~/.ollama/models')):
+        for p in glob.glob(d + '/blobs/sha256-*'):
+            try:
+                if p.endswith('-partial') or os.path.getsize(p) < 5e9:
+                    continue
+                with open(p, 'rb') as f:
+                    head = f.read(48 << 20)
+            except OSError:
+                continue
+            key = b'general.architecture' + struct.pack('<IQ', 8, 7) + b'gpt-oss'
+            if head[:4] == b'GGUF' and key in head and b'blk.0.ffn_gate_exps.weight' in head and b'blk.0.attn_sinks.weight' in head:
+                return p
+    return None
+
+
+def find_model(home):
+    f = os.path.join(home, 'gpt-oss-20b-mxfp4.gguf')
+    if os.path.exists(f):
+        return f
+    blob = ollama_blob()
+    if blob:
+        print("Using Ollama's copy of the model.")
+        return blob
+    if shutil.disk_usage(home).free < 20e9:
+        die(f'{home} needs 20 GB free')
+    print("Ollama's copy is in a format this can't read, so the same model is needed once more (about 12 GB).", flush=True)
+    if not shutil.which('curl'):
+        die('install curl first:  sudo apt install curl')
+    run('curl', '-fL', '-C', '-', '--retry', '5', '-o', f + '.part', MODEL_URL)
+    os.replace(f + '.part', f)
+    return f
+
+
+class Hub:
+    """Fans engine events out to every open page; a page opened late gets the story so far."""
+    def __init__(self, cmd):
+        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8', errors='replace')
+        self.past, self.pages, self.mu = collections.deque(maxlen=6000), [], threading.Lock()
+        threading.Thread(target=self.pump, daemon=True).start()
+
+    def push(self, line):
+        with self.mu:
+            if line.startswith('{"ev":"reset"'):
+                self.past = collections.deque((x for x in self.past if '"ev":"ready"' in x[:20]), maxlen=6000)
+            self.past.append(line)
+            for q in self.pages:
+                q.put(line)
+
+    def pump(self):
+        for line in self.p.stdout:
+            self.push(line.strip())
+            if line.startswith('{"ev":"fatal"'):
+                print('mindtwin: ' + json.loads(line)['msg'], flush=True)
+        self.push(json.dumps({'ev': 'gone'}, separators=(',', ':')))
+
+    def send(self, obj):
+        with self.mu:
+            try:
+                self.p.stdin.write(json.dumps(obj) + '\n')
+                self.p.stdin.flush()
+            except (BrokenPipeError, ValueError):
+                pass
+
+
+def handler(hub, port):
+    hosts = {f'127.0.0.1:{port}', f'localhost:{port}'}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def reply(self, code, body=b'', kind='text/plain'):
+            self.send_response(code)
+            self.send_header('Content-Type', kind)
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def ours(self):     # other websites must not be able to drive this through your browser
+            return self.headers.get('Host') in hosts and self.headers.get('Origin') in {None} | {'http://' + h for h in hosts}
+
+        def do_GET(self):
+            if not self.ours():
+                return self.reply(403)
+            if self.path == '/':
+                with open(os.path.join(HERE, 'page.html'), 'rb') as f:
+                    return self.reply(200, f.read(), 'text/html; charset=utf-8')
+            if self.path != '/events':
+                return self.reply(404)
+            q = queue.Queue()
+            with hub.mu:
+                past = list(hub.past)
+                hub.pages.append(q)
+            try:
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/event-stream')
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                for x in ['{"ev":"replay"}'] + past + ['{"ev":"live-now"}']:
+                    self.wfile.write(f'data: {x}\n\n'.encode())
+                while True:
+                    try:
+                        self.wfile.write(f'data: {q.get(timeout=15)}\n\n'.encode())
+                    except queue.Empty:
+                        self.wfile.write(b': still here\n\n')
+                    self.wfile.flush()
+            except OSError:
+                pass
+            finally:
+                with hub.mu:
+                    hub.pages.remove(q)
+
+        def do_POST(self):
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                if self.path != '/cmd' or not self.ours() or self.headers.get('Content-Type') != 'application/json' or n > 200000:
+                    return self.reply(403)
+                obj = json.loads(self.rfile.read(n))
+                if not isinstance(obj, dict):
+                    raise ValueError
+            except ValueError:
+                return self.reply(400)
+            if obj.get('cmd') == 'ask':
+                hub.push(json.dumps({'ev': 'user', 'text': str(obj.get('text', ''))}, separators=(',', ':')))
+            hub.send(obj)
+            self.reply(204)
+    return H
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--model')
+    ap.add_argument('--home')
+    ap.add_argument('--port', type=int, default=8765)
+    ap.add_argument('--ctx', type=int, default=4096)
+    ap.add_argument('--every', type=int, default=2, help='watch every Nth layer (1 = all, slower)')
+    ap.add_argument('--threads', type=int, default=max(1, (os.cpu_count() or 4) // 2))
+    ap.add_argument('--engine', help=argparse.SUPPRESS)
+    ap.add_argument('--no-browser', action='store_true')
+    a = ap.parse_args()
+    home = a.home or '/mnt/comfystorage/mindtwin'
+    if not (a.engine and a.model):
+        try:
+            os.makedirs(home, exist_ok=True)
+        except OSError:
+            pass
+        if not os.access(home, os.W_OK):
+            die(f'cannot write to {home}. Run this once:\n'
+                f'  sudo mkdir -p {home} && sudo chown $USER: {home}')
+    exe = a.engine or build(home)
+    model = a.model or find_model(home)
+    if not os.path.isfile(model):
+        die(f'no such model file: {model}')
+    try:
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), http.server.BaseHTTPRequestHandler)
+    except OSError:
+        die(f'port {a.port} is busy. mindtwin may already be running: http://127.0.0.1:{a.port}  (or use --port)')
+    srv.daemon_threads = True
+    hub = Hub([exe, '-m', model, '-c', str(a.ctx), '-t', str(a.threads), '-e', str(a.every)])
+    srv.RequestHandlerClass = handler(hub, a.port)
+    url = f'http://127.0.0.1:{a.port}'
+    print(f'Monitor: {url}   (Ctrl+C stops it)', flush=True)
+    if not a.no_browser:
+        threading.Timer(.5, webbrowser.open, [url]).start()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print()
+    finally:
+        hub.p.kill()
+
+
+if __name__ == '__main__':
+    main()

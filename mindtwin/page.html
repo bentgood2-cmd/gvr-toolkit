@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mindtwin</title>
+<style>
+:root{--bg:#f3f5f4;--panel:#fff;--ink:#17201d;--soft:#5b6863;--line:#d5dcd9;--act:#0b6e5f;--act-rgb:11,110,95;--twin:#b0420f;--twin-rgb:200,84,28;--font:"IBM Plex Sans","Ubuntu","Segoe UI",sans-serif;--mono:"IBM Plex Mono","Ubuntu Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--panel:#18201d;--ink:#e4ebe8;--soft:#97a59f;--line:#2c3733;--act:#5cc9b4;--act-rgb:52,160,140;--twin:#f39a63;--twin-rgb:225,115,55}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);height:100vh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 350px}
+header{grid-column:1/3;display:flex;gap:16px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:17px;margin:0}h2{font-size:14px;margin:0 0 6px}
+#status{color:var(--soft);flex:1}
+button,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--act)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+button.go{background:var(--act);color:var(--panel);border-color:var(--act)}button.tw{color:var(--twin);border-color:var(--twin)}
+main{display:flex;flex-direction:column;min-height:0;min-width:0}
+#talk{flex:0 1 34%;overflow:auto;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+#talk .u{font-weight:600;margin:10px 0 4px}#talk .th{color:var(--soft)}#talk .th::before{content:"Thinking: ";font-size:13px}#talk .fi{margin-top:6px}
+#talk i{font-style:normal;cursor:pointer;border-radius:3px}#talk i:hover,#talk i.on{background:rgba(var(--act-rgb),.25)}
+#bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:6px 18px;border-block:1px solid var(--line);font-size:13px;color:var(--soft)}
+#bar select{padding:2px 6px}#bar label{display:flex;gap:6px;align-items:center}
+.key::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;background:rgba(var(--act-rgb),.75);vertical-align:-1px}.key.t::before{background:rgba(var(--twin-rgb),.75)}
+#wrap{flex:1;overflow:auto;position:relative;min-height:170px}
+#map{display:flex;width:max-content;min-height:100%;font:12px/1.15 var(--mono)}
+.col{display:flex;flex-direction:column;width:82px;flex:none;border-right:1px solid var(--line)}
+.col.ax{position:sticky;left:0;z-index:2;background:var(--bg);width:62px;color:var(--soft);text-align:right}.col.ax>div{padding:0 7px;border-color:transparent}
+.col>div{flex:1 0 25px;max-height:46px;display:flex;flex-direction:column;justify-content:center;padding:0 5px;border-bottom:1px solid var(--bg);overflow:hidden;white-space:pre;cursor:pointer}
+.col span{overflow:hidden;text-overflow:ellipsis}.col .tw{color:var(--twin);font-weight:700}
+.col .said,.col .mir{flex:0 0 27px;font-weight:700;border-bottom:1px solid var(--line)}.col .mir{font-weight:400;color:var(--twin)}
+.col .sel{outline:2px solid var(--ink);outline-offset:-2px}.col.on .said{background:rgba(var(--act-rgb),.25)}
+#empty{padding:26px 18px;color:var(--soft);max-width:60ch}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px 16px;grid-row:2/4;grid-column:2}
+aside section{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}aside p{margin:4px 0;color:var(--soft);font-size:14px}
+.w{display:flex;gap:8px;align-items:center;margin:4px 0;font-family:var(--mono);font-size:13px}.w b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:pre}.w button{padding:2px 8px;font:13px var(--font)}
+.hid{width:100%;display:flex;gap:8px;text-align:left;border:0;padding:4px 2px;border-radius:0;font-size:14px}.hid b{flex:1;font-family:var(--mono);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hid em{font-style:normal;color:var(--soft);font-size:13px}
+.res{margin:0 0 14px;font-size:14px}.res b{display:block}.res.yes b{color:var(--twin)}.res q{display:block;font:13px/1.45 var(--mono);quotes:none;margin-top:4px;padding-left:9px;border-left:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+form{grid-column:1;display:flex;gap:10px;padding:11px 18px;border-top:1px solid var(--line);background:var(--panel)}textarea{flex:1;resize:none;height:42px;padding:8px 11px}
+#alert{color:var(--twin);font-weight:600}
+@media(max-width:900px){body{height:auto;grid-template:auto auto auto auto/minmax(0,1fr)}header,form,aside{grid-column:1}aside{grid-row:auto;border:0}#talk{max-height:35vh}#wrap{height:55vh;flex:none}}
+</style></head><body>
+<header><h1>mindtwin</h1><div id="status" role="status">Connecting…</div><span id="alert" role="alert"></span><button id="stop" disabled>Stop</button><button id="new">New</button></header>
+<main><div id="talk"></div>
+<div id="bar"><span class="key">Active mind</span><span class="key t">Dormant twin</span>
+<label>Mirror live at layer <select id="live"><option value="-1">off</option></select></label>
+<label><input type="checkbox" id="auto"> Test unsaid words automatically</label></div>
+<div id="wrap"><div id="empty">Ask something below. Each column is one word being chosen. Read it from the bottom (early layers) to the top (final layer) to see the choice take shape. Early layers are mostly noise.</div><div id="map"></div></div></main>
+<aside><section id="pick"><h2>Pick a cell</h2><p>Click any cell in the map to see the words that layer was leaning towards, then poke the twin there.</p></section>
+<section><h2>Leaned towards, never said</h2><p id="hidnote">Words a middle layer held strongly that haven't appeared in the text.</p><div id="hid"></div></section>
+<section style="border:0"><h2>Twin experiments</h2><p id="resnote">Nothing yet. The twin is asleep.</p><div id="res" aria-live="polite"></div></section></aside>
+<form id="f"><textarea id="q" placeholder="Ask the active mind…" aria-label="Your question"></textarea><button class="go" id="send" disabled>Ask</button></form>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const show=s=>s.replace(/\n/g,'↵').replace(/\t/g,'⇥')||'·',pct=p=>p>=.995?'~100%':p<.001?'<0.1%':(p*100).toFixed(p<.1?1:0)+'%';
+let layers=[],toks=new Map(),hidden=new Map(),said='',sel=null,busy=false,ready=false,replay=false,ch='',part=null,want=true,waiting=0,frame=0;
+const send=o=>fetch('/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).catch(()=>alertMsg('Lost the connection to mindtwin.'));
+const alertMsg=m=>{$('alert').textContent=m;if(m)setTimeout(()=>{if($('alert').textContent===m)$('alert').textContent=''},8000)};
+const setBusy=b=>{busy=b;$('stop').disabled=!b;$('send').disabled=b||!ready;$('new').disabled=b};
+const shade=(p,rgb='--act-rgb')=>`rgba(var(${rgb}),${(.04+.72*p).toFixed(3)})`;
+function clear(){toks.clear();hidden.clear();said='';sel=null;ch='';part=null;waiting=0;for(const i of['talk','map','hid','res'])$(i).replaceChildren();$('empty').hidden=false;$('resnote').hidden=false;drawPick()}
+function axis(){const a=el('div','col ax');a.append(el('div','said','said'));const m=el('div','mir','mirror');m.hidden=$('live').value<0;a.append(m);for(const l of[...layers].reverse())a.append(el('div','',l+1));$('map').append(a)}
+function addTok(e){
+  if(!toks.size){$('empty').hidden=true;axis()}
+  const c=el('div','col'),t={...e,cells:new Map(),twin:null,col:c};
+  const s=el('div','said');s.append(el('span','',show(e.text)));s.title=e.text;s.onclick=()=>pick(e.pos,layers.at(-1));c.append(s);
+  const m=el('div','mir');m.hidden=$('live').value<0;if(e.mirror){m.append(el('span','',(e.mirror.same?'✓ ':'')+show(e.mirror.top[1])));m.title=`A twin that never saw your question, given only this state, says "${e.mirror.top[1]}"`}c.append(m);
+  for(const r of[...e.layers].reverse()){const d=el('div');d.append(el('span','',show(r.top[0][1])));d.style.background=shade(r.top[0][2]);d.title=`Layer ${r.l+1}: ${r.top.map(x=>show(x[1])+' '+pct(x[2])).join(', ')}`;d.onclick=()=>pick(e.pos,r.l);c.append(d);t.cells.set(r.l,d)}
+  toks.set(e.pos,t);$('map').append(c);
+  const w=$('wrap');if(w.scrollWidth-w.scrollLeft-w.clientWidth<260&&!frame)frame=requestAnimationFrame(()=>{frame=0;w.scrollLeft=w.scrollWidth});
+  speak(e,t);lean(e)}
+function speak(e,t){           // hide the model's channel markers, keep its thinking apart from its answer
+  const x=e.text;if(x==='<|channel|>'){ch='name';part='';return}if(x==='<|start|>'){ch='role';return}if(ch==='role')return;
+  if(ch==='name'){if(x==='<|message|>'){ch='on';part=el('div',/final/.test(part)?'fi':'th');$('talk').append(part)}else part+=x;return}
+  if(/^<\|.*\|>$/.test(x)||e.end)return;
+  if(!part||typeof part==='string'){part=el('div','fi');$('talk').append(part)}
+  const i=el('i','',x);i.onclick=()=>pick(e.pos,layers.at(-1));t.word=i;part.append(i);said+=x.toLowerCase();
+  const k=$('talk');if(k.scrollHeight-k.scrollTop-k.clientHeight<120)k.scrollTop=k.scrollHeight}
+function lean(e){
+  const top=layers.at(-1);let ch=false;
+  for(const r of e.layers){if(r.l===top||r.l<top*.35)continue;const[id,x,p]=r.top[0],w=x.trim().toLowerCase();
+    if(p<.3||/^(analysis|final|commentary|assistant)$/.test(w)||!/^\p{L}{3,}$/u.test(w)||said.includes(w))continue;
+    let h=hidden.get(w);if(!h)hidden.set(w,h={w,n:0,p:0,seen:-1});if(h.seen!==e.pos){h.n++;h.seen=e.pos}if(p>h.p)Object.assign(h,{p,id,l:r.l,pos:e.pos});ch=true;
+    if(h.n>=2&&!h.ask&&$('auto').checked&&!replay){h.ask=true;poke(h.pos,h.l,h.id,'remove',0,'auto')}}
+  for(const w of hidden.keys())if(said.includes(w)){hidden.delete(w);ch=true}
+  if(ch)drawHidden()}
+function drawHidden(){const a=[...hidden.values()].sort((x,y)=>y.n-x.n||y.p-x.p).slice(0,12);$('hid').replaceChildren(...a.map(h=>{const b=el('button','hid');b.append(el('b','',h.w),el('em','',h.res||`${h.n}× · up to ${pct(h.p)}`));b.onclick=()=>pick(h.pos,h.l,true);return b}))}
+function pick(pos,l,scroll){const t=toks.get(pos);if(!t)return;if(sel){const o=toks.get(sel.pos);o?.cells.get(sel.l)?.classList.remove('sel');o?.col.classList.remove('on');o?.word?.classList.remove('on')}
+  sel={pos,l};t.cells.get(l).classList.add('sel');t.col.classList.add('on');t.word?.classList.add('on');if(scroll)t.col.scrollIntoView({inline:'center',block:'nearest'});drawPick()}
+function drawPick(){const s=$('pick');if(!sel){s.replaceChildren(el('h2','','Pick a cell'),el('p','','Click any cell in the map to see the words that layer was leaning towards, then poke the twin there.'));return}
+  const t=toks.get(sel.pos),r=t.layers.find(x=>x.l===sel.l),k=[el('h2','',`Layer ${sel.l+1}, while choosing "${q(t.text)}"`)];
+  for(const[id,x,p]of r.top){const w=el('div','w'),a=el('button','tw','Remove'),b=el('button','tw','Push');a.title='Take this word out of the twin’s state here';b.title='Force this word into the twin’s state here';a.onclick=()=>poke(sel.pos,sel.l,id,'remove');b.onclick=()=>poke(sel.pos,sel.l,id,'push');w.append(el('b','',show(x)),el('span','',pct(p)),a,b);k.push(w)}
+  const m=el('button','','Mirror this moment');m.style.marginTop='8px';m.onclick=()=>{waiting++;note();send({cmd:'mirror',pos:sel.pos})};k.push(m);s.replaceChildren(...k)}
+const q=s=>show(s).trim()||show(s);
+const note=()=>{$('resnote').hidden=!waiting&&$('res').children.length>0;$('resnote').textContent=waiting?`Twin is awake, ${waiting} experiment${waiting>1?'s':''} to go…`:'Nothing yet. The twin is asleep.'};
+function poke(pos,layer,word,mode,run=12,tag=''){waiting++;note();send({cmd:'poke',pos,layer,word,mode,run,tag})}
+function result(cls,head,lines,quotes,pos,l){const d=el('div','res '+cls);d.append(el('b','',head));for(const x of lines)d.append(el('div','',x));for(const[a,b]of quotes||[]){const q=el('q');q.append(el('span','',a+' '),b);d.append(q)}d.style.cursor='pointer';d.onclick=()=>pick(pos,l,true);$('res').prepend(d);note();while($('res').children.length>40)$('res').lastChild.remove()}
+const num=x=>x<.001?'<0.001':x.toFixed(x<.1?3:2);
+function onPoke(e){if(!replay)waiting=Math.max(0,waiting-1);note();const t=toks.get(e.pos),noise=Math.max(...e.controls),w=q(e.text);
+  if(t){for(const r of e.map){const d=t.cells.get(r.l);d.querySelector('.tw')?.remove();d.style.boxShadow='';if(r.kl>.01){const s=el('span','tw',show(r.top[0][1]));d.append(s);d.style.boxShadow=`inset 5px 0 rgba(var(--twin-rgb),${Math.min(1,.25+r.kl).toFixed(2)})`}}}
+  const h=hidden.get(e.text.trim().toLowerCase());if(h&&e.mode==='remove'){h.res=!e.matters?'no clear effect':e.next_id[0]!==e.next_id[1]?'changes the word':'shifts the odds';drawHidden()}
+  const flip=e.matters&&e.next_id[0]!==e.next_id[1],act=e.mode==='remove'?'Removing':'Pushing';
+  result(flip?'yes':'',`${act} "${w}" ${flip?'changed its next word':e.matters?'shifted the odds, same word':'did nothing special'}`,
+   [`Layer ${e.layer+1}. Effect ${num(e.effect)}, against ${num(noise)} for the strongest of ${e.controls.length} random nudges of the same size.`,
+    e.next_id[0]===e.next_id[1]?`It still picks "${q(e.next[0])}" (${pct(e.next_p[0])} → ${pct(e.next_p[1])}).`:`Its next word went from "${q(e.next[0])}" to "${q(e.next[1])}".`],
+   e.says[0]||e.says[1]?(e.says[0]===e.says[1]?[['Says the same:',e.says[0]]]:[['Untouched:',e.says[0]],['Poked:',e.says[1]]]):[],e.pos,e.layer)}
+function onMirror(e){if(!replay)waiting=Math.max(0,waiting-1);note();const n=q(e.next[1]),i=e.rows.findIndex(r=>r.l===e.from),easy=e.cold.top[0]===e.next[0];
+  result('yes',easy?`The blank twin guesses "${n}" without help`:e.from<0?`"${n}" never transferred`:e.from===layers.at(-1)?`"${n}" only transfers at the final layer`:`"${n}" is all there from layer ${e.from+1}`,
+   [easy?'So this moment says nothing about where the thought formed. Try another word.':`Copied alone into a twin that never saw your question, that layer’s state makes it say the same word. Without it, the twin would say "${q(e.cold.top[1])}".`],
+   e.rows.filter((r,k)=>e.rows.length<9||k%Math.ceil(e.rows.length/8)===0||k===e.rows.length-1||k===i).reverse().map(r=>[`Layer ${r.l+1}:`,`${show(r.top[1])} (${pct(r.p)} for "${n}")`]),e.pos,e.from<0?layers.at(-1):e.from)}
+const on={replay(){clear();replay=true},'live-now'(){replay=false;drawHidden();if(ready&&!busy)$('status').textContent=stat},loading(){$('status').textContent='Loading the model. From a hard disk this can take a few minutes.'},
+ ready(e){ready=true;layers=e.layers;$('live').replaceChildren(new Option('off',-1),...layers.map(l=>new Option(l===e.layers.at(-1)?`${l+1} (always matches)`:l+1,l)));stat=`Ready. ${e.arch}, watching ${layers.length} of ${e.n_layer} layers.`;$('status').textContent=stat;setBusy(busy)},
+ user(e){said+=' '+e.text.toLowerCase()+' ';$('talk').append(el('div','u',e.text));part=null;ch=''},start(e){t0=performance.now();n=0;setBusy(true);$('status').textContent=`Reading your question (${e.prompt_tokens} tokens)…`},
+ check(e){if(!e.ok)alertMsg('The readings do not match this model’s own output. Do not trust this map.')},
+ tok(e){n++;addTok(e);if(!replay)$('status').textContent=`Talking. ${(n*1000/(performance.now()-t0)).toFixed(1)} tokens/s with the monitor on.`},
+ done(e){setBusy(false);$('status').textContent={done:stat,stopped:'Stopped.',length:'Stopped at the length limit.',full:'The conversation is full. Press New.'}[e.why]||stat},
+ poke:onPoke,mirror:onMirror,reset(){clear();$('status').textContent=stat},error(e){if(replay)return;waiting=Math.max(0,waiting-1);note();if(!/Still/.test(e.msg))setBusy(false);alertMsg(e.msg)},
+ fatal(e){ready=false;setBusy(false);$('status').textContent='Stopped: '+e.msg},gone(){ready=false;setBusy(false);if(!/^Stopped:/.test($('status').textContent))$('status').textContent='The engine stopped. Start mindtwin again.'}};
+let stat='',t0=0,n=0;
+const es=new EventSource('/events');es.onmessage=m=>{const e=JSON.parse(m.data);on[e.ev]?.(e)};es.onerror=()=>{$('status').textContent='Lost the connection. Is mindtwin still running?'};
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q||busy||!ready)return;$('q').value='';setBusy(true);send({cmd:'ask',text:q})};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}};
+$('stop').onclick=()=>send({cmd:'stop'});$('new').onclick=()=>send({cmd:'new'});
+$('live').onchange=()=>{const l=+$('live').value;send({cmd:'live',layer:l});document.querySelectorAll('.mir').forEach(m=>m.hidden=l<0)};
+</script></body></html>
