@@ -3695,5 +3695,154 @@
   "held_analysable": 1884,
   "mutants": 10977,
   "mathlib_held_rows": 1408
+ },
+ "tier_q": {
+  "n_rows": 60,
+  "n": 60,
+  "engine_crashes": {
+   "k": 0,
+   "n": 60,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    6.0
+   ]
+  },
+  "parse_errors": 0,
+  "first_usable": {
+   "k": 60,
+   "n": 60,
+   "pct": 100.0,
+   "ci": [
+    94.0,
+    100.0
+   ]
+  },
+  "first_passed": {
+   "k": 21,
+   "n": 60,
+   "pct": 35.0,
+   "ci": [
+    24.2,
+    47.6
+   ]
+  },
+  "own_certified": {
+   "k": 22,
+   "n": 60,
+   "pct": 36.7,
+   "ci": [
+    25.6,
+    49.3
+   ]
+  },
+  "own_after_repair": 1,
+  "fallback_certified": {
+   "k": 38,
+   "n": 60,
+   "pct": 63.3,
+   "ci": [
+    50.7,
+    74.4
+   ]
+  },
+  "not_converged": 0,
+  "kernel_verified": {
+   "k": 60,
+   "n": 60,
+   "pct": 100.0,
+   "ci": [
+    94.0,
+    100.0
+   ]
+  },
+  "calls_per_theorem": {
+   "1": 21,
+   "2": 1,
+   "3": 38
+  },
+  "first_error_codes": {
+   "UNMENTIONED_BINDER": 25,
+   "TACTIC_MISMATCH": 23,
+   "UNGROUNDED_CITATION": 11,
+   "UNGROUNDED_RHETORIC": 6,
+   "HALLUCINATED_SYMBOL": 4
+  },
+  "first_error_codes_theorems": {
+   "UNMENTIONED_BINDER": 15,
+   "TACTIC_MISMATCH": 15,
+   "UNGROUNDED_CITATION": 8,
+   "UNGROUNDED_RHETORIC": 6,
+   "HALLUCINATED_SYMBOL": 3
+  },
+  "calls_kept": 137,
+  "calls_discarded": 4,
+  "interrupted": 2,
+  "prompt_tokens_median": 812,
+  "prompt_tokens_max": 3631,
+  "prompt_overflow": 0,
+  "call_s_median": 83.7,
+  "theorem_s_median": 275,
+  "hours_total": 6.0,
+  "audit_items": 154,
+  "audit_first": 153,
+  "audit_certified": 46,
+  "audit_first_flagged": 57,
+  "repair_success": {
+   "k": 1,
+   "n": 39,
+   "pct": 2.6,
+   "ci": [
+    0.5,
+    13.2
+   ]
+  },
+  "model_repair_answers": 77,
+  "model_repair_unchanged": 76,
+  "own_by_length": {
+   "1": [
+    9,
+    22
+   ],
+   "2-3": [
+    12,
+    24
+   ],
+   "4-7": [
+    0,
+    10
+   ],
+   "8+": [
+    1,
+    4
+   ]
+  },
+  "own_by_family": {
+   "decision": [
+    7,
+    12
+   ],
+   "goalbuild": [
+    6,
+    12
+   ],
+   "other": [
+    3,
+    12
+   ],
+   "rewriting": [
+    1,
+    12
+   ],
+   "structural": [
+    5,
+    12
+   ]
+  },
+  "rejected_only_tactic_field": 14,
+  "first_warn_unverified": 12,
+  "completion_tokens_median": 209,
+  "call_s_max": 422,
+  "theorem_s_max": 1160
  }
 }

@@ -81,9 +81,14 @@ reported as falsified.
 - Tactic-mode proofs only (`:= by`). Term-mode proofs are refused.
 - Honest-mode threat model for the first kernel. The second kernel re-checks the exported terms, but both
   kernels check what Lean's elaborator produced.
-- The narrations in the stress tests were written by Claude acting as the LLM. The deployment model
-  (qwen2.5-coder:7b) and a human faithfulness audit have not been measured yet. Tier Q is pre-registered with
-  its 60 theorems frozen; `stress_test/tier_q/lean_humanizer_tierQ_qwen.ipynb` runs it in Colab on a GPU.
+- The LLM narrations in Tiers A–H were written by Claude acting as the LLM. Tier Q measured the deployment model
+  (qwen2.5-coder 7B, Q4_K_M) on 60 fresh Mathlib theorems:
+  - its first answer was usable on 60/60 and certified as written on 21/60;
+  - it fixed a flagged answer on 1 of 39 repairs;
+  - the deterministic narrator took over on the other 38.
+
+  Treat a 7B model as a draft writer whose output the verifier filters, not as a reliable repairer. The human
+  faithfulness audit is still open (`stress_test/tier_q/REPORT_TIER_Q.md`).
 
 ## Licence
 Copyright © 2026 Brett Goodwin. **All rights reserved.** See [LICENSE](LICENSE). The theorem files under

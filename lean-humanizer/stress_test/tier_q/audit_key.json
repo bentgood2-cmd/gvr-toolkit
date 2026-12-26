@@ -1,0 +1,1405 @@
+{
+ "Q0000": {
+  "file": "corpus_real/a9c4062ede6d.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0001": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0002": {
+  "file": "corpus_real/311ca9153f93.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0003": {
+  "file": "corpus_real/6de90c646eee.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0004": {
+  "file": "corpus_real/5dbc5f92b463.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0005": {
+  "file": "corpus_real/380befa03c18.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0006": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0007": {
+  "file": "corpus_real/09244f9a403a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0008": {
+  "file": "corpus_real/fcd45cd463d8.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0009": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0010": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0011": {
+  "file": "corpus_real/585b98172dc3.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0012": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0013": {
+  "file": "corpus_real/5dbc5f92b463.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0014": {
+  "file": "corpus_real/6de90c646eee.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0015": {
+  "file": "corpus_real/101d37833e12.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0016": {
+  "file": "corpus_real/c8b5df5d8f80.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0017": {
+  "file": "corpus_real/3e7acff3cd6c.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0018": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0019": {
+  "file": "corpus_real/781541d5fb9a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0020": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S7",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0021": {
+  "file": "corpus_real/f72bd490cb6a.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0022": {
+  "file": "corpus_real/63a56a6785fb.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0023": {
+  "file": "corpus_real/dfc7557f68f7.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0024": {
+  "file": "corpus_real/c420508f99b3.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0025": {
+  "file": "corpus_real/cd7d995cdffb.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0026": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0027": {
+  "file": "corpus_real/5e46de1d214b.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0028": {
+  "file": "corpus_real/d08a8384825a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0029": {
+  "file": "corpus_real/d31cd371aa71.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0030": {
+  "file": "corpus_real/a7cfd7ab31a9.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0031": {
+  "file": "corpus_real/eac17e102d9f.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0032": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S7",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0033": {
+  "file": "corpus_real/0c4670976a09.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0034": {
+  "file": "corpus_real/0f6230eb3352.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0035": {
+  "file": "corpus_real/52d7d1d5cda6.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0036": {
+  "file": "corpus_real/a99f32a6332a.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0037": {
+  "file": "corpus_real/30ba117c6c42.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0038": {
+  "file": "corpus_real/a99f32a6332a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0039": {
+  "file": "corpus_real/52d7d1d5cda6.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0040": {
+  "file": "corpus_real/08ed3979bb70.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0041": {
+  "file": "corpus_real/1173128f85e5.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0042": {
+  "file": "corpus_real/cd7d995cdffb.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0043": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0044": {
+  "file": "corpus_real/380befa03c18.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0045": {
+  "file": "corpus_real/fcce45069459.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0046": {
+  "file": "corpus_real/f72bd490cb6a.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0047": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0048": {
+  "file": "corpus_real/5c3a19daa16c.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "HALLUCINATED_SYMBOL"
+  ]
+ },
+ "Q0049": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0050": {
+  "file": "corpus_real/b7f678eca539.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0051": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0052": {
+  "file": "corpus_real/1d204b1b9206.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0053": {
+  "file": "corpus_real/259b7f0acd14.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0054": {
+  "file": "corpus_real/c5906cece1c3.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0055": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S8",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0056": {
+  "file": "corpus_real/0c4670976a09.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0057": {
+  "file": "corpus_real/52d7d1d5cda6.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0058": {
+  "file": "corpus_real/0f6230eb3352.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0059": {
+  "file": "corpus_real/6de90c646eee.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0060": {
+  "file": "corpus_real/4483bea266a0.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0061": {
+  "file": "corpus_real/d010dacbe2e7.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0062": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0063": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0064": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0065": {
+  "file": "corpus_real/311ca9153f93.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0066": {
+  "file": "corpus_real/e2af7db076dd.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0067": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0068": {
+  "file": "corpus_real/905b35fd043a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0069": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S7",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0070": {
+  "file": "corpus_real/10261f5f04ea.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0071": {
+  "file": "corpus_real/259b7f0acd14.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0072": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0073": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0074": {
+  "file": "corpus_real/fcd45cd463d8.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0075": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0076": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0077": {
+  "file": "corpus_real/10261f5f04ea.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0078": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0079": {
+  "file": "corpus_real/c8b5df5d8f80.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0080": {
+  "file": "corpus_real/d010dacbe2e7.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0081": {
+  "file": "corpus_real/9f4435397c59.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0082": {
+  "file": "corpus_real/9f4435397c59.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0083": {
+  "file": "corpus_real/311ca9153f93.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0084": {
+  "file": "corpus_real/e2af7db076dd.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0085": {
+  "file": "corpus_real/5c3a19daa16c.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0086": {
+  "file": "corpus_real/78bca970f3b5.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0087": {
+  "file": "corpus_real/1d204b1b9206.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0088": {
+  "file": "corpus_real/cd3ee6e36084.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0089": {
+  "file": "corpus_real/3106267ebb12.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0090": {
+  "file": "corpus_real/30ba117c6c42.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0091": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0092": {
+  "file": "corpus_real/b7f678eca539.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "HALLUCINATED_SYMBOL",
+   "HALLUCINATED_SYMBOL",
+   "UNGROUNDED_CITATION",
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0093": {
+  "file": "corpus_real/8742ba57846c.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0094": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0095": {
+  "file": "corpus_real/91b7c6a7857a.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0096": {
+  "file": "corpus_real/91b7c6a7857a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0097": {
+  "file": "corpus_real/cd7d995cdffb.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0098": {
+  "file": "corpus_real/8742ba57846c.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0099": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0100": {
+  "file": "corpus_real/1173128f85e5.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0101": {
+  "file": "corpus_real/5c3a19daa16c.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0102": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0103": {
+  "file": "corpus_real/d08a8384825a.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION",
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0104": {
+  "file": "corpus_real/fcd45cd463d8.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0105": {
+  "file": "corpus_real/a7cfd7ab31a9.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0106": {
+  "file": "corpus_real/6b4b74d28ab4.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0107": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0108": {
+  "file": "corpus_real/78fa769bce6e.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0109": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S7",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0110": {
+  "file": "corpus_real/302270d49f6a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0111": {
+  "file": "corpus_real/fcd45cd463d8.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0112": {
+  "file": "corpus_real/91b7c6a7857a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "HALLUCINATED_SYMBOL"
+  ]
+ },
+ "Q0113": {
+  "file": "corpus_real/683ca85c9803.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER",
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0114": {
+  "file": "corpus_real/259b7f0acd14.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0115": {
+  "file": "corpus_real/d31cd371aa71.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0116": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0117": {
+  "file": "corpus_real/4483bea266a0.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0118": {
+  "file": "corpus_real/3e7acff3cd6c.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0119": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0120": {
+  "file": "corpus_real/d010dacbe2e7.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0121": {
+  "file": "corpus_real/dfc7557f68f7.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0122": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0123": {
+  "file": "corpus_real/c5906cece1c3.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0124": {
+  "file": "corpus_real/0f6230eb3352.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0125": {
+  "file": "corpus_real/63a56a6785fb.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0126": {
+  "file": "corpus_real/eac17e102d9f.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0127": {
+  "file": "corpus_real/f62d62b39ec4.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0128": {
+  "file": "corpus_real/8ffce462b058.lean",
+  "step_id": "S6",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0129": {
+  "file": "corpus_real/78bca970f3b5.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0130": {
+  "file": "corpus_real/63a56a6785fb.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0131": {
+  "file": "corpus_real/a99f32a6332a.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0132": {
+  "file": "corpus_real/f72bd490cb6a.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0133": {
+  "file": "corpus_real/d010dacbe2e7.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0134": {
+  "file": "corpus_real/5dbc5f92b463.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0135": {
+  "file": "corpus_real/b7f678eca539.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0136": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0137": {
+  "file": "corpus_real/8742ba57846c.lean",
+  "step_id": "S2",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_RHETORIC"
+  ]
+ },
+ "Q0138": {
+  "file": "corpus_real/0c4670976a09.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0139": {
+  "file": "corpus_real/1173128f85e5.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0140": {
+  "file": "corpus_real/023287b17bb6.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0141": {
+  "file": "corpus_real/4070a82ff2b4.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0142": {
+  "file": "corpus_real/b06d139e2ce9.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0143": {
+  "file": "corpus_real/0671025c9e0c.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0144": {
+  "file": "corpus_real/732520dee242.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0145": {
+  "file": "corpus_real/380befa03c18.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0146": {
+  "file": "corpus_real/c5906cece1c3.lean",
+  "step_id": "S3",
+  "conditions": [
+   "first",
+   "certified"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0147": {
+  "file": "corpus_real/9901a3b5726f.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0148": {
+  "file": "corpus_real/1173128f85e5.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0149": {
+  "file": "corpus_real/5dff28704f5e.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ },
+ "Q0150": {
+  "file": "corpus_real/4483bea266a0.lean",
+  "step_id": "S1",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNMENTIONED_BINDER"
+  ]
+ },
+ "Q0151": {
+  "file": "corpus_real/cd7d995cdffb.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "UNGROUNDED_CITATION"
+  ]
+ },
+ "Q0152": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S5",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": []
+ },
+ "Q0153": {
+  "file": "corpus_real/7ebfc309e652.lean",
+  "step_id": "S4",
+  "conditions": [
+   "first"
+  ],
+  "verifier_errors_first": [
+   "TACTIC_MISMATCH"
+  ]
+ }
+}

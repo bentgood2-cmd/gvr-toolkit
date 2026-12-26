@@ -13,7 +13,7 @@ Every tier was pre-registered and hashed before running; the HELD sets were run 
 | F | Mathlib (fresh files), oracles: second kernel + snapshot replay | 0.5.1 | 162 | 0.0% | 100% | offline replay: 0 unsound passes / 1,122 | 89.5% live, 96.5% offline | 5 ✔, 1 ✘ (the tamper operator produced one valid proof) |
 | G | Mathlib (fresh files) + 12 fresh Claude narrations | 0.5.2 | 162 | 0.0% | 100% | 100%; M9 97.4%, M10 100%, M11 100% | 96.7% | 6 ✔ |
 | H | Mathlib (fresh files) + 12 fresh Claude narrations | 0.5.3 | 163 | 0.0% | 100% | 100%; M9 100%, M10 100%, M11 100% | 97.0% | 5 ✔, 1 ✘ (1/12 honest narrations rejected; bug disclosed before the run) |
-| Q | 60 fresh Mathlib theorems, qwen2.5-coder:7b + two human raters | 0.5.4 | — | — | — | — | — | **pre-registered, not yet run** (needs a GPU: `tier_q/lean_humanizer_tierQ_qwen.ipynb`) |
+| Q | 60 fresh Mathlib theorems; qwen2.5-coder 7B (Q4_K_M, CPU) as narrator; two human raters | 0.5.4 | 60 | — | 100% (60/60; 38 via fallback) | — | — | 1 ✔, 1 ✘ (model's own text certified 22/60; its repairs fixed 1/39), 3 open until the human ratings are in; see `tier_q/REPORT_TIER_Q.md` |
 
 Defects found and fixed by the loop:
 - 0.4.5: Lean-printed names rejected; probe abort read as success (soundness); misread functional operators; `match h :`.
@@ -26,6 +26,8 @@ Defects found and fixed by the loop:
 - 0.5.2: single probe retry let a skipped probe read as a failure (false reject, introduced in 0.5.0); binder commas cut hypothesis types; English after unquoted formulas; dot-notation lemma names.
 - 0.5.3: tactic quotes outside the old list; formulas with `⟨…⟩` skipped; let-bound types; `?_` alternatives; snapshot version.
 - 0.5.4: arm binders judged in another branch (false reject, Tier H); terms continued on a later line split into steps.
+
+Deployment model (Tier Q, run 2026-12-21 in the workspace under `tier_q/AMENDMENT_Q2.md`): every first answer was valid JSON with the right steps. The verifier accepted 21/60 as written. The model ignored repair findings in 76 of 77 repair answers, so 38 theorems were certified only after the deterministic narrator took over. The workspace shut down twice mid-run, and the two theorems in progress were rerun from the start under the rule fixed in advance (`tier_q/INTERRUPTIONS.md`).
 
 Semantic checks (0.5.0+): stale "goal becomes", false "closes the goal", wrong `h : T`, wrong rewrite direction. Errors stated only in words are not caught (Tiers G–H: 0/9).
 

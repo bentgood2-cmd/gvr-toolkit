@@ -119,6 +119,77 @@ out["totals"] = {"held_rows": sum(t["n_rows"] for t in out["tiers"].values()),
                  "held_analysable": sum(t["n"] for t in out["tiers"].values()),
                  "mutants": sum(v["n"] for t in out["tiers"].values() for o, v in t["ops"].items() if o != "M1_err_or_warn"),
                  "mathlib_held_rows": sum(t["n_rows"] for k, t in out["tiers"].items() if k != "A")}
+# Tier Q: the deployment model (qwen2.5-coder 7B, Q4_K_M) through the loop; machine-decided measures only
+qd = os.path.join(ST, "tier_q")
+if os.path.exists(os.path.join(qd, "held_Q.json")):
+    import re
+    qrows = json.load(open(os.path.join(qd, "held_Q.json")))
+    qok = [r for r in qrows if "converged" in r]
+    qcalls = [json.loads(line) for line in open(os.path.join(qd, "shim_requests.jsonl"))]
+    disc = {round(float(x), 4) for x in re.findall(r"\b(1\d{9}\.\d{4})\b", open(os.path.join(qd, "INTERRUPTIONS.md")).read())}
+    kept = [c for c in qcalls if round(c["t"], 4) not in disc]
+    usable = [r for r in qok if not r["first_unusable"]]
+    own = [r for r in qok if r["converged"] and not r["used_fallback"] and not r["first_unusable"]]
+    first_ok = [r for r in usable if r["first_passed"]]
+    repaired = [r for r in own if not r["first_passed"]]
+    fb = [r for r in qok if r["converged"] and (r["used_fallback"] or r["first_unusable"])]
+    codes = {}
+    for r in usable:
+        for sev, c, _, _ in r["first_findings"]:
+            if sev == "ERROR":
+                codes[c] = codes.get(c, 0) + 1
+    th_codes = {}
+    for r in usable:
+        for c in {c for sev, c, _, _ in r["first_findings"] if sev == "ERROR"}:
+            th_codes[c] = th_codes.get(c, 0) + 1
+    pt = [c["prompt_tokens"] for c in kept if "error" not in c]
+    aud = [a for r in qrows for a in r.get("audit", [])]
+    out["tier_q"] = {
+        "n_rows": len(qrows), "n": len(qok),
+        "engine_crashes": prop(sum("engine_crash" in r for r in qrows), len(qrows)),
+        "parse_errors": sum("parse_error" in r for r in qrows),
+        "first_usable": prop(len(usable), len(qok)),
+        "first_passed": prop(len(first_ok), len(usable)),
+        "own_certified": prop(len(own), len(qok)),
+        "own_after_repair": len(repaired),
+        "fallback_certified": prop(len(fb), len(qok)),
+        "not_converged": sum(not r["converged"] for r in qok),
+        "kernel_verified": prop(sum(r["kernel_verified"] for r in qok), len(qok)),
+        "calls_per_theorem": {str(k): sum(r["llm_calls"] == k for r in qok) for k in sorted({r["llm_calls"] for r in qok})},
+        "first_error_codes": dict(sorted(codes.items(), key=lambda x: -x[1])),
+        "first_error_codes_theorems": dict(sorted(th_codes.items(), key=lambda x: -x[1])),
+        "calls_kept": len(kept), "calls_discarded": len(qcalls) - len(kept), "interrupted": len(disc) and
+            len(re.findall(r"^\| \d+ \|", open(os.path.join(qd, "INTERRUPTIONS.md")).read(), re.M)),
+        "prompt_tokens_median": statistics.median(pt), "prompt_tokens_max": max(pt), "prompt_overflow": sum(p >= 4096 for p in pt),
+        "call_s_median": round(statistics.median(c["seconds"] for c in kept if "error" not in c), 1),
+        "theorem_s_median": round(statistics.median(r["time"] for r in qok)),
+        "hours_total": round(sum(r["time"] for r in qok) / 3600, 1),
+        "audit_items": len(aud),
+        "audit_first": sum("first" in a["conditions"] for a in aud),
+        "audit_certified": sum("certified" in a["conditions"] for a in aud),
+        "audit_first_flagged": sum("first" in a["conditions"] and bool(a["verifier_errors_first"]) for a in aud),
+    }
+    need_repair = [r for r in usable if not r["first_passed"]]
+    mrep = msame = 0
+    for r in qok:
+        model = r["trace"][:r["llm_calls"]]
+        for x, y in zip(model, model[1:]):
+            mrep += 1
+            msame += sorted(x) == sorted(y)
+    out["tier_q"].update({
+        "repair_success": prop(len(repaired), len(need_repair)),
+        "model_repair_answers": mrep, "model_repair_unchanged": msame,
+        "own_by_length": {k: [sum(1 for r in qok if r.get("length") == k and r in own), sum(1 for r in qok if r.get("length") == k)]
+                          for k in ("1", "2-3", "4-7", "8+")},
+        "own_by_family": {k: [sum(1 for r in qok if r.get("family") == k and r in own), sum(1 for r in qok if r.get("family") == k)]
+                          for k in sorted({r.get("family") for r in qok})},
+        "rejected_only_tactic_field": sum({c for sev, c, _, _ in r["first_findings"] if sev == "ERROR"} == {"TACTIC_MISMATCH"}
+                                          for r in need_repair),
+        "first_warn_unverified": sum(c == "UNVERIFIED_CLAIM" for r in usable for sev, c, _, _ in r["first_findings"] if sev == "WARN"),
+        "completion_tokens_median": statistics.median(c["completion_tokens"] for c in kept if "error" not in c),
+        "call_s_max": round(max(c["seconds"] for c in kept if "error" not in c)),
+        "theorem_s_max": round(max(r["time"] for r in qok)),
+    })
 json.dump(out, open(os.path.join(HERE, "results.json"), "w"), indent=1)
 
 # Console summary
