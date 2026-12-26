@@ -1,0 +1,694 @@
+{
+ "dev": {
+  "style": "examples",
+  "tuning": [
+   {
+    "style": "plain",
+    "right": 9,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Mercury."
+     ],
+     [
+      "Cu",
+      "Copper."
+     ],
+     [
+      "He",
+      "Helium."
+     ],
+     [
+      "C",
+      "Carbon"
+     ],
+     [
+      "Fe",
+      "Iron."
+     ],
+     [
+      "Au",
+      "Gold."
+     ],
+     [
+      "Na",
+      "Sodium."
+     ],
+     [
+      "Ca",
+      "Calcium."
+     ],
+     [
+      "N",
+      "Nitrogen"
+     ],
+     [
+      "Pb",
+      "Lead."
+     ],
+     [
+      "puppy",
+      "Puppy"
+     ],
+     [
+      "kitten",
+      "Kitten."
+     ],
+     [
+      "calf",
+      "Calf."
+     ],
+     [
+      "foal",
+      "Foal."
+     ],
+     [
+      "piglet",
+      "Piglet."
+     ],
+     [
+      "lamb",
+      "Lamb"
+     ],
+     [
+      "duckling",
+      "Duckling"
+     ],
+     [
+      "gosling",
+      "Gosling"
+     ],
+     [
+      "tadpole",
+      "Froglet."
+     ],
+     [
+      "cub",
+      "Cub"
+     ],
+     [
+      "owlet",
+      "Owl."
+     ]
+    ]
+   },
+   {
+    "style": "strict",
+    "right": 9,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Mercury"
+     ],
+     [
+      "Cu",
+      "Copper"
+     ],
+     [
+      "He",
+      "Helium"
+     ],
+     [
+      "C",
+      "Carbon"
+     ],
+     [
+      "Fe",
+      "Iron"
+     ],
+     [
+      "Au",
+      "Gold"
+     ],
+     [
+      "Na",
+      "Sodium"
+     ],
+     [
+      "Ca",
+      "Calcium"
+     ],
+     [
+      "N",
+      "Nitrogen"
+     ],
+     [
+      "Pb",
+      "Lead"
+     ],
+     [
+      "puppy",
+      "Puppy"
+     ],
+     [
+      "kitten",
+      "Kitten"
+     ],
+     [
+      "calf",
+      "Calf"
+     ],
+     [
+      "foal",
+      "Foal"
+     ],
+     [
+      "piglet",
+      "Piglet"
+     ],
+     [
+      "lamb",
+      "Lamb"
+     ],
+     [
+      "duckling",
+      "duckling"
+     ],
+     [
+      "gosling",
+      "Gosling"
+     ],
+     [
+      "tadpole",
+      "Froglet"
+     ],
+     [
+      "cub",
+      "Cub"
+     ],
+     [
+      "owlet",
+      "Owllet"
+     ]
+    ]
+   },
+   {
+    "style": "examples",
+    "right": 10,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Mercury"
+     ],
+     [
+      "Cu",
+      "copper"
+     ],
+     [
+      "He",
+      "Helium"
+     ],
+     [
+      "C",
+      "carbon"
+     ],
+     [
+      "Fe",
+      "Fe"
+     ],
+     [
+      "Au",
+      "Gold"
+     ],
+     [
+      "Na",
+      "Na"
+     ],
+     [
+      "Ca",
+      "Calcium"
+     ],
+     [
+      "N",
+      "N"
+     ],
+     [
+      "Pb",
+      "Lead"
+     ],
+     [
+      "puppy",
+      "puppy"
+     ],
+     [
+      "kitten",
+      "kitten"
+     ],
+     [
+      "calf",
+      "calf"
+     ],
+     [
+      "foal",
+      "foal"
+     ],
+     [
+      "piglet",
+      "piglet"
+     ],
+     [
+      "lamb",
+      "lambs"
+     ],
+     [
+      "duckling",
+      "duckling"
+     ],
+     [
+      "gosling",
+      "goslings"
+     ],
+     [
+      "tadpole",
+      "Froglet"
+     ],
+     [
+      "cub",
+      "cub"
+     ],
+     [
+      "owlet",
+      "owl"
+     ]
+    ]
+   }
+  ],
+  "counts": {
+   "ran": 21,
+   "one_right": 20,
+   "two_right": 10,
+   "copy_right": 20
+  },
+  "edits": {
+   "E0": {
+    "positive_control": {
+     "k": 6,
+     "n": 20,
+     "lo": 0.1455,
+     "hi": 0.519,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 6,
+     "n": 10,
+     "lo": 0.3127,
+     "hi": 0.8318,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 4,
+     "n": 10,
+     "lo": 0.1682,
+     "hi": 0.6873,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 0.02579975128173828,
+    "median_two_decoy": 0.02310657501220703
+   },
+   "E1": {
+    "positive_control": {
+     "k": 12,
+     "n": 20,
+     "lo": 0.3866,
+     "hi": 0.7812,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 8,
+     "n": 10,
+     "lo": 0.4902,
+     "hi": 0.9433,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 8,
+     "n": 10,
+     "lo": 0.4902,
+     "hi": 0.9433,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 1.3134593963623047,
+    "median_two_decoy": 0.1360635757446289
+   },
+   "E2": {
+    "positive_control": {
+     "k": 8,
+     "n": 20,
+     "lo": 0.2188,
+     "hi": 0.6134,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 3,
+     "n": 10,
+     "lo": 0.1078,
+     "hi": 0.6032,
+     "line": 0.2,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "spec": {
+     "k": 7,
+     "n": 10,
+     "lo": 0.3968,
+     "hi": 0.8922,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 0.013578414916992188,
+    "median_two_decoy": 0.09688091278076172
+   },
+   "E3": {
+    "positive_control": {
+     "k": 14,
+     "n": 20,
+     "lo": 0.481,
+     "hi": 0.8545,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 8,
+     "n": 10,
+     "lo": 0.4902,
+     "hi": 0.9433,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 9,
+     "n": 10,
+     "lo": 0.5958,
+     "hi": 0.9821,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "median_two_bridge": 4.128351211547852,
+    "median_two_decoy": 1.0514860153198242
+   },
+   "E4": {
+    "positive_control": {
+     "k": 14,
+     "n": 20,
+     "lo": 0.481,
+     "hi": 0.8545,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 8,
+     "n": 10,
+     "lo": 0.4902,
+     "hi": 0.9433,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 9,
+     "n": 10,
+     "lo": 0.5958,
+     "hi": 0.9821,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "median_two_bridge": 1.0560522079467773,
+    "median_two_decoy": 0.15075206756591797
+   }
+  }
+ },
+ "heldout": {
+  "counts": {
+   "ran": 56,
+   "one_right": 55,
+   "two_right": 30,
+   "copy_right": 51
+  },
+  "two_right_by_group": {
+   "languages": 19,
+   "numbers": 6,
+   "elements": 2,
+   "animals": 3
+  },
+  "predictions": [
+   {
+    "id": "S1",
+    "text": "The testbed's edit (E0) fails the positive control",
+    "k": 20,
+    "n": 55,
+    "lo": 0.2493,
+    "hi": 0.4958,
+    "line": 0.5,
+    "over": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "S2",
+    "text": "The all-layer edit (E1) passes the positive control",
+    "k": 40,
+    "n": 55,
+    "lo": 0.5977,
+    "hi": 0.8272,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "S3",
+    "text": "Under E1, erasing the unnamed bridge hurts the two-hop answer more than every decoy",
+    "k": 24,
+    "n": 30,
+    "lo": 0.6269,
+    "hi": 0.9049,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "S4",
+    "text": "Under E1, it hurts the two-hop answer more than copying the answer word",
+    "k": 19,
+    "n": 29,
+    "lo": 0.4735,
+    "hi": 0.8006,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   {
+    "id": "S5",
+    "text": "S3 holds on the questions outside the languages group",
+    "k": 10,
+    "n": 11,
+    "lo": 0.6226,
+    "hi": 0.9838,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "S6",
+    "text": "Erasing in the last third of the layers alone (E4) also hurts more than every decoy",
+    "k": 23,
+    "n": 30,
+    "lo": 0.5907,
+    "hi": 0.8821,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "S7",
+    "text": "Lens reproduces the output and a sham edit changes nothing",
+    "k": 30,
+    "n": 30,
+    "lo": 0.8865,
+    "hi": 1.0,
+    "line": 0.8,
+    "over": true,
+    "verdict": "SUPPORTED"
+   }
+  ],
+  "edits": {
+   "E0": {
+    "positive_control": {
+     "k": 20,
+     "n": 55,
+     "lo": 0.2493,
+     "hi": 0.4958,
+     "line": 0.5,
+     "over": true,
+     "verdict": "CONTRADICTED"
+    },
+    "use": {
+     "k": 16,
+     "n": 30,
+     "lo": 0.3614,
+     "hi": 0.6977,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 13,
+     "n": 29,
+     "lo": 0.2841,
+     "hi": 0.6245,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 0.008376121520996094,
+    "median_two_decoy": 0.007982254028320312
+   },
+   "E1": {
+    "positive_control": {
+     "k": 40,
+     "n": 55,
+     "lo": 0.5977,
+     "hi": 0.8272,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "use": {
+     "k": 24,
+     "n": 30,
+     "lo": 0.6269,
+     "hi": 0.9049,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 19,
+     "n": 29,
+     "lo": 0.4735,
+     "hi": 0.8006,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 0.6664791107177734,
+    "median_two_decoy": 0.03335094451904297
+   },
+   "E2": {
+    "positive_control": {
+     "k": 19,
+     "n": 55,
+     "lo": 0.2336,
+     "hi": 0.4775,
+     "line": 0.5,
+     "over": true,
+     "verdict": "CONTRADICTED"
+    },
+    "use": {
+     "k": 9,
+     "n": 30,
+     "lo": 0.1666,
+     "hi": 0.4788,
+     "line": 0.2,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "spec": {
+     "k": 7,
+     "n": 29,
+     "lo": 0.1222,
+     "hi": 0.4211,
+     "line": 0.5,
+     "over": true,
+     "verdict": "CONTRADICTED"
+    },
+    "median_two_bridge": -0.0023584365844726562,
+    "median_two_decoy": 0.023181915283203125
+   },
+   "E3": {
+    "positive_control": {
+     "k": 39,
+     "n": 55,
+     "lo": 0.5786,
+     "hi": 0.8123,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "use": {
+     "k": 22,
+     "n": 30,
+     "lo": 0.5555,
+     "hi": 0.8582,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 19,
+     "n": 29,
+     "lo": 0.4735,
+     "hi": 0.8006,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 1.0716333389282227,
+    "median_two_decoy": 0.08104705810546875
+   },
+   "E4": {
+    "positive_control": {
+     "k": 41,
+     "n": 55,
+     "lo": 0.617,
+     "hi": 0.8419,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "use": {
+     "k": 23,
+     "n": 30,
+     "lo": 0.5907,
+     "hi": 0.8821,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 19,
+     "n": 29,
+     "lo": 0.4735,
+     "hi": 0.8006,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "median_two_bridge": 0.5519943237304688,
+    "median_two_decoy": 0.025129318237304688
+   }
+  },
+  "interpretable": true
+ }
+}

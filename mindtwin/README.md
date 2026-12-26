@@ -22,6 +22,11 @@ A pre-registered testbed asks one question that can be settled: when a model nee
   answer depending on the unnamed bridge in 25 of 26 questions. The gpt-oss study keeps its locked edit; this suggests
   its use tests may be uninterpretable, and that a separate all-layer round would be needed.
 
+- **Round M2** (`studies/m2/`, pre-registered, on Llama-3.1-8B-Instruct): M1's result replicated with the edit fixed in
+  advance. The answer depended on the unnamed bridge in 24 of 30 questions, including 10 of 11 outside the languages group,
+  and the last third of the layers alone did nearly as well. The copying control was undecided, because on this model
+  " Portugal" and " Portuguese" share a readout direction.
+
 ## What you see
 
 - **Active mind** (green) talks to you. Each column is one word being chosen, from early layers at the bottom to the
