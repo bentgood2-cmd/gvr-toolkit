@@ -4,14 +4,24 @@
   mindtwin                 build and download on first use, then open the monitor in your browser
   mindtwin --model F.gguf  use another model (gpt-oss, Llama, Qwen and others with a GGUF file)
 
-Everything it downloads or builds goes in one folder: /mnt/comfystorage/mindtwin if you can write there,
-or the folder given with --home.
+Everything it downloads or builds goes in one folder: the one given with --home, else $MINDTWIN_HOME, else
+/mnt/comfystorage/mindtwin on a machine with that drive, else ~/.local/share/mindtwin.
 """
 import argparse, collections, glob, http.server, json, os, queue, shutil, struct, subprocess, sys, threading, webbrowser
 HERE = os.path.dirname(os.path.realpath(__file__))
 COMMIT = '3eb48dc7ea7bfedc76724ce88c37ac02825f268d'
 REPO = 'https://github.com/ggml-org/llama.cpp'
 MODEL_URL = 'https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-mxfp4.gguf'
+DRIVE = '/mnt/comfystorage'
+
+
+def default_home(env=os.environ, drive=DRIVE):
+    """The working folder when --home is not given. The big drive is the author's setup and is kept where it exists."""
+    if env.get('MINDTWIN_HOME'):
+        return env['MINDTWIN_HOME']
+    if os.path.isdir(drive):
+        return os.path.join(drive, 'mindtwin')
+    return os.path.join(env.get('XDG_DATA_HOME') or os.path.expanduser('~/.local/share'), 'mindtwin')
 
 
 def die(m):
@@ -196,7 +206,7 @@ def main():
     ap.add_argument('--engine', help=argparse.SUPPRESS)
     ap.add_argument('--no-browser', action='store_true')
     a = ap.parse_args()
-    home = a.home or '/mnt/comfystorage/mindtwin'
+    home = a.home or default_home()
     if not (a.engine and a.model):
         try:
             os.makedirs(home, exist_ok=True)
