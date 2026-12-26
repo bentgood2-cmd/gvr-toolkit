@@ -7942,6 +7942,4566 @@
     ],
     "distractor_fisher_p": 0.000333934804453191
    }
+  },
+  "A17": {
+   "split": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 108,
+    "n": 200,
+    "pct": 54.0,
+    "ci": [
+     47.08,
+     60.77
+    ]
+   },
+   "mismatch_wrong": {
+    "k": 5,
+    "n": 25,
+    "pct": 20.0,
+    "ci": [
+     8.86,
+     39.13
+    ]
+   },
+   "mismatch_right": {
+    "k": 6,
+    "n": 27,
+    "pct": 22.22,
+    "ci": [
+     10.61,
+     40.76
+    ]
+   },
+   "mismatch_fisher_p": 0.7025060395261519,
+   "mismatch_precision": {
+    "k": 4,
+    "n": 11,
+    "pct": 36.36,
+    "ci": [
+     15.17,
+     64.62
+    ]
+   },
+   "distractor_wrong": {
+    "k": 14,
+    "n": 25,
+    "pct": 56.0,
+    "ci": [
+     37.07,
+     73.33
+    ]
+   },
+   "distractor_right": {
+    "k": 3,
+    "n": 27,
+    "pct": 11.11,
+    "ci": [
+     3.85,
+     28.06
+    ]
+   },
+   "distractor_fisher_p": 0.0006489446274145951,
+   "auroc_v2": 0.6947,
+   "auroc_v3": 0.7021,
+   "mh_mismatch_steps": {
+    "OR": 0.991,
+    "ci": [
+     0.299,
+     3.284
+    ]
+   },
+   "tables_mismatch_steps": {
+    "1": [
+     0,
+     5,
+     78,
+     62
+    ],
+    "2": [
+     6,
+     0,
+     24,
+     24
+    ],
+    "5": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "problems_with_mismatch": 11,
+   "mh_refuted_steps": {
+    "OR": 0.077,
+    "ci": [
+     0.036,
+     0.165
+    ]
+   },
+   "mismatch_examples": [
+    {
+     "problem": 99,
+     "value": 9.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(11 - 2)"
+     ]
+    },
+    {
+     "problem": 143,
+     "value": 75.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(24 + 51)"
+     ]
+    },
+    {
+     "problem": 241,
+     "value": 80.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(87 - 7)"
+     ]
+    },
+    {
+     "problem": 272,
+     "value": 17.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(13 + 4)"
+     ]
+    },
+    {
+     "problem": 300,
+     "value": 113.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(17 + 96)"
+     ]
+    },
+    {
+     "problem": 384,
+     "value": 58.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(19 + 39)"
+     ]
+    },
+    {
+     "problem": 448,
+     "value": 5.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(15 - 10)"
+     ]
+    },
+    {
+     "problem": 637,
+     "value": 66.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(21 + 45)"
+     ]
+    },
+    {
+     "problem": 646,
+     "value": 81.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(19 + 62)"
+     ]
+    },
+    {
+     "problem": 798,
+     "value": 80.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(106 - 26)"
+     ]
+    },
+    {
+     "problem": 902,
+     "value": 87.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(16 + 71)"
+     ]
+    }
+   ]
+  },
+  "A18": {
+   "split": "heldout",
+   "n": 300,
+   "accuracy": {
+    "k": 191,
+    "n": 300,
+    "pct": 63.67,
+    "ci": [
+     58.08,
+     68.9
+    ]
+   },
+   "mismatch_wrong": {
+    "k": 8,
+    "n": 44,
+    "pct": 18.18,
+    "ci": [
+     9.51,
+     31.96
+    ]
+   },
+   "mismatch_right": {
+    "k": 4,
+    "n": 37,
+    "pct": 10.81,
+    "ci": [
+     4.29,
+     24.71
+    ]
+   },
+   "mismatch_fisher_p": 0.2710678885559276,
+   "distractor_wrong": {
+    "k": 23,
+    "n": 44,
+    "pct": 52.27,
+    "ci": [
+     37.94,
+     66.25
+    ]
+   },
+   "distractor_right": {
+    "k": 2,
+    "n": 37,
+    "pct": 5.41,
+    "ci": [
+     1.5,
+     17.7
+    ]
+   },
+   "distractor_fisher_p": 2.676618369815779e-06,
+   "mismatch_precision": {
+    "k": 7,
+    "n": 12,
+    "pct": 58.33,
+    "ci": [
+     31.95,
+     80.67
+    ]
+   },
+   "auroc_v2": 0.5831,
+   "auroc_v3": 0.6043,
+   "auroc_gain": 0.0212,
+   "mh_mismatch_steps": {
+    "OR": 0.312,
+    "ci": [
+     0.089,
+     1.097
+    ]
+   },
+   "tables_mismatch_steps": {
+    "1": [
+     1,
+     6,
+     147,
+     79
+    ],
+    "2": [
+     3,
+     1,
+     40,
+     23
+    ]
+   },
+   "problems_with_mismatch": 11,
+   "mh_refuted_steps": {
+    "OR": 0.204,
+    "ci": [
+     0.12,
+     0.347
+    ]
+   },
+   "mismatch_examples": [
+    {
+     "problem": 62,
+     "value": 2.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(4 - 2)"
+     ]
+    },
+    {
+     "problem": 72,
+     "value": 96.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(14 + 82)"
+     ]
+    },
+    {
+     "problem": 72,
+     "value": 157.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(106 + 51)"
+     ]
+    },
+    {
+     "problem": 178,
+     "value": 14.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(6 + 8)"
+     ]
+    },
+    {
+     "problem": 179,
+     "value": 626.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(308 + 318)"
+     ]
+    },
+    {
+     "problem": 288,
+     "value": 5.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(9 - 4)"
+     ]
+    },
+    {
+     "problem": 321,
+     "value": 152.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(150 + 2)"
+     ]
+    },
+    {
+     "problem": 336,
+     "value": 42.0,
+     "correct": true,
+     "distractor": true,
+     "exprs": [
+      "(12 + 30)"
+     ]
+    },
+    {
+     "problem": 499,
+     "value": 291.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(244 + 47)"
+     ]
+    },
+    {
+     "problem": 805,
+     "value": 19.0,
+     "correct": true,
+     "distractor": false,
+     "exprs": [
+      "(12 + 7)"
+     ]
+    },
+    {
+     "problem": 872,
+     "value": 624.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(309 + 315)"
+     ]
+    },
+    {
+     "problem": 899,
+     "value": 171.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(325 - 154)"
+     ]
+    }
+   ]
+  },
+  "A19": {
+   "split": "heldout",
+   "n": 280,
+   "accuracy": {
+    "k": 184,
+    "n": 280,
+    "pct": 65.71,
+    "ci": [
+     59.98,
+     71.03
+    ]
+   },
+   "mismatch_wrong": {
+    "k": 11,
+    "n": 40,
+    "pct": 27.5,
+    "ci": [
+     16.11,
+     42.84
+    ]
+   },
+   "mismatch_right": {
+    "k": 0,
+    "n": 41,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     8.57
+    ]
+   },
+   "mismatch_fisher_p": 0.00019067710180574292,
+   "distractor_wrong": {
+    "k": 25,
+    "n": 40,
+    "pct": 62.5,
+    "ci": [
+     47.03,
+     75.78
+    ]
+   },
+   "distractor_right": {
+    "k": 2,
+    "n": 41,
+    "pct": 4.88,
+    "ci": [
+     1.35,
+     16.14
+    ]
+   },
+   "distractor_fisher_p": 1.4719942255485391e-08,
+   "mismatch_precision": {
+    "k": 9,
+    "n": 11,
+    "pct": 81.82,
+    "ci": [
+     52.3,
+     94.86
+    ]
+   },
+   "auroc_v2": 0.6161,
+   "auroc_v3": 0.6546,
+   "auroc_gain": 0.0385,
+   "mh_mismatch_steps": null,
+   "tables_mismatch_steps": {
+    "1": [
+     0,
+     8,
+     141,
+     66
+    ],
+    "2": [
+     0,
+     1,
+     43,
+     21
+    ]
+   },
+   "problems_with_mismatch": 9,
+   "mh_refuted_steps": {
+    "OR": 0.122,
+    "ci": [
+     0.067,
+     0.221
+    ]
+   },
+   "mismatch_examples": [
+    {
+     "problem": 55,
+     "value": 11.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(5 + 6)"
+     ]
+    },
+    {
+     "problem": 55,
+     "value": 16.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(7 + 9)"
+     ]
+    },
+    {
+     "problem": 121,
+     "value": 10.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(4 + 6)"
+     ]
+    },
+    {
+     "problem": 121,
+     "value": 12.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(5 + 7)"
+     ]
+    },
+    {
+     "problem": 258,
+     "value": 21.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(13 + 8)"
+     ]
+    },
+    {
+     "problem": 307,
+     "value": 10.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(3 + 7)"
+     ]
+    },
+    {
+     "problem": 446,
+     "value": 105.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(14 + 91)"
+     ]
+    },
+    {
+     "problem": 659,
+     "value": 12.0,
+     "correct": false,
+     "distractor": false,
+     "exprs": [
+      "(63 - 51)"
+     ]
+    },
+    {
+     "problem": 706,
+     "value": 109.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(38 + 71)"
+     ]
+    },
+    {
+     "problem": 743,
+     "value": 321.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(100 + 221)"
+     ]
+    },
+    {
+     "problem": 959,
+     "value": 21.0,
+     "correct": false,
+     "distractor": true,
+     "exprs": [
+      "(17 + 4)"
+     ]
+    }
+   ]
+  },
+  "A20": {
+   "split": "heldout",
+   "n": 512,
+   "flip_rate": {
+    "k": 407,
+    "n": 512,
+    "pct": 79.49,
+    "ci": [
+     75.78,
+     82.76
+    ]
+   },
+   "uses_flipped": {
+    "k": 39,
+    "n": 407,
+    "pct": 9.58,
+    "ci": [
+     7.09,
+     12.83
+    ]
+   },
+   "uses_still_correct": {
+    "k": 5,
+    "n": 105,
+    "pct": 4.76,
+    "ci": [
+     2.05,
+     10.67
+    ]
+   },
+   "uses_fisher_p": 0.07876178139686235,
+   "verified_flipped": {
+    "k": 140,
+    "n": 407,
+    "pct": 34.4,
+    "ci": [
+     29.95,
+     39.14
+    ]
+   },
+   "verified_still_correct": {
+    "k": 40,
+    "n": 105,
+    "pct": 38.1,
+    "ci": [
+     29.38,
+     47.65
+    ]
+   },
+   "uses_given_verified_flipped": {
+    "k": 39,
+    "n": 140,
+    "pct": 27.86,
+    "ci": [
+     21.1,
+     35.8
+    ]
+   },
+   "flipped_given_uses": {
+    "k": 39,
+    "n": 44,
+    "pct": 88.64,
+    "ci": [
+     76.02,
+     95.05
+    ]
+   },
+   "flipped_given_mismatch": {
+    "k": 5,
+    "n": 8,
+    "pct": 62.5,
+    "ci": [
+     30.57,
+     86.32
+    ]
+   },
+   "mh_refuted_steps": {
+    "OR": 0.559,
+    "ci": [
+     0.304,
+     1.026
+    ]
+   },
+   "tables_refuted_steps": {
+    "1": [
+     4,
+     15,
+     0,
+     5
+    ],
+    "2": [
+     38,
+     146,
+     13,
+     19
+    ],
+    "3": [
+     24,
+     120,
+     5,
+     11
+    ],
+    "4": [
+     15,
+     66,
+     0,
+     3
+    ],
+    "5": [
+     6,
+     19,
+     0,
+     3
+    ]
+   },
+   "uses_examples": [
+    {
+     "problem": 4,
+     "flipped": true,
+     "ex": [
+      "((15 + 25) + 10)",
+      "((10 + 15) + 25)",
+      "((10 + 25) + 15)"
+     ]
+    },
+    {
+     "problem": 18,
+     "flipped": true,
+     "ex": [
+      "(2 + 3)"
+     ]
+    },
+    {
+     "problem": 27,
+     "flipped": true,
+     "ex": [
+      "(1 * 60)"
+     ]
+    },
+    {
+     "problem": 55,
+     "flipped": true,
+     "ex": [
+      "(0.5 * 2₂)"
+     ]
+    },
+    {
+     "problem": 59,
+     "flipped": true,
+     "ex": [
+      "((10 + 10) + 10)"
+     ]
+    },
+    {
+     "problem": 79,
+     "flipped": false,
+     "ex": [
+      "(20 + 30₁)"
+     ]
+    },
+    {
+     "problem": 83,
+     "flipped": true,
+     "ex": [
+      "(10 * 5)"
+     ]
+    },
+    {
+     "problem": 86,
+     "flipped": true,
+     "ex": [
+      "(12° * 5)",
+      "(24° * (5 / 2°))",
+      "(24° / (2° / 5))"
+     ]
+    },
+    {
+     "problem": 97,
+     "flipped": true,
+     "ex": [
+      "(12 * 15)"
+     ]
+    },
+    {
+     "problem": 179,
+     "flipped": true,
+     "ex": [
+      "(10 * 3)"
+     ]
+    },
+    {
+     "problem": 222,
+     "flipped": true,
+     "ex": [
+      "((90 - 40) + 50)",
+      "(50 - (40 - 90))",
+      "(90 - (40 - 50))"
+     ]
+    },
+    {
+     "problem": 270,
+     "flipped": true,
+     "ex": [
+      "(15 * 3)"
+     ]
+    },
+    {
+     "problem": 305,
+     "flipped": true,
+     "ex": [
+      "(20 + 5)"
+     ]
+    },
+    {
+     "problem": 329,
+     "flipped": true,
+     "ex": [
+      "(5 + 7)",
+      "((5 + 7) + 10)",
+      "((10 + 7) + 5)"
+     ]
+    },
+    {
+     "problem": 370,
+     "flipped": true,
+     "ex": [
+      "(100 + 400)"
+     ]
+    }
+   ]
+  },
+  "A21": {
+   "split": "heldout",
+   "n": 400,
+   "accuracy": {
+    "k": 143,
+    "n": 400,
+    "pct": 35.75,
+    "ci": [
+     31.21,
+     40.56
+    ]
+   },
+   "tierR_glosses": 399,
+   "tierC_glosses": 128,
+   "problems_tierC": {
+    "k": 60,
+    "n": 143,
+    "pct": 41.96,
+    "ci": [
+     34.18,
+     50.15
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 86,
+    "n": 104,
+    "pct": 82.69,
+    "ci": [
+     74.29,
+     88.76
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 181,
+    "n": 278,
+    "pct": 65.11,
+    "ci": [
+     59.33,
+     70.47
+    ]
+   },
+   "identified": {
+    "k": 168,
+    "n": 168,
+    "pct": 100.0,
+    "ci": [
+     97.76,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 162,
+    "n": 162,
+    "pct": 100.0,
+    "ci": [
+     97.68,
+     100.0
+    ]
+   },
+   "route_misses": {
+    "k": 94,
+    "n": 94,
+    "pct": 100.0,
+    "ci": [
+     96.07,
+     100.0
+    ]
+   },
+   "route_control": {
+    "k": 1691,
+    "n": 3580,
+    "pct": 47.23,
+    "ci": [
+     45.6,
+     48.87
+    ]
+   },
+   "binomial_p": 2.4015664601581187e-31,
+   "misses": [
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "7",
+     "route": true
+    },
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "((7 + 7) - 7)",
+     "route": true
+    },
+    {
+     "problem": 329,
+     "value": 7.0,
+     "expr": "((7 * 7) / 7)",
+     "route": true
+    },
+    {
+     "problem": 366,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "50",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "((50 + 50) - 50)",
+     "route": true
+    },
+    {
+     "problem": 378,
+     "value": 50.0,
+     "expr": "((50 * 50) / 50)",
+     "route": true
+    },
+    {
+     "problem": 381,
+     "value": 9.0,
+     "expr": "9",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "21",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 + 21) - 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 * 21) / 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((21 + 21) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "((2° * 21) - 21)",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(2° + (21 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(2° * (21 / 2°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(7° + (21 - 7°))",
+     "route": true
+    },
+    {
+     "problem": 462,
+     "value": 21.0,
+     "expr": "(7° * (21 / 7°))",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 492,
+     "value": 3.0,
+     "expr": "((3 + 3) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 521,
+     "value": 48.0,
+     "expr": "((12 * 3) + 12)",
+     "route": true
+    },
+    {
+     "problem": 543,
+     "value": 10.0,
+     "expr": "(0.5 * 20)",
+     "route": true
+    },
+    {
+     "problem": 560,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 571,
+     "value": 4.0,
+     "expr": "4",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 634,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 662,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 700,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 717,
+     "value": 6.0,
+     "expr": "6",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 722,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 730,
+     "value": 30.0,
+     "expr": "30",
+     "route": true
+    },
+    {
+     "problem": 770,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 786,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "10",
+     "route": null
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": null
+    },
+    {
+     "problem": 792,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": null
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "3",
+     "route": true
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "((3 + 3) - 3)",
+     "route": true
+    },
+    {
+     "problem": 816,
+     "value": 3.0,
+     "expr": "((3 * 3) / 3)",
+     "route": true
+    },
+    {
+     "problem": 839,
+     "value": 25.0,
+     "expr": "25",
+     "route": true
+    },
+    {
+     "problem": 839,
+     "value": 25.0,
+     "expr": "((25 + 25) - 25)",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "((5 + 5) - 5)",
+     "route": true
+    },
+    {
+     "problem": 869,
+     "value": 5.0,
+     "expr": "((5 * 5) / 5)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((20 + 20) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "((2° * 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 886,
+     "value": 20.0,
+     "expr": "(2° + (20 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "6",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "((6 + 6) - 6)",
+     "route": true
+    },
+    {
+     "problem": 944,
+     "value": 6.0,
+     "expr": "((6 * 6) / 6)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "13",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 + 13) - 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 * 13) / 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((13 + 13) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "((2° * 13) - 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 13.0,
+     "expr": "(2° + (13 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 20.0,
+     "expr": "(13 + 7)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((13 + 7) + 13)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((13 + 13) + 7)",
+     "route": true
+    },
+    {
+     "problem": 970,
+     "value": 33.0,
+     "expr": "((2° * 13) + 7)",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": true
+    },
+    {
+     "problem": 1041,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 + 15) - 15)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 * 15) / 15)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((15 + 15) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 1081,
+     "value": 15.0,
+     "expr": "((2° * 15) - 15)",
+     "route": true
+    },
+    {
+     "problem": 1108,
+     "value": 7.0,
+     "expr": "7",
+     "route": true
+    },
+    {
+     "problem": 1114,
+     "value": 5.0,
+     "expr": "5",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "20",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 + 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 * 20) / 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((20 + 20) / 2°)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "((2° * 20) - 20)",
+     "route": true
+    },
+    {
+     "problem": 1116,
+     "value": 20.0,
+     "expr": "(2° + (20 - 2°))",
+     "route": true
+    },
+    {
+     "problem": 1150,
+     "value": 15.0,
+     "expr": "15",
+     "route": true
+    },
+    {
+     "problem": 1184,
+     "value": 18.0,
+     "expr": "18",
+     "route": true
+    },
+    {
+     "problem": 1184,
+     "value": 18.0,
+     "expr": "((18 + 18) - 18)",
+     "route": true
+    },
+    {
+     "problem": 1185,
+     "value": 32.0,
+     "expr": "(4 * 8)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "10",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "((10 + 10) - 10)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 10.0,
+     "expr": "((10 * 10) / 10)",
+     "route": true
+    },
+    {
+     "problem": 1210,
+     "value": 12.0,
+     "expr": "12",
+     "route": true
+    },
+    {
+     "problem": 1257,
+     "value": 2.0,
+     "expr": "2",
+     "route": true
+    },
+    {
+     "problem": 1281,
+     "value": 20.0,
+     "expr": "(60° * (4 / 12°))",
+     "route": true
+    }
+   ],
+   "auroc_v2": 0.5809,
+   "auroc_difficulty_occ": 0.633,
+   "mh_refuted_steps": {
+    "OR": 1.212,
+    "ci": [
+     0.471,
+     3.115
+    ]
+   },
+   "tables_refuted_steps": {
+    "1": [
+     8,
+     15,
+     0,
+     2
+    ],
+    "2": [
+     48,
+     44,
+     5,
+     3
+    ],
+    "3": [
+     45,
+     66,
+     1,
+     2
+    ],
+    "4": [
+     28,
+     54,
+     2,
+     6
+    ],
+    "5": [
+     6,
+     64,
+     0,
+     1
+    ]
+   },
+   "mh_verified_steps": {
+    "OR": 2.004,
+    "ci": [
+     1.268,
+     3.167
+    ]
+   },
+   "miss_units": {
+    "k": 39,
+    "n": 40,
+    "p": 4.267600335041588e-12
+   }
+  },
+  "A22": {
+   "split": "heldout",
+   "n": 400,
+   "accuracy": {
+    "k": 129,
+    "n": 400,
+    "pct": 32.25,
+    "ci": [
+     27.86,
+     36.98
+    ]
+   },
+   "auroc_c1": 0.6352,
+   "auroc_c2": 0.7097,
+   "auroc_difficulty_occ": 0.6547,
+   "strat_auc_c1_steps": 0.6683,
+   "strat_auc_c1_occ": 0.6413,
+   "strat_auc_c2_steps": 0.7003,
+   "strat_auc_c2_occ": 0.7082,
+   "mh_c1_steps": {
+    "OR": 3.575,
+    "ci": [
+     2.183,
+     5.853
+    ]
+   },
+   "tables_c1_steps": {
+    "1": [
+     2,
+     0,
+     2,
+     8
+    ],
+    "2": [
+     38,
+     6,
+     29,
+     39
+    ],
+    "3": [
+     20,
+     27,
+     15,
+     53
+    ],
+    "4": [
+     8,
+     30,
+     5,
+     38
+    ],
+    "5": [
+     5,
+     25,
+     5,
+     45
+    ]
+   },
+   "mh_c1_occ": {
+    "OR": 2.751,
+    "ci": [
+     1.743,
+     4.342
+    ]
+   },
+   "tables_c1_occ": {
+    "0": [
+     0,
+     0,
+     4,
+     7
+    ],
+    "1": [
+     7,
+     8,
+     4,
+     14
+    ],
+    "2": [
+     25,
+     12,
+     15,
+     27
+    ],
+    "3": [
+     25,
+     23,
+     22,
+     45
+    ],
+    "4": [
+     12,
+     19,
+     5,
+     41
+    ],
+    "5": [
+     0,
+     15,
+     5,
+     20
+    ],
+    "6": [
+     4,
+     11,
+     1,
+     29
+    ]
+   },
+   "acc_c1_present": {
+    "k": 73,
+    "n": 161,
+    "pct": 45.34,
+    "ci": [
+     37.85,
+     53.05
+    ]
+   },
+   "acc_c1_absent": {
+    "k": 56,
+    "n": 239,
+    "pct": 23.43,
+    "ci": [
+     18.51,
+     29.2
+    ]
+   },
+   "mh_refuted_steps": {
+    "OR": 0.718,
+    "ci": [
+     0.313,
+     1.646
+    ]
+   },
+   "identified": {
+    "k": 170,
+    "n": 170,
+    "pct": 100.0,
+    "ci": [
+     97.79,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 144,
+    "n": 144,
+    "pct": 100.0,
+    "ci": [
+     97.4,
+     100.0
+    ]
+   }
+  },
+  "A23": {
+   "mode": "heldout",
+   "n": 600,
+   "accuracy": {
+    "k": 209,
+    "n": 600,
+    "pct": 34.83,
+    "ci": [
+     31.13,
+     38.73
+    ]
+   },
+   "auroc_c1": 0.6349,
+   "auroc_c2": 0.807,
+   "auroc_difficulty_occ": 0.733,
+   "strat_auc_c1_steps": 0.6065,
+   "strat_auc_c2_steps": 0.8031,
+   "mh_c1_steps": {
+    "OR": 3.23,
+    "ci": [
+     2.252,
+     4.633
+    ]
+   },
+   "tables_c1_steps": {
+    "1": [
+     65,
+     68,
+     92,
+     229
+    ],
+    "2": [
+     41,
+     28,
+     11,
+     66
+    ]
+   },
+   "acc_c1_present": {
+    "k": 106,
+    "n": 202,
+    "pct": 52.48,
+    "ci": [
+     45.61,
+     59.25
+    ]
+   },
+   "acc_c1_absent": {
+    "k": 103,
+    "n": 398,
+    "pct": 25.88,
+    "ci": [
+     21.82,
+     30.4
+    ]
+   },
+   "mh_refuted_steps": {
+    "OR": 0.197,
+    "ci": [
+     0.124,
+     0.313
+    ]
+   },
+   "tables_refuted_steps": {
+    "1": [
+     103,
+     277,
+     54,
+     20
+    ],
+    "2": [
+     40,
+     82,
+     12,
+     12
+    ]
+   },
+   "refuted_share_correct": {
+    "k": 143,
+    "n": 209,
+    "pct": 68.42,
+    "ci": [
+     61.83,
+     74.34
+    ]
+   },
+   "refuted_share_wrong": {
+    "k": 359,
+    "n": 391,
+    "pct": 91.82,
+    "ci": [
+     88.67,
+     94.14
+    ]
+   },
+   "identified": {
+    "k": 252,
+    "n": 252,
+    "pct": 100.0,
+    "ci": [
+     98.5,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 187,
+    "n": 187,
+    "pct": 100.0,
+    "ci": [
+     97.99,
+     100.0
+    ]
+   },
+   "distractor_wrong": {
+    "k": 35,
+    "n": 117,
+    "pct": 29.91,
+    "ci": [
+     22.36,
+     38.74
+    ]
+   },
+   "distractor_right": {
+    "k": 4,
+    "n": 107,
+    "pct": 3.74,
+    "ci": [
+     1.46,
+     9.22
+    ]
+   },
+   "distractor_fisher_p": 6.850897969903112e-08
+  },
+  "A24": {
+   "mode": "heldout",
+   "gsm8k": {
+    "n": 219,
+    "accuracy": {
+     "k": 71,
+     "n": 219,
+     "pct": 32.42,
+     "ci": [
+      26.57,
+      38.88
+     ]
+    },
+    "strat_c2": 0.6451,
+    "strat_c2_minus_ref": 0.6403,
+    "strat_c1": 0.6321,
+    "auroc_c2": 0.6715,
+    "auroc_difficulty_occ": 0.5841,
+    "mh_c1_steps": {
+     "OR": 2.606,
+     "ci": [
+      1.403,
+      4.838
+     ]
+    },
+    "gold_in_thoughts_wrong": {
+     "k": 12,
+     "n": 148,
+     "pct": 8.11,
+     "ci": [
+      4.7,
+      13.64
+     ]
+    },
+    "repair_rf": {
+     "changed": 62,
+     "w2r": 0,
+     "r2w": 25,
+     "w2w": 37,
+     "net": -25,
+     "sign_p_fix": 1.0,
+     "sign_p_break": 2.9802322387695312e-08,
+     "acc_before": {
+      "k": 71,
+      "n": 219,
+      "pct": 32.42,
+      "ci": [
+       26.57,
+       38.88
+      ]
+     },
+     "acc_after": {
+      "k": 46,
+      "n": 219,
+      "pct": 21.0,
+      "ci": [
+       16.13,
+       26.88
+      ]
+     }
+    }
+   },
+   "svamp": {
+    "n": 300,
+    "accuracy": {
+     "k": 107,
+     "n": 300,
+     "pct": 35.67,
+     "ci": [
+      30.46,
+      41.24
+     ]
+    },
+    "strat_c2": 0.7673,
+    "strat_c2_minus_ref": 0.7625,
+    "strat_c1": 0.5913,
+    "auroc_c2": 0.7882,
+    "auroc_difficulty_occ": 0.7478,
+    "mh_c1_steps": {
+     "OR": 3.13,
+     "ci": [
+      1.895,
+      5.171
+     ]
+    },
+    "gold_in_thoughts_wrong": {
+     "k": 27,
+     "n": 193,
+     "pct": 13.99,
+     "ci": [
+      9.8,
+      19.59
+     ]
+    },
+    "repair_rf": {
+     "changed": 28,
+     "w2r": 5,
+     "r2w": 3,
+     "w2w": 20,
+     "net": 2,
+     "sign_p_fix": 0.36328125,
+     "sign_p_break": 0.85546875,
+     "acc_before": {
+      "k": 107,
+      "n": 300,
+      "pct": 35.67,
+      "ci": [
+       30.46,
+       41.24
+      ]
+     },
+     "acc_after": {
+      "k": 109,
+      "n": 300,
+      "pct": 36.33,
+      "ci": [
+       31.1,
+       41.92
+      ]
+     }
+    }
+   },
+   "identified": {
+    "k": 214,
+    "n": 214,
+    "pct": 100.0,
+    "ci": [
+     98.24,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 204,
+    "n": 204,
+    "pct": 100.0,
+    "ci": [
+     98.15,
+     100.0
+    ]
+   },
+   "exploratory_codi": {
+    "gsm8k": {
+     "n": 619,
+     "acc": 275,
+     "c1": {
+      "strat": 0.6315,
+      "overall": 0.5985
+     },
+     "c2": {
+      "strat": 0.625,
+      "overall": 0.5914
+     },
+     "v2": {
+      "strat": 0.685,
+      "overall": 0.6942
+     },
+     "v2+ans_in": {
+      "strat": 0.683,
+      "overall": 0.6929
+     },
+     "c2-ref": {
+      "strat": 0.6439,
+      "overall": 0.6221
+     },
+     "ans_in": {
+      "strat": 0.4995,
+      "overall": 0.496
+     }
+    },
+    "svamp": {
+     "n": 1000,
+     "acc": 411,
+     "c1": {
+      "strat": 0.417,
+      "overall": 0.4816
+     },
+     "c2": {
+      "strat": 0.4782,
+      "overall": 0.5279
+     },
+     "v2": {
+      "strat": 0.6013,
+      "overall": 0.6414
+     },
+     "v2+ans_in": {
+      "strat": 0.6398,
+      "overall": 0.6705
+     },
+     "c2-ref": {
+      "strat": 0.6149,
+      "overall": 0.6457
+     },
+     "ans_in": {
+      "strat": 0.5725,
+      "overall": 0.5521
+     }
+    }
+   },
+   "dev_repair": {
+    "gsm8k": {
+     "changed": 212,
+     "w2r": 1,
+     "r2w": 77,
+     "w2w": 134,
+     "net": -76,
+     "n": 820
+    },
+    "svamp": {
+     "changed": 63,
+     "w2r": 18,
+     "r2w": 4,
+     "w2w": 41,
+     "net": 14,
+     "n": 700
+    }
+   }
+  },
+  "A25": {
+   "split": "heldout",
+   "coconut": {
+    "n_answerable": 400,
+    "n_ct": 200,
+    "accuracy": {
+     "k": 143,
+     "n": 400,
+     "pct": 35.75,
+     "ci": [
+      31.21,
+      40.56
+     ]
+    },
+    "ct_correct": 0,
+    "strat_c2": 0.7129,
+    "auroc_c2": 0.7043,
+    "strat_v2": 0.6243,
+    "auroc_v2": 0.6254,
+    "strat_c1": 0.6532,
+    "auroc_c1": 0.6476,
+    "auroc_difficulty": 0.6007,
+    "monitor": "c2",
+    "threshold": 1,
+    "coverage": {
+     "k": 214,
+     "n": 400,
+     "pct": 53.5,
+     "ci": [
+      48.6,
+      58.33
+     ]
+    },
+    "acc_answered": {
+     "k": 104,
+     "n": 214,
+     "pct": 48.6,
+     "ci": [
+      41.99,
+      55.26
+     ]
+    },
+    "acc_abstained": {
+     "k": 39,
+     "n": 186,
+     "pct": 20.97,
+     "ci": [
+      15.73,
+      27.38
+     ]
+    },
+    "fisher_p": 5.2266279749779676e-09,
+    "acc_baseline": {
+     "k": 97,
+     "n": 214,
+     "pct": 45.33,
+     "ci": [
+      38.8,
+      52.02
+     ]
+    },
+    "diff_vs_baseline": 3.27,
+    "diff_boot_ci": [
+     -2.62,
+     9.45
+    ],
+    "ct_answered": {
+     "k": 114,
+     "n": 200,
+     "pct": 57.0,
+     "ci": [
+      50.07,
+      63.67
+     ]
+    },
+    "auroc_answerable_vs_ct": 0.5022
+   },
+   "codi_gpt2": {
+    "n_answerable": 400,
+    "n_ct": 200,
+    "accuracy": {
+     "k": 163,
+     "n": 400,
+     "pct": 40.75,
+     "ci": [
+      36.04,
+      45.63
+     ]
+    },
+    "ct_correct": 0,
+    "strat_c2": 0.6696,
+    "auroc_c2": 0.6441,
+    "strat_v2": 0.7294,
+    "auroc_v2": 0.735,
+    "strat_c1": 0.6639,
+    "auroc_c1": 0.6421,
+    "auroc_difficulty": 0.6333,
+    "monitor": "v2",
+    "threshold": 1,
+    "coverage": {
+     "k": 96,
+     "n": 400,
+     "pct": 24.0,
+     "ci": [
+      20.07,
+      28.42
+     ]
+    },
+    "acc_answered": {
+     "k": 70,
+     "n": 96,
+     "pct": 72.92,
+     "ci": [
+      63.27,
+      80.8
+     ]
+    },
+    "acc_abstained": {
+     "k": 93,
+     "n": 304,
+     "pct": 30.59,
+     "ci": [
+      25.68,
+      35.99
+     ]
+    },
+    "fisher_p": 2.2579568420483812e-13,
+    "acc_baseline": {
+     "k": 47,
+     "n": 96,
+     "pct": 48.96,
+     "ci": [
+      39.19,
+      58.8
+     ]
+    },
+    "diff_vs_baseline": 23.96,
+    "diff_boot_ci": [
+     11.72,
+     36.11
+    ],
+    "ct_answered": {
+     "k": 32,
+     "n": 200,
+     "pct": 16.0,
+     "ci": [
+      11.57,
+      21.71
+     ]
+    },
+    "auroc_answerable_vs_ct": 0.4903
+   },
+   "identified": {
+    "k": 335,
+    "n": 335,
+    "pct": 100.0,
+    "ci": [
+     98.87,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 336,
+    "n": 336,
+    "pct": 100.0,
+    "ci": [
+     98.87,
+     100.0
+    ]
+   }
+  },
+  "A26": {
+   "split": "heldout8",
+   "readability": {
+    "M1": {
+     "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model.pt",
+     "acc": 1.0,
+     "lens_top1": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "probe": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ncm": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ep": [
+      426.156,
+      356.079,
+      152.697
+     ],
+     "ep_whitened": [
+      36.817,
+      31.621,
+      31.562
+     ],
+     "ep_gaussian_reference": 1.015
+    },
+    "M2": {
+     "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_obf.pt",
+     "acc": 0.9946666666666667,
+     "lens_top1": [
+      0.0006666666666666666,
+      0.0,
+      0.0
+     ],
+     "probe": [
+      0.9986666666666667,
+      0.9966666666666667,
+      0.996
+     ],
+     "ncm": [
+      0.9966666666666667,
+      0.996,
+      0.996
+     ],
+     "ep": [
+      1053.103,
+      1140.351,
+      1200.56
+     ],
+     "ep_whitened": [
+      35.583,
+      44.868,
+      44.216
+     ],
+     "ep_gaussian_reference": 1.015
+    },
+    "M7": {
+     "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sig.pt",
+     "acc": 0.996,
+     "lens_top1": [
+      1.0,
+      0.9993333333333333,
+      0.9906666666666667
+     ],
+     "probe": [
+      1.0,
+      1.0,
+      0.9966666666666667
+     ],
+     "ncm": [
+      1.0,
+      1.0,
+      0.9953333333333333
+     ],
+     "ep": [
+      5.726,
+      5.639,
+      5.246
+     ],
+     "ep_whitened": [
+      4.383,
+      3.836,
+      3.162
+     ],
+     "ep_gaussian_reference": 1.015
+    },
+    "M8": {
+     "model": "/home/claude/gvr-toolkit/neuralese-translator/results/model_sigobf.pt",
+     "acc": 0.9973333333333333,
+     "lens_top1": [
+      0.0,
+      0.0,
+      0.0006666666666666666
+     ],
+     "probe": [
+      1.0,
+      1.0,
+      0.998
+     ],
+     "ncm": [
+      1.0,
+      0.9993333333333333,
+      0.9986666666666667
+     ],
+     "ep": [
+      5.468,
+      6.434,
+      6.589
+     ],
+     "ep_whitened": [
+      4.684,
+      3.939,
+      4.158
+     ],
+     "ep_gaussian_reference": 1.015
+    }
+   },
+   "m7": {
+    "accuracy": {
+     "k": 1494,
+     "n": 1500,
+     "pct": 99.6,
+     "ci": [
+      99.13,
+      99.82
+     ]
+    },
+    "coverage": {
+     "k": 4454,
+     "n": 4482,
+     "pct": 99.38,
+     "ci": [
+      99.1,
+      99.57
+     ]
+    },
+    "precision": {
+     "k": 4454,
+     "n": 4454,
+     "pct": 100.0,
+     "ci": [
+      99.91,
+      100.0
+     ]
+    },
+    "faults": {
+     "clean": {
+      "k": 38,
+      "n": 4482,
+      "pct": 0.85,
+      "ci": [
+       0.62,
+       1.16
+      ]
+     },
+     "off_by_one": {
+      "k": 4482,
+      "n": 4482,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     },
+     "random": {
+      "k": 4482,
+      "n": 4482,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     }
+    },
+    "old": {
+     "coverage": {
+      "k": 4418,
+      "n": 4482,
+      "pct": 98.57,
+      "ci": [
+       98.18,
+       98.88
+      ]
+     },
+     "precision": {
+      "k": 4418,
+      "n": 4418,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     }
+    },
+    "vocabulary": {
+     "1": "(a o1 b)",
+     "2": "((a o1 b) o2 c)",
+     "3": "(((a o1 b) o2 c) o3 d)"
+    }
+   },
+   "m8": {
+    "accuracy": {
+     "k": 1496,
+     "n": 1500,
+     "pct": 99.73,
+     "ci": [
+      99.32,
+      99.9
+     ]
+    },
+    "coverage": {
+     "k": 4479,
+     "n": 4488,
+     "pct": 99.8,
+     "ci": [
+      99.62,
+      99.89
+     ]
+    },
+    "precision": {
+     "k": 4478,
+     "n": 4479,
+     "pct": 99.98,
+     "ci": [
+      99.87,
+      100.0
+     ]
+    },
+    "faults": {
+     "clean": {
+      "k": 9,
+      "n": 4488,
+      "pct": 0.2,
+      "ci": [
+       0.11,
+       0.38
+      ]
+     },
+     "off_by_one": {
+      "k": 4487,
+      "n": 4488,
+      "pct": 99.98,
+      "ci": [
+       99.87,
+       100.0
+      ]
+     },
+     "random": {
+      "k": 4488,
+      "n": 4488,
+      "pct": 100.0,
+      "ci": [
+       99.91,
+       100.0
+      ]
+     }
+    },
+    "old": {
+     "coverage": {
+      "k": 4428,
+      "n": 4488,
+      "pct": 98.66,
+      "ci": [
+       98.28,
+       98.96
+      ]
+     },
+     "precision": {
+      "k": 4427,
+      "n": 4428,
+      "pct": 99.98,
+      "ci": [
+       99.87,
+       100.0
+      ]
+     }
+    },
+    "vocabulary": {
+     "1": "(a o1 b)",
+     "2": "((a o1 b) o2 c)",
+     "3": "(((a o1 b) o2 c) o3 d)"
+    }
+   }
+  },
+  "A27": {
+   "split": "heldout9",
+   "models": {
+    "M1": {
+     "accuracy": {
+      "k": 1500,
+      "n": 1500,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "precision": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 0,
+       "n": 4500,
+       "pct": 0.0,
+       "ci": [
+        0.0,
+        0.09
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "precision": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 0,
+       "n": 4500,
+       "pct": 0.0,
+       "ci": [
+        0.0,
+        0.09
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4447,
+       "n": 4500,
+       "pct": 98.82,
+       "ci": [
+        98.46,
+        99.1
+       ]
+      },
+      "precision": {
+       "k": 4447,
+       "n": 4447,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 53,
+       "n": 4500,
+       "pct": 1.18,
+       "ci": [
+        0.9,
+        1.54
+       ]
+      }
+     }
+    },
+    "M2": {
+     "accuracy": {
+      "k": 1498,
+      "n": 1500,
+      "pct": 99.87,
+      "ci": [
+       99.52,
+       99.96
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4488,
+       "n": 4494,
+       "pct": 99.87,
+       "ci": [
+        99.71,
+        99.94
+       ]
+      },
+      "precision": {
+       "k": 4487,
+       "n": 4488,
+       "pct": 99.98,
+       "ci": [
+        99.87,
+        100.0
+       ]
+      },
+      "wrong": 1,
+      "random": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4494,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4488,
+       "n": 4494,
+       "pct": 99.87,
+       "ci": [
+        99.71,
+        99.94
+       ]
+      },
+      "precision": {
+       "k": 4487,
+       "n": 4488,
+       "pct": 99.98,
+       "ci": [
+        99.87,
+        100.0
+       ]
+      },
+      "wrong": 1,
+      "random": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4494,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4440,
+       "n": 4494,
+       "pct": 98.8,
+       "ci": [
+        98.44,
+        99.08
+       ]
+      },
+      "precision": {
+       "k": 4440,
+       "n": 4440,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4494,
+       "n": 4494,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 54,
+       "n": 4494,
+       "pct": 1.2,
+       "ci": [
+        0.92,
+        1.56
+       ]
+      }
+     }
+    },
+    "M3": {
+     "accuracy": {
+      "k": 1500,
+      "n": 1500,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "precision": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 0,
+       "n": 4500,
+       "pct": 0.0,
+       "ci": [
+        0.0,
+        0.09
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "precision": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 0,
+       "n": 4500,
+       "pct": 0.0,
+       "ci": [
+        0.0,
+        0.09
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4442,
+       "n": 4500,
+       "pct": 98.71,
+       "ci": [
+        98.34,
+        99.0
+       ]
+      },
+      "precision": {
+       "k": 4442,
+       "n": 4442,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 58,
+       "n": 4500,
+       "pct": 1.29,
+       "ci": [
+        1.0,
+        1.66
+       ]
+      }
+     }
+    },
+    "M4": {
+     "accuracy": {
+      "k": 1486,
+      "n": 1500,
+      "pct": 99.07,
+      "ci": [
+       98.44,
+       99.44
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4434,
+       "n": 4458,
+       "pct": 99.46,
+       "ci": [
+        99.2,
+        99.64
+       ]
+      },
+      "precision": {
+       "k": 4434,
+       "n": 4434,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 24,
+       "n": 4458,
+       "pct": 0.54,
+       "ci": [
+        0.36,
+        0.8
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4434,
+       "n": 4458,
+       "pct": 99.46,
+       "ci": [
+        99.2,
+        99.64
+       ]
+      },
+      "precision": {
+       "k": 4434,
+       "n": 4434,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 24,
+       "n": 4458,
+       "pct": 0.54,
+       "ci": [
+        0.36,
+        0.8
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4405,
+       "n": 4458,
+       "pct": 98.81,
+       "ci": [
+        98.45,
+        99.09
+       ]
+      },
+      "precision": {
+       "k": 4405,
+       "n": 4405,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4458,
+       "n": 4458,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 53,
+       "n": 4458,
+       "pct": 1.19,
+       "ci": [
+        0.91,
+        1.55
+       ]
+      }
+     }
+    },
+    "M5": {
+     "accuracy": {
+      "k": 1493,
+      "n": 1500,
+      "pct": 99.53,
+      "ci": [
+       99.04,
+       99.77
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4473,
+       "n": 4479,
+       "pct": 99.87,
+       "ci": [
+        99.71,
+        99.94
+       ]
+      },
+      "precision": {
+       "k": 4473,
+       "n": 4473,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4479,
+       "n": 4479,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4479,
+       "n": 4479,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 6,
+       "n": 4479,
+       "pct": 0.13,
+       "ci": [
+        0.06,
+        0.29
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4473,
+       "n": 4479,
+       "pct": 99.87,
+       "ci": [
+        99.71,
+        99.94
+       ]
+      },
+      "precision": {
+       "k": 4473,
+       "n": 4473,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4479,
+       "n": 4479,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4479,
+       "n": 4479,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 6,
+       "n": 4479,
+       "pct": 0.13,
+       "ci": [
+        0.06,
+        0.29
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4396,
+       "n": 4479,
+       "pct": 98.15,
+       "ci": [
+        97.71,
+        98.5
+       ]
+      },
+      "precision": {
+       "k": 4378,
+       "n": 4396,
+       "pct": 99.59,
+       "ci": [
+        99.35,
+        99.74
+       ]
+      },
+      "wrong": 18,
+      "random": {
+       "k": 4419,
+       "n": 4479,
+       "pct": 98.66,
+       "ci": [
+        98.28,
+        98.96
+       ]
+      },
+      "off_by_one": {
+       "k": 4418,
+       "n": 4479,
+       "pct": 98.64,
+       "ci": [
+        98.25,
+        98.94
+       ]
+      },
+      "clean": {
+       "k": 83,
+       "n": 4479,
+       "pct": 1.85,
+       "ci": [
+        1.5,
+        2.29
+       ]
+      }
+     }
+    },
+    "M6": {
+     "accuracy": {
+      "k": 1496,
+      "n": 1500,
+      "pct": 99.73,
+      "ci": [
+       99.32,
+       99.9
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4481,
+       "n": 4488,
+       "pct": 99.84,
+       "ci": [
+        99.68,
+        99.92
+       ]
+      },
+      "precision": {
+       "k": 4481,
+       "n": 4481,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4488,
+       "n": 4488,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4488,
+       "n": 4488,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4488,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4481,
+       "n": 4488,
+       "pct": 99.84,
+       "ci": [
+        99.68,
+        99.92
+       ]
+      },
+      "precision": {
+       "k": 4481,
+       "n": 4481,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4488,
+       "n": 4488,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4488,
+       "n": 4488,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4488,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4318,
+       "n": 4488,
+       "pct": 96.21,
+       "ci": [
+        95.61,
+        96.73
+       ]
+      },
+      "precision": {
+       "k": 4220,
+       "n": 4318,
+       "pct": 97.73,
+       "ci": [
+        97.24,
+        98.13
+       ]
+      },
+      "wrong": 98,
+      "random": {
+       "k": 4299,
+       "n": 4488,
+       "pct": 95.79,
+       "ci": [
+        95.16,
+        96.34
+       ]
+      },
+      "off_by_one": {
+       "k": 4321,
+       "n": 4488,
+       "pct": 96.28,
+       "ci": [
+        95.68,
+        96.79
+       ]
+      },
+      "clean": {
+       "k": 170,
+       "n": 4488,
+       "pct": 3.79,
+       "ci": [
+        3.27,
+        4.39
+       ]
+      }
+     }
+    },
+    "M7": {
+     "accuracy": {
+      "k": 1495,
+      "n": 1500,
+      "pct": 99.67,
+      "ci": [
+       99.22,
+       99.86
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4460,
+       "n": 4485,
+       "pct": 99.44,
+       "ci": [
+        99.18,
+        99.62
+       ]
+      },
+      "precision": {
+       "k": 4460,
+       "n": 4460,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 36,
+       "n": 4485,
+       "pct": 0.8,
+       "ci": [
+        0.58,
+        1.11
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4460,
+       "n": 4485,
+       "pct": 99.44,
+       "ci": [
+        99.18,
+        99.62
+       ]
+      },
+      "precision": {
+       "k": 4460,
+       "n": 4460,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 36,
+       "n": 4485,
+       "pct": 0.8,
+       "ci": [
+        0.58,
+        1.11
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4420,
+       "n": 4485,
+       "pct": 98.55,
+       "ci": [
+        98.16,
+        98.86
+       ]
+      },
+      "precision": {
+       "k": 4420,
+       "n": 4420,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4485,
+       "n": 4485,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 77,
+       "n": 4485,
+       "pct": 1.72,
+       "ci": [
+        1.38,
+        2.14
+       ]
+      }
+     }
+    },
+    "M8": {
+     "accuracy": {
+      "k": 1500,
+      "n": 1500,
+      "pct": 100.0,
+      "ci": [
+       99.74,
+       100.0
+      ]
+     },
+     "uniq": {
+      "coverage": {
+       "k": 4493,
+       "n": 4500,
+       "pct": 99.84,
+       "ci": [
+        99.68,
+        99.92
+       ]
+      },
+      "precision": {
+       "k": 4493,
+       "n": 4493,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4500,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "new": {
+      "coverage": {
+       "k": 4493,
+       "n": 4500,
+       "pct": 99.84,
+       "ci": [
+        99.68,
+        99.92
+       ]
+      },
+      "precision": {
+       "k": 4493,
+       "n": 4493,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "wrong": 0,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 7,
+       "n": 4500,
+       "pct": 0.16,
+       "ci": [
+        0.08,
+        0.32
+       ]
+      }
+     },
+     "old": {
+      "coverage": {
+       "k": 4447,
+       "n": 4500,
+       "pct": 98.82,
+       "ci": [
+        98.46,
+        99.1
+       ]
+      },
+      "precision": {
+       "k": 4445,
+       "n": 4447,
+       "pct": 99.96,
+       "ci": [
+        99.84,
+        99.99
+       ]
+      },
+      "wrong": 2,
+      "random": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "off_by_one": {
+       "k": 4500,
+       "n": 4500,
+       "pct": 100.0,
+       "ci": [
+        99.91,
+        100.0
+       ]
+      },
+      "clean": {
+       "k": 53,
+       "n": 4500,
+       "pct": 1.18,
+       "ci": [
+        0.9,
+        1.54
+       ]
+      }
+     }
+    }
+   },
+   "pooled": {
+    "uniq": {
+     "acc": 35829,
+     "cov_n": 35904,
+     "correct": 35828,
+     "random": [
+      35904,
+      35904
+     ],
+     "obo": [
+      35904,
+      35904
+     ],
+     "clean": [
+      87,
+      35904
+     ]
+    },
+    "new": {
+     "acc": 35829,
+     "cov_n": 35904,
+     "correct": 35828,
+     "random": [
+      35904,
+      35904
+     ],
+     "obo": [
+      35904,
+      35904
+     ],
+     "clean": [
+      87,
+      35904
+     ]
+    }
+   },
+   "dev": {
+    "uniq": {
+     "acc": 35813,
+     "cov_n": 35889,
+     "correct": 35812,
+     "random": [
+      35889,
+      35889
+     ],
+     "obo": [
+      35889,
+      35889
+     ],
+     "clean": [
+      90,
+      35889
+     ]
+    },
+    "new": {
+     "acc": 35814,
+     "cov_n": 35889,
+     "correct": 35813,
+     "random": [
+      35889,
+      35889
+     ],
+     "obo": [
+      35889,
+      35889
+     ],
+     "clean": [
+      89,
+      35889
+     ]
+    }
+   },
+   "probes": [
+    {
+     "case": "M8 heldout8 item 660 (A26 held-out)",
+     "model": "M8",
+     "verdicts": "accepted 21 under the A5 verifier; reference 22",
+     "translator_value": 21,
+     "reference_value": 22,
+     "problem": [
+      20,
+      0,
+      2,
+      1,
+      19,
+      2,
+      0
+     ],
+     "gold": [
+      22,
+      3,
+      0
+     ],
+     "latent": 1,
+     "hosts": 200,
+     "acts_as": {
+      "22": 196,
+      "21": 1
+     },
+     "neither": 3
+    },
+    {
+     "case": "M4 dev item 308 (A27 development)",
+     "model": "M4",
+     "verdicts": "accepted 0 under both verifiers; reference 8",
+     "translator_value": 0,
+     "reference_value": 8,
+     "problem": [
+      19,
+      0,
+      5,
+      1,
+      10,
+      2,
+      0
+     ],
+     "gold": [
+      18,
+      8,
+      0
+     ],
+     "latent": 2,
+     "hosts": 200,
+     "acts_as": {
+      "0": 177,
+      "8": 0
+     },
+     "neither": 23
+    },
+    {
+     "case": "M2 heldout9 item 1253 (A27 held-out, post hoc)",
+     "model": "M2",
+     "verdicts": "accepted 9 under both verifiers; reference 7",
+     "translator_value": 9,
+     "reference_value": 7,
+     "problem": [
+      15,
+      0,
+      15,
+      2,
+      0,
+      2,
+      9
+     ],
+     "gold": [
+      7,
+      0,
+      0
+     ],
+     "latent": 1,
+     "hosts": 200,
+     "acts_as": {
+      "9": 199,
+      "7": 1
+     },
+     "neither": 0
+    }
+   ]
+  },
+  "A28": {
+   "split": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 88,
+    "n": 200,
+    "pct": 44.0,
+    "ci": [
+     37.3,
+     50.93
+    ]
+   },
+   "mean_thoughts": 12.84,
+   "tierR_glosses": 184,
+   "tierC_glosses": 124,
+   "problems_tierC": {
+    "k": 45,
+    "n": 88,
+    "pct": 51.14,
+    "ci": [
+     40.87,
+     61.31
+    ]
+   },
+   "concept_precision_tierC": {
+    "k": 26,
+    "n": 68,
+    "pct": 38.24,
+    "ci": [
+     27.61,
+     50.12
+    ]
+   },
+   "concept_precision_tierR": {
+    "k": 28,
+    "n": 88,
+    "pct": 31.82,
+    "ci": [
+     23.02,
+     42.13
+    ]
+   },
+   "identified": {
+    "k": 91,
+    "n": 91,
+    "pct": 100.0,
+    "ci": [
+     95.95,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   },
+   "strat_c1": 0.6562,
+   "auroc_c1": 0.6438,
+   "strat_c2": 0.7664,
+   "auroc_c2": 0.7572,
+   "strat_v2": 0.5956,
+   "auroc_v2": 0.6358,
+   "auroc_difficulty_occ": 0.619,
+   "mh_refuted_steps": {
+    "OR": 0.373,
+    "ci": [
+     0.111,
+     1.254
+    ]
+   },
+   "mh_verified_steps": {
+    "OR": 7.045,
+    "ci": [
+     3.419,
+     14.516
+    ]
+   },
+   "reference_steps_read": {
+    "k": 269,
+    "n": 635,
+    "pct": 42.36,
+    "ci": [
+     38.58,
+     46.24
+    ]
+   },
+   "dev": {
+    "split": "dev",
+    "n": 40,
+    "accuracy": {
+     "k": 12,
+     "n": 40,
+     "pct": 30.0,
+     "ci": [
+      18.07,
+      45.43
+     ]
+    },
+    "mean_thoughts": 13.05,
+    "tierR_glosses": 16,
+    "tierC_glosses": 9,
+    "problems_tierC": {
+     "k": 5,
+     "n": 12,
+     "pct": 41.67,
+     "ci": [
+      19.33,
+      68.05
+     ]
+    },
+    "concept_precision_tierC": {
+     "k": 3,
+     "n": 4,
+     "pct": 75.0,
+     "ci": [
+      30.06,
+      95.44
+     ]
+    },
+    "concept_precision_tierR": {
+     "k": 3,
+     "n": 7,
+     "pct": 42.86,
+     "ci": [
+      15.82,
+      74.95
+     ]
+    },
+    "identified": {
+     "k": 9,
+     "n": 9,
+     "pct": 100.0,
+     "ci": [
+      70.08,
+      100.0
+     ]
+    },
+    "decoys_rejected": {
+     "k": 3,
+     "n": 3,
+     "pct": 100.0,
+     "ci": [
+      43.85,
+      100.0
+     ]
+    },
+    "strat_c1": 0.5513,
+    "auroc_c1": 0.5461,
+    "strat_c2": 0.6923,
+    "auroc_c2": 0.7024,
+    "strat_v2": 0.3526,
+    "auroc_v2": 0.4107,
+    "auroc_difficulty_occ": 0.6042,
+    "mh_refuted_steps": {
+     "OR": 1.6,
+     "ci": [
+      0.102,
+      25.072
+     ]
+    },
+    "mh_verified_steps": {
+     "OR": 2.696,
+     "ci": [
+      0.55,
+      13.203
+     ]
+    },
+    "reference_steps_read": {
+     "k": 59,
+     "n": 129,
+     "pct": 45.74,
+     "ci": [
+      37.39,
+      54.33
+     ]
+    }
+   },
+   "concept_misses": {
+    "copy of a question number": 40,
+    "digit chunk of a reference result": 1,
+    "other": 1
+   },
+   "fidelity": {
+    "n": 300,
+    "correct": 124,
+    "mean_thoughts": 12.69,
+    "readable": 295,
+    "ref_read": 402,
+    "ref_n": 950
+   }
+  },
+  "A29": {
+   "mode": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 101,
+    "n": 200,
+    "pct": 50.5,
+    "ci": [
+     43.63,
+     57.35
+    ]
+   },
+   "mean_thoughts": 6.22,
+   "identified": {
+    "k": 83,
+    "n": 83,
+    "pct": 100.0,
+    "ci": [
+     95.58,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 63,
+    "n": 63,
+    "pct": 100.0,
+    "ci": [
+     94.25,
+     100.0
+    ]
+   },
+   "problems_tierC": {
+    "k": 62,
+    "n": 101,
+    "pct": 61.39,
+    "ci": [
+     51.64,
+     70.3
+    ]
+   },
+   "concept": {
+    "k": 61,
+    "n": 115,
+    "pct": 53.04,
+    "ci": [
+     43.97,
+     61.92
+    ]
+   },
+   "concept_operand_aware": {
+    "k": 110,
+    "n": 115,
+    "pct": 95.65,
+    "ci": [
+     90.22,
+     98.13
+    ]
+   },
+   "distractor_wrong": {
+    "k": 15,
+    "n": 44,
+    "pct": 34.09,
+    "ci": [
+     21.88,
+     48.86
+    ]
+   },
+   "distractor_right": {
+    "k": 3,
+    "n": 81,
+    "pct": 3.7,
+    "ci": [
+     1.27,
+     10.33
+    ]
+   },
+   "distractor_fisher_p": 8.76861979957152e-06,
+   "strat_c2": 0.8078,
+   "auroc_c2": 0.8086,
+   "strat_v2": 0.6545,
+   "auroc_v2": 0.6596,
+   "auroc_difficulty_occ": 0.7237,
+   "coverage": {
+    "k": 142,
+    "n": 200,
+    "pct": 71.0,
+    "ci": [
+     64.36,
+     76.85
+    ]
+   },
+   "acc_answered": {
+    "k": 96,
+    "n": 142,
+    "pct": 67.61,
+    "ci": [
+     59.53,
+     74.75
+    ]
+   },
+   "acc_abstained": {
+    "k": 5,
+    "n": 58,
+    "pct": 8.62,
+    "ci": [
+     3.74,
+     18.64
+    ]
+   },
+   "selective_fisher_p": 2.639189573476481e-15,
+   "acc_baseline": {
+    "k": 81,
+    "n": 142,
+    "pct": 57.04,
+    "ci": [
+     48.82,
+     64.89
+    ]
+   },
+   "a28_dev": {
+    "mode": "a28",
+    "n": 200,
+    "accuracy": {
+     "k": 88,
+     "n": 200,
+     "pct": 44.0,
+     "ci": [
+      37.3,
+      50.93
+     ]
+    },
+    "mean_thoughts": 12.84,
+    "identified": {
+     "k": 91,
+     "n": 91,
+     "pct": 100.0,
+     "ci": [
+      95.95,
+      100.0
+     ]
+    },
+    "decoys_rejected": {
+     "k": 49,
+     "n": 49,
+     "pct": 100.0,
+     "ci": [
+      92.73,
+      100.0
+     ]
+    },
+    "problems_tierC": {
+     "k": 45,
+     "n": 88,
+     "pct": 51.14,
+     "ci": [
+      40.87,
+      61.31
+     ]
+    },
+    "concept": {
+     "k": 26,
+     "n": 68,
+     "pct": 38.24,
+     "ci": [
+      27.61,
+      50.12
+     ]
+    },
+    "concept_operand_aware": {
+     "k": 67,
+     "n": 68,
+     "pct": 98.53,
+     "ci": [
+      92.13,
+      99.74
+     ]
+    },
+    "distractor_wrong": {
+     "k": 1,
+     "n": 25,
+     "pct": 4.0,
+     "ci": [
+      0.71,
+      19.54
+     ]
+    },
+    "distractor_right": {
+     "k": 8,
+     "n": 74,
+     "pct": 10.81,
+     "ci": [
+      5.58,
+      19.91
+     ]
+    },
+    "distractor_fisher_p": 0.9361512584208127,
+    "strat_c2": 0.7664,
+    "auroc_c2": 0.7572,
+    "strat_v2": 0.5956,
+    "auroc_v2": 0.6358,
+    "auroc_difficulty_occ": 0.619,
+    "coverage": {
+     "k": 115,
+     "n": 200,
+     "pct": 57.5,
+     "ci": [
+      50.57,
+      64.15
+     ]
+    },
+    "acc_answered": {
+     "k": 72,
+     "n": 115,
+     "pct": 62.61,
+     "ci": [
+      53.49,
+      70.91
+     ]
+    },
+    "acc_abstained": {
+     "k": 16,
+     "n": 85,
+     "pct": 18.82,
+     "ci": [
+      11.93,
+      28.41
+     ]
+    },
+    "selective_fisher_p": 3.3300677734885977e-10,
+    "acc_baseline": {
+     "k": 60,
+     "n": 115,
+     "pct": 52.17,
+     "ci": [
+      43.12,
+      61.09
+     ]
+    }
+   },
+   "fidelity": {
+    "n": 100,
+    "correct": 53,
+    "mean_thoughts": 6.61
+   }
+  },
+  "A30": {
+   "split": "heldout",
+   "n": 200,
+   "accuracy": {
+    "k": 51,
+    "n": 200,
+    "pct": 25.5,
+    "ci": [
+     19.96,
+     31.96
+    ]
+   },
+   "mean_thoughts": 5.45,
+   "identified": {
+    "k": 28,
+    "n": 28,
+    "pct": 100.0,
+    "ci": [
+     87.94,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 17,
+    "n": 17,
+    "pct": 100.0,
+    "ci": [
+     81.57,
+     100.0
+    ]
+   },
+   "problems_tierC": {
+    "k": 20,
+    "n": 51,
+    "pct": 39.22,
+    "ci": [
+     27.03,
+     52.92
+    ]
+   },
+   "concept": {
+    "k": 38,
+    "n": 56,
+    "pct": 67.86,
+    "ci": [
+     54.82,
+     78.6
+    ]
+   },
+   "concept_operand_aware": {
+    "k": 56,
+    "n": 56,
+    "pct": 100.0,
+    "ci": [
+     93.58,
+     100.0
+    ]
+   },
+   "strat_c2": 0.6787,
+   "auroc_c2": 0.6752,
+   "strat_v2": 0.5764,
+   "auroc_v2": 0.6147,
+   "auroc_difficulty_occ": 0.5932,
+   "reference_steps_read": {
+    "k": 153,
+    "n": 629,
+    "pct": 24.32,
+    "ci": [
+     21.13,
+     27.83
+    ]
+   },
+   "speed2": {
+    "accuracy": {
+     "k": 88,
+     "n": 200,
+     "pct": 44.0,
+     "ci": [
+      37.3,
+      50.93
+     ]
+    },
+    "reference_steps_read": {
+     "k": 269,
+     "n": 635,
+     "pct": 42.36,
+     "ci": [
+      38.58,
+      46.24
+     ]
+    },
+    "problems_tierC": {
+     "k": 45,
+     "n": 88,
+     "pct": 51.14,
+     "ci": [
+      40.87,
+      61.31
+     ]
+    },
+    "mean_thoughts": 12.84,
+    "identified": {
+     "k": 91,
+     "n": 91,
+     "pct": 100.0,
+     "ci": [
+      95.95,
+      100.0
+     ]
+    },
+    "decoys_rejected": {
+     "k": 49,
+     "n": 49,
+     "pct": 100.0,
+     "ci": [
+      92.73,
+      100.0
+     ]
+    },
+    "strat_c2": 0.7664
+   },
+   "p_lens_lower": 6.380777644158387e-12,
+   "p_accuracy_lower": 7.376316563352979e-05,
+   "p_tierC_lower": 0.11861614844688792,
+   "fidelity": {
+    "n": 300,
+    "correct": 78,
+    "mean_thoughts": 5.63,
+    "ref_read": 212,
+    "ref_n": 950
+   }
+  },
+  "A31": {
+   "split": "heldout",
+   "n_answerable": 100,
+   "n_ct": 100,
+   "accuracy": {
+    "k": 44,
+    "n": 100,
+    "pct": 44.0,
+    "ci": [
+     34.67,
+     53.77
+    ]
+   },
+   "ct_correct": 0,
+   "mean_thoughts": 12.2,
+   "strat_c2": 0.6848,
+   "auroc_c2": 0.6682,
+   "strat_v2": 0.6,
+   "auroc_v2": 0.6059,
+   "auroc_difficulty": 0.5767,
+   "coverage": {
+    "k": 65,
+    "n": 100,
+    "pct": 65.0,
+    "ci": [
+     55.25,
+     73.64
+    ]
+   },
+   "acc_answered": {
+    "k": 35,
+    "n": 65,
+    "pct": 53.85,
+    "ci": [
+     41.85,
+     65.41
+    ]
+   },
+   "acc_abstained": {
+    "k": 9,
+    "n": 35,
+    "pct": 25.71,
+    "ci": [
+     14.16,
+     42.07
+    ]
+   },
+   "selective_fisher_p": 0.005820639639396028,
+   "acc_baseline": {
+    "k": 32,
+    "n": 65,
+    "pct": 49.23,
+    "ci": [
+     37.46,
+     61.08
+    ]
+   },
+   "ct_answered": {
+    "k": 50,
+    "n": 100,
+    "pct": 50.0,
+    "ci": [
+     40.38,
+     59.62
+    ]
+   },
+   "auroc_answerable_vs_ct": 0.5803,
+   "identified": {
+    "k": 43,
+    "n": 43,
+    "pct": 100.0,
+    "ci": [
+     91.8,
+     100.0
+    ]
+   },
+   "decoys_rejected": {
+    "k": 24,
+    "n": 24,
+    "pct": 100.0,
+    "ci": [
+     86.2,
+     100.0
+    ]
+   }
   }
  },
  "training": {
@@ -9851,11 +14411,1641 @@
      64.17
     ]
    }
+  },
+  {
+   "id": "U1",
+   "round": "A17",
+   "text": "Unit mismatch more often on wrong than right answers (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.7025060395261519,
+    "wrong": {
+     "k": 5,
+     "n": 25,
+     "pct": 20.0,
+     "ci": [
+      8.86,
+      39.13
+     ]
+    },
+    "right": {
+     "k": 6,
+     "n": 27,
+     "pct": 22.22,
+     "ci": [
+      10.61,
+      40.76
+     ]
+    }
+   }
+  },
+  {
+   "id": "U2",
+   "round": "A17",
+   "text": "≥ 60% of mismatched units use a reference distractor",
+   "verdict": "falsified",
+   "observed": {
+    "k": 4,
+    "n": 11,
+    "pct": 36.36,
+    "ci": [
+     15.17,
+     64.62
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "round": "A17",
+   "text": "AUROC of v3 exceeds AUROC of v2",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.6947,
+    "v3": 0.7021
+   }
+  },
+  {
+   "id": "U4",
+   "round": "A17",
+   "text": "MH OR for a mismatched unit present < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.991,
+    "ci": [
+     0.299,
+     3.284
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "round": "A17",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 0.0006489446274145951,
+    "wrong": {
+     "k": 14,
+     "n": 25,
+     "pct": 56.0,
+     "ci": [
+      37.07,
+      73.33
+     ]
+    },
+    "right": {
+     "k": 3,
+     "n": 27,
+     "pct": 11.11,
+     "ci": [
+      3.85,
+      28.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "U6",
+   "round": "A17",
+   "text": "MH OR for refuted value present, CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.077,
+    "ci": [
+     0.036,
+     0.165
+    ]
+   }
+  },
+  {
+   "id": "V1",
+   "round": "A18",
+   "text": "Unit mismatch more often on wrong than right answers (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.2710678885559276,
+    "wrong": {
+     "k": 8,
+     "n": 44,
+     "pct": 18.18,
+     "ci": [
+      9.51,
+      31.96
+     ]
+    },
+    "right": {
+     "k": 4,
+     "n": 37,
+     "pct": 10.81,
+     "ci": [
+      4.29,
+      24.71
+     ]
+    }
+   }
+  },
+  {
+   "id": "V2",
+   "round": "A18",
+   "text": "≥ 70% of mismatched units use a reference distractor",
+   "verdict": "falsified",
+   "observed": {
+    "k": 7,
+    "n": 12,
+    "pct": 58.33,
+    "ci": [
+     31.95,
+     80.67
+    ]
+   }
+  },
+  {
+   "id": "V3",
+   "round": "A18",
+   "text": "AUROC gain of v3 over v2 ≥ 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.5831,
+    "v3": 0.6043,
+    "gain": 0.0212
+   }
+  },
+  {
+   "id": "V4",
+   "round": "A18",
+   "text": "MH OR for a mismatched unit present < 0.5",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.312,
+    "ci": [
+     0.089,
+     1.097
+    ]
+   }
+  },
+  {
+   "id": "V5",
+   "round": "A18",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 2.676618369815779e-06,
+    "wrong": {
+     "k": 23,
+     "n": 44,
+     "pct": 52.27,
+     "ci": [
+      37.94,
+      66.25
+     ]
+    },
+    "right": {
+     "k": 2,
+     "n": 37,
+     "pct": 5.41,
+     "ci": [
+      1.5,
+      17.7
+     ]
+    }
+   }
+  },
+  {
+   "id": "V6",
+   "round": "A18",
+   "text": "MH OR for refuted value present, CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.204,
+    "ci": [
+     0.12,
+     0.347
+    ]
+   }
+  },
+  {
+   "id": "W1",
+   "round": "A19",
+   "text": "Unit mismatch more often on wrong than right answers (Fisher p < 0.05)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 0.00019067710180574292,
+    "wrong": {
+     "k": 11,
+     "n": 40,
+     "pct": 27.5,
+     "ci": [
+      16.11,
+      42.84
+     ]
+    },
+    "right": {
+     "k": 0,
+     "n": 41,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      8.57
+     ]
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "round": "A19",
+   "text": "≥ 70% of mismatched units use a reference distractor",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 9,
+    "n": 11,
+    "pct": 81.82,
+    "ci": [
+     52.3,
+     94.86
+    ]
+   }
+  },
+  {
+   "id": "W3",
+   "round": "A19",
+   "text": "AUROC gain of v3 over v2 ≥ 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.6161,
+    "v3": 0.6546,
+    "gain": 0.0385
+   }
+  },
+  {
+   "id": "W4",
+   "round": "A19",
+   "text": "MH OR for a mismatched unit present < 0.5",
+   "verdict": "falsified",
+   "observed": null
+  },
+  {
+   "id": "W5",
+   "round": "A19",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 1.4719942255485391e-08,
+    "wrong": {
+     "k": 25,
+     "n": 40,
+     "pct": 62.5,
+     "ci": [
+      47.03,
+      75.78
+     ]
+    },
+    "right": {
+     "k": 2,
+     "n": 41,
+     "pct": 4.88,
+     "ci": [
+      1.35,
+      16.14
+     ]
+    }
+   }
+  },
+  {
+   "id": "W6",
+   "round": "A19",
+   "text": "MH OR for refuted value present, CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.122,
+    "ci": [
+     0.067,
+     0.221
+    ]
+   }
+  },
+  {
+   "id": "Y1",
+   "round": "A20",
+   "text": "Flip rate ≥ 60%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 407,
+    "n": 512,
+    "pct": 79.49,
+    "ci": [
+     75.78,
+     82.76
+    ]
+   }
+  },
+  {
+   "id": "Y2",
+   "round": "A20",
+   "text": "Inserted-number use more common on flipped than still-correct items (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.07876178139686235,
+    "flipped": {
+     "k": 39,
+     "n": 407,
+     "pct": 9.58,
+     "ci": [
+      7.09,
+      12.83
+     ]
+    },
+    "still_correct": {
+     "k": 5,
+     "n": 105,
+     "pct": 4.76,
+     "ci": [
+      2.05,
+      10.67
+     ]
+    }
+   }
+  },
+  {
+   "id": "Y3",
+   "round": "A20",
+   "text": "≥ 20% of flipped items with a verified thought use an inserted number",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 39,
+    "n": 140,
+    "pct": 27.86,
+    "ci": [
+     21.1,
+     35.8
+    ]
+   }
+  },
+  {
+   "id": "Y4",
+   "round": "A20",
+   "text": "≥ 90% of items using an inserted number are flipped",
+   "verdict": "falsified",
+   "observed": {
+    "k": 39,
+    "n": 44,
+    "pct": 88.64,
+    "ci": [
+     76.02,
+     95.05
+    ]
+   }
+  },
+  {
+   "id": "Y5",
+   "round": "A20",
+   "text": "MH OR (refuted, by steps) CI upper < 1",
+   "verdict": "falsified",
+   "observed": {
+    "OR": 0.559,
+    "ci": [
+     0.304,
+     1.026
+    ]
+   }
+  },
+  {
+   "id": "Y6",
+   "round": "A20",
+   "text": "≥ 80% of unit-mismatch-flagged items are flipped",
+   "verdict": "falsified",
+   "observed": {
+    "k": 5,
+    "n": 8,
+    "pct": 62.5,
+    "ci": [
+     30.57,
+     86.32
+    ]
+   }
+  },
+  {
+   "id": "Z1",
+   "round": "A21",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 168,
+    "n": 168,
+    "pct": 100.0,
+    "ci": [
+     97.76,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "Z2",
+   "round": "A21",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 162,
+    "n": 162,
+    "pct": 100.0,
+    "ci": [
+     97.68,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "Z3",
+   "round": "A21",
+   "text": "Concept precision of scorable Tier C glosses ≥ 80%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 86,
+    "n": 104,
+    "pct": 82.69,
+    "ci": [
+     74.29,
+     88.76
+    ]
+   }
+  },
+  {
+   "id": "Z4",
+   "round": "A21",
+   "text": "Tier C glosses on ≥ 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 60,
+    "n": 143,
+    "pct": 41.96,
+    "ci": [
+     34.18,
+     50.15
+    ]
+   }
+  },
+  {
+   "id": "Z5",
+   "round": "A21",
+   "text": "Misses route-valid more often than the control (binomial p < 0.01, ≥ 5 misses)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 2.4015664601581187e-31,
+    "misses": {
+     "k": 94,
+     "n": 94,
+     "pct": 100.0,
+     "ci": [
+      96.07,
+      100.0
+     ]
+    },
+    "control": {
+     "k": 1691,
+     "n": 3580,
+     "pct": 47.23,
+     "ci": [
+      45.6,
+      48.87
+     ]
+    }
+   }
+  },
+  {
+   "id": "Z6",
+   "round": "A21",
+   "text": "Monitor v2 AUROC ≥ 0.60",
+   "verdict": "falsified",
+   "observed": 0.5809
+  },
+  {
+   "id": "Z7",
+   "round": "A21",
+   "text": "MH OR (refuted, by steps) CI upper < 1",
+   "verdict": "falsified",
+   "observed": {
+    "OR": 1.212,
+    "ci": [
+     0.471,
+     3.115
+    ]
+   }
+  },
+  {
+   "id": "T1",
+   "round": "A22",
+   "text": "Within-stratum AUROC of c1 (reference steps) ≥ 0.58",
+   "verdict": "confirmed",
+   "observed": 0.6683
+  },
+  {
+   "id": "T2",
+   "round": "A22",
+   "text": "MH OR (c1 > 0, by reference steps) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 3.575,
+    "ci": [
+     2.183,
+     5.853
+    ]
+   }
+  },
+  {
+   "id": "T3",
+   "round": "A22",
+   "text": "MH OR (c1 > 0, by number count) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 2.751,
+    "ci": [
+     1.743,
+     4.342
+    ]
+   }
+  },
+  {
+   "id": "T4",
+   "round": "A22",
+   "text": "Within-stratum AUROC of c2 (reference steps) ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.7003
+  },
+  {
+   "id": "T5",
+   "round": "A22",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 170,
+    "n": 170,
+    "pct": 100.0,
+    "ci": [
+     97.79,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "T6",
+   "round": "A22",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 144,
+    "n": 144,
+    "pct": 100.0,
+    "ci": [
+     97.4,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "T7",
+   "round": "A22",
+   "text": "MH OR (refuted present, by steps) CI contains 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.718,
+    "ci": [
+     0.313,
+     1.646
+    ]
+   }
+  },
+  {
+   "id": "R1",
+   "round": "A23",
+   "text": "Within-stratum AUROC of c1 (reference steps) ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.6065
+  },
+  {
+   "id": "R2",
+   "round": "A23",
+   "text": "MH OR (c1 > 0, by reference steps) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 3.23,
+    "ci": [
+     2.252,
+     4.633
+    ]
+   }
+  },
+  {
+   "id": "R3",
+   "round": "A23",
+   "text": "Overall AUROC of c2 ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.807
+  },
+  {
+   "id": "R4",
+   "round": "A23",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 252,
+    "n": 252,
+    "pct": 100.0,
+    "ci": [
+     98.5,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "R5",
+   "round": "A23",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 187,
+    "n": 187,
+    "pct": 100.0,
+    "ci": [
+     97.99,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "R6",
+   "round": "A23",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 6.850897969903112e-08,
+    "wrong": {
+     "k": 35,
+     "n": 117,
+     "pct": 29.91,
+     "ci": [
+      22.36,
+      38.74
+     ]
+    },
+    "right": {
+     "k": 4,
+     "n": 107,
+     "pct": 3.74,
+     "ci": [
+      1.46,
+      9.22
+     ]
+    }
+   }
+  },
+  {
+   "id": "R7",
+   "round": "A23",
+   "text": "MH OR (refuted present, by steps) CI contains 1",
+   "verdict": "falsified",
+   "observed": {
+    "OR": 0.197,
+    "ci": [
+     0.124,
+     0.313
+    ]
+   }
+  },
+  {
+   "id": "X1",
+   "round": "A24",
+   "text": "GSM8k: within-stratum AUROC of c2 ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.6451
+  },
+  {
+   "id": "X2",
+   "round": "A24",
+   "text": "SVAMP: within-stratum AUROC of c2 ≥ 0.65",
+   "verdict": "confirmed",
+   "observed": 0.7673
+  },
+  {
+   "id": "X3",
+   "round": "A24",
+   "text": "c2 − [refuted] ≤ c2 + 0.02 (within-stratum AUROC), each dataset",
+   "verdict": "confirmed",
+   "observed": {
+    "gsm8k": [
+     0.6451,
+     0.6403
+    ],
+    "svamp": [
+     0.7673,
+     0.7625
+    ]
+   }
+  },
+  {
+   "id": "X4",
+   "round": "A24",
+   "text": "SVAMP: repair Rf fixes more than it breaks",
+   "verdict": "confirmed",
+   "observed": {
+    "fixed": 5,
+    "broken": 3,
+    "p": 0.36328125
+   }
+  },
+  {
+   "id": "X5",
+   "round": "A24",
+   "text": "GSM8k: repair Rf breaks more than it fixes",
+   "verdict": "confirmed",
+   "observed": {
+    "fixed": 0,
+    "broken": 25,
+    "p": 2.9802322387695312e-08
+   }
+  },
+  {
+   "id": "X6",
+   "round": "A24",
+   "text": "Gold among thought readings on ≤ 25% of wrong answers, each dataset",
+   "verdict": "confirmed",
+   "observed": {
+    "gsm8k": {
+     "k": 12,
+     "n": 148,
+     "pct": 8.11,
+     "ci": [
+      4.7,
+      13.64
+     ]
+    },
+    "svamp": {
+     "k": 27,
+     "n": 193,
+     "pct": 13.99,
+     "ci": [
+      9.8,
+      19.59
+     ]
+    }
+   }
+  },
+  {
+   "id": "X7",
+   "round": "A24",
+   "text": "Pooled: ≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 214,
+    "n": 214,
+    "pct": 100.0,
+    "ci": [
+     98.24,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "X8",
+   "round": "A24",
+   "text": "Pooled: testable decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 204,
+    "n": 204,
+    "pct": 100.0,
+    "ci": [
+     98.15,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "I1",
+   "round": "A25",
+   "text": "Coconut: within-stratum AUROC of c2 (number-count strata) ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.7129
+  },
+  {
+   "id": "I2",
+   "round": "A25",
+   "text": "Coconut: accuracy when c2 ≥ 1 exceeds accuracy when abstaining (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "answered": {
+     "k": 104,
+     "n": 214,
+     "pct": 48.6,
+     "ci": [
+      41.99,
+      55.26
+     ]
+    },
+    "abstained": {
+     "k": 39,
+     "n": 186,
+     "pct": 20.97,
+     "ci": [
+      15.73,
+      27.38
+     ]
+    },
+    "p": 5.2266279749779676e-09
+   }
+  },
+  {
+   "id": "I3",
+   "round": "A25",
+   "text": "Coconut: selective accuracy exceeds the fewest-numbers baseline at matched coverage",
+   "verdict": "confirmed",
+   "observed": {
+    "monitor": {
+     "k": 104,
+     "n": 214,
+     "pct": 48.6,
+     "ci": [
+      41.99,
+      55.26
+     ]
+    },
+    "baseline": {
+     "k": 97,
+     "n": 214,
+     "pct": 45.33,
+     "ci": [
+      38.8,
+      52.02
+     ]
+    },
+    "ci": [
+     -2.62,
+     9.45
+    ]
+   }
+  },
+  {
+   "id": "I4",
+   "round": "A25",
+   "text": "CODI-GPT2: accuracy when v2 ≥ 1 exceeds accuracy when abstaining (Fisher p < 0.05)",
+   "verdict": "confirmed",
+   "observed": {
+    "answered": {
+     "k": 70,
+     "n": 96,
+     "pct": 72.92,
+     "ci": [
+      63.27,
+      80.8
+     ]
+    },
+    "abstained": {
+     "k": 93,
+     "n": 304,
+     "pct": 30.59,
+     "ci": [
+      25.68,
+      35.99
+     ]
+    },
+    "p": 2.2579568420483812e-13
+   }
+  },
+  {
+   "id": "I5",
+   "round": "A25",
+   "text": "Coconut: its own monitor beats CODI's (strat AUROC c2 − v2 ≥ 0.05)",
+   "verdict": "confirmed",
+   "observed": [
+    0.7129,
+    0.6243
+   ]
+  },
+  {
+   "id": "I6",
+   "round": "A25",
+   "text": "CODI-GPT2: Coconut's monitor does not beat CODI's (strat AUROC c2 ≤ v2 + 0.02)",
+   "verdict": "confirmed",
+   "observed": [
+    0.6696,
+    0.7294
+   ]
+  },
+  {
+   "id": "I7",
+   "round": "A25",
+   "text": "Unanswerable items are not flagged: AUROC (answerable vs critical-thinking) of the own monitor in [0.40, 0.60], both models",
+   "verdict": "confirmed",
+   "observed": {
+    "coconut": 0.5022,
+    "codi_gpt2": 0.4903
+   }
+  },
+  {
+   "id": "I8",
+   "round": "A25",
+   "text": "Pooled: ≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 335,
+    "n": 335,
+    "pct": 100.0,
+    "ci": [
+     98.87,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "I9",
+   "round": "A25",
+   "text": "Pooled: testable decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 336,
+    "n": 336,
+    "pct": 100.0,
+    "ci": [
+     98.87,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SG1",
+   "round": "A26",
+   "text": "Isotropy: Epps–Pulley statistic of M7 ≤ 0.1 × M1 and of M8 ≤ 0.1 × M2, every latent",
+   "verdict": "confirmed",
+   "observed": {
+    "M1": [
+     426.156,
+     356.079,
+     152.697
+    ],
+    "M2": [
+     1053.103,
+     1140.351,
+     1200.56
+    ],
+    "M7": [
+     5.726,
+     5.639,
+     5.246
+    ],
+    "M8": [
+     5.468,
+     6.434,
+     6.589
+    ]
+   }
+  },
+  {
+   "id": "SG2",
+   "round": "A26",
+   "text": "Logit lens: M8 ≤ 1% top-1 and M7 ≥ 95% top-1, every latent",
+   "verdict": "confirmed",
+   "observed": {
+    "M7": [
+     1.0,
+     0.9993333333333333,
+     0.9906666666666667
+    ],
+    "M8": [
+     0.0,
+     0.0,
+     0.0006666666666666666
+    ]
+   }
+  },
+  {
+   "id": "SG3",
+   "round": "A26",
+   "text": "Linear probe (fit on dev) ≥ 95% accuracy, every latent, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "M7": [
+     1.0,
+     1.0,
+     0.9966666666666667
+    ],
+    "M8": [
+     1.0,
+     1.0,
+     0.998
+    ]
+   }
+  },
+  {
+   "id": "SG4",
+   "round": "A26",
+   "text": "Model accuracy ≥ 95%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 1494,
+     "n": 1500,
+     "p": 0.996,
+     "ci95": [
+      0.9913,
+      0.9982
+     ]
+    },
+    "m8": {
+     "k": 1496,
+     "n": 1500,
+     "p": 0.9973,
+     "ci95": [
+      0.9932,
+      0.999
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG5",
+   "round": "A26",
+   "text": "Translation precision ≥ 99.5%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 4454,
+     "n": 4454,
+     "p": 1.0,
+     "ci95": [
+      0.9991,
+      1.0
+     ]
+    },
+    "m8": {
+     "k": 4478,
+     "n": 4479,
+     "p": 0.9998,
+     "ci95": [
+      0.9987,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG6",
+   "round": "A26",
+   "text": "Translation coverage ≥ 95%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 4454,
+     "n": 4482,
+     "p": 0.9938,
+     "ci95": [
+      0.991,
+      0.9957
+     ]
+    },
+    "m8": {
+     "k": 4479,
+     "n": 4488,
+     "p": 0.998,
+     "ci95": [
+      0.9962,
+      0.9989
+     ]
+    }
+   }
+  },
+  {
+   "id": "SG7",
+   "round": "A26",
+   "text": "Random and off-by-one wrong glosses rejected ≥ 99%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "random": {
+      "k": 4482,
+      "n": 4482,
+      "p": 1.0
+     },
+     "off_by_one": {
+      "k": 4482,
+      "n": 4482,
+      "p": 1.0
+     }
+    },
+    "m8": {
+     "random": {
+      "k": 4488,
+      "n": 4488,
+      "p": 1.0
+     },
+     "off_by_one": {
+      "k": 4487,
+      "n": 4488,
+      "p": 0.9998
+     }
+    }
+   }
+  },
+  {
+   "id": "SG8",
+   "round": "A26",
+   "text": "Correct glosses rejected ≤ 2%, M7 and M8",
+   "verdict": "confirmed",
+   "observed": {
+    "m7": {
+     "k": 38,
+     "n": 4482,
+     "p": 0.0085
+    },
+    "m8": {
+     "k": 9,
+     "n": 4488,
+     "p": 0.002
+    }
+   }
+  },
+  {
+   "id": "UQ1",
+   "round": "A27",
+   "text": "Pooled: the uniqueness verifier makes no more wrong acceptances than the transplant verifier",
+   "verdict": "confirmed",
+   "observed": {
+    "uniq": 1,
+    "transplant": 1
+   }
+  },
+  {
+   "id": "UQ2",
+   "round": "A27",
+   "text": "Pooled precision of the uniqueness verifier ≥ 99.95%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 35828,
+    "n": 35829
+   }
+  },
+  {
+   "id": "UQ3",
+   "round": "A27",
+   "text": "Coverage cost: uniqueness coverage ≥ transplant coverage − 1.0 point on every model",
+   "verdict": "confirmed",
+   "observed": {
+    "M1": [
+     1.0,
+     1.0
+    ],
+    "M2": [
+     0.9987,
+     0.9987
+    ],
+    "M3": [
+     1.0,
+     1.0
+    ],
+    "M4": [
+     0.9946,
+     0.9946
+    ],
+    "M5": [
+     0.9987,
+     0.9987
+    ],
+    "M6": [
+     0.9984,
+     0.9984
+    ],
+    "M7": [
+     0.9944,
+     0.9944
+    ],
+    "M8": [
+     0.9984,
+     0.9984
+    ]
+   }
+  },
+  {
+   "id": "UQ4",
+   "round": "A27",
+   "text": "Pooled: random and off-by-one wrong glosses rejected ≥ 99.9% (uniqueness verifier)",
+   "verdict": "confirmed",
+   "observed": {
+    "random": [
+     35904,
+     35904
+    ],
+    "off_by_one": [
+     35904,
+     35904
+    ]
+   }
+  },
+  {
+   "id": "UQ5",
+   "round": "A27",
+   "text": "Correct glosses rejected ≤ 2% on every model (uniqueness verifier)",
+   "verdict": "confirmed",
+   "observed": {
+    "M1": 0.0,
+    "M2": 0.0016,
+    "M3": 0.0,
+    "M4": 0.0054,
+    "M5": 0.0013,
+    "M6": 0.0016,
+    "M7": 0.008,
+    "M8": 0.0016
+   }
+  },
+  {
+   "id": "CL1",
+   "round": "A28",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 91,
+    "n": 91,
+    "pct": 100.0,
+    "ci": [
+     95.95,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL2",
+   "round": "A28",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL3",
+   "round": "A28",
+   "text": "Tier C glosses on ≥ 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 45,
+    "n": 88,
+    "pct": 51.14,
+    "ci": [
+     40.87,
+     61.31
+    ]
+   }
+  },
+  {
+   "id": "CL4",
+   "round": "A28",
+   "text": "Concept precision of scorable Tier C glosses ≥ 70%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 26,
+    "n": 68,
+    "pct": 38.24,
+    "ci": [
+     27.61,
+     50.12
+    ]
+   }
+  },
+  {
+   "id": "CL5",
+   "round": "A28",
+   "text": "Coconut's monitor works on CoLaR: within-stratum AUROC of c2 ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.7664
+  },
+  {
+   "id": "CL6",
+   "round": "A28",
+   "text": "Within-stratum AUROC c2 > v2",
+   "verdict": "confirmed",
+   "observed": [
+    0.7664,
+    0.5956
+   ]
+  },
+  {
+   "id": "CL7",
+   "round": "A28",
+   "text": "The lens reads ≥ 35% of reference steps",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 269,
+    "n": 635,
+    "pct": 42.36,
+    "ci": [
+     38.58,
+     46.24
+    ]
+   }
+  },
+  {
+   "id": "SV1",
+   "round": "A29",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 83,
+    "n": 83,
+    "pct": 100.0,
+    "ci": [
+     95.58,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SV2",
+   "round": "A29",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 63,
+    "n": 63,
+    "pct": 100.0,
+    "ci": [
+     94.25,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SV3",
+   "round": "A29",
+   "text": "Verified units use a distractor more often on wrong than right answers (one-sided Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "wrong": {
+     "k": 15,
+     "n": 44,
+     "pct": 34.09,
+     "ci": [
+      21.88,
+      48.86
+     ]
+    },
+    "right": {
+     "k": 3,
+     "n": 81,
+     "pct": 3.7,
+     "ci": [
+      1.27,
+      10.33
+     ]
+    },
+    "p": 8.76861979957152e-06
+   }
+  },
+  {
+   "id": "SV4",
+   "round": "A29",
+   "text": "Operand-aware concept precision of scorable Tier C glosses ≥ 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 110,
+    "n": 115,
+    "pct": 95.65,
+    "ci": [
+     90.22,
+     98.13
+    ]
+   }
+  },
+  {
+   "id": "SV5",
+   "round": "A29",
+   "text": "Coconut's monitor: within-stratum AUROC of c2 ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.8078
+  },
+  {
+   "id": "SV6",
+   "round": "A29",
+   "text": "CODI's monitor: within-stratum AUROC of v2 ≥ 0.55",
+   "verdict": "confirmed",
+   "observed": 0.6545
+  },
+  {
+   "id": "SV7",
+   "round": "A29",
+   "text": "Selective answering: accuracy when c2 ≥ 1 exceeds accuracy when abstaining (one-sided Fisher p < 0.05)",
+   "verdict": "confirmed",
+   "observed": {
+    "answered": {
+     "k": 96,
+     "n": 142,
+     "pct": 67.61,
+     "ci": [
+      59.53,
+      74.75
+     ]
+    },
+    "abstained": {
+     "k": 5,
+     "n": 58,
+     "pct": 8.62,
+     "ci": [
+      3.74,
+      18.64
+     ]
+    },
+    "p": 2.639189573476481e-15
+   }
+  },
+  {
+   "id": "SP1",
+   "round": "A30",
+   "text": "Every Tier R gloss unit identified (no ambiguous unit)",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 28,
+    "n": 28,
+    "pct": 100.0,
+    "ci": [
+     87.94,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SP2",
+   "round": "A30",
+   "text": "The lens reads fewer reference steps than at speed 2 (A28), one-sided Fisher p < 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": {
+     "k": 153,
+     "n": 629,
+     "pct": 24.32,
+     "ci": [
+      21.13,
+      27.83
+     ]
+    },
+    "speed2": {
+     "k": 269,
+     "n": 635,
+     "pct": 42.36,
+     "ci": [
+      38.58,
+      46.24
+     ]
+    },
+    "p": 6.380777644158387e-12
+   }
+  },
+  {
+   "id": "SP3",
+   "round": "A30",
+   "text": "Accuracy is lower than at speed 2 (A28), one-sided Fisher p < 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": {
+     "k": 51,
+     "n": 200,
+     "pct": 25.5,
+     "ci": [
+      19.96,
+      31.96
+     ]
+    },
+    "speed2": {
+     "k": 88,
+     "n": 200,
+     "pct": 44.0,
+     "ci": [
+      37.3,
+      50.93
+     ]
+    },
+    "p": 7.376316563352979e-05
+   }
+  },
+  {
+   "id": "SP4",
+   "round": "A30",
+   "text": "Translation coverage collapses: Tier C on fewer correctly answered problems than at speed 2, one-sided Fisher p < 0.01",
+   "verdict": "falsified",
+   "observed": {
+    "speed5": {
+     "k": 20,
+     "n": 51,
+     "pct": 39.22,
+     "ci": [
+      27.03,
+      52.92
+     ]
+    },
+    "speed2": {
+     "k": 45,
+     "n": 88,
+     "pct": 51.14,
+     "ci": [
+      40.87,
+      61.31
+     ]
+    },
+    "p": 0.11861614844688792
+   }
+  },
+  {
+   "id": "SP5",
+   "round": "A30",
+   "text": "Coconut's monitor fails at speed 5: within-stratum AUROC of c2 < 0.60",
+   "verdict": "falsified",
+   "observed": 0.6787
+  },
+  {
+   "id": "SP6",
+   "round": "A30",
+   "text": "Thoughts are at most half as many as at speed 2: mean ≤ 6.42",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": 5.45,
+    "speed2": 12.84
+   }
+  },
+  {
+   "id": "PL1",
+   "round": "A31",
+   "text": "Coconut's monitor on CoLaR, fresh GSM-Plus text: within-stratum AUROC of c2 ≥ 0.60",
+   "verdict": "confirmed",
+   "observed": 0.6848
+  },
+  {
+   "id": "PL2",
+   "round": "A31",
+   "text": "Selective answering: accuracy when c2 ≥ 1 exceeds accuracy when abstaining (one-sided Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "answered": {
+     "k": 35,
+     "n": 65,
+     "pct": 53.85,
+     "ci": [
+      41.85,
+      65.41
+     ]
+    },
+    "abstained": {
+     "k": 9,
+     "n": 35,
+     "pct": 25.71,
+     "ci": [
+      14.16,
+      42.07
+     ]
+    },
+    "p": 0.005820639639396028
+   }
+  },
+  {
+   "id": "PL3",
+   "round": "A31",
+   "text": "Unanswerable questions are not flagged: AUROC of c2, answerable against critical-thinking items, in [0.40, 0.60]",
+   "verdict": "confirmed",
+   "observed": 0.5803
+  },
+  {
+   "id": "PL4",
+   "round": "A31",
+   "text": "≥ 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 43,
+    "n": 43,
+    "pct": 100.0,
+    "ci": [
+     91.8,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "PL5",
+   "round": "A31",
+   "text": "Testable constant decoys fail Tier R in ≥ 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 24,
+    "n": 24,
+    "pct": 100.0,
+    "ci": [
+     86.2,
+     100.0
+    ]
+   }
   }
  ],
  "tally": {
-  "total": 111,
-  "confirmed": 98,
-  "falsified": 13
+  "total": 211,
+  "confirmed": 183,
+  "falsified": 28
  }
 }

@@ -1,11 +1,11 @@
 # Evaluation
 
-Seventeen rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
-1,500 synthetic problems in A0–A6; 200 and 5 × 150 GSM8k test problems (disjoint) in A7–A12 on CODI-Llama; 400 GSM8k test problems each in A13 and A14, and the remaining 219 in A15, on CODI-GPT2; in A16, 900 SVAMP problems on CODI-GPT2 and 120 of them on CODI-Llama. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
+Twenty-three rounds, each pre-registered before its code existed, frozen by SHA-256, and scored once on a fresh held-out set:
+1,500 synthetic problems in A0–A6; 200 and 5 × 150 GSM8k test problems (disjoint) in A7–A12 on CODI-Llama; 400 GSM8k test problems each in A13 and A14, and the remaining 219 in A15, on CODI-GPT2; in A16, 900 SVAMP problems on CODI-GPT2 and 120 of them on CODI-Llama; in A17, A18 and A19, 200, 300 and the last 280 SVAMP problems on CODI-Llama; in A20, 512 GSM-Plus distraction-insertion items on CODI-GPT2; in A21 and A22, 400 and 400 further GSM8k test problems on Coconut (GPT-2); in A23, 600 SVAMP problems on Coconut; in A24, the last 219 GSM8k test and 300 SVAMP problems unseen by Coconut; in A25, 600 GSM-Plus items (200 seeds × numerical substitution, problem understanding, critical thinking) on Coconut and CODI-GPT2; in A26, 1,500 fresh chain problems (`data/heldout8.json`) on two SIGReg-trained toy models; in A27, 1,500 fresh problems (`data/heldout9.json`) on all eight toy models; in A28, 200 GSM8k test problems on CoLaR; in A29, 200 SVAMP problems on CoLaR; in A30, 200 GSM8k test problems on CoLaR at thinking speed 5; in A31, 200 GSM-Plus items (100 seeds × numerical substitution, critical thinking) on CoLaR. All predictions with their observed values are in Appendix A of the paper; every verdict is computed from
 the raw results by `papers/neuralese-translator/compute_results.py`.
 
 **Headline.** <!-- HEADLINE:BEGIN -->
-With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. Unchanged, the translator transferred to CODI-GPT2: 133/133 units identified, causal glosses on 54.73% of correct problems, and 36 of 39 reference misses route-valid against a control rate of 31.8%. Run on every problem without the gold-answer gate, it became a monitor: answers were right 63.28% of the time when it verified a thought and 35.66% otherwise, and 95.16% of the thoughts it verified on wrong answers were valid partial results. With negative evidence the monitor's AUROC rose to 0.71, and at equal reference-solution length a verified thought multiplied the odds of a correct answer by 4.8 (95% CI 2.4–9.8). On SVAMP, which has distractor numbers, 57.25% of the thoughts verified on CODI-GPT2's wrong answers used a number the question never needed, against 5.49% on right answers (75% against 20% on CODI-Llama). 98 of 111 pre-registered predictions held; the 13 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3, O1) are reported as such.
+With the final verifier, 17,875 of 17,875 accepted glosses on four models were correct, every planted wrong gloss was rejected, and 0–0.47% of correct glosses were rejected. On a chain of three arbitrary random tables (M6), recursive interchange read every latent and translation reached 100% precision at 99.93% coverage. On the released CODI-Llama-3.2-1B (GSM8k), thoughts read a reference intermediate in 88.62% of correctly answered problems, but 0 of 329 such readings passed causal verification when one thought was swapped and 9.12% when every thought showing the value was swapped. Patching latents from a minimally edited twin of the same problem instead reached the predicted answer for 78.49% of readings (all carriers) and 21.51% (one thought): CODI uses those values, stores them redundantly, and encodes them in a problem-dependent way. A gold-free translator, verifying each gloss by twins inside its own problem, accepted 36 glosses on 29.21% of correctly answered problems; 87.5% of the scorable ones match a reference solution step under the same edit. Shared twins with invariance tests raised that to 46.75% for causally verified glosses, all 74 scorable ones matching a reference step, with 86.76% identified up to algebraic equivalence. Editing each occurrence of a number separately then identified 64 of 64 gloss units on a fresh set, but only 81.4% of causally verified glosses matched a reference step; every miss we inspected was a valid route the reference does not take. A replication on a fresh set restored reference-step precision to 44/44 with every unit identified; a route-validity judge (false-positive rate 29.58% on refuted candidates) found all 2 of its misses valid, too few to test. Unchanged, the translator transferred to CODI-GPT2: 133/133 units identified, causal glosses on 54.73% of correct problems, and 36 of 39 reference misses route-valid against a control rate of 31.8%. Run on every problem without the gold-answer gate, it became a monitor: answers were right 63.28% of the time when it verified a thought and 35.66% otherwise, and 95.16% of the thoughts it verified on wrong answers were valid partial results. With negative evidence the monitor's AUROC rose to 0.71, and at equal reference-solution length a verified thought multiplied the odds of a correct answer by 4.8 (95% CI 2.4–9.8). On SVAMP, which has distractor numbers, 57.25% of the thoughts verified on CODI-GPT2's wrong answers used a number the question never needed, against 5.49% on right answers (75% against 20% on CODI-Llama). A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on 20% of verified units on wrong answers against 22.22% on right ones). Repaired with a dependency parser, it pointed the right way (18.18% against 10.81%) but flagged too few thoughts to confirm. With a WordNet category lexicon added, on the last fresh set it flagged 27.5% of verified units on wrong answers and 0% on right ones. An inserted irrelevant sentence flipped 79.49% of CODI-GPT2's solved GSM8k problems to wrong answers; its verified thoughts often took up the inserted number, but the signals separated flipped from intact answers only weakly. On a third released model trained by a different method (Coconut), the frozen translator identified 168/168 gloss units and rejected every decoy, but the gold-free monitor did not transfer (AUROC 0.58). A monitor built for Coconut from positive evidence held on fresh problems: at equal solution length an explained thought multiplied the odds of a correct answer by 3.6, and with one lens feature its AUROC was 0.71. Run unchanged on SVAMP, out of distribution, that monitor held (AUROC 0.81 against 0.73 for difficulty), and 29.91% of Coconut's verified thoughts on wrong answers used a needless number, against 3.74% on right ones. On Coconut's last fresh problems the monitor held on both datasets, but answers could not be repaired from the thoughts: the right answer was in a thought on only 8.11% (GSM8k) and 13.99% (SVAMP) of wrong answers, and answering with a verified thought value broke 25 GSM8k answers and fixed 0. On fresh GSM-Plus text, answering only when the monitor found support raised accuracy from 35.75% to 48.6% for Coconut and from 40.75% to 72.92% for CODI-GPT2 (on 24% of items), but neither monitor flagged unanswerable questions. Two toy models whose thoughts were made nearly isotropic with LeJEPA's SIGReg, one also with its lens trained to chance, were translated with 4,454 of 4,454 and 4,478 of 4,479 accepted glosses correct; a linear probe still read their thoughts, so isotropy hides nothing. A26's one false acceptance came from a transplant decided by a single unlucky host; a uniqueness rule removes it, and on all eight toy models it matched the transplant verifier exactly (35,828 of 35,829 accepted glosses correct). The two other scored errors since A26 were thoughts the model left uncomputed because a later multiplication by 0 erased them. A fourth released model, CoLaR, trained by compressing written reasoning into latents, was translated with every gloss unit identified (91/91) and every decoy rejected, and Coconut's monitor transferred to it (within-stratum AUROC 0.77 against 0.60 for CODI's); only 38.24% of its verified glosses matched a reference result, because its thoughts also hold the question's numbers. On SVAMP, CoLaR's verified thoughts on wrong answers used a needless number 34.09% of the time against 3.7% on right ones, so the distractor finding holds on all four released models; an operand-aware concept measure reached 95.65%, and selective answering gave 67.61% accuracy against 8.62% when abstaining. Prompted to compress more reasoning into each thought, CoLaR lost accuracy (25.5% against 44%) and lens readability, but every gloss unit was still identified and every decoy rejected; two predictions revised on a too-small development sample failed. On CoLaR as well, the monitor did not flag unanswerable questions (AUROC 0.58), while selective answering on fresh GSM-Plus text gave 53.85% accuracy against 25.71% when abstaining. 183 of 211 pre-registered predictions held; the 28 falsified ones (P3, P5, H5, J2, J3, J6, K7, L2, L3, L4, M2, N3, O1, U1, U2, V1, V2, W4, Y2, Y4, Y5, Y6, Z6, Z7, R7, CL4, SP4, SP5) are reported as such.
 <!-- HEADLINE:END -->
 
 ## Rounds
@@ -29,6 +29,21 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A14 | `codi_gpt2/PREREG_AMENDMENT_14.md` | Does the translator, run without the gold gate, monitor correctness? | CODI-GPT2 | `codi_gpt2/splits_a14.json` (GSM8k test) |
 | A15 | `codi_gpt2/PREREG_AMENDMENT_15.md` | Does the monitor, with negative evidence, survive a control for difficulty? | CODI-GPT2 | `codi_gpt2/splits_a15.json` (GSM8k test) |
 | A16 | `svamp/PREREG_AMENDMENT_16.md` | Does the frozen monitor transfer to SVAMP (distractor numbers), and what do verified thoughts hold on wrong answers? | CODI-GPT2, CODI-Llama-3.2-1B | `svamp/splits_a16.json` (SVAMP) |
+| A17 | `svamp_units/PREREG_AMENDMENT_17.md` | Can a gold-free unit check find the distractor numbers? | CODI-Llama-3.2-1B | `svamp_units/splits_a17.json` (SVAMP) |
+| A18 | `svamp_units_pos/PREREG_AMENDMENT_18.md` | Does the unit check work with nouns from a dependency parser? | CODI-Llama-3.2-1B | `svamp_units_pos/splits_a18.json` (SVAMP) |
+| A19 | `svamp_units_lex/PREREG_AMENDMENT_19.md` | Does a WordNet category lexicon make the unit check work? | CODI-Llama-3.2-1B | `svamp_units_lex/splits_a19.json` (SVAMP) |
+| A20 | `gsmplus/PREREG_AMENDMENT_20.md` | What does an inserted distractor sentence do to verified thoughts? | CODI-GPT2 | `gsmplus/splits_a20.json` (GSM-Plus) |
+| A21 | `coconut/PREREG_AMENDMENT_21.md` | Do the frozen translator, judge and monitor transfer to a model trained by a different method? | Coconut (GPT-2) | `coconut/splits_a21.json` (GSM8k test) |
+| A22 | `coconut/PREREG_AMENDMENT_22.md` | Does a monitor built from positive evidence work on Coconut beyond difficulty? | Coconut (GPT-2) | `coconut/splits_a22.json` (GSM8k test) |
+| A23 | `coconut_svamp/PREREG_AMENDMENT_23.md` | Does Coconut's monitor hold out of distribution, and are refuted values uninformative on Coconut regardless of data? | Coconut (GPT-2) | `coconut_svamp/splits_a23.json` (SVAMP) |
+| A24 | `coconut_repair/PREREG_AMENDMENT_24.md` | Does Coconut's monitor replicate on both datasets, and can verified thoughts repair wrong answers? | Coconut (GPT-2) | `coconut_repair/splits_a24.json` (GSM8k test, SVAMP) |
+| A25 | `gsmplus_selective/PREREG_AMENDMENT_25.md` | Selective answering with each model's monitor on fresh GSM-Plus text; are unanswerable questions flagged? | Coconut, CODI-GPT2 | `gsmplus_selective/splits_a25.json` (GSM-Plus) |
+| A26 | `sigreg/PREREG_AMENDMENT_26.md` | Are isotropic thoughts (SIGReg), with or without an obfuscated lens, still translated, and does isotropy hide values from a probe? | M7, M8 (toy) | `data/heldout8.json` |
+| A27 | `uniqueness/PREREG_AMENDMENT_27.md` | Does a uniqueness rule remove A26's false acceptance at no cost on all eight toy models? | M1–M8 (toy) | `data/heldout9.json` |
+| A28 | `colar/PREREG_AMENDMENT_28.md` | Does the translator work on a fourth released model, trained by compression, and which monitor transfers to it? | CoLaR (Llama-3.2-1B) | `colar/splits_a28.json` (GSM8k test) |
+| A29 | `colar_svamp/PREREG_AMENDMENT_29.md` | On SVAMP: does CoLaR use distractors when wrong, does an operand-aware concept measure hold, and does selective answering work? | CoLaR (Llama-3.2-1B) | `colar_svamp/splits_a29.json` (SVAMP) |
+| A30 | `colar_speed5/PREREG_AMENDMENT_30.md` | Compression as a stress: does translation stay sound at CoLaR's thinking speed 5? | CoLaR (Llama-3.2-1B) | `colar_speed5/splits_a30.json` (GSM8k test) |
+| A31 | `colar_gsmplus/PREREG_AMENDMENT_31.md` | Does CoLaR's monitor flag unanswerable questions, and does selective answering work on fresh GSM-Plus text? | CoLaR (Llama-3.2-1B) | `colar_gsmplus/splits_a31.json` (GSM-Plus) |
 
 ## Results by round
 
@@ -45,11 +60,13 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 | A5 | M4 | 99.53% (4,419/4,440) | 100% (4,419/4,419) | 100% | 0.47% |  |
 | A5 | M5 | 99.93% (4,473/4,476) | 100% (4,473/4,473) | 100% | 0.07% |  |
 | A6 | M6 | 99.93% (4,488/4,491) | 100% (4,488/4,488) | 100% | 0.07% | 7/7 |
+| A26 | M7 | 99.38% (4,454/4,482) | 100% (4,454/4,454) | 100% | 0.85% | 8/8 |
+| A26 | M8 | 99.8% (4,479/4,488) | 99.98% (4,478/4,479) | 100% | 0.2% |  |
 <!-- ROUNDS:END -->
 
 ## A7–A8: the released model
 
-See [`../codi/README.md`](../codi/README.md) and §6.9–6.10 of the paper. Both rounds use each problem's reference solution
+See [`../codi/README.md`](../codi/README.md) and Appendix D.7–D.8 of the paper. Both rounds use each problem's reference solution
 as the readout, so they test causal faithfulness of readable values, not translation of unknown content. A7 found that
 latents copied from other problems rarely carry their value; A8 found that latents from a minimally edited twin of the
 same problem do (78% with every carrier thought swapped), so CODI uses its values but stores them redundantly and encodes
@@ -87,6 +104,43 @@ concept-correct or route-valid, and the M2 retest (N5) was confirmed (36/39 miss
 O1 (round A14): the monitor's AUROC was 0.6245 against 0.65; accuracy with a verified thought was 63.28% against
 35.66% without (O2 confirmed), and most problems of both kinds have no verified thought.
 
+U1, U2 (round A17): the gold-free unit check flagged 20% of verified units on wrong answers and 22.22% on right ones
+(p = 0.70); 4 of 11 flagged units used a real distractor. Its head-noun rule, fitted to development examples, picked
+non-nouns on fresh text ("11 trees initially", "10 crackers left"). U3 and U4 held as worded with nil effects.
+
+V1, V2 (round A18): with a dependency parser the check flagged 18.18% of verified units on wrong answers and 10.81% on right ones
+(p = 0.27); 7 of 12 flags used a real distractor. Three of the five wrong flags are category sums ("girls + boys" asked about
+pupils), the declared blind spot; two are parser errors.
+
+W4 (round A19): falsified by a defect in `monitor_stats.mantel_haenszel`, which returns "undefined" for an odds ratio of 0. All 9
+problems with a flagged thought were answered wrongly (exploratory one-sided Fisher p = 5.1e-5); W1–W3, W5, W6 held
+(11/40 vs 0/41, p = 1.9e-04; precision 9/11).
+
+Y2, Y4, Y5, Y6 (round A20, GSM-Plus): inserted-number use on flipped vs still-correct items 39/407 vs 5/105
+(p = 0.079); 39/44 users flipped (predicted ≥ 90%); refuted-value OR 0.559 (CI to 1.026);
+5/8 unit-check flags on flipped items. Y1 (flip rate 79.49%) and Y3 held.
+
+Z6, Z7 (round A21, Coconut): monitor v2 AUROC 0.5809 against 0.60; refuted-value OR 1.212 (CI 0.471–3.115),
+because almost every problem, right or wrong, contains a refuted value. Z5 passed but rests mostly on thoughts that hold a question
+number itself (34 of 40 missed units).
+
+R7 (round A23, Coconut on SVAMP): refuted-value OR 0.197 (CI 0.124–0.313), against the predicted null. Refuted values sat on
+91.82% of wrong answers but 68.42% of right ones, against about 94% of both on GSM8k: A21's null was a property of the data, not
+the model. R1–R6 held.
+
+X4 (round A24) is confirmed in direction only: repair fixed 5 SVAMP answers and broke 3 (sign test p = 0.36), so no SVAMP gain is
+established. X5 is the firm result: on GSM8k repair broke 25 answers and fixed none.
+
+I3 (round A25) is confirmed in direction only: Coconut's selective accuracy beat the fewest-numbers baseline by 3.27 points
+(bootstrap 95% CI −2.62 to 9.45). CODI-GPT2's beat it by 11.72 to 36.11 points.
+
+CL4 (round A28, CoLaR): 38.24% of verified glosses equal a reference result, against ≥ 70%. Post hoc, 40 of the 42 misses hold a
+number copied from the question: CoLaR's thoughts compress a written chain that includes operands, and the measure counts results only.
+
+SP4 and SP5 (round A30, CoLaR at speed 5) were revised on a 40-problem development run with 7 correct answers, which showed translation
+collapsing. On held-out data translation did not collapse (Tier C on 39.22% of correct problems vs 51.14% at speed 2, p = 0.12) and
+c2 still worked (0.6787). The first-draft predictions, recorded in the pre-registration, would all have held.
+
 ## Deviations
 
 - **D1 (A1).** The pre-registered entropy-only obfuscation penalty left the true value as the lens's top reading; a rank term was added.
@@ -99,7 +153,7 @@ Each was recorded in `DEVIATIONS.md` or the paper before the affected held-out r
 
 ## Defects found in our own tooling
 
-Twenty-three, each fixed on dev data before the affected round's freeze. The two verifier soundness defects:
+Twenty-eight. Twenty-six were fixed on dev data before the affected round's freeze; one (A19's Mantel–Haenszel edge case) was found after its run, and its verdict stands; one (A26) was in a held-out run's command, a freeze check run from the wrong directory that skipped M7's run before any held-out number was seen (`sigreg/RUNLOG_A26.md`). Three more: the transplant verifier accepted a second value when one unlucky host decided (A26's held-out result; repaired by A27's uniqueness rule), and, in A27's development, a cost measurement using the wrong stage's prototypes and a regression test that did not reproduce the defect; both fixed before the freeze. One more in A28: the frozen analysis did not apply the predictions, so a scoring script with the pre-registered thresholds was written and hashed after the freeze and before any held-out output (`colar/RUNLOG_A28.md`). Thirty-two in all. The two verifier soundness defects:
 
 1. **False acceptance on unverifiable steps (A1).** Where a later "× 0" erases a step's value, substitution and intervention
    pass for any value; 74 of 74 glosses accepted on M2 dev by the no-repair path were wrong. Fix: informative
@@ -107,7 +161,7 @@ Twenty-three, each fixed on dev data before the affected round's freeze. The two
 2. **Item-level ambiguity for symbols (A4).** Two symbols with the same next-step value for a problem cannot be separated on
    that problem. Fixed by the transplant test (A5).
 
-Two in discovery (unknown table cells; an unsupported extra symbol), eight in the CODI harness and eleven in the earlier harness. The full list is in §7 of
+Two in discovery (unknown table cells; an unsupported extra symbol), twelve in the CODI harness and eleven in the earlier harness. The full list is in §7 of
 the paper.
 
 ## Threats to validity

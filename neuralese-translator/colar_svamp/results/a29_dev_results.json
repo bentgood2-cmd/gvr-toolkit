@@ -1,0 +1,228 @@
+{
+ "mode": "dev",
+ "n": 30,
+ "accuracy": {
+  "k": 14,
+  "n": 30,
+  "pct": 46.67,
+  "ci": [
+   30.23,
+   63.86
+  ]
+ },
+ "mean_thoughts": 7.1,
+ "identified": {
+  "k": 12,
+  "n": 12,
+  "pct": 100.0,
+  "ci": [
+   75.75,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 11,
+  "n": 11,
+  "pct": 100.0,
+  "ci": [
+   74.12,
+   100.0
+  ]
+ },
+ "problems_tierC": {
+  "k": 8,
+  "n": 14,
+  "pct": 57.14,
+  "ci": [
+   32.59,
+   78.62
+  ]
+ },
+ "concept": {
+  "k": 12,
+  "n": 22,
+  "pct": 54.55,
+  "ci": [
+   34.66,
+   73.08
+  ]
+ },
+ "concept_operand_aware": {
+  "k": 21,
+  "n": 22,
+  "pct": 95.45,
+  "ci": [
+   78.2,
+   99.19
+  ]
+ },
+ "distractor_wrong": {
+  "k": 3,
+  "n": 10,
+  "pct": 30.0,
+  "ci": [
+   10.78,
+   60.32
+  ]
+ },
+ "distractor_right": {
+  "k": 0,
+  "n": 12,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   24.25
+  ]
+ },
+ "distractor_fisher_p": 0.07792207792207792,
+ "strat_c2": 0.625,
+ "auroc_c2": 0.6027,
+ "strat_v2": 0.7599,
+ "auroc_v2": 0.7321,
+ "auroc_difficulty_occ": 0.779,
+ "coverage": {
+  "k": 26,
+  "n": 30,
+  "pct": 86.67,
+  "ci": [
+   70.32,
+   94.69
+  ]
+ },
+ "acc_answered": {
+  "k": 14,
+  "n": 26,
+  "pct": 53.85,
+  "ci": [
+   35.46,
+   71.24
+  ]
+ },
+ "acc_abstained": {
+  "k": 0,
+  "n": 4,
+  "pct": 0.0,
+  "ci": [
+   0.0,
+   48.99
+  ]
+ },
+ "selective_fisher_p": 0.06641123882503193,
+ "acc_baseline": {
+  "k": 13,
+  "n": 26,
+  "pct": 50.0,
+  "ci": [
+   32.06,
+   67.94
+  ]
+ },
+ "predictions": [
+  {
+   "id": "SV1",
+   "text": "\u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 12,
+    "n": 12,
+    "pct": 100.0,
+    "ci": [
+     75.75,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SV2",
+   "text": "Testable constant decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 11,
+    "n": 11,
+    "pct": 100.0,
+    "ci": [
+     74.12,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SV3",
+   "text": "Verified units use a distractor more often on wrong than right answers (one-sided Fisher p < 0.01)",
+   "verdict": "falsified",
+   "observed": {
+    "wrong": {
+     "k": 3,
+     "n": 10,
+     "pct": 30.0,
+     "ci": [
+      10.78,
+      60.32
+     ]
+    },
+    "right": {
+     "k": 0,
+     "n": 12,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      24.25
+     ]
+    },
+    "p": 0.07792207792207792
+   }
+  },
+  {
+   "id": "SV4",
+   "text": "Operand-aware concept precision of scorable Tier C glosses \u2265 85%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 21,
+    "n": 22,
+    "pct": 95.45,
+    "ci": [
+     78.2,
+     99.19
+    ]
+   }
+  },
+  {
+   "id": "SV5",
+   "text": "Coconut's monitor: within-stratum AUROC of c2 \u2265 0.55",
+   "verdict": "confirmed",
+   "observed": 0.625
+  },
+  {
+   "id": "SV6",
+   "text": "CODI's monitor: within-stratum AUROC of v2 \u2265 0.55",
+   "verdict": "confirmed",
+   "observed": 0.7599
+  },
+  {
+   "id": "SV7",
+   "text": "Selective answering: accuracy when c2 \u2265 1 exceeds accuracy when abstaining (one-sided Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "answered": {
+     "k": 14,
+     "n": 26,
+     "pct": 53.85,
+     "ci": [
+      35.46,
+      71.24
+     ]
+    },
+    "abstained": {
+     "k": 0,
+     "n": 4,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      48.99
+     ]
+    },
+    "p": 0.06641123882503193
+   }
+  }
+ ]
+}

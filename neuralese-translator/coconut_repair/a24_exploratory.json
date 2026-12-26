@@ -1,0 +1,106 @@
+{
+ "gsm8k": {
+  "n": 820,
+  "acc": 278,
+  "c2": {
+   "strat": 0.6824,
+   "overall": 0.6995
+  },
+  "c2-ref": {
+   "strat": 0.6775,
+   "overall": 0.6933
+  },
+  "c2-n_ref": {
+   "strat": 0.6425,
+   "overall": 0.6503
+  },
+  "c2-mm": {
+   "strat": 0.6828,
+   "overall": 0.7003
+  },
+  "c2-ref-mm": {
+   "strat": 0.678,
+   "overall": 0.6942
+  },
+  "c1-ref": {
+   "strat": 0.6487,
+   "overall": 0.6331
+  },
+  "-ref": {
+   "strat": 0.5104,
+   "overall": 0.5091
+  },
+  "-n_ref": {
+   "strat": 0.5728,
+   "overall": 0.5723
+  },
+  "difficulty_occ": 0.6418,
+  "mm_problems_wrong": [
+   3,
+   542
+  ],
+  "mm_problems_right": [
+   2,
+   278
+  ],
+  "mh_ref": {
+   "OR": 0.782,
+   "ci": [
+    0.435,
+    1.404
+   ]
+  }
+ },
+ "svamp": {
+  "n": 700,
+  "acc": 242,
+  "c2": {
+   "strat": 0.7923,
+   "overall": 0.7975
+  },
+  "c2-ref": {
+   "strat": 0.7889,
+   "overall": 0.7957
+  },
+  "c2-n_ref": {
+   "strat": 0.8034,
+   "overall": 0.8011
+  },
+  "c2-mm": {
+   "strat": 0.7957,
+   "overall": 0.7992
+  },
+  "c2-ref-mm": {
+   "strat": 0.7925,
+   "overall": 0.7981
+  },
+  "c1-ref": {
+   "strat": 0.6165,
+   "overall": 0.6408
+  },
+  "-ref": {
+   "strat": 0.6238,
+   "overall": 0.6143
+  },
+  "-n_ref": {
+   "strat": 0.7365,
+   "overall": 0.7242
+  },
+  "difficulty_occ": 0.7398,
+  "mm_problems_wrong": [
+   5,
+   458
+  ],
+  "mm_problems_right": [
+   2,
+   242
+  ],
+  "mh_ref": {
+   "OR": 0.212,
+   "ci": [
+    0.139,
+    0.322
+   ]
+  }
+ }
+}

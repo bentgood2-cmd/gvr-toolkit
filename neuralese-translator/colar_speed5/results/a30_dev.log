@@ -1,0 +1,66 @@
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:03<07:58,  3.30s/it]Loading weights:  27%|██▋       | 39/146 [00:03<00:06, 15.98it/s]Loading weights:  41%|████      | 60/146 [00:04<00:04, 17.39it/s]Loading weights:  49%|████▉     | 72/146 [00:04<00:03, 19.22it/s]Loading weights:  55%|█████▌    | 81/146 [00:05<00:03, 20.02it/s]Loading weights:  60%|██████    | 88/146 [00:05<00:03, 18.88it/s]Loading weights:  64%|██████▎   | 93/146 [00:06<00:02, 19.10it/s]Loading weights:  66%|██████▋   | 97/146 [00:06<00:02, 18.90it/s]Loading weights:  70%|██████▉   | 102/146 [00:06<00:02, 20.07it/s]Loading weights:  72%|███████▏  | 105/146 [00:06<00:02, 18.64it/s]Loading weights:  76%|███████▌  | 111/146 [00:06<00:01, 21.34it/s]Loading weights:  78%|███████▊  | 114/146 [00:07<00:01, 19.20it/s]Loading weights:  82%|████████▏ | 120/146 [00:07<00:01, 21.87it/s]Loading weights:  84%|████████▍ | 123/146 [00:07<00:01, 19.71it/s]Loading weights:  88%|████████▊ | 129/146 [00:07<00:00, 23.11it/s]Loading weights:  90%|█████████ | 132/146 [00:07<00:00, 20.39it/s]Loading weights:  95%|█████████▍| 138/146 [00:08<00:00, 23.49it/s]Loading weights:  97%|█████████▋| 141/146 [00:08<00:00, 20.92it/s]Loading weights: 100%|██████████| 146/146 [00:08<00:00, 17.66it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/claude/colar_ckpt
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lt_head.fc.{0, 2, 3}.bias   | UNEXPECTED |  | 
+lt_head.fc.{0, 2, 3}.weight | UNEXPECTED |  | 
+lt_head.mean.bias           | UNEXPECTED |  | 
+lt_head.mean.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+0 0 9 s
+1 1 13 s
+2 2 27 s
+3 3 37 s
+4 4 48 s
+5 5 61 s
+6 6 69 s
+7 7 84 s
+8 8 122 s
+9 9 141 s
+shard 0 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 10 10 s
+1 11 35 s
+2 12 55 s
+3 13 68 s
+4 14 85 s
+5 15 112 s
+6 16 120 s
+7 17 152 s
+8 18 160 s
+9 19 177 s
+shard 10 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 20 24 s
+1 21 33 s
+2 22 52 s
+3 23 66 s
+4 24 74 s
+5 25 173 s
+6 26 211 s
+7 27 225 s
+8 28 235 s
+9 29 240 s
+shard 20 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 30 18 s
+1 31 37 s
+2 32 47 s
+3 33 54 s
+4 34 65 s
+5 35 87 s
+6 36 101 s
+7 37 120 s
+8 38 139 s
+9 39 146 s
+shard 30 done
+all 40

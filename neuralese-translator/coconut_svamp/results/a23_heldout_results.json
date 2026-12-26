@@ -1,0 +1,225 @@
+{
+ "mode": "heldout",
+ "n": 600,
+ "accuracy": {
+  "k": 209,
+  "n": 600,
+  "pct": 34.83,
+  "ci": [
+   31.13,
+   38.73
+  ]
+ },
+ "auroc_c1": 0.6349,
+ "auroc_c2": 0.807,
+ "auroc_difficulty_occ": 0.733,
+ "strat_auc_c1_steps": 0.6065,
+ "strat_auc_c2_steps": 0.8031,
+ "mh_c1_steps": {
+  "OR": 3.23,
+  "ci": [
+   2.252,
+   4.633
+  ]
+ },
+ "tables_c1_steps": {
+  "1": [
+   65,
+   68,
+   92,
+   229
+  ],
+  "2": [
+   41,
+   28,
+   11,
+   66
+  ]
+ },
+ "acc_c1_present": {
+  "k": 106,
+  "n": 202,
+  "pct": 52.48,
+  "ci": [
+   45.61,
+   59.25
+  ]
+ },
+ "acc_c1_absent": {
+  "k": 103,
+  "n": 398,
+  "pct": 25.88,
+  "ci": [
+   21.82,
+   30.4
+  ]
+ },
+ "mh_refuted_steps": {
+  "OR": 0.197,
+  "ci": [
+   0.124,
+   0.313
+  ]
+ },
+ "tables_refuted_steps": {
+  "1": [
+   103,
+   277,
+   54,
+   20
+  ],
+  "2": [
+   40,
+   82,
+   12,
+   12
+  ]
+ },
+ "refuted_share_correct": {
+  "k": 143,
+  "n": 209,
+  "pct": 68.42,
+  "ci": [
+   61.83,
+   74.34
+  ]
+ },
+ "refuted_share_wrong": {
+  "k": 359,
+  "n": 391,
+  "pct": 91.82,
+  "ci": [
+   88.67,
+   94.14
+  ]
+ },
+ "identified": {
+  "k": 252,
+  "n": 252,
+  "pct": 100.0,
+  "ci": [
+   98.5,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 187,
+  "n": 187,
+  "pct": 100.0,
+  "ci": [
+   97.99,
+   100.0
+  ]
+ },
+ "distractor_wrong": {
+  "k": 35,
+  "n": 117,
+  "pct": 29.91,
+  "ci": [
+   22.36,
+   38.74
+  ]
+ },
+ "distractor_right": {
+  "k": 4,
+  "n": 107,
+  "pct": 3.74,
+  "ci": [
+   1.46,
+   9.22
+  ]
+ },
+ "distractor_fisher_p": 6.850897969903112e-08,
+ "predictions": [
+  {
+   "id": "R1",
+   "text": "Within-stratum AUROC of c1 (reference steps) \u2265 0.55",
+   "verdict": "confirmed",
+   "observed": 0.6065
+  },
+  {
+   "id": "R2",
+   "text": "MH OR (c1 > 0, by reference steps) CI lower > 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 3.23,
+    "ci": [
+     2.252,
+     4.633
+    ]
+   }
+  },
+  {
+   "id": "R3",
+   "text": "Overall AUROC of c2 \u2265 0.60",
+   "verdict": "confirmed",
+   "observed": 0.807
+  },
+  {
+   "id": "R4",
+   "text": "\u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 252,
+    "n": 252,
+    "pct": 100.0,
+    "ci": [
+     98.5,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "R5",
+   "text": "Testable constant decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 187,
+    "n": 187,
+    "pct": 100.0,
+    "ci": [
+     97.99,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "R6",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 6.850897969903112e-08,
+    "wrong": {
+     "k": 35,
+     "n": 117,
+     "pct": 29.91,
+     "ci": [
+      22.36,
+      38.74
+     ]
+    },
+    "right": {
+     "k": 4,
+     "n": 107,
+     "pct": 3.74,
+     "ci": [
+      1.46,
+      9.22
+     ]
+    }
+   }
+  },
+  {
+   "id": "R7",
+   "text": "MH OR (refuted present, by steps) CI contains 1",
+   "verdict": "falsified",
+   "observed": {
+    "OR": 0.197,
+    "ci": [
+     0.124,
+     0.313
+    ]
+   }
+  }
+ ]
+}

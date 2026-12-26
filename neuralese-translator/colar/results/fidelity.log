@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:02,  2.33it/s]Loading weights:  28%|██▊       | 41/146 [00:00<00:01, 100.94it/s]Loading weights:  44%|████▍     | 64/146 [00:00<00:00, 99.84it/s] Loading weights:  55%|█████▌    | 81/146 [00:01<00:00, 84.75it/s]Loading weights:  64%|██████▍   | 94/146 [00:01<00:00, 70.31it/s]Loading weights:  71%|███████   | 104/146 [00:01<00:00, 58.04it/s]Loading weights:  82%|████████▏ | 120/146 [00:01<00:00, 65.51it/s]Loading weights:  88%|████████▊ | 129/146 [00:01<00:00, 58.08it/s]Loading weights:  95%|█████████▍| 138/146 [00:02<00:00, 55.98it/s]Loading weights:  99%|█████████▉| 145/146 [00:02<00:00, 57.01it/s]Loading weights: 100%|██████████| 146/146 [00:02<00:00, 64.05it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/claude/colar_ckpt
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lt_head.fc.{0, 2, 3}.weight | UNEXPECTED |  | 
+lt_head.fc.{0, 2, 3}.bias   | UNEXPECTED |  | 
+lt_head.mean.weight         | UNEXPECTED |  | 
+lt_head.mean.bias           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+accuracy 124 / 300; mean thoughts 12.69 ; problems with a readable number 295 ; reference steps read 402 / 950 ; sec 962

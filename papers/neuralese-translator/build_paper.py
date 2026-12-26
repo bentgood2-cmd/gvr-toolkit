@@ -185,6 +185,69 @@ def headline():
         b, c = RD["A16"]["gpt2"], RD["A16"]["llama"]
         s += (f"On SVAMP, which has distractor numbers, {pct(b['distractor_units_wrong'])}% of the thoughts verified on CODI-GPT2's wrong answers used a number "
               f"the question never needed, against {pct(b['distractor_units_right'])}% on right answers ({pct(c['distractor_units_wrong'])}% against {pct(c['distractor_units_right'])}% on CODI-Llama). ")
+    if "A17" in RD:
+        b = RD["A17"]
+        s += (f"A gold-free unit check for those numbers did not transfer to fresh problems (mismatches on {pct(b['mismatch_wrong'])}% of verified units on wrong answers "
+              f"against {pct(b['mismatch_right'])}% on right ones). ")
+    if "A18" in RD:
+        b = RD["A18"]
+        s += (f"Repaired with a dependency parser, it pointed the right way ({pct(b['mismatch_wrong'])}% against {pct(b['mismatch_right'])}%) but flagged too few thoughts to confirm. ")
+    if "A19" in RD:
+        b = RD["A19"]
+        s += (f"With a WordNet category lexicon added, on the last fresh set it flagged {pct(b['mismatch_wrong'])}% of verified units on wrong answers and "
+              f"{pct(b['mismatch_right'])}% on right ones. ")
+    if "A20" in RD:
+        b = RD["A20"]
+        s += (f"An inserted irrelevant sentence flipped {pct(b['flip_rate'])}% of CODI-GPT2's solved GSM8k problems to wrong answers; its verified thoughts often took up "
+              f"the inserted number, but the signals separated flipped from intact answers only weakly. ")
+    if "A21" in RD:
+        b = RD["A21"]
+        s += (f"On a third released model trained by a different method (Coconut), the frozen translator identified {b['identified']['k']}/{b['identified']['n']} gloss units and "
+              f"rejected every decoy, but the gold-free monitor did not transfer (AUROC {b['auroc_v2']:.2f}). ")
+    if "A22" in RD:
+        b = RD["A22"]
+        s += (f"A monitor built for Coconut from positive evidence held on fresh problems: at equal solution length an explained thought multiplied the odds of a "
+              f"correct answer by {b['mh_c1_steps']['OR']:.1f}, and with one lens feature its AUROC was {b['auroc_c2']:.2f}. ")
+    if "A23" in RD:
+        b = RD["A23"]
+        s += (f"Run unchanged on SVAMP, out of distribution, that monitor held (AUROC {b['auroc_c2']:.2f} against {b['auroc_difficulty_occ']:.2f} for difficulty), and "
+              f"{pct(b['distractor_wrong'])}% of Coconut's verified thoughts on wrong answers used a needless number, against {pct(b['distractor_right'])}% on right ones. ")
+    if "A24" in RD:
+        b = RD["A24"]; gr = b["gsm8k"]["repair_rf"]
+        s += (f"On Coconut's last fresh problems the monitor held on both datasets, but answers could not be repaired from the thoughts: the right answer was in a thought "
+              f"on only {pct(b['gsm8k']['gold_in_thoughts_wrong'])}% (GSM8k) and {pct(b['svamp']['gold_in_thoughts_wrong'])}% (SVAMP) of wrong answers, and answering with a verified "
+              f"thought value broke {gr['r2w']} GSM8k answers and fixed {gr['w2r']}. ")
+    if "A25" in RD:
+        c_, d_ = RD["A25"]["coconut"], RD["A25"]["codi_gpt2"]
+        s += (f"On fresh GSM-Plus text, answering only when the monitor found support raised accuracy from {pct(c_['accuracy'])}% to {pct(c_['acc_answered'])}% for Coconut "
+              f"and from {pct(d_['accuracy'])}% to {pct(d_['acc_answered'])}% for CODI-GPT2 (on {pct(d_['coverage'])}% of items), but neither monitor flagged unanswerable questions. ")
+    if "A26" in RD:
+        b = RD["A26"]
+        s += (f"Two toy models whose thoughts were made nearly isotropic with LeJEPA's SIGReg, one also with its lens trained to chance, were translated with "
+              f"{b['m7']['precision']['k']:,} of {b['m7']['precision']['n']:,} and {b['m8']['precision']['k']:,} of {b['m8']['precision']['n']:,} accepted glosses correct; "
+              f"a linear probe still read their thoughts, so isotropy hides nothing. ")
+    if "A27" in RD:
+        U = RD["A27"]["pooled"]["uniq"]
+        s += (f"A26's one false acceptance came from a transplant decided by a single unlucky host; a uniqueness rule removes it, and on all eight toy models it matched the transplant verifier exactly "
+              f"({U['correct']:,} of {U['acc']:,} accepted glosses correct). The two other scored errors since A26 were thoughts the model left uncomputed because a later multiplication by 0 erased them. ")
+    if "A28" in RD:
+        b = RD["A28"]
+        s += (f"A fourth released model, CoLaR, trained by compressing written reasoning into latents, was translated with every gloss unit identified ({b['identified']['k']}/{b['identified']['n']}) "
+              f"and every decoy rejected, and Coconut's monitor transferred to it (within-stratum AUROC {b['strat_c2']:.2f} against {b['strat_v2']:.2f} for CODI's); "
+              f"only {pct(b['concept_precision_tierC'])}% of its verified glosses matched a reference result, because its thoughts also hold the question's numbers. ")
+    if "A29" in RD:
+        b = RD["A29"]
+        s += (f"On SVAMP, CoLaR's verified thoughts on wrong answers used a needless number {pct(b['distractor_wrong'])}% of the time against {pct(b['distractor_right'])}% on right ones, "
+              f"so the distractor finding holds on all four released models; an operand-aware concept measure reached {pct(b['concept_operand_aware'])}%, and selective answering gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
+    if "A30" in RD:
+        b = RD["A30"]
+        s += (f"Prompted to compress more reasoning into each thought, CoLaR lost accuracy ({pct(b['accuracy'])}% against {pct(b['speed2']['accuracy'])}%) and lens readability, but every gloss "
+              f"unit was still identified and every decoy rejected; two predictions revised on a too-small development sample failed. ")
+    if "A31" in RD:
+        b = RD["A31"]
+        s += (f"On CoLaR as well, the monitor did not flag unanswerable questions (AUROC {b['auroc_answerable_vs_ct']:.2f}), while selective answering on fresh GSM-Plus text gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s
@@ -203,6 +266,9 @@ def rounds_table():
         x = RD["A5"]["models"][m]["new"]; rows.append(("A5", m, x["coverage"], x["precision"], x["faults"]["random"], x["faults"]["clean"]))
     if "A6" in RD:
         a = RD["A6"]; rows.append(("A6", "M6", a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
+    if "A26" in RD:
+        for m, tag in (("M7", "m7"), ("M8", "m8")):
+            a = RD["A26"][tag]; rows.append(("A26", m, a["coverage"], a["precision"], a["faults"]["random"], a["faults"]["clean"]))
     out = ["| Round | Model | Coverage | Precision | Wrong glosses caught (random) | Correct glosses rejected | Predictions held |",
            "|---|---|---|---|---|---|---|"]
     seen = set()

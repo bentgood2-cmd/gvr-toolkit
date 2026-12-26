@@ -1,0 +1,315 @@
+{
+ "split": "dev",
+ "coconut": {
+  "n_answerable": 120,
+  "n_ct": 60,
+  "accuracy": {
+   "k": 39,
+   "n": 120,
+   "pct": 32.5,
+   "ci": [
+    24.78,
+    41.31
+   ]
+  },
+  "ct_correct": 0,
+  "strat_c2": 0.7126,
+  "auroc_c2": 0.6572,
+  "strat_v2": 0.6022,
+  "auroc_v2": 0.5804,
+  "strat_c1": 0.6171,
+  "auroc_c1": 0.5768,
+  "auroc_difficulty": 0.5296,
+  "monitor": "c2",
+  "threshold": 1,
+  "coverage": {
+   "k": 66,
+   "n": 120,
+   "pct": 55.0,
+   "ci": [
+    46.08,
+    63.61
+   ]
+  },
+  "acc_answered": {
+   "k": 27,
+   "n": 66,
+   "pct": 40.91,
+   "ci": [
+    29.87,
+    52.95
+   ]
+  },
+  "acc_abstained": {
+   "k": 12,
+   "n": 54,
+   "pct": 22.22,
+   "ci": [
+    13.2,
+    34.94
+   ]
+  },
+  "fisher_p": 0.02319012102912115,
+  "acc_baseline": {
+   "k": 21,
+   "n": 66,
+   "pct": 31.82,
+   "ci": [
+    21.85,
+    43.79
+   ]
+  },
+  "diff_vs_baseline": 9.09,
+  "diff_boot_ci": [
+   -1.09,
+   18.31
+  ],
+  "ct_answered": {
+   "k": 34,
+   "n": 60,
+   "pct": 56.67,
+   "ci": [
+    44.1,
+    68.43
+   ]
+  },
+  "auroc_answerable_vs_ct": 0.5008
+ },
+ "codi_gpt2": {
+  "n_answerable": 120,
+  "n_ct": 60,
+  "accuracy": {
+   "k": 43,
+   "n": 120,
+   "pct": 35.83,
+   "ci": [
+    27.82,
+    44.73
+   ]
+  },
+  "ct_correct": 0,
+  "strat_c2": 0.5936,
+  "auroc_c2": 0.5693,
+  "strat_v2": 0.5862,
+  "auroc_v2": 0.5741,
+  "strat_c1": 0.5617,
+  "auroc_c1": 0.5406,
+  "auroc_difficulty": 0.5782,
+  "monitor": "v2",
+  "threshold": 1,
+  "coverage": {
+   "k": 24,
+   "n": 120,
+   "pct": 20.0,
+   "ci": [
+    13.82,
+    28.04
+   ]
+  },
+  "acc_answered": {
+   "k": 12,
+   "n": 24,
+   "pct": 50.0,
+   "ci": [
+    31.43,
+    68.57
+   ]
+  },
+  "acc_abstained": {
+   "k": 31,
+   "n": 96,
+   "pct": 32.29,
+   "ci": [
+    23.78,
+    42.17
+   ]
+  },
+  "fisher_p": 0.08510341178168136,
+  "acc_baseline": {
+   "k": 9,
+   "n": 24,
+   "pct": 37.5,
+   "ci": [
+    21.16,
+    57.29
+   ]
+  },
+  "diff_vs_baseline": 12.5,
+  "diff_boot_ci": [
+   -11.78,
+   36.92
+  ],
+  "ct_answered": {
+   "k": 7,
+   "n": 60,
+   "pct": 11.67,
+   "ci": [
+    5.77,
+    22.18
+   ]
+  },
+  "auroc_answerable_vs_ct": 0.4963
+ },
+ "identified": {
+  "k": 72,
+  "n": 72,
+  "pct": 100.0,
+  "ci": [
+   94.93,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 48,
+  "n": 48,
+  "pct": 100.0,
+  "ci": [
+   92.59,
+   100.0
+  ]
+ },
+ "predictions": [
+  {
+   "id": "I1",
+   "text": "Coconut: within-stratum AUROC of c2 (number-count strata) \u2265 0.60",
+   "verdict": "confirmed",
+   "observed": 0.7126
+  },
+  {
+   "id": "I2",
+   "text": "Coconut: accuracy when c2 \u2265 1 exceeds accuracy when abstaining (Fisher p < 0.01)",
+   "verdict": "falsified",
+   "observed": {
+    "answered": {
+     "k": 27,
+     "n": 66,
+     "pct": 40.91,
+     "ci": [
+      29.87,
+      52.95
+     ]
+    },
+    "abstained": {
+     "k": 12,
+     "n": 54,
+     "pct": 22.22,
+     "ci": [
+      13.2,
+      34.94
+     ]
+    },
+    "p": 0.02319012102912115
+   }
+  },
+  {
+   "id": "I3",
+   "text": "Coconut: selective accuracy exceeds the fewest-numbers baseline at matched coverage",
+   "verdict": "confirmed",
+   "observed": {
+    "monitor": {
+     "k": 27,
+     "n": 66,
+     "pct": 40.91,
+     "ci": [
+      29.87,
+      52.95
+     ]
+    },
+    "baseline": {
+     "k": 21,
+     "n": 66,
+     "pct": 31.82,
+     "ci": [
+      21.85,
+      43.79
+     ]
+    },
+    "ci": [
+     -1.09,
+     18.31
+    ]
+   }
+  },
+  {
+   "id": "I4",
+   "text": "CODI-GPT2: accuracy when v2 \u2265 1 exceeds accuracy when abstaining (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "answered": {
+     "k": 12,
+     "n": 24,
+     "pct": 50.0,
+     "ci": [
+      31.43,
+      68.57
+     ]
+    },
+    "abstained": {
+     "k": 31,
+     "n": 96,
+     "pct": 32.29,
+     "ci": [
+      23.78,
+      42.17
+     ]
+    },
+    "p": 0.08510341178168136
+   }
+  },
+  {
+   "id": "I5",
+   "text": "Coconut: its own monitor beats CODI's (strat AUROC c2 \u2212 v2 \u2265 0.05)",
+   "verdict": "confirmed",
+   "observed": [
+    0.7126,
+    0.6022
+   ]
+  },
+  {
+   "id": "I6",
+   "text": "CODI-GPT2: Coconut's monitor does not beat CODI's (strat AUROC c2 \u2264 v2 + 0.02)",
+   "verdict": "confirmed",
+   "observed": [
+    0.5936,
+    0.5862
+   ]
+  },
+  {
+   "id": "I7",
+   "text": "Unanswerable items are not flagged: AUROC (answerable vs critical-thinking) of the own monitor in [0.40, 0.60], both models",
+   "verdict": "confirmed",
+   "observed": {
+    "coconut": 0.5008,
+    "codi_gpt2": 0.4963
+   }
+  },
+  {
+   "id": "I8",
+   "text": "Pooled: \u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 72,
+    "n": 72,
+    "pct": 100.0,
+    "ci": [
+     94.93,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "I9",
+   "text": "Pooled: testable decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 48,
+    "n": 48,
+    "pct": 100.0,
+    "ci": [
+     92.59,
+     100.0
+    ]
+   }
+  }
+ ]
+}

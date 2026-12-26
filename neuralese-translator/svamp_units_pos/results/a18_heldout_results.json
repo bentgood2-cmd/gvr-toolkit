@@ -1,0 +1,304 @@
+{
+ "split": "heldout",
+ "n": 300,
+ "accuracy": {
+  "k": 191,
+  "n": 300,
+  "pct": 63.67,
+  "ci": [
+   58.08,
+   68.9
+  ]
+ },
+ "mismatch_wrong": {
+  "k": 8,
+  "n": 44,
+  "pct": 18.18,
+  "ci": [
+   9.51,
+   31.96
+  ]
+ },
+ "mismatch_right": {
+  "k": 4,
+  "n": 37,
+  "pct": 10.81,
+  "ci": [
+   4.29,
+   24.71
+  ]
+ },
+ "mismatch_fisher_p": 0.2710678885559276,
+ "distractor_wrong": {
+  "k": 23,
+  "n": 44,
+  "pct": 52.27,
+  "ci": [
+   37.94,
+   66.25
+  ]
+ },
+ "distractor_right": {
+  "k": 2,
+  "n": 37,
+  "pct": 5.41,
+  "ci": [
+   1.5,
+   17.7
+  ]
+ },
+ "distractor_fisher_p": 2.676618369815779e-06,
+ "mismatch_precision": {
+  "k": 7,
+  "n": 12,
+  "pct": 58.33,
+  "ci": [
+   31.95,
+   80.67
+  ]
+ },
+ "auroc_v2": 0.5831,
+ "auroc_v3": 0.6043,
+ "auroc_gain": 0.0212,
+ "mh_mismatch_steps": {
+  "OR": 0.312,
+  "ci": [
+   0.089,
+   1.097
+  ]
+ },
+ "tables_mismatch_steps": {
+  "1": [
+   1,
+   6,
+   147,
+   79
+  ],
+  "2": [
+   3,
+   1,
+   40,
+   23
+  ]
+ },
+ "problems_with_mismatch": 11,
+ "mh_refuted_steps": {
+  "OR": 0.204,
+  "ci": [
+   0.12,
+   0.347
+  ]
+ },
+ "mismatch_examples": [
+  {
+   "problem": 62,
+   "value": 2.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(4 - 2)"
+   ]
+  },
+  {
+   "problem": 72,
+   "value": 96.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(14 + 82)"
+   ]
+  },
+  {
+   "problem": 72,
+   "value": 157.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(106 + 51)"
+   ]
+  },
+  {
+   "problem": 178,
+   "value": 14.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(6 + 8)"
+   ]
+  },
+  {
+   "problem": 179,
+   "value": 626.0,
+   "correct": false,
+   "distractor": false,
+   "exprs": [
+    "(308 + 318)"
+   ]
+  },
+  {
+   "problem": 288,
+   "value": 5.0,
+   "correct": true,
+   "distractor": false,
+   "exprs": [
+    "(9 - 4)"
+   ]
+  },
+  {
+   "problem": 321,
+   "value": 152.0,
+   "correct": true,
+   "distractor": false,
+   "exprs": [
+    "(150 + 2)"
+   ]
+  },
+  {
+   "problem": 336,
+   "value": 42.0,
+   "correct": true,
+   "distractor": true,
+   "exprs": [
+    "(12 + 30)"
+   ]
+  },
+  {
+   "problem": 499,
+   "value": 291.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(244 + 47)"
+   ]
+  },
+  {
+   "problem": 805,
+   "value": 19.0,
+   "correct": true,
+   "distractor": false,
+   "exprs": [
+    "(12 + 7)"
+   ]
+  },
+  {
+   "problem": 872,
+   "value": 624.0,
+   "correct": false,
+   "distractor": false,
+   "exprs": [
+    "(309 + 315)"
+   ]
+  },
+  {
+   "problem": 899,
+   "value": 171.0,
+   "correct": false,
+   "distractor": true,
+   "exprs": [
+    "(325 - 154)"
+   ]
+  }
+ ],
+ "predictions": [
+  {
+   "id": "V1",
+   "text": "Unit mismatch more often on wrong than right answers (Fisher p < 0.05)",
+   "verdict": "falsified",
+   "observed": {
+    "p": 0.2710678885559276,
+    "wrong": {
+     "k": 8,
+     "n": 44,
+     "pct": 18.18,
+     "ci": [
+      9.51,
+      31.96
+     ]
+    },
+    "right": {
+     "k": 4,
+     "n": 37,
+     "pct": 10.81,
+     "ci": [
+      4.29,
+      24.71
+     ]
+    }
+   }
+  },
+  {
+   "id": "V2",
+   "text": "\u2265 70% of mismatched units use a reference distractor",
+   "verdict": "falsified",
+   "observed": {
+    "k": 7,
+    "n": 12,
+    "pct": 58.33,
+    "ci": [
+     31.95,
+     80.67
+    ]
+   }
+  },
+  {
+   "id": "V3",
+   "text": "AUROC gain of v3 over v2 \u2265 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "v2": 0.5831,
+    "v3": 0.6043,
+    "gain": 0.0212
+   }
+  },
+  {
+   "id": "V4",
+   "text": "MH OR for a mismatched unit present < 0.5",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.312,
+    "ci": [
+     0.089,
+     1.097
+    ]
+   }
+  },
+  {
+   "id": "V5",
+   "text": "Distractor units more often on wrong than right answers (Fisher p < 0.01)",
+   "verdict": "confirmed",
+   "observed": {
+    "p": 2.676618369815779e-06,
+    "wrong": {
+     "k": 23,
+     "n": 44,
+     "pct": 52.27,
+     "ci": [
+      37.94,
+      66.25
+     ]
+    },
+    "right": {
+     "k": 2,
+     "n": 37,
+     "pct": 5.41,
+     "ci": [
+      1.5,
+      17.7
+     ]
+    }
+   }
+  },
+  {
+   "id": "V6",
+   "text": "MH OR for refuted value present, CI upper < 1",
+   "verdict": "confirmed",
+   "observed": {
+    "OR": 0.204,
+    "ci": [
+     0.12,
+     0.347
+    ]
+   }
+  }
+ ]
+}
