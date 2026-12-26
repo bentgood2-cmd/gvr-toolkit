@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""testbed - controlled experiments on a local model's hidden steps. Close mindtwin and stop Ollama's model first.
+
+  testbed dev        rehearsal on the practice questions; checks the instrument
+  testbed confirm    the real run, on questions held back until now; counts once
+  testbed report     rebuild the report from saved results
+
+Stopping is safe: run the same command again and it carries on. PREREG.md holds the predictions.
+"""
+import argparse, collections, hashlib, html, importlib.machinery, importlib.util, json, math, os, random, statistics, subprocess, sys, time
+HERE = os.path.dirname(os.path.realpath(__file__))
+FROZEN = ('PREREG.md', 'questions.json', 'testbed', 'engine.cpp')
+EXAMPLES = """Answer each question with one word and nothing else.
+
+Question: What is the opposite of up?
+Answer: down
+
+Question: What colour is the fruit that monkeys are said to love?
+Answer: yellow
+
+Question: How many legs does the insect that makes honey have?
+Answer: six
+
+Question: """
+STYLES = {  # text before and after the question; best on dev is used, ties go to the earlier one
+    'plain': ('', ' Reply with one word.'),
+    'strict': ('', ' Reply with one word and nothing else: no explanation, no formatting.'),
+    'examples': (EXAMPLES, '\nAnswer:')}
+ENOUGH = .6                                                                              # below this share right on dev, stop
+
+
+def die(m):
+    sys.exit('testbed: ' + m)
+
+
+def load(name):
+    l = importlib.machinery.SourceFileLoader(name, os.path.join(HERE, name))
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, l))
+    l.exec_module(m)
+    return m
+
+
+def sha(path, limit=None):
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read(limit) if limit else f.read()).hexdigest()
+
+
+def check_frozen():
+    with open(os.path.join(HERE, 'MANIFEST.sha256')) as f:
+        want = dict(reversed(x.split()) for x in f if x.strip())
+    changed = [n for n in FROZEN if want.get(n) != sha(os.path.join(HERE, n))]
+    if changed:
+        die('changed since the predictions were locked: ' + ', '.join(changed) + '. The confirm run needs the original files.')
+
+
+# ------------------------------------------------------------------ statistics
+
+def wilson(k, n, z=1.959964):
+    if not n:
+        return 0.0, 1.0
+    p, d = k / n, 1 + z * z / n
+    c, h = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return max(0.0, (c - h) / d), min(1.0, (c + h) / d)
+
+
+def verdict(k, n, line, over=True):
+    lo, hi = wilson(k, n)
+    if not n:
+        return 'UNDECIDED'
+    if not over:
+        lo, hi, line = 1 - hi, 1 - lo, 1 - line
+    return 'SUPPORTED' if lo > line else 'CONTRADICTED' if hi < line else 'UNDECIDED'
+
+
+def lse(v):
+    m = max(v)
+    return m + math.log(sum(math.exp(x - m) for x in v))
+
+
+def analyse(items, rows):
+    """rows: {question id: saved measurements}. Returns predictions, exclusions, per-question table, layer curves."""
+    ok, why = [], collections.Counter()
+    for q in items:
+        r = rows.get(q['id'])
+        if not r:
+            why['not run'] += 1
+        elif not r['bridge_ids']:
+            why['hidden step is not a single token'] += 1
+        elif not r['two']['right']:
+            why['answered wrongly'] += 1
+        else:
+            ok.append(q['id'])
+    P = []
+
+    def add(pid, text, hits, line, over=True):
+        k, n = sum(hits), len(hits)
+        lo, hi = wilson(k, n)
+        P.append({'id': pid, 'text': text, 'k': k, 'n': n, 'lo': lo, 'hi': hi, 'line': line, 'over': over, 'verdict': verdict(k, n, line, over)})
+    ran = [rows[q['id']] for q in items if q['id'] in rows and 'two' in rows[q['id']]]
+    R = [rows[i] for i in ok]
+    add('I1', "Lens reproduces the model's own output", [r['two']['lens_kl'] < .02 for r in ran], .8)
+    add('I2', 'Sham poke changes nothing', [r['two']['sham_kl'] < .01 for r in ran], .8)
+    add('I3', 'Named bridge: erasing it hurts more than a decoy', [r['one']['drop'] > r['one']['decoy_drop'] for r in R if r['one']['right']], .5)
+    # P1: same word, compared across the five questions that measured it
+    own = []
+    for i in ok:
+        others = [rows[j]['read'][i] for j in rows if j != i and i in rows[j].get('read', {})]
+        if len(others) == 4:
+            own.append(max(rows[i]['read'][i]) > max(max(o) for o in others))
+    add('P1', 'Bridge is present in its own question', own, .2)
+    add('P2', 'Answer depends on the bridge', [r['two']['drop'] > max(r['two']['decoy_drops']) for r in R], .2)
+    add('P3', 'More than word similarity', [r['two']['drop'] > r['copy']['drop'] for r in R if r['copy']['right']], .5)
+    add('P4', 'Live poke raises few false alarms', [x for r in ran for x in r['false_alarms']], .1, over=False)
+    add('P5', 'A middle-layer state alone carries the answer', [any(m[1] for m in r['mirror'][:-1]) for r in R if r['two']['pieces'] == 1], .5)
+    curve = []
+    if R:
+        layers = [m[0] for m in R[0]['mirror']]
+        for li, l in enumerate(layers):
+            b = [rows[i]['read'][i][li] - statistics.mean(rows[j]['read'][i][li] for j in rows if j != i and i in rows[j].get('read', {}))
+                 for i in ok if li < len(rows[i]['read'].get(i, [])) and any(j != i and i in rows[j].get('read', {}) for j in rows)]
+            curve.append((l + 1, statistics.mean(b) if b else None, sum(r['mirror'][li][1] for r in R) / len(R)))
+    return P, dict(why), ok, curve
+
+
+# ------------------------------------------------------------------ measuring
+
+class Engine:
+    def __init__(self, exe, model, threads):
+        self.p = subprocess.Popen([exe, '-m', model, '-c', '1024', '-t', str(threads), '-e', '2'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  text=True, encoding='utf-8', errors='replace')
+        self.info = self.wait('ready')
+
+    def wait(self, kind):
+        for line in self.p.stdout:
+            e = json.loads(line)
+            if e['ev'] == kind:
+                return e
+            if e['ev'] in ('fatal', 'error'):
+                die('engine: ' + e['msg'])
+        die('the engine stopped unexpectedly (out of memory?)')
+
+    def ask(self, kind, **c):
+        self.p.stdin.write(json.dumps(c) + '\n')
+        self.p.stdin.flush()
+        return self.wait(kind)
+
+    def forms(self, words):
+        """single-token forms of each word, with and without a leading space"""
+        ids = self.ask('words', cmd='words', words=[p + w for w in words for p in (' ', '')])['ids']
+        return [[ids[2 * i + j][0] for j in (0, 1) if len(ids[2 * i + j]) == 1] for i in range(len(words))]
+
+
+def tune(e, todo):
+    """Pick how the question is put, by share of dev questions answered correctly. Looks at nothing else."""
+    table = []
+    for k, (style, (head, tail)) in enumerate(STYLES.items()):
+        said = []
+        for q, _ in todo:
+            r = e.ask('probe', cmd='probe', rid='tune', q=q['two_hop'], head=head, tail=tail, want=q['answer'], track=[], runs=[])
+            said.append((r['right'], q['answer'], r['said'].strip()[:24]))
+        right = sum(x[0] for x in said)
+        table.append({'style': style, 'right': right, 'n': len(said), 'said': [[a, t] for _, a, t in said]})
+        print(f'  [{k + 1}/{len(STYLES)}] {style:<9} {right}/{len(said)} right', flush=True)
+        miss = ', '.join(f'{a} -> {t!r}' for ok, a, t in said if not ok)
+        if miss:
+            print('        missed: ' + miss, flush=True)
+    best = max(table, key=lambda t: t['right'])
+    return best['style'], best['right'] / max(1, best['n']), table
+
+
+def measure(e, q, decoys, ids, style):
+    """Everything about one question. ids: word -> its single-token forms. decoys: four other questions of the same group."""
+    b = ids[q['bridge']]
+    if not b:
+        return {'bridge_ids': b}
+    hi = 2 * e.info['n_layer'] // 3 - 1
+    head, tail = STYLES[style]
+    words = [(q['id'], b)] + [(d['id'], ids[d['bridge']]) for d in decoys]
+    track = [t for _, w in words for t in w]
+    erase = lambda w: {'kind': 'erase', 'words': w, 'lo': 0, 'hi': hi}
+    rng = random.Random(q['id'])
+    middle = [l for l in e.info['layers'] if hi // 2 <= l <= hi]
+    pokes = [{'kind': 'poke', 'word': ids[d['bridge']][0], 'layer': rng.choice(middle), 'seed': rng.randrange(1 << 30)} for d in decoys[:2]]
+
+    def probe(text, runs, **k):
+        r = e.ask('probe', cmd='probe', rid=q['id'], q=text, head=head, tail=tail, want=q['answer'], track=track, runs=runs, **k)
+        x = [y for y in r['runs'] if 'rows' in y]
+        if any(y['rows'] != (r['n'] - r['q_from']) * (hi + 1) for y in x):
+            die('an edit did not reach every token; results would be meaningless')
+        return r, r['right'], [r['ans'] - y['ans'] for y in x] if r['right'] else [None] * len(x)
+    r, right, drops = probe(q['two_hop'], [{'kind': 'sham'}] + pokes + [erase(b)] + [erase(ids[d['bridge']]) for d in decoys], read=True, mirror=True)
+    read, at = {}, 0
+    for wid, w in words:
+        read[wid] = [max(l['logit'][at:at + len(w)]) for l in r['read'] if l['l'] <= hi]
+        at += len(w)
+    after = [y for y in r['runs'] if 'rows' in y][0]['top'][1]
+    o, o_right, od = probe(q['one_hop'], [erase(b), erase(ids[decoys[0]['bridge']])])
+    c, c_right, cd = probe(q['copy'], [erase(b)])
+    return {'bridge_ids': b, 'read': read,
+            'two': {'right': right, 'said': r['said'].strip()[:24], 'p': math.exp(r['ans']) if right else None, 'pieces': r['pieces'], 'lens_kl': r['kl_check'],
+                    'sham_kl': r['runs'][0]['kl'], 'drop': drops[0], 'decoy_drops': drops[1:], 'said_after': after},
+            'one': {'right': o_right, 'said': o['said'].strip()[:24], 'drop': od[0], 'decoy_drop': od[1]},
+            'copy': {'right': c_right, 'said': c['said'].strip()[:24], 'drop': cd[0]},
+            'false_alarms': [y['kl'] > .01 and y['kl'] > 2 * max(y['controls']) for y in r['runs'][1:1 + len(pokes)]],
+            'mirror': [[m['l'], m['top'][0] == r['first']] for m in r['mirror']]}
+
+
+def plan(items, ids):
+    """Each question with its four decoys. Only bridges that are single tokens take part."""
+    out = []
+    for g in dict.fromkeys(q['group'] for q in items):
+        x = [q for q in items if q['group'] == g and ids[q['bridge']]]
+        out += [(q, [x[(i + k) % len(x)] for k in range(1, 5)]) for i, q in enumerate(x) if len(x) >= 5]
+    return out
+
+
+def read_rows(path):
+    head, rows = None, {}
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue                    # a line cut off when the run was stopped
+                if 'header' in d:
+                    head = d['header']
+                elif d['id'] == '_done':
+                    head = dict(head or {}, complete=True)
+                else:
+                    rows[d['id']] = d['m']
+    return head, rows
+
+
+# ------------------------------------------------------------------ report
+
+def write_report(out, split, items, head, rows):
+    P, why, ok, curve = analyse(items, rows)
+    E = lambda s: html.escape(str(s))
+    pc = lambda v: f'{100 * v:.0f}%'
+    tr = ''.join(f"<tr><td>{p['id']}</td><td>{E(p['text'])}</td><td class=n>{p['k']}/{p['n']}</td><td class=n>{pc(p['k'] / p['n']) if p['n'] else '–'} "
+                 f"<small>({pc(p['lo'])}–{pc(p['hi'])})</small></td><td class=n>{'over' if p['over'] else 'under'} {pc(p['line'])}</td>"
+                 f"<td class={p['verdict'].lower()}>{p['verdict'].capitalize()}</td></tr>" for p in P)
+    pts = [(l, b) for l, b, _ in curve if b is not None]
+    svg = ''
+    if len(pts) > 1:
+        top, bot = max(.1, max(b for _, b in pts)), min(0, min(b for _, b in pts))
+        X = lambda i: 60 + i * 560 / (len(pts) - 1)
+        Y = lambda v: 190 - 160 * (v - bot) / (top - bot)
+        svg = ('<h2>Where the hidden step shows up</h2><p>How much more strongly each bridge reads in its own question than in others of its group, averaged. '
+               'Zero means no sign of it.</p><svg viewBox="0 0 640 230" role="img" aria-label="Bridge strength by layer">'
+               f'<line x1=60 x2=620 y1={Y(0):.0f} y2={Y(0):.0f} stroke="currentColor" opacity=.35 />'
+               f'<polyline fill=none stroke="var(--a)" stroke-width=2.5 points="{" ".join(f"{X(i):.0f},{Y(b):.0f}" for i, (_, b) in enumerate(pts))}"/>'
+               + ''.join(f'<circle cx={X(i):.0f} cy={Y(b):.0f} r=4 fill="var(--a)"><title>Layer {l}: {b:.2f}</title></circle><text x={X(i):.0f} y=215 text-anchor=middle>{l}</text>' for i, (l, b) in enumerate(pts))
+               + f'<text x=52 y={Y(top):.0f} text-anchor=end>{top:.1f}</text><text x=52 y={Y(0) + 4:.0f} text-anchor=end>0</text></svg><p>Layer (logits)</p>')
+    names = {q['id']: q for q in items}
+    num = lambda v: '–' if v is None else f'{v:.2f}'
+    qs = ''.join(f"<tr><td>{E(names[i]['two_hop'])}</td><td>{E(names[i]['bridge'])}</td><td>{E(r['two']['said'])}{'' if r['two']['right'] else ' ✗'}</td>"
+                 f"<td class=n>{num(r['two']['drop'])}</td><td class=n>{num(max(r['two']['decoy_drops']) if r['two']['right'] else None)}</td><td class=n>{num(r['copy']['drop'])}</td><td>{E(r['two']['said_after'])}</td></tr>"
+                 for i, r in rows.items() if i in names and 'two' in r)
+    done = sum(q['id'] in rows for q in items)
+    note = 'Practice run. Nothing here counts as a result.' if split == 'dev' else 'Confirmatory run, on questions held back until now.'
+    page = f'''<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Testbed: {split}</title><style>
+:root{{--bg:#fff;--fg:#17201d;--s:#5b6863;--l:#d5dcd9;--a:#0b6e5f;--b:#b0420f}}@media(prefers-color-scheme:dark){{:root{{--bg:#101614;--fg:#e4ebe8;--s:#97a59f;--l:#2c3733;--a:#5cc9b4;--b:#f39a63}}}}
+body{{background:var(--bg);color:var(--fg);font:16px/1.5 Ubuntu,"Segoe UI",sans-serif;max-width:900px;margin:32px auto;padding:0 18px}}h1{{font-size:25px;margin:0}}h2{{font-size:18px;margin:32px 0 4px}}p,small{{color:var(--s)}}
+.w{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{text-align:left;padding:7px 9px;border-bottom:1px solid var(--l);vertical-align:top}}.n{{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}}
+.supported{{color:var(--a);font-weight:700}}.contradicted{{color:var(--b);font-weight:700}}svg{{width:100%;max-width:640px}}svg text{{font-size:12px;fill:var(--s)}}</style>
+<h1>Does the hidden middle step matter?</h1><p>{note} {done} of {len(items)} questions run, {len(ok)} scored. {E(head.get('model', ''))}</p>
+<div class=w><table><tr><th>ID<th>Prediction<th class=n>Hits<th class=n>Rate (95%)<th class=n>Line<th>Verdict</tr>{tr}</table></div>
+<p>Left out: {E('; '.join(f'{v} {k}' for k, v in why.items()) or 'none')}. Undecided means the data can't tell either way, not that the prediction failed.</p>{svg}
+<h2>Every question</h2><p>Drops are how much an edit lowered the answer's log-probability. Bigger means it hurt more.</p>
+<div class=w><table><tr><th>Question<th>Hidden step<th>Said<th class=n>Erase step<th class=n>Worst decoy<th class=n>Erase, copying<th>First piece after erasing</tr>{qs}</table></div>
+<h2>Limits</h2><p>One author wrote the questions, code and predictions. An edit removes a direction, which related words share, so it shows dependence, not how the step is computed. This covers one model answering without written reasoning.</p></html>'''
+    path = os.path.join(out, f'report-{split}.html')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(page)
+    with open(os.path.join(out, f'report-{split}.json'), 'w') as f:
+        json.dump({'header': head, 'predictions': P, 'excluded': why, 'scored': ok, 'layers': curve}, f, indent=1)
+    print(f'\n{split}: {done}/{len(items)} questions run, {len(ok)} scored')
+    for p in P:
+        print(f"  {p['id']}  {p['verdict']:<13}{p['k']:>3}/{p['n']:<4}{pc(p['k'] / p['n']) if p['n'] else '-':>5}  ({pc(p['lo'])}-{pc(p['hi'])}, needs {'over' if p['over'] else 'under'} {pc(p['line'])})  {p['text']}")
+    if why:
+        print('  left out: ' + '; '.join(f'{v} {k}' for k, v in why.items()))
+    print('Report: ' + path)
+    return {p['id']: p['verdict'] for p in P}
+
+
+# ------------------------------------------------------------------ main
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('what', choices=('dev', 'confirm', 'report'))
+    ap.add_argument('--model')
+    ap.add_argument('--home', default='/mnt/comfystorage/mindtwin')
+    ap.add_argument('--threads', type=int, default=max(1, (os.cpu_count() or 4) // 2))
+    ap.add_argument('--engine', help=argparse.SUPPRESS)
+    ap.add_argument('--any-accuracy', action='store_true', help=argparse.SUPPRESS)
+    a = ap.parse_args()
+    out = os.path.join(a.home, 'results')
+    try:
+        os.makedirs(out, exist_ok=True)
+    except OSError:
+        die(f'cannot write to {out}')
+    with open(os.path.join(HERE, 'questions.json')) as f:
+        every = json.load(f)
+    if a.what == 'report':
+        for s in ('dev', 'confirm'):
+            head, rows = read_rows(os.path.join(out, s + '.jsonl'))
+            if head:
+                write_report(out, s, [q for q in every if q['split'] == s], head, rows)
+        return
+    check_frozen()
+    split, items = a.what, [q for q in every if q['split'] == a.what]
+    path = os.path.join(out, split + '.jsonl')
+    head, rows = read_rows(path)
+    if split == 'confirm':
+        dh, dr = read_rows(os.path.join(out, 'dev.jsonl'))
+        v = {p['id']: p for p in analyse([q for q in every if q['split'] == 'dev'], dr)[0]}
+        if not dh or not dh.get('complete'):
+            die('run  testbed dev  to the end first')
+        if any(v[i]['n'] < 8 or v[i]['k'] < .95 * v[i]['n'] for i in ('I1', 'I2')):
+            die('the instrument checks (I1, I2) did not pass on dev, so the confirm run is not allowed')
+    if head and head.get('complete') and (split == 'confirm' or head.get('manifest') == sha(os.path.join(HERE, 'MANIFEST.sha256'))):
+        print(f'The {split} run is already complete.' + (' It counts once, so it will not be repeated.' if split == 'confirm' else ''))
+        write_report(out, split, items, head, rows)
+        return
+    mt = load('mindtwin')
+    exe = a.engine or mt.build(a.home)
+    model = a.model or mt.find_model(a.home)
+    now = {'split': split, 'model': os.path.basename(model) + f' ({os.path.getsize(model)} bytes)', 'model_head_sha256': sha(model, 64 << 20),
+           'manifest': sha(os.path.join(HERE, 'MANIFEST.sha256')), 'llama_cpp': mt.COMMIT}
+    differs = lambda h: any(h.get(k) != v for k, v in now.items() if k != 'split')
+    if split == 'confirm' and differs(dh):
+        die('the dev run used a different model or version. Run  testbed dev  again first')
+    if head and split == 'dev' and differs(head):
+        old = path[:-6] + time.strftime('-old-%Y%m%d-%H%M%S.jsonl')
+        os.rename(path, old)
+        print('Practice results from an earlier version were set aside as ' + os.path.basename(old))
+        head, rows = None, {}
+    if head and differs(head):
+        die(f'{path} was started with a different model or version. Move it away to start over.')
+    print('Loading the model...', flush=True)
+    e = Engine(exe, model, a.threads)
+    words = sorted({q['bridge'] for q in items})
+    ids = dict(zip(words, e.forms(words)))
+    todo = plan(items, ids)
+    planned = {q['id'] for q, _ in todo}
+    if split == 'confirm':
+        now['style'] = dh['style']
+    elif not head:
+        print('Finding how to put the questions so this model just answers...', flush=True)
+        now['style'], share, now['tuning'] = tune(e, todo)
+        if share < ENOUGH and not a.any_accuracy:
+            e.p.kill()
+            die(f'only {share:.0%} right at best, too few to study. Nothing was saved. Send this output back.')
+        print(f"Using '{now['style']}' ({share:.0%} right)", flush=True)
+    torn = os.path.exists(path) and os.path.getsize(path) and open(path, 'rb').read()[-1:] != b'\n'
+    with open(path, 'a') as f:
+        if torn:
+            f.write('\n')                       # the last run was cut off mid-line; don't glue the next result to it
+        def put(o):
+            f.write(json.dumps(o) + '\n')
+            f.flush()
+            os.fsync(f.fileno())
+        if not head:
+            head = now
+            put({'header': dict(now, started=time.strftime('%Y-%m-%dT%H:%M:%S%z'))})
+        for q in items:
+            if q['id'] not in planned and q['id'] not in rows:
+                rows[q['id']] = {'bridge_ids': []}
+                put({'id': q['id'], 'm': rows[q['id']]})
+        left = [x for x in todo if x[0]['id'] not in rows]
+        t0 = time.time()
+        for i, (q, d) in enumerate(left):
+            m = rows[q['id']] = measure(e, q, d, ids, head['style'])
+            put({'id': q['id'], 'm': m})
+            eta = (time.time() - t0) / (i + 1) * (len(left) - i - 1)
+            t = m['two']
+            print(f"[{i + 1}/{len(left)}] {q['two_hop'][:58]:<58} {' '.join(t['said'].split())[:12]:<12} {'ok ' if t['right'] else 'x  '} about {eta / 60:.0f} min left", flush=True)
+        put({'id': '_done', 'm': True})
+    e.p.kill()
+    write_report(out, split, items, head, rows)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nStopped. Run the same command to carry on.')

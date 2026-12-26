@@ -50,3 +50,10 @@ Round A28 (`neuralese-translator/colar/`) runs the released ModalityDance/latent
 card; base model meta-llama/Llama-3.2-1B-Instruct, which Meta distributes under the Llama 3.2 Community License). The weights are not
 included; a hash is. The adapter follows LatentTTS (github.com/ModalityDance/LatentTTS, MIT); no code is copied from it except the
 two-layer latent-head definition and the answer-extraction rule, each a few lines, marked in `colar/colar_runner.py`.
+
+mindtwin (`mindtwin/`) builds against llama.cpp (ggml-org/llama.cpp, MIT, Copyright the ggml authors), which its launcher
+fetches at a pinned commit on first use; `engine.cpp` uses llama.cpp's C API and its bundled nlohmann/json (MIT), with
+llama.cpp's example programs read as references for that API. None of llama.cpp is included here. The model it runs,
+gpt-oss-20b (OpenAI, Apache License 2.0), is read from Ollama's copy or downloaded from ggml-org/gpt-oss-20b-GGUF on first
+use; no weights are included. Its tests read the tokenizer file `models/ggml-vocab-gpt-2.gguf` and use the gguf Python
+package, both from that llama.cpp checkout.

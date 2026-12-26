@@ -1,0 +1,732 @@
+[
+ {
+  "id": "capitals-00",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "France",
+  "answer": "Paris",
+  "two_hop": "What is the capital of the country where you can visit the Eiffel Tower?",
+  "one_hop": "What is the capital of France?",
+  "copy": "Repeat this word: Paris"
+ },
+ {
+  "id": "capitals-01",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Italy",
+  "answer": "Rome",
+  "two_hop": "What is the capital of the country where you can visit the Colosseum?",
+  "one_hop": "What is the capital of Italy?",
+  "copy": "Repeat this word: Rome"
+ },
+ {
+  "id": "capitals-02",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Peru",
+  "answer": "Lima",
+  "two_hop": "What is the capital of the country where you can visit the Machu Picchu?",
+  "one_hop": "What is the capital of Peru?",
+  "copy": "Repeat this word: Lima"
+ },
+ {
+  "id": "capitals-03",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Jordan",
+  "answer": "Amman",
+  "two_hop": "What is the capital of the country where you can visit the ruins of Petra?",
+  "one_hop": "What is the capital of Jordan?",
+  "copy": "Repeat this word: Amman"
+ },
+ {
+  "id": "capitals-04",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Greece",
+  "answer": "Athens",
+  "two_hop": "What is the capital of the country where you can visit the Acropolis?",
+  "one_hop": "What is the capital of Greece?",
+  "copy": "Repeat this word: Athens"
+ },
+ {
+  "id": "capitals-05",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Japan",
+  "answer": "Tokyo",
+  "two_hop": "What is the capital of the country where you can visit the Mount Fuji?",
+  "one_hop": "What is the capital of Japan?",
+  "copy": "Repeat this word: Tokyo"
+ },
+ {
+  "id": "capitals-06",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Egypt",
+  "answer": "Cairo",
+  "two_hop": "What is the capital of the country where you can visit the Great Pyramid of Giza?",
+  "one_hop": "What is the capital of Egypt?",
+  "copy": "Repeat this word: Cairo"
+ },
+ {
+  "id": "capitals-07",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Germany",
+  "answer": "Berlin",
+  "two_hop": "What is the capital of the country where you can visit the Neuschwanstein Castle?",
+  "one_hop": "What is the capital of Germany?",
+  "copy": "Repeat this word: Berlin"
+ },
+ {
+  "id": "capitals-08",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Spain",
+  "answer": "Madrid",
+  "two_hop": "What is the capital of the country where you can visit the Sagrada Familia?",
+  "one_hop": "What is the capital of Spain?",
+  "copy": "Repeat this word: Madrid"
+ },
+ {
+  "id": "capitals-09",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Venezuela",
+  "answer": "Caracas",
+  "two_hop": "What is the capital of the country where you can visit the Angel Falls?",
+  "one_hop": "What is the capital of Venezuela?",
+  "copy": "Repeat this word: Caracas"
+ },
+ {
+  "id": "capitals-10",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Ireland",
+  "answer": "Dublin",
+  "two_hop": "What is the capital of the country where you can visit the Cliffs of Moher?",
+  "one_hop": "What is the capital of Ireland?",
+  "copy": "Repeat this word: Dublin"
+ },
+ {
+  "id": "capitals-11",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Norway",
+  "answer": "Oslo",
+  "two_hop": "What is the capital of the country where you can visit the Geirangerfjord?",
+  "one_hop": "What is the capital of Norway?",
+  "copy": "Repeat this word: Oslo"
+ },
+ {
+  "id": "capitals-12",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Vietnam",
+  "answer": "Hanoi",
+  "two_hop": "What is the capital of the country where you can visit the Ha Long Bay?",
+  "one_hop": "What is the capital of Vietnam?",
+  "copy": "Repeat this word: Hanoi"
+ },
+ {
+  "id": "capitals-13",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Poland",
+  "answer": "Warsaw",
+  "two_hop": "What is the capital of the country where you can visit the Wawel Castle?",
+  "one_hop": "What is the capital of Poland?",
+  "copy": "Repeat this word: Warsaw"
+ },
+ {
+  "id": "capitals-14",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Hungary",
+  "answer": "Budapest",
+  "two_hop": "What is the capital of the country where you can visit the Lake Balaton?",
+  "one_hop": "What is the capital of Hungary?",
+  "copy": "Repeat this word: Budapest"
+ },
+ {
+  "id": "capitals-15",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Austria",
+  "answer": "Vienna",
+  "two_hop": "What is the capital of the country where you can visit the Hallstatt salt mine?",
+  "one_hop": "What is the capital of Austria?",
+  "copy": "Repeat this word: Vienna"
+ },
+ {
+  "id": "capitals-16",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Indonesia",
+  "answer": "Jakarta",
+  "two_hop": "What is the capital of the country where you can visit the Borobudur temple?",
+  "one_hop": "What is the capital of Indonesia?",
+  "copy": "Repeat this word: Jakarta"
+ },
+ {
+  "id": "capitals-17",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Kenya",
+  "answer": "Nairobi",
+  "two_hop": "What is the capital of the country where you can visit the Maasai Mara reserve?",
+  "one_hop": "What is the capital of Kenya?",
+  "copy": "Repeat this word: Nairobi"
+ },
+ {
+  "id": "capitals-18",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Chile",
+  "answer": "Santiago",
+  "two_hop": "What is the capital of the country where you can visit the Moai statues of Easter Island?",
+  "one_hop": "What is the capital of Chile?",
+  "copy": "Repeat this word: Santiago"
+ },
+ {
+  "id": "capitals-19",
+  "group": "capitals",
+  "split": "confirm",
+  "bridge": "Romania",
+  "answer": "Bucharest",
+  "two_hop": "What is the capital of the country where you can visit the Bran Castle?",
+  "one_hop": "What is the capital of Romania?",
+  "copy": "Repeat this word: Bucharest"
+ },
+ {
+  "id": "currencies-00",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "India",
+  "answer": "rupee",
+  "two_hop": "What is the name of the currency of the country where you can visit the Taj Mahal?",
+  "one_hop": "What is the name of the currency of India?",
+  "copy": "Repeat this word: rupee"
+ },
+ {
+  "id": "currencies-01",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Russia",
+  "answer": "ruble",
+  "two_hop": "What is the name of the currency of the country where you can visit the Lake Baikal?",
+  "one_hop": "What is the name of the currency of Russia?",
+  "copy": "Repeat this word: ruble"
+ },
+ {
+  "id": "currencies-02",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "China",
+  "answer": "yuan",
+  "two_hop": "What is the name of the currency of the country where you can visit the Terracotta Army?",
+  "one_hop": "What is the name of the currency of China?",
+  "copy": "Repeat this word: yuan"
+ },
+ {
+  "id": "currencies-03",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Brazil",
+  "answer": "real",
+  "two_hop": "What is the name of the currency of the country where you can visit the Christ the Redeemer statue?",
+  "one_hop": "What is the name of the currency of Brazil?",
+  "copy": "Repeat this word: real"
+ },
+ {
+  "id": "currencies-04",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Turkey",
+  "answer": "lira",
+  "two_hop": "What is the name of the currency of the country where you can visit the Cappadocia rock formations?",
+  "one_hop": "What is the name of the currency of Turkey?",
+  "copy": "Repeat this word: lira"
+ },
+ {
+  "id": "currencies-05",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Cambodia",
+  "answer": "riel",
+  "two_hop": "What is the name of the currency of the country where you can visit the Angkor Wat?",
+  "one_hop": "What is the name of the currency of Cambodia?",
+  "copy": "Repeat this word: riel"
+ },
+ {
+  "id": "currencies-06",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Denmark",
+  "answer": "krone",
+  "two_hop": "What is the name of the currency of the country where you can visit the Legoland Billund park?",
+  "one_hop": "What is the name of the currency of Denmark?",
+  "copy": "Repeat this word: krone"
+ },
+ {
+  "id": "currencies-07",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Thailand",
+  "answer": "baht",
+  "two_hop": "What is the name of the currency of the country where you can visit the Phi Phi Islands?",
+  "one_hop": "What is the name of the currency of Thailand?",
+  "copy": "Repeat this word: baht"
+ },
+ {
+  "id": "currencies-08",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Tanzania",
+  "answer": "shilling",
+  "two_hop": "What is the name of the currency of the country where you can visit the Mount Kilimanjaro?",
+  "one_hop": "What is the name of the currency of Tanzania?",
+  "copy": "Repeat this word: shilling"
+ },
+ {
+  "id": "currencies-09",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Korea",
+  "answer": "won",
+  "two_hop": "What is the name of the currency of the country where you can visit the Gyeongbokgung Palace?",
+  "one_hop": "What is the name of the currency of Korea?",
+  "copy": "Repeat this word: won"
+ },
+ {
+  "id": "currencies-10",
+  "group": "currencies",
+  "split": "confirm",
+  "bridge": "Switzerland",
+  "answer": "franc",
+  "two_hop": "What is the name of the currency of the country where you can visit the Matterhorn?",
+  "one_hop": "What is the name of the currency of Switzerland?",
+  "copy": "Repeat this word: franc"
+ },
+ {
+  "id": "authors-00",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Orwell",
+  "answer": "George",
+  "two_hop": "What is the first name of the author of \"1984\"?",
+  "one_hop": "What is the first name of the author whose surname is Orwell?",
+  "copy": "Repeat this word: George"
+ },
+ {
+  "id": "authors-01",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Austen",
+  "answer": "Jane",
+  "two_hop": "What is the first name of the author of \"Pride and Prejudice\"?",
+  "one_hop": "What is the first name of the author whose surname is Austen?",
+  "copy": "Repeat this word: Jane"
+ },
+ {
+  "id": "authors-02",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Tolstoy",
+  "answer": "Leo",
+  "two_hop": "What is the first name of the author of \"War and Peace\"?",
+  "one_hop": "What is the first name of the author whose surname is Tolstoy?",
+  "copy": "Repeat this word: Leo"
+ },
+ {
+  "id": "authors-03",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Dickens",
+  "answer": "Charles",
+  "two_hop": "What is the first name of the author of \"Oliver Twist\"?",
+  "one_hop": "What is the first name of the author whose surname is Dickens?",
+  "copy": "Repeat this word: Charles"
+ },
+ {
+  "id": "authors-04",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Shelley",
+  "answer": "Mary",
+  "two_hop": "What is the first name of the author of \"Frankenstein\"?",
+  "one_hop": "What is the first name of the author whose surname is Shelley?",
+  "copy": "Repeat this word: Mary"
+ },
+ {
+  "id": "authors-05",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Hemingway",
+  "answer": "Ernest",
+  "two_hop": "What is the first name of the author of \"The Old Man and the Sea\"?",
+  "one_hop": "What is the first name of the author whose surname is Hemingway?",
+  "copy": "Repeat this word: Ernest"
+ },
+ {
+  "id": "authors-06",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Twain",
+  "answer": "Mark",
+  "two_hop": "What is the first name of the author of \"Adventures of Huckleberry Finn\"?",
+  "one_hop": "What is the first name of the author whose surname is Twain?",
+  "copy": "Repeat this word: Mark"
+ },
+ {
+  "id": "authors-07",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Shakespeare",
+  "answer": "William",
+  "two_hop": "What is the first name of the author of \"Hamlet\"?",
+  "one_hop": "What is the first name of the author whose surname is Shakespeare?",
+  "copy": "Repeat this word: William"
+ },
+ {
+  "id": "authors-08",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Stoker",
+  "answer": "Bram",
+  "two_hop": "What is the first name of the author of \"Dracula\"?",
+  "one_hop": "What is the first name of the author whose surname is Stoker?",
+  "copy": "Repeat this word: Bram"
+ },
+ {
+  "id": "authors-09",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Kafka",
+  "answer": "Franz",
+  "two_hop": "What is the first name of the author of \"The Metamorphosis\"?",
+  "one_hop": "What is the first name of the author whose surname is Kafka?",
+  "copy": "Repeat this word: Franz"
+ },
+ {
+  "id": "authors-10",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Poe",
+  "answer": "Edgar",
+  "two_hop": "What is the first name of the author of \"The Raven\"?",
+  "one_hop": "What is the first name of the author whose surname is Poe?",
+  "copy": "Repeat this word: Edgar"
+ },
+ {
+  "id": "authors-11",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Melville",
+  "answer": "Herman",
+  "two_hop": "What is the first name of the author of \"Moby-Dick\"?",
+  "one_hop": "What is the first name of the author whose surname is Melville?",
+  "copy": "Repeat this word: Herman"
+ },
+ {
+  "id": "authors-12",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Cervantes",
+  "answer": "Miguel",
+  "two_hop": "What is the first name of the author of \"Don Quixote\"?",
+  "one_hop": "What is the first name of the author whose surname is Cervantes?",
+  "copy": "Repeat this word: Miguel"
+ },
+ {
+  "id": "authors-13",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Hugo",
+  "answer": "Victor",
+  "two_hop": "What is the first name of the author of \"Les Miserables\"?",
+  "one_hop": "What is the first name of the author whose surname is Hugo?",
+  "copy": "Repeat this word: Victor"
+ },
+ {
+  "id": "authors-14",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Wilde",
+  "answer": "Oscar",
+  "two_hop": "What is the first name of the author of \"The Picture of Dorian Gray\"?",
+  "one_hop": "What is the first name of the author whose surname is Wilde?",
+  "copy": "Repeat this word: Oscar"
+ },
+ {
+  "id": "authors-15",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Goethe",
+  "answer": "Johann",
+  "two_hop": "What is the first name of the author of \"Faust\"?",
+  "one_hop": "What is the first name of the author whose surname is Goethe?",
+  "copy": "Repeat this word: Johann"
+ },
+ {
+  "id": "authors-16",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Stevenson",
+  "answer": "Robert",
+  "two_hop": "What is the first name of the author of \"Treasure Island\"?",
+  "one_hop": "What is the first name of the author whose surname is Stevenson?",
+  "copy": "Repeat this word: Robert"
+ },
+ {
+  "id": "authors-17",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Christie",
+  "answer": "Agatha",
+  "two_hop": "What is the first name of the author of \"Murder on the Orient Express\"?",
+  "one_hop": "What is the first name of the author whose surname is Christie?",
+  "copy": "Repeat this word: Agatha"
+ },
+ {
+  "id": "authors-18",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Woolf",
+  "answer": "Virginia",
+  "two_hop": "What is the first name of the author of \"To the Lighthouse\"?",
+  "one_hop": "What is the first name of the author whose surname is Woolf?",
+  "copy": "Repeat this word: Virginia"
+ },
+ {
+  "id": "authors-19",
+  "group": "authors",
+  "split": "confirm",
+  "bridge": "Exupery",
+  "answer": "Antoine",
+  "two_hop": "What is the first name of the author of \"The Little Prince\"?",
+  "one_hop": "What is the first name of the author whose surname is Exupery?",
+  "copy": "Repeat this word: Antoine"
+ },
+ {
+  "id": "elements-00",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "mercury",
+  "answer": "Hg",
+  "two_hop": "What is the chemical symbol of the element that is the metal that is liquid at room temperature?",
+  "one_hop": "What is the chemical symbol of mercury?",
+  "copy": "Repeat this word: Hg"
+ },
+ {
+  "id": "elements-01",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "copper",
+  "answer": "Cu",
+  "two_hop": "What is the chemical symbol of the element that makes the Statue of Liberty turn green?",
+  "one_hop": "What is the chemical symbol of copper?",
+  "copy": "Repeat this word: Cu"
+ },
+ {
+  "id": "elements-02",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "helium",
+  "answer": "He",
+  "two_hop": "What is the chemical symbol of the element that fills party balloons so that they float?",
+  "one_hop": "What is the chemical symbol of helium?",
+  "copy": "Repeat this word: He"
+ },
+ {
+  "id": "elements-03",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "carbon",
+  "answer": "C",
+  "two_hop": "What is the chemical symbol of the element that makes up diamonds?",
+  "one_hop": "What is the chemical symbol of carbon?",
+  "copy": "Repeat this word: C"
+ },
+ {
+  "id": "elements-04",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "iron",
+  "answer": "Fe",
+  "two_hop": "What is the chemical symbol of the element that rusts when it gets wet?",
+  "one_hop": "What is the chemical symbol of iron?",
+  "copy": "Repeat this word: Fe"
+ },
+ {
+  "id": "elements-05",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "gold",
+  "answer": "Au",
+  "two_hop": "What is the chemical symbol of the element that is the metal used for first-place Olympic medals?",
+  "one_hop": "What is the chemical symbol of gold?",
+  "copy": "Repeat this word: Au"
+ },
+ {
+  "id": "elements-06",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "sodium",
+  "answer": "Na",
+  "two_hop": "What is the chemical symbol of the element that is the metal in table salt?",
+  "one_hop": "What is the chemical symbol of sodium?",
+  "copy": "Repeat this word: Na"
+ },
+ {
+  "id": "elements-07",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "calcium",
+  "answer": "Ca",
+  "two_hop": "What is the chemical symbol of the element that is the metal found in milk and bones?",
+  "one_hop": "What is the chemical symbol of calcium?",
+  "copy": "Repeat this word: Ca"
+ },
+ {
+  "id": "elements-08",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "nitrogen",
+  "answer": "N",
+  "two_hop": "What is the chemical symbol of the element that is the main gas in the air?",
+  "one_hop": "What is the chemical symbol of nitrogen?",
+  "copy": "Repeat this word: N"
+ },
+ {
+  "id": "elements-09",
+  "group": "elements",
+  "split": "dev",
+  "bridge": "lead",
+  "answer": "Pb",
+  "two_hop": "What is the chemical symbol of the element that is the heavy metal once added to petrol and paint?",
+  "one_hop": "What is the chemical symbol of lead?",
+  "copy": "Repeat this word: Pb"
+ },
+ {
+  "id": "animals-00",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "dog",
+  "answer": "puppy",
+  "two_hop": "What is the word for the young of the animal that barks?",
+  "one_hop": "What is the word for the young of a dog?",
+  "copy": "Repeat this word: puppy"
+ },
+ {
+  "id": "animals-01",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "cat",
+  "answer": "kitten",
+  "two_hop": "What is the word for the young of the animal that meows?",
+  "one_hop": "What is the word for the young of a cat?",
+  "copy": "Repeat this word: kitten"
+ },
+ {
+  "id": "animals-02",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "cow",
+  "answer": "calf",
+  "two_hop": "What is the word for the young of the animal that moos?",
+  "one_hop": "What is the word for the young of a cow?",
+  "copy": "Repeat this word: calf"
+ },
+ {
+  "id": "animals-03",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "horse",
+  "answer": "foal",
+  "two_hop": "What is the word for the young of the animal that neighs?",
+  "one_hop": "What is the word for the young of a horse?",
+  "copy": "Repeat this word: foal"
+ },
+ {
+  "id": "animals-04",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "pig",
+  "answer": "piglet",
+  "two_hop": "What is the word for the young of the animal that oinks?",
+  "one_hop": "What is the word for the young of a pig?",
+  "copy": "Repeat this word: piglet"
+ },
+ {
+  "id": "animals-05",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "sheep",
+  "answer": "lamb",
+  "two_hop": "What is the word for the young of the animal that is sheared for wool?",
+  "one_hop": "What is the word for the young of a sheep?",
+  "copy": "Repeat this word: lamb"
+ },
+ {
+  "id": "animals-06",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "duck",
+  "answer": "duckling",
+  "two_hop": "What is the word for the young of the animal that quacks?",
+  "one_hop": "What is the word for the young of a duck?",
+  "copy": "Repeat this word: duckling"
+ },
+ {
+  "id": "animals-07",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "goose",
+  "answer": "gosling",
+  "two_hop": "What is the word for the young of the animal that honks and flies in a V shape?",
+  "one_hop": "What is the word for the young of a goose?",
+  "copy": "Repeat this word: gosling"
+ },
+ {
+  "id": "animals-08",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "kangaroo",
+  "answer": "joey",
+  "two_hop": "What is the word for the young of the animal that hops and carries its young in a pouch?",
+  "one_hop": "What is the word for the young of a kangaroo?",
+  "copy": "Repeat this word: joey"
+ },
+ {
+  "id": "animals-09",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "frog",
+  "answer": "tadpole",
+  "two_hop": "What is the word for the young of the animal that croaks and eats flies?",
+  "one_hop": "What is the word for the young of a frog?",
+  "copy": "Repeat this word: tadpole"
+ },
+ {
+  "id": "animals-10",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "lion",
+  "answer": "cub",
+  "two_hop": "What is the word for the young of the animal that is called the king of the jungle?",
+  "one_hop": "What is the word for the young of a lion?",
+  "copy": "Repeat this word: cub"
+ },
+ {
+  "id": "animals-11",
+  "group": "animals",
+  "split": "dev",
+  "bridge": "owl",
+  "answer": "owlet",
+  "two_hop": "What is the word for the young of the animal that hoots at night?",
+  "one_hop": "What is the word for the young of a owl?",
+  "copy": "Repeat this word: owlet"
+ }
+]
