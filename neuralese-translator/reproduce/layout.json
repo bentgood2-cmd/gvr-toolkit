@@ -1,0 +1,452 @@
+{
+ "_about": "How the neuralese-translator scripts expect their files to be laid out. They were frozen with absolute paths under /home/claude, so the layout is rebuilt rather than the scripts edited. Read by setup_workspace.py and verify_analyses.py.",
+ "root": "/home/claude",
+ "repo_at": "gvr-toolkit",
+ "dirs": {
+  "codi_real": "codi",
+  "codi_gpt2": "codi_gpt2",
+  "svamp_round": "svamp",
+  "coconut": "coconut",
+  "colar": "colar",
+  "a17": "svamp_units",
+  "a18": "svamp_units_pos",
+  "a19": "svamp_units_lex",
+  "a20": "gsmplus",
+  "a23": "coconut_svamp",
+  "a24": "coconut_repair",
+  "a25": "gsmplus_selective",
+  "a26": "sigreg",
+  "a27": "uniqueness",
+  "a29": "colar_svamp",
+  "a30": "colar_speed5",
+  "a31": "colar_gsmplus"
+ },
+ "flatten": [
+  "",
+  "results",
+  "results/shards"
+ ],
+ "extra": [
+  {
+   "from": "data/heldout8.json",
+   "to": "a26/heldout8.json"
+  },
+  {
+   "from": "uniqueness/prereg/verify_unique.py",
+   "to": "a27/verify_unique.py"
+  }
+ ],
+ "assets": [
+  {
+   "group": "data",
+   "repo_type": "dataset",
+   "repo": "ChilleD/SVAMP",
+   "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+   "file": "train.json",
+   "to": "svamp_round/svamp_train.json",
+   "sha256": "bb3b4cd2957f07643bbf9f8f8f5faba3bfb47fcb1d9034655b03060a76675e2b",
+   "size": 237847,
+   "licence": "MIT (dataset card)"
+  },
+  {
+   "group": "data",
+   "repo_type": "dataset",
+   "repo": "ChilleD/SVAMP",
+   "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+   "file": "test.json",
+   "to": "svamp_round/svamp_test.json",
+   "sha256": "9b5590fce66ea78ecfc7d0fc4a91fb801ffe289340269f8d9d28b21acad04ae6",
+   "size": 102125,
+   "licence": "MIT (dataset card)"
+  },
+  {
+   "group": "data",
+   "repo_type": "dataset",
+   "repo": "qintongli/GSM-Plus",
+   "revision": "3b708db57b96a16e8e3368ed2956990c0809440e",
+   "file": "data/test-00000-of-00001.jsonl",
+   "to": "a20/data/test-00000-of-00001.jsonl",
+   "sha256": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+   "size": 13317152,
+   "licence": "CC BY-SA 4.0 (new contributions)"
+  },
+  {
+   "group": "data",
+   "repo_type": "dataset",
+   "repo": "jon-tow/open-english-wordnet-synset-2023",
+   "revision": "a8e719bd0bb9c28f5718f98a536b9e412f2d07ae",
+   "file": "open_english_wordnet_2023.jsonl",
+   "to": "a19/oewn/open_english_wordnet_2023.jsonl",
+   "sha256": "72797460e94f4eb4ce6d533a4a76e74a006d187c2c92e3a669a6121a7420abd0",
+   "size": 49044105,
+   "licence": "CC BY 4.0"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "README.md",
+   "to": "coconut_ckpt/README.md",
+   "sha256": "48a3f0ae6f00f617d4a1e5a36a258dfde93e280ffeb42b21a9ed6f4f423d009b",
+   "size": 6527,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "added_tokens.json",
+   "to": "coconut_ckpt/added_tokens.json",
+   "sha256": "db13b260fb04a8ca634f51e200290b58e740d780706a0f8fdfb56c2f1db58b87",
+   "size": 87,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "config.json",
+   "to": "coconut_ckpt/config.json",
+   "sha256": "53806962702a756f0838e22c114b11819eb030a2971371de580bbe4c6c86a16b",
+   "size": 1012,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "generation_config.json",
+   "to": "coconut_ckpt/generation_config.json",
+   "sha256": "43a784a26e8e9c3aac4f3d7e0a45f0f6bfbaa092255a4615feed10fa0f0b9322",
+   "size": 125,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "merges.txt",
+   "to": "coconut_ckpt/merges.txt",
+   "sha256": "84809de545b2f3e79275acfaefa4af5055438ddb13d9eed9cff02eacf5cc19fc",
+   "size": 506319,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "model.safetensors",
+   "to": "coconut_ckpt/model.safetensors",
+   "sha256": "ad7f3ce896a610a4293556a30b7bf2b9e9c0d463a248eea448d44a7e962be390",
+   "size": 497783424,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "special_tokens_map.json",
+   "to": "coconut_ckpt/special_tokens_map.json",
+   "sha256": "9a7661b7bb8cd4e0c117590ab25cc1a7bf27ae1cf9a15b4db3b41a25ac175708",
+   "size": 613,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "tokenizer.json",
+   "to": "coconut_ckpt/tokenizer.json",
+   "sha256": "d06153ac04a7d3bf64620887240c1a674266d5c074d964f1e7e899bf8568a1a6",
+   "size": 3808580,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "tokenizer_config.json",
+   "to": "coconut_ckpt/tokenizer_config.json",
+   "sha256": "2fbe7d1ad83ef8c8692e1802edf517a44c1c301122822100247604c1354dc52e",
+   "size": 1090,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-coconut",
+   "revision": "89501ce8cc7cefd020b6e30c475a6772494de0a4",
+   "file": "vocab.json",
+   "to": "coconut_ckpt/vocab.json",
+   "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+   "size": 798156,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": ".gitattributes",
+   "to": "colar_ckpt/.gitattributes",
+   "sha256": "5487645ebde94f1019604572f943e1faf91a860e15ad11891b8127cf0312951d",
+   "size": 1606,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "README.md",
+   "to": "colar_ckpt/README.md",
+   "sha256": "f0eb6ca06df47142f9759c1ab70e0ab2e677a627ac1c7ddfaae8e218e2c84c6e",
+   "size": 7045,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "chat_template.jinja",
+   "to": "colar_ckpt/chat_template.jinja",
+   "sha256": "b582d2fda0f25a88324b6b5d56812b56f6f2c7890a08c9503cbed42ed70c7f3e",
+   "size": 3920,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "config.json",
+   "to": "colar_ckpt/config.json",
+   "sha256": "cfc1838afc72dbcaf3cb1b087f963e687303352491dc30324c67f0b9a3e18b1b",
+   "size": 1045,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "generation_config.json",
+   "to": "colar_ckpt/generation_config.json",
+   "sha256": "ca2c21317714a00f6f323353b5283b2e0edec1d8973d37146886862f973aae92",
+   "size": 171,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "model.safetensors",
+   "to": "colar_ckpt/model.safetensors",
+   "sha256": "1f11f1cc6ea4c5612993efa20b4ac1b4cf6c141e8cbc9aa424a9da086b0feffd",
+   "size": 4993655832,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "special_tokens_map.json",
+   "to": "colar_ckpt/special_tokens_map.json",
+   "sha256": "a4eb43ebc4978ceb17591367d36d70f1af60d287c4e7213b447f31cbe5ab1029",
+   "size": 457,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "tokenizer.json",
+   "to": "colar_ckpt/tokenizer.json",
+   "sha256": "40497d2099c4f6bc2d4d03442081e08c8f3b4f11fbbf340c2e2e90b5769f91a4",
+   "size": 17210289,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "ModalityDance/latent-tts-colar",
+   "revision": "5e615ca8c8732133f23a386d494cc8c2c2430932",
+   "file": "tokenizer_config.json",
+   "to": "colar_ckpt/tokenizer_config.json",
+   "sha256": "567c2aaff6c823559abb5e090d0e274a426d7cb0038c34d5c6517de6f8aed125",
+   "size": 52973,
+   "licence": "MIT (model card); base model under the Llama 3.2 Community License"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "zen-E/CODI-llama3.2-1b-Instruct",
+   "revision": "b2c88ba224b06b12b52ef39b87f794b98a6eb1c8",
+   "file": "pytorch_model.bin",
+   "to": "codi_ckpt/pytorch_model.bin",
+   "sha256": "c6d4b4b096f03fafca18409a4a7535ac9539f558ed741b31878fecadb40ed23b",
+   "size": 3408265790,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "zen-E/CODI-gpt2",
+   "revision": "fd641b3d3edc59e4f534b55588e906588c9e36bb",
+   "file": "pytorch_model.bin",
+   "to": "codi_gpt2_ckpt/pytorch_model.bin",
+   "sha256": "fd223b14932b8b66605c2a688e7d7193058ff2b40b2c6f6c1547c227d06d8417",
+   "size": 406398137,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "openai-community/gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "file": "config.json",
+   "to": "gpt2_base/config.json",
+   "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+   "size": 665,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "openai-community/gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "file": "generation_config.json",
+   "to": "gpt2_base/generation_config.json",
+   "sha256": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+   "size": 124,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "openai-community/gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "file": "merges.txt",
+   "to": "gpt2_base/merges.txt",
+   "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+   "size": 456318,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "openai-community/gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "file": "tokenizer_config.json",
+   "to": "gpt2_base/tokenizer_config.json",
+   "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+   "size": 26,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "openai-community/gpt2",
+   "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+   "file": "vocab.json",
+   "to": "gpt2_base/vocab.json",
+   "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+   "size": 1042301,
+   "licence": "MIT"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "file": "config.json",
+   "to": "llama_base/config.json",
+   "sha256": "dfb67fd8afe73a1c75245824ef9d64a6ba8983025447e3bf76aa1ea57ee46152",
+   "size": 894,
+   "licence": "Llama 3.2 Community License (gated: accept it on Hugging Face and set HF_TOKEN)"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "file": "generation_config.json",
+   "to": "llama_base/generation_config.json",
+   "sha256": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c",
+   "size": 239,
+   "licence": "Llama 3.2 Community License (gated: accept it on Hugging Face and set HF_TOKEN)"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "file": "special_tokens_map.json",
+   "to": "llama_base/special_tokens_map.json",
+   "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "size": 454,
+   "licence": "Llama 3.2 Community License (gated: accept it on Hugging Face and set HF_TOKEN)"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "file": "tokenizer.json",
+   "to": "llama_base/tokenizer.json",
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "size": 17209920,
+   "licence": "Llama 3.2 Community License (gated: accept it on Hugging Face and set HF_TOKEN)"
+  },
+  {
+   "group": "models",
+   "repo_type": "model",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "file": "tokenizer_config.json",
+   "to": "llama_base/tokenizer_config.json",
+   "sha256": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458",
+   "size": 54669,
+   "licence": "Llama 3.2 Community License (gated: accept it on Hugging Face and set HF_TOKEN)"
+  }
+ ],
+ "merges": [
+  {
+   "dir": "codi_real",
+   "script": "merge.py",
+   "needs": [
+    "codi_ckpt/pytorch_model.bin",
+    "llama_base/config.json"
+   ],
+   "outputs": {
+    "merged_bf16.safetensors": "3da80e48b1f23258f83f83cffaa6afeef6ff9286a0912ad9723f0e12d4054d24",
+    "prj.pt": "c3dd66806a7465b76795b7fce5e8a909e83851f23f443e66874b6191209ea427"
+   }
+  },
+  {
+   "dir": "codi_gpt2",
+   "script": "merge_gpt2.py",
+   "needs": [
+    "codi_gpt2_ckpt/pytorch_model.bin",
+    "gpt2_base/config.json"
+   ],
+   "outputs": {
+    "merged_bf16.safetensors": "a7571a1cf8d439fceb56a51d83596c2ad83e50d60738de163d81bf6e0f15035f",
+    "prj.pt": "31dba0cbded4fe9c5d0574058924d8b56b7fe69982d694c6d4bc861d1ae19eb9"
+   }
+  }
+ ]
+}

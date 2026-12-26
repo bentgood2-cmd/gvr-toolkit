@@ -1,0 +1,11 @@
+# What the reproduction kit was tested with (Python 3.13, CPU only). Older versions may work; these are the ones checked.
+torch==2.15.0
+numpy==2.5.3
+scikit-learn==1.9.1
+transformers==5.27.1     # A22/A23 analyses build the Coconut runner; the model re-runs
+safetensors==0.8.0
+pandas==3.0.5            # reads codi/gsm8k_test.parquet
+pyarrow==26.0.1
+spacy==3.8.21            # A18 only, with en_core_web_sm 3.8.0:
+#   pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+huggingface_hub==2.7.0   # downloads

@@ -50,6 +50,9 @@ python3 harness/verify_manifests.py                                        # che
 python3 harness/score6.py heldout7 results/model_table3.pt table3 m6        # reproduce the final round (~3 min, CPU)
 ```
 
+Rounds A7–A31 ran on released models in a workspace at `/home/claude`. To check their freezes and re-run their held-out
+analyses from the stored model outputs, see [`reproduce/REPRODUCE.md`](reproduce/REPRODUCE.md).
+
 ## Layout
 
 | Path | What it is |
