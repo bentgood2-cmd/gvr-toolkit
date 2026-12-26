@@ -17,6 +17,11 @@ A pre-registered testbed asks one question that can be settled: when a model nee
   not started when this snapshot was taken (24 December 2026). Publishing it here gives the locked plan a public
   timestamp before that run.
 
+- **Round M1** (`studies/m1/`, pre-registered, on Qwen2.5-3B-Instruct): the testbed's erasure failed its positive control
+  on fresh questions (5/53), while the same words erased across all layers passed it (39/53). That edit then found the
+  answer depending on the unnamed bridge in 25 of 26 questions. The gpt-oss study keeps its locked edit; this suggests
+  its use tests may be uninterpretable, and that a separate all-layer round would be needed.
+
 ## What you see
 
 - **Active mind** (green) talks to you. Each column is one word being chosen, from early layers at the bottom to the

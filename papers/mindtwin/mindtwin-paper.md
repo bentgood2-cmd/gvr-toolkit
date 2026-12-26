@@ -2,7 +2,7 @@
 
 Dec 26, 2026 · Brett Goodwin · Archon Systems Division
 
-**Abstract.** Reading a language model's intermediate states while it writes is easy; knowing whether a reading means anything is not. mindtwin is a local monitor, built on llama.cpp, that shows each word being chosen layer by layer through a logit lens and keeps a dormant copy of the model (a "twin") on the same weights. The twin can be rewound to any word, edited at one layer (a word's readout direction removed or pushed in), and compared with its own unedited run and with four random edits of the same size. A third copy that has seen only an empty conversation can receive one state from the active model ("mirror"), to test whether that state alone carries the next word. The design follows the generate–verify–repair rule of our neuralese translator: a reading counts only when an intervention confirms it against matched controls. We report three kinds of evidence. **Instrument checks:** on a random-weight model that exercises every tensor and code path of gpt-oss, all 24/24 engine and 30/30 probe checks pass, including an untouched twin that reproduces the active model exactly and edits that never change what the active model says. **Operating characteristics:** on simulated models where the truth is known, the frozen analysis of our pre-registered testbed wrongly supported a prediction in 2.1–4.1 % of simulated models with no effect, found an effect of one noise unit in 95.2–100.0 % of them with 43 scored questions, and told real use from mere word similarity where the simpler comparison could not. **A first run on a trained model:** on Qwen2.5-3B-Instruct, the engine ran unchanged, but the model answered only 12/21 practice questions under its best pre-registered style, below the 60 % gate, so the pre-registered run stopped before measuring, as designed. Run anyway as exploration, the instrument checks held on every question (21/21), bridges were readable (6/12, against 20 % by chance) and one late state carried the answer (6/6). The positive control for erasure failed (5/12), so the chance-level effect of erasing the bridge (2/12) is uninformative. The confirmatory study, on gpt-oss-20b with 51 held-back two-hop questions, is locked by hash and has not been run; this paper makes no claim about that model.
+**Abstract.** Reading a language model's intermediate states while it writes is easy; knowing whether a reading means anything is not. mindtwin is a local monitor, built on llama.cpp, that shows each word being chosen layer by layer through a logit lens and keeps a dormant copy of the model (a "twin") on the same weights. The twin can be rewound to any word, edited at one layer (a word's readout direction removed or pushed in), and compared with its own unedited run and with four random edits of the same size. A third copy that has seen only an empty conversation can receive one state from the active model ("mirror"), to test whether that state alone carries the next word. The design follows the generate–verify–repair rule of our neuralese translator: a reading counts only when an intervention confirms it against matched controls. We report three kinds of evidence. **Instrument checks:** on a random-weight model that exercises every tensor and code path of gpt-oss, all 24/24 engine and 30/30 probe checks pass, including an untouched twin that reproduces the active model exactly and edits that never change what the active model says. **Operating characteristics:** on simulated models where the truth is known, the frozen analysis of our pre-registered testbed wrongly supported a prediction in 2.1–4.1 % of simulated models with no effect, found an effect of one noise unit in 95.2–100.0 % of them with 43 scored questions, and told real use from mere word similarity where the simpler comparison could not. **A first run on a trained model:** on Qwen2.5-3B-Instruct, the engine ran unchanged, but the model answered only 12/21 practice questions under its best pre-registered style, below the 60 % gate, so the pre-registered run stopped before measuring, as designed. Run anyway as exploration, the instrument checks held on every question (21/21), bridges were readable (6/12, against 20 % by chance) and one late state carried the answer (6/6). The positive control for erasure failed (5/12), so the chance-level effect of erasing the bridge (2/12) is uninformative. **A pre-registered follow-up (round M1) repaired this:** erasing the same word directions across all layers instead of the first two thirds passed the positive control on 39/53 fresh held-out questions, and then erasing the unnamed bridge hurt the answer more than every decoy on 25/26 and more than it hurt copying the answer word on 24/26; all six of its predictions were supported, though most of the two-hop questions come from one relation type. The confirmatory study, on gpt-oss-20b with 51 held-back two-hop questions, is locked by hash and has not been run; this paper makes no claim about that model.
 
 ## 1. Introduction
 
@@ -19,6 +19,7 @@ The contributions are:
 3. **A pre-registered testbed** (§5) for hidden middle steps in two-hop questions, with instrument checks that gate the confirmatory run, decoy comparisons, a similarity control and a measurement of the live tool's own false-alarm rate.
 4. **The testbed's operating characteristics** (§6), measured by feeding its frozen analysis simulated models where the truth is known.
 5. **A first run on a trained model** (§7): the practice questions on Qwen2.5-3B-Instruct. The pre-registered gate stopped it; the exploratory rerun shows the instrument checks holding and the erasure's positive control failing.
+6. **A pre-registered repair** (§7.4, round M1): a stronger erasure, chosen on the practice questions and tested once on 58 new ones, passes the positive control and shows the answer depending on the unnamed bridge.
 
 ## 2. Related work
 
@@ -149,7 +150,7 @@ Two checks matter for interpretation. First, when erasing the bridge harms *any*
 
 The simulator is favourable in one respect: its noise is independent between questions and between measurements, while real questions share words, layers and a tokenizer. The power figures are therefore upper bounds for effects of the stated size, not predictions of what the confirm run will show.
 
-## 7. Exploratory run on a trained model
+## 7. Runs on a trained model
 
 ### 7.1 Model
 
@@ -196,9 +197,44 @@ Because the gate stopped the pre-registered run before any measurement, the same
 
 *Figure 1. Exploratory practice-set run on Qwen2.5-3B-Instruct (12 scored questions). Left: how much more strongly the bridge reads in its own question than its mean as a decoy, at each watched layer of the erasure band (layers 1–24). Right: share of answers whose first token a mirror from that layer reproduces in the blank twin.*
 
+### 7.4 Round M1: a stronger erasure (pre-registered)
+
+The failed positive control raised a question the locked engine could answer without any change: does a stronger edit pass it? Round M1 (`mindtwin/studies/m1/`) was pre-registered and frozen before any measurement, and pushed to GitHub before its held-out run. It compared four edits made through the engine's existing erase command:
+
+- **E0**, the testbed's edit: the word's forms, layers 0–23 of 36.
+- **E1**: the same words, all layers.
+- **E2**: the forms plus up to 16 nearest neighbours in the model's readout space, layers 0–23.
+- **E3**: the neighbourhood across all layers.
+
+Neighbourhoods were frozen in advance and left out any token that spells the answer or names another word in the same comparison. The practice questions chose the edit with the highest positive-control rate. That was E1 (14/18 against 3/18 for E0), so no prediction was amended. The edit was then tested once on 58 new questions: languages via capitals, Spanish number words, and new chemical-element and young-animal items. None of them shares a bridge with the gpt-oss study.
+
+*Table 7. Round M1, held-out questions (run once). 56 of 58 questions had a single-token bridge; 53 one-hop and 26 two-hop answers were right. The edit selected on the practice questions was E1.*
+
+| ID | Prediction | Held-out | 95 % Wilson interval | Line | Verdict |
+|---|---|---|---|---|---|
+| R1 | The testbed's edit (E0) fails the positive control | 5/53 (9 %) | 4–20 % | under 50 % | SUPPORTED |
+| R2 | The selected edit (E1) passes the positive control | 39/53 (74 %) | 60–84 % | over 50 % | SUPPORTED |
+| R3 | The strongest edit (E3) hurts the named bridge's answer more than E0 does | 50/53 (94 %) | 85–98 % | over 50 % | SUPPORTED |
+| R4 | Under E1, erasing the bridge hurts the two-hop answer more than every decoy | 25/26 (96 %) | 81–99 % | over 20 % | SUPPORTED |
+| R5 | Under E1, erasing the bridge hurts the two-hop answer more than copying it | 24/26 (92 %) | 76–98 % | over 50 % | SUPPORTED |
+| R6 | Lens reproduces the output and a sham edit changes nothing | 26/26 (100 %) | 87–100 % | over 80 % | SUPPORTED |
+
+*Table 8. All four edits. Positive control and use compare the bridge with its four decoys under the same edit (chance 20 %); the last column compares the two-hop harm with the harm to copying the answer word.*
+
+| Edit | Positive control, practice | Positive control, held-out | Use, held-out | Two-hop above copy, held-out |
+|---|---|---|---|---|
+| E0: forms, layers 0–23 | 3/18 | 5/53 | 5/26 | 13/26 |
+| E1: forms, all layers | 14/18 | 39/53 | 25/26 | 24/26 |
+| E2: + neighbours, layers 0–23 | 6/18 | 10/53 | 8/26 | 15/26 |
+| E3: + neighbours, all layers | 12/18 | 33/53 | 23/26 | 26/26 |
+
+All six predictions were supported. The testbed's edit failed the positive control on fresh questions too (5/53). E1 passed it (39/53), so by the reading rule the use tests can be read. Erasing the unnamed bridge with E1 hurt the two-hop answer more than every decoy in 25/26 questions (chance 20 %), with a median harm of 1.59 nats against 0.025 for the most harmful decoy. It hurt the two-hop answer more than copying the same answer word in 24/26. That rules out the simplest direct effect, since edits in the last third can act almost directly on the output: on languages, erasing "Portugal" cost the two-hop answer a median 0.76 nats and left copying "Portuguese" untouched.
+
+What mattered was reaching the last third of the layers. Adding neighbours made the edit larger but less specific, because erased neighbourhoods also hurt when applied to decoys. The result has a clear limit: 19 of the 26 scored two-hop questions are languages via capitals, so the use finding is mostly about one relation type, although the other 7 went the same way. On this model, the answer depends on a state aligned with the bridge's readout direction, and that dependence sits at least partly late in the network, consistent with late first-hop resolution [12]. Round M1's report is `mindtwin/studies/m1/REPORT_M1.md`.
+
 ## 8. Status of the confirmatory study
 
-The confirmatory run on gpt-oss-20b (OpenAI's 24-layer mixture-of-experts open-weight model [14]; 20.9 B parameters, 3.6 B active per token) has not started. The model does not fit in the memory of the machine used for this paper; it runs on the author's laptop, where the monitor has been used informally. The last dev run there stopped at the accuracy gate, which led to Amendment 2; no dev run under Amendment 2 had been reported when this paper was written. Publishing the locked plan before that run is part of the design: anyone can check that the predictions, the analysis and the held-back questions are the ones hashed on 24 December 2026.
+The confirmatory run on gpt-oss-20b (OpenAI's 24-layer mixture-of-experts open-weight model [14]; 20.9 B parameters, 3.6 B active per token) has not started. The model does not fit in the memory of the machine used for this paper; it runs on the author's laptop, where the monitor has been used informally. The last dev run there stopped at the accuracy gate, which led to Amendment 2; no dev run under Amendment 2 had been reported when this paper was written. Publishing the locked plan before that run is part of the design: anyone can check that the predictions, the analysis and the held-back questions are the ones hashed on 24 December 2026. Round M1 (§7.4) suggests its erasure may be too weak to read P2 and P3; that is a prediction about the locked study, not a change to it.
 
 ## 9. Discussion
 
@@ -208,9 +244,9 @@ The confirmatory run on gpt-oss-20b (OpenAI's 24-layer mixture-of-experts open-w
 
 **Generality.** The engine reads any llama.cpp model with RMS normalisation and an unembedding matrix; gpt-oss and Qwen2 have been run. Quantisation (MXFP4 experts in gpt-oss, Q4_K_M in the Qwen run) changes the states being read, and the lens is applied to the quantised model as it runs.
 
-**What the exploratory run teaches.** Three things in §7 bear on the confirm run. First, I3 is pre-registered as an instrument check, but only I1 and I2 gate the confirm run. If the positive control fails on gpt-oss as it did on Qwen, the erasure cannot be shown to work, and P2 and P3 say nothing either way, whatever their verdicts. We commit now, before that run, to reporting them as uninterpretable in that case; the locked verdict rule itself is unchanged. Second, P5's line can be met by a mirror from one watched layer before the last, which is a low bar; the layer at which mirrors start to succeed (Figure 1) is the more informative number and will be reported with it. Third, harm measured as a drop in log-probability saturates when the model is already certain of its answer. A stronger edit, such as erasing a learned subspace [10], would test use more sharply, but it would be a new study, not this one.
+**What the exploratory run teaches.** Three things in §7 bear on the confirm run. First, I3 is pre-registered as an instrument check, but only I1 and I2 gate the confirm run. If the positive control fails on gpt-oss as it did on Qwen, the erasure cannot be shown to work, and P2 and P3 say nothing either way, whatever their verdicts. We commit now, before that run, to reporting them as uninterpretable in that case; the locked verdict rule itself is unchanged. Second, P5's line can be met by a mirror from one watched layer before the last, which is a low bar; the layer at which mirrors start to succeed (Figure 1) is the more informative number and will be reported with it. Third, the testbed's erasure band stops at two thirds of the depth. On Qwen this edit failed its positive control on both practice and fresh questions, while the same words erased across all layers passed it and detected the bridge's use (§7.4). If the same holds for gpt-oss, the locked study's I3 will fail and its P2 and P3 will be uninterpretable. It should still be run as registered, and a separate pre-registered gpt-oss round with the all-layer edit would answer the question it cannot.
 
-**Limitations.** One author wrote the instrument, the questions, the predictions and the analysis. The question set is small and covers five relation types. The simulator in §6 has independent Gaussian noise and no correlation between questions, so real data can be less favourable than its power estimates. The exploratory run uses a different model, the practice questions (which also chose how the questions are put), 12 scored questions, and a switch that bypasses the pre-registered gate. The confirmatory study has not been run.
+**Limitations.** One author wrote the instrument, the questions, the predictions and the analysis. The question set is small and covers five relation types. The simulator in §6 has independent Gaussian noise and no correlation between questions, so real data can be less favourable than its power estimates. The exploratory run uses a different model, the practice questions (which also chose how the questions are put), 12 scored questions, and a switch that bypasses the pre-registered gate. Round M1 used the same small model, and its use result rests mostly on one relation type. The confirmatory study has not been run.
 
 ## 10. Relation to generate–verify–repair
 
@@ -277,6 +313,11 @@ mindtwin/testbed dev --home /tmp/q --model qwen2.5-3b-instruct-q4_k_m.gguf
 mindtwin/testbed dev --any-accuracy --home /tmp/q2 --model qwen2.5-3b-instruct-q4_k_m.gguf
 cp /tmp/q2/results/dev.jsonl papers/mindtwin/data/qwen2.5-3b-dev.jsonl
 python3 papers/mindtwin/analyse_dev.py
+
+# Tables 7-8: round M1 (pre-registration and order in mindtwin/studies/m1/PREREG_M1.md)
+python3 mindtwin/studies/m1/run_m1.py dev     $H/build/engine qwen2.5-3b-instruct-q4_k_m.gguf
+python3 mindtwin/studies/m1/run_m1.py heldout $H/build/engine qwen2.5-3b-instruct-q4_k_m.gguf
+python3 mindtwin/studies/m1/analyse_m1.py
 
 # This paper (fills every number from the files above, then renders the PDF) and its checks
 python3 papers/mindtwin/build_paper.py

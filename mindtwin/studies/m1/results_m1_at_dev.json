@@ -1,0 +1,143 @@
+{
+ "dev": {
+  "counts": {
+   "ran": 21,
+   "one_right": 18,
+   "two_right": 12,
+   "copy_right": 21
+  },
+  "positive_control": {
+   "E0": {
+    "k": 3,
+    "n": 18,
+    "lo": 0.0584,
+    "hi": 0.3922,
+    "line": 0.5,
+    "over": true,
+    "verdict": "CONTRADICTED"
+   },
+   "E1": {
+    "k": 14,
+    "n": 18,
+    "lo": 0.5479,
+    "hi": 0.91,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   "E2": {
+    "k": 6,
+    "n": 18,
+    "lo": 0.1628,
+    "hi": 0.5625,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 12,
+    "n": 18,
+    "lo": 0.4375,
+    "hi": 0.8372,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   }
+  },
+  "use": {
+   "E0": {
+    "k": 2,
+    "n": 12,
+    "lo": 0.047,
+    "hi": 0.448,
+    "line": 0.2,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E1": {
+    "k": 9,
+    "n": 12,
+    "lo": 0.4677,
+    "hi": 0.9111,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   "E2": {
+    "k": 5,
+    "n": 12,
+    "lo": 0.1933,
+    "hi": 0.6805,
+    "line": 0.2,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 9,
+    "n": 12,
+    "lo": 0.4677,
+    "hi": 0.9111,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   }
+  },
+  "spec": {
+   "E0": {
+    "k": 4,
+    "n": 12,
+    "lo": 0.1381,
+    "hi": 0.6094,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E1": {
+    "k": 8,
+    "n": 12,
+    "lo": 0.3906,
+    "hi": 0.8619,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E2": {
+    "k": 7,
+    "n": 12,
+    "lo": 0.3195,
+    "hi": 0.8067,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 8,
+    "n": 12,
+    "lo": 0.3906,
+    "hi": 0.8619,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   }
+  },
+  "selected": "E1",
+  "medians": {
+   "E0": [
+    0.0,
+    7.62939453125e-05
+   ],
+   "E1": [
+    0.014478683471679688,
+    0.03959083557128906
+   ],
+   "E2": [
+    0.0009765625,
+    0.08372688293457031
+   ],
+   "E3": [
+    0.2963981628417969,
+    0.15371322631835938
+   ]
+  }
+ }
+}

@@ -1,6 +1,7 @@
 """Build mindtwin-paper.md and its PDF from paper_source.md and the data behind every number.
 
 Placeholders {{name}} in paper_source.md are filled from sim_results.json (simulate.py), dev_results.json (analyse_dev.py),
+../../mindtwin/studies/m1/results_m1.json and results_m1_heldout.jsonl (round M1),
 data/qwen2.5-3b-dev-gate.log (the pre-registered practice run that the accuracy gate stopped) and
 data/tests_tiny_model.log. The build stops if any placeholder is left unfilled. Rendering follows the neuralese-translator
 paper's build (Markdown to HTML, then Chrome headless to A4 PDF). Usage: python3 build_paper.py
@@ -105,6 +106,40 @@ sc = [q for q in DEV['per_question'] if q['scored']]
 V['dev_tiny'] = str(sum(abs(q['drop']) < .01 for q in sc))
 V['dev_neg'] = str(sum(q['drop'] < 0 for q in sc))
 V['dev_excluded'] = '; '.join(f'{n} {w}' for w, n in DEV['excluded'].items())
+
+# ------------------------------------------------------------------ round M1
+import importlib.machinery, importlib.util, statistics
+M1D = HERE.parent.parent / 'mindtwin' / 'studies' / 'm1'
+M1 = json.load(open(M1D / 'results_m1.json'))
+_l = importlib.machinery.SourceFileLoader('tb', str(HERE.parent.parent / 'mindtwin' / 'testbed'))
+tb = importlib.util.module_from_spec(importlib.util.spec_from_loader('tb', _l)); _l.exec_module(tb)
+_h, m1rows = tb.read_rows(str(M1D / 'results_m1_heldout.jsonl'))
+m1q = {q['id']: q for q in json.load(open(M1D / 'questions_m1.json'))}
+H1 = M1['heldout']
+for p_ in H1['predictions']:
+    V[f"m1_{p_['id']}"] = f"{p_['k']}/{p_['n']}"
+sel = M1['dev']['selected']
+two = [(i, m) for i, m in m1rows.items() if m['two']['right']]
+V['m1_two_n'] = str(len(two))
+V['m1_lang_n'] = str(sum(m1q[i]['group'] == 'languages' for i, _ in two))
+V['m1_small_n'] = str(sum(m1q[i]['group'] != 'languages' for i, _ in two))
+V['m1_med_bridge'] = f"{statistics.median(m['two']['harm'][sel][0] for _, m in two):.2f}"
+V['m1_med_decoy'] = f"{statistics.median(max(m['two']['harm'][sel][1:]) for _, m in two):.3f}"
+V['m1_lang_med'] = f"{statistics.median(m['two']['harm'][sel][0] for i, m in two if m1q[i]['group'] == 'languages'):.2f}"
+rows = ['| ID | Prediction | Held-out | 95 % Wilson interval | Line | Verdict |', '|---|---|---|---|---|---|']
+for p_ in H1['predictions']:
+    rows.append(f"| {p_['id']} | {p_['text']} | {p_['k']}/{p_['n']} ({100 * p_['k'] / p_['n']:.0f} %) | {100 * p_['lo']:.0f}–{100 * p_['hi']:.0f} % | "
+                f"{'over' if p_['over'] else 'under'} {100 * p_['line']:.0f} % | {p_['verdict']} |")
+V['M1_TABLE'] = (f"*Table 7. Round M1, held-out questions (run once). {H1['counts']['ran']} of {len(m1q)} questions had a single-token bridge; "
+                 f"{H1['counts']['one_right']} one-hop and {H1['counts']['two_right']} two-hop answers were right. The edit selected on the practice "
+                 f"questions was {sel}.*\n\n" + '\n'.join(rows))
+rows = ['| Edit | Positive control, practice | Positive control, held-out | Use, held-out | Two-hop above copy, held-out |', '|---|---|---|---|---|']
+names = {'E0': 'E0: forms, layers 0–23', 'E1': 'E1: forms, all layers', 'E2': 'E2: + neighbours, layers 0–23', 'E3': 'E3: + neighbours, all layers'}
+for E in ('E0', 'E1', 'E2', 'E3'):
+    d, h = M1['dev']['positive_control'][E], H1['all_edits'][E]
+    rows.append(f"| {names[E]} | {d['k']}/{d['n']} | {h['positive_control']['k']}/{h['positive_control']['n']} | {h['use']['k']}/{h['use']['n']} | {h['spec']['k']}/{h['spec']['n']} |")
+V['M1_EDITS'] = ('*Table 8. All four edits. Positive control and use compare the bridge with its four decoys under the same edit (chance 20 %); '
+                 'the last column compares the two-hop harm with the harm to copying the answer word.*\n\n' + '\n'.join(rows))
 
 # ------------------------------------------------------------------ tests
 blocks = dict(re.findall(r'### (\w+)\n(.*?)(?=\n### |\Z)', TESTS, re.S))
