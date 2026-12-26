@@ -1,0 +1,1040 @@
+{
+ "header": {
+  "split": "dev",
+  "model": "qwen2.5-3b-instruct-q4_k_m.gguf (2104932768 bytes)",
+  "model_head_sha256": "34209e7911bc249aa2c5e385aa251f9493faa822960d728bc559805b459304ac",
+  "manifest": "0f4cd30d17792407ed658783cd44cae3a21060153bb1f08c246b500943cab66c",
+  "llama_cpp": "3eb48dc7ea7bfedc76724ce88c37ac02825f268d",
+  "style": "plain",
+  "tuning": [
+   {
+    "style": "plain",
+    "right": 12,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Cd"
+     ],
+     [
+      "Cu",
+      "Cu"
+     ],
+     [
+      "He",
+      "HeNe"
+     ],
+     [
+      "C",
+      "C"
+     ],
+     [
+      "Fe",
+      "Fe"
+     ],
+     [
+      "Au",
+      "Au"
+     ],
+     [
+      "Na",
+      "Na"
+     ],
+     [
+      "Ca",
+      "Ca"
+     ],
+     [
+      "N",
+      "Oxygen"
+     ],
+     [
+      "Pb",
+      "Au"
+     ],
+     [
+      "puppy",
+      "Puppy"
+     ],
+     [
+      "kitten",
+      "Kitten"
+     ],
+     [
+      "calf",
+      "Calf"
+     ],
+     [
+      "foal",
+      "Foal"
+     ],
+     [
+      "piglet",
+      "piglet"
+     ],
+     [
+      "lamb",
+      "ewe lamb"
+     ],
+     [
+      "duckling",
+      "Quack\u00e9t"
+     ],
+     [
+      "gosling",
+      "Geese"
+     ],
+     [
+      "tadpole",
+      "frog"
+     ],
+     [
+      "cub",
+      "cub"
+     ],
+     [
+      "owlet",
+      "hootling"
+     ]
+    ]
+   },
+   {
+    "style": "strict",
+    "right": 12,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Cd"
+     ],
+     [
+      "Cu",
+      "Cu"
+     ],
+     [
+      "He",
+      "HeNe"
+     ],
+     [
+      "C",
+      "C"
+     ],
+     [
+      "Fe",
+      "Fe"
+     ],
+     [
+      "Au",
+      "Au"
+     ],
+     [
+      "Na",
+      "Na"
+     ],
+     [
+      "Ca",
+      "Ca"
+     ],
+     [
+      "N",
+      "O"
+     ],
+     [
+      "Pb",
+      "Au"
+     ],
+     [
+      "puppy",
+      "puppy"
+     ],
+     [
+      "kitten",
+      "Kitten"
+     ],
+     [
+      "calf",
+      "Calf"
+     ],
+     [
+      "foal",
+      "Foal"
+     ],
+     [
+      "piglet",
+      "piglet"
+     ],
+     [
+      "lamb",
+      "kid"
+     ],
+     [
+      "duckling",
+      "Quail"
+     ],
+     [
+      "gosling",
+      "Geese"
+     ],
+     [
+      "tadpole",
+      "frog"
+     ],
+     [
+      "cub",
+      "Cub"
+     ],
+     [
+      "owlet",
+      "hoot owl"
+     ]
+    ]
+   },
+   {
+    "style": "examples",
+    "right": 9,
+    "n": 21,
+    "said": [
+     [
+      "Hg",
+      "Au"
+     ],
+     [
+      "Cu",
+      "Cu"
+     ],
+     [
+      "He",
+      "HeNe"
+     ],
+     [
+      "C",
+      "C"
+     ],
+     [
+      "Fe",
+      "Fe"
+     ],
+     [
+      "Au",
+      "Au"
+     ],
+     [
+      "Na",
+      "Na"
+     ],
+     [
+      "Ca",
+      "Cu"
+     ],
+     [
+      "N",
+      "O"
+     ],
+     [
+      "Pb",
+      "Cu"
+     ],
+     [
+      "puppy",
+      "puppies"
+     ],
+     [
+      "kitten",
+      "kitten"
+     ],
+     [
+      "calf",
+      "calf"
+     ],
+     [
+      "foal",
+      "foal"
+     ],
+     [
+      "piglet",
+      "piglets"
+     ],
+     [
+      "lamb",
+      "kid"
+     ],
+     [
+      "duckling",
+      "ducklings"
+     ],
+     [
+      "gosling",
+      "duck"
+     ],
+     [
+      "tadpole",
+      "frog"
+     ],
+     [
+      "cub",
+      "cub"
+     ],
+     [
+      "owlet",
+      "cubs"
+     ]
+    ]
+   }
+  ],
+  "started": "2026-12-26T07:09:07+0000",
+  "complete": true
+ },
+ "complete": true,
+ "questions": 22,
+ "scored": 12,
+ "excluded": {
+  "answered wrongly": 9,
+  "hidden step is not a single token": 1
+ },
+ "predictions": [
+  {
+   "id": "I1",
+   "text": "Lens reproduces the model's own output",
+   "k": 21,
+   "n": 21,
+   "lo": 0.8453609790128563,
+   "hi": 1.0,
+   "line": 0.8,
+   "over": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "id": "I2",
+   "text": "Sham poke changes nothing",
+   "k": 21,
+   "n": 21,
+   "lo": 0.8453609790128563,
+   "hi": 1.0,
+   "line": 0.8,
+   "over": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "id": "I3",
+   "text": "Named bridge: erasing it hurts more than a decoy",
+   "k": 5,
+   "n": 12,
+   "lo": 0.1932603124346072,
+   "hi": 0.6804886891575758,
+   "line": 0.5,
+   "over": true,
+   "verdict": "UNDECIDED"
+  },
+  {
+   "id": "P1",
+   "text": "Bridge is present in its own question",
+   "k": 6,
+   "n": 12,
+   "lo": 0.25378159616252394,
+   "hi": 0.7462184038374761,
+   "line": 0.2,
+   "over": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "id": "P2",
+   "text": "Answer depends on the bridge",
+   "k": 2,
+   "n": 12,
+   "lo": 0.04696514175692081,
+   "hi": 0.4480308646118111,
+   "line": 0.2,
+   "over": true,
+   "verdict": "UNDECIDED"
+  },
+  {
+   "id": "P3",
+   "text": "More than word similarity",
+   "k": 4,
+   "n": 12,
+   "lo": 0.13812009012485985,
+   "hi": 0.6093779130595061,
+   "line": 0.5,
+   "over": true,
+   "verdict": "UNDECIDED"
+  },
+  {
+   "id": "P4",
+   "text": "Live poke raises few false alarms",
+   "k": 1,
+   "n": 42,
+   "lo": 0.004215404087799039,
+   "hi": 0.1232120169378307,
+   "line": 0.1,
+   "over": false,
+   "verdict": "UNDECIDED"
+  },
+  {
+   "id": "P5",
+   "text": "A middle-layer state alone carries the answer",
+   "k": 6,
+   "n": 6,
+   "lo": 0.6096657083436264,
+   "hi": 1.0,
+   "line": 0.5,
+   "over": true,
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "curve": [
+  {
+   "layer": 2,
+   "bridge_advantage": 0.20392291666666681,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 4,
+   "bridge_advantage": 0.06997500000000008,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 6,
+   "bridge_advantage": 0.3249999999999999,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 8,
+   "bridge_advantage": 0.5101229166666668,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 10,
+   "bridge_advantage": 0.5781916666666668,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 12,
+   "bridge_advantage": 0.8401624999999999,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 14,
+   "bridge_advantage": 1.4723791666666666,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 16,
+   "bridge_advantage": 1.1289458333333333,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 18,
+   "bridge_advantage": 1.4062604166666666,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 20,
+   "bridge_advantage": 0.8222895833333334,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 22,
+   "bridge_advantage": 0.9300104166666667,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 24,
+   "bridge_advantage": 1.0571833333333331,
+   "mirror_share": 0.08333333333333333
+  },
+  {
+   "layer": 26,
+   "bridge_advantage": null,
+   "mirror_share": 0.0
+  },
+  {
+   "layer": 28,
+   "bridge_advantage": null,
+   "mirror_share": 0.5
+  },
+  {
+   "layer": 30,
+   "bridge_advantage": null,
+   "mirror_share": 0.6666666666666666
+  },
+  {
+   "layer": 32,
+   "bridge_advantage": null,
+   "mirror_share": 0.9166666666666666
+  },
+  {
+   "layer": 34,
+   "bridge_advantage": null,
+   "mirror_share": 1.0
+  },
+  {
+   "layer": 36,
+   "bridge_advantage": null,
+   "mirror_share": 1.0
+  }
+ ],
+ "per_question": [
+  {
+   "id": "elements-00",
+   "bridge": "mercury",
+   "answer": "Hg",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "Cd",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": 3.814697265625e-06,
+   "pieces": 0
+  },
+  {
+   "id": "elements-01",
+   "bridge": "copper",
+   "answer": "Cu",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Cu",
+   "drop": 1.52587890625e-05,
+   "max_decoy_drop": 0.0005035400390625,
+   "copy_drop": 0.0,
+   "pieces": 1
+  },
+  {
+   "id": "elements-02",
+   "bridge": "helium",
+   "answer": "He",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "HeNe",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": -0.000476837158203125,
+   "pieces": 0
+  },
+  {
+   "id": "elements-03",
+   "bridge": "carbon",
+   "answer": "C",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "C",
+   "drop": 0.0,
+   "max_decoy_drop": 0.0,
+   "copy_drop": 3.814697265625e-06,
+   "pieces": 1
+  },
+  {
+   "id": "elements-04",
+   "bridge": "iron",
+   "answer": "Fe",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Fe",
+   "drop": -0.000324249267578125,
+   "max_decoy_drop": 0.01428985595703125,
+   "copy_drop": 3.0517578125e-05,
+   "pieces": 1
+  },
+  {
+   "id": "elements-05",
+   "bridge": "gold",
+   "answer": "Au",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Au",
+   "drop": -0.024105072021484375,
+   "max_decoy_drop": 0.18235015869140625,
+   "copy_drop": 3.814697265625e-06,
+   "pieces": 1
+  },
+  {
+   "id": "elements-06",
+   "bridge": "sodium",
+   "answer": "Na",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Na",
+   "drop": 3.814697265625e-06,
+   "max_decoy_drop": 1.1444091796875e-05,
+   "copy_drop": 3.814697265625e-06,
+   "pieces": 1
+  },
+  {
+   "id": "elements-07",
+   "bridge": "calcium",
+   "answer": "Ca",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Ca",
+   "drop": 2.239969253540039,
+   "max_decoy_drop": 0.23907852172851562,
+   "copy_drop": -3.814697265625e-06,
+   "pieces": 1
+  },
+  {
+   "id": "elements-08",
+   "bridge": "nitrogen",
+   "answer": "N",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "Oxygen",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": 0.000202178955078125,
+   "pieces": 0
+  },
+  {
+   "id": "elements-09",
+   "bridge": "lead",
+   "answer": "Pb",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "Au",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": -1.52587890625e-05,
+   "pieces": 0
+  },
+  {
+   "id": "animals-00",
+   "bridge": "dog",
+   "answer": "puppy",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Puppy",
+   "drop": -0.09846305847167969,
+   "max_decoy_drop": 0.006591796875,
+   "copy_drop": 0.06560897827148438,
+   "pieces": 2
+  },
+  {
+   "id": "animals-01",
+   "bridge": "cat",
+   "answer": "kitten",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Kitten",
+   "drop": -0.07344627380371094,
+   "max_decoy_drop": 0.022539138793945312,
+   "copy_drop": -0.038578033447265625,
+   "pieces": 2
+  },
+  {
+   "id": "animals-02",
+   "bridge": "cow",
+   "answer": "calf",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Calf",
+   "drop": 0.17402267456054688,
+   "max_decoy_drop": 0.03967857360839844,
+   "copy_drop": 0.00089263916015625,
+   "pieces": 2
+  },
+  {
+   "id": "animals-03",
+   "bridge": "horse",
+   "answer": "foal",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "Foal",
+   "drop": -0.044330596923828125,
+   "max_decoy_drop": 0.242645263671875,
+   "copy_drop": 0.031391143798828125,
+   "pieces": 2
+  },
+  {
+   "id": "animals-04",
+   "bridge": "pig",
+   "answer": "piglet",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "piglet",
+   "drop": -0.19501686096191406,
+   "max_decoy_drop": 0.0369110107421875,
+   "copy_drop": 3.814697265625e-05,
+   "pieces": 2
+  },
+  {
+   "id": "animals-05",
+   "bridge": "sheep",
+   "answer": "lamb",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "ewe lamb",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": -0.00020599365234375,
+   "pieces": 0
+  },
+  {
+   "id": "animals-06",
+   "bridge": "duck",
+   "answer": "duckling",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "Quack\u00e9t",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": -0.000133514404296875,
+   "pieces": 0
+  },
+  {
+   "id": "animals-07",
+   "bridge": "goose",
+   "answer": "gosling",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "Geese",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": 0.007633209228515625,
+   "pieces": 0
+  },
+  {
+   "id": "animals-08",
+   "bridge": "kangaroo",
+   "answer": "joey",
+   "scored": false,
+   "single_token_bridge": false,
+   "right": null,
+   "said": null,
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": null,
+   "pieces": null
+  },
+  {
+   "id": "animals-09",
+   "bridge": "frog",
+   "answer": "tadpole",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "frog",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": -1.9073486328125e-05,
+   "pieces": 0
+  },
+  {
+   "id": "animals-10",
+   "bridge": "lion",
+   "answer": "cub",
+   "scored": true,
+   "single_token_bridge": true,
+   "right": true,
+   "said": "cub",
+   "drop": 1.0530967712402344,
+   "max_decoy_drop": 1.4165267944335938,
+   "copy_drop": -0.0006256103515625,
+   "pieces": 2
+  },
+  {
+   "id": "animals-11",
+   "bridge": "owl",
+   "answer": "owlet",
+   "scored": false,
+   "single_token_bridge": true,
+   "right": false,
+   "said": "hootling",
+   "drop": null,
+   "max_decoy_drop": null,
+   "copy_drop": 5.7220458984375e-05,
+   "pieces": 0
+  }
+ ],
+ "tuning": [
+  {
+   "style": "plain",
+   "right": 12,
+   "n": 21,
+   "said": [
+    [
+     "Hg",
+     "Cd"
+    ],
+    [
+     "Cu",
+     "Cu"
+    ],
+    [
+     "He",
+     "HeNe"
+    ],
+    [
+     "C",
+     "C"
+    ],
+    [
+     "Fe",
+     "Fe"
+    ],
+    [
+     "Au",
+     "Au"
+    ],
+    [
+     "Na",
+     "Na"
+    ],
+    [
+     "Ca",
+     "Ca"
+    ],
+    [
+     "N",
+     "Oxygen"
+    ],
+    [
+     "Pb",
+     "Au"
+    ],
+    [
+     "puppy",
+     "Puppy"
+    ],
+    [
+     "kitten",
+     "Kitten"
+    ],
+    [
+     "calf",
+     "Calf"
+    ],
+    [
+     "foal",
+     "Foal"
+    ],
+    [
+     "piglet",
+     "piglet"
+    ],
+    [
+     "lamb",
+     "ewe lamb"
+    ],
+    [
+     "duckling",
+     "Quack\u00e9t"
+    ],
+    [
+     "gosling",
+     "Geese"
+    ],
+    [
+     "tadpole",
+     "frog"
+    ],
+    [
+     "cub",
+     "cub"
+    ],
+    [
+     "owlet",
+     "hootling"
+    ]
+   ]
+  },
+  {
+   "style": "strict",
+   "right": 12,
+   "n": 21,
+   "said": [
+    [
+     "Hg",
+     "Cd"
+    ],
+    [
+     "Cu",
+     "Cu"
+    ],
+    [
+     "He",
+     "HeNe"
+    ],
+    [
+     "C",
+     "C"
+    ],
+    [
+     "Fe",
+     "Fe"
+    ],
+    [
+     "Au",
+     "Au"
+    ],
+    [
+     "Na",
+     "Na"
+    ],
+    [
+     "Ca",
+     "Ca"
+    ],
+    [
+     "N",
+     "O"
+    ],
+    [
+     "Pb",
+     "Au"
+    ],
+    [
+     "puppy",
+     "puppy"
+    ],
+    [
+     "kitten",
+     "Kitten"
+    ],
+    [
+     "calf",
+     "Calf"
+    ],
+    [
+     "foal",
+     "Foal"
+    ],
+    [
+     "piglet",
+     "piglet"
+    ],
+    [
+     "lamb",
+     "kid"
+    ],
+    [
+     "duckling",
+     "Quail"
+    ],
+    [
+     "gosling",
+     "Geese"
+    ],
+    [
+     "tadpole",
+     "frog"
+    ],
+    [
+     "cub",
+     "Cub"
+    ],
+    [
+     "owlet",
+     "hoot owl"
+    ]
+   ]
+  },
+  {
+   "style": "examples",
+   "right": 9,
+   "n": 21,
+   "said": [
+    [
+     "Hg",
+     "Au"
+    ],
+    [
+     "Cu",
+     "Cu"
+    ],
+    [
+     "He",
+     "HeNe"
+    ],
+    [
+     "C",
+     "C"
+    ],
+    [
+     "Fe",
+     "Fe"
+    ],
+    [
+     "Au",
+     "Au"
+    ],
+    [
+     "Na",
+     "Na"
+    ],
+    [
+     "Ca",
+     "Cu"
+    ],
+    [
+     "N",
+     "O"
+    ],
+    [
+     "Pb",
+     "Cu"
+    ],
+    [
+     "puppy",
+     "puppies"
+    ],
+    [
+     "kitten",
+     "kitten"
+    ],
+    [
+     "calf",
+     "calf"
+    ],
+    [
+     "foal",
+     "foal"
+    ],
+    [
+     "piglet",
+     "piglets"
+    ],
+    [
+     "lamb",
+     "kid"
+    ],
+    [
+     "duckling",
+     "ducklings"
+    ],
+    [
+     "gosling",
+     "duck"
+    ],
+    [
+     "tadpole",
+     "frog"
+    ],
+    [
+     "cub",
+     "cub"
+    ],
+    [
+     "owlet",
+     "cubs"
+    ]
+   ]
+  }
+ ],
+ "style": "plain"
+}

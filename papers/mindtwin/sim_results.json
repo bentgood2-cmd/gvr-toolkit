@@ -1,0 +1,604 @@
+{
+ "seeds": 1000,
+ "questions": {
+  "full": 51,
+  "half": 27
+ },
+ "sweeps": [
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0,
+   "SUPPORTED": 0.028,
+   "CONTRADICTED": 0.015,
+   "UNDECIDED": 0.957,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0.25,
+   "SUPPORTED": 0.389,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.611,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0.5,
+   "SUPPORTED": 0.905,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.095,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 1,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 2,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0,
+   "SUPPORTED": 0.021,
+   "CONTRADICTED": 0.016,
+   "UNDECIDED": 0.963,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0.25,
+   "SUPPORTED": 0.176,
+   "CONTRADICTED": 0.001,
+   "UNDECIDED": 0.823,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0.5,
+   "SUPPORTED": 0.583,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.417,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 1,
+   "SUPPORTED": 0.991,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.009,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 2,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0,
+   "SUPPORTED": 0.024,
+   "CONTRADICTED": 0.022,
+   "UNDECIDED": 0.954,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0.25,
+   "SUPPORTED": 0.149,
+   "CONTRADICTED": 0.002,
+   "UNDECIDED": 0.849,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0.5,
+   "SUPPORTED": 0.443,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.557,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 1,
+   "SUPPORTED": 0.952,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.048,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 2,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.02,
+   "SUPPORTED": 0.949,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.051,
+   "n_median": 102
+  },
+  {
+   "set": "full",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.05,
+   "SUPPORTED": 0.403,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.597,
+   "n_median": 102
+  },
+  {
+   "set": "full",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.1,
+   "SUPPORTED": 0.027,
+   "CONTRADICTED": 0.021,
+   "UNDECIDED": 0.952,
+   "n_median": 102
+  },
+  {
+   "set": "full",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.2,
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 0.833,
+   "UNDECIDED": 0.167,
+   "n_median": 102
+  },
+  {
+   "set": "full",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.3,
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 0.998,
+   "UNDECIDED": 0.002,
+   "n_median": 102
+  },
+  {
+   "set": "full",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.3,
+   "SUPPORTED": 0.949,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.051,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.6,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.9,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0,
+   "SUPPORTED": 0.028,
+   "CONTRADICTED": 0.016,
+   "UNDECIDED": 0.956,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0.25,
+   "SUPPORTED": 0.236,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.764,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 0.5,
+   "SUPPORTED": 0.682,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.318,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 1,
+   "SUPPORTED": 0.994,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.006,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 2,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P1",
+   "knob": "present",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0,
+   "SUPPORTED": 0.026,
+   "CONTRADICTED": 0.006,
+   "UNDECIDED": 0.968,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0.25,
+   "SUPPORTED": 0.144,
+   "CONTRADICTED": 0.002,
+   "UNDECIDED": 0.854,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 0.5,
+   "SUPPORTED": 0.371,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.629,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 1,
+   "SUPPORTED": 0.881,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.119,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 2,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "knob": "used",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0,
+   "SUPPORTED": 0.041,
+   "CONTRADICTED": 0.015,
+   "UNDECIDED": 0.944,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0.25,
+   "SUPPORTED": 0.113,
+   "CONTRADICTED": 0.004,
+   "UNDECIDED": 0.883,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 0.5,
+   "SUPPORTED": 0.261,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.739,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 1,
+   "SUPPORTED": 0.748,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.252,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 2,
+   "SUPPORTED": 0.999,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.001,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "knob": "used",
+   "effect": 4,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.02,
+   "SUPPORTED": 0.7,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.3,
+   "n_median": 54
+  },
+  {
+   "set": "half",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.05,
+   "SUPPORTED": 0.242,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.758,
+   "n_median": 54
+  },
+  {
+   "set": "half",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.1,
+   "SUPPORTED": 0.018,
+   "CONTRADICTED": 0.032,
+   "UNDECIDED": 0.95,
+   "n_median": 54
+  },
+  {
+   "set": "half",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.2,
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 0.671,
+   "UNDECIDED": 0.329,
+   "n_median": 54
+  },
+  {
+   "set": "half",
+   "pred": "P4",
+   "knob": "alarms",
+   "effect": 0.3,
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 0.986,
+   "UNDECIDED": 0.014,
+   "n_median": 54
+  },
+  {
+   "set": "half",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.3,
+   "SUPPORTED": 0.735,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.265,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.6,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P5",
+   "knob": "mirror",
+   "effect": 0.9,
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  }
+ ],
+ "checks": [
+  {
+   "set": "full",
+   "pred": "P2",
+   "condition": "similarity only (similar=4)",
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "P3",
+   "condition": "similarity only (similar=4)",
+   "SUPPORTED": 0.024,
+   "CONTRADICTED": 0.022,
+   "UNDECIDED": 0.954,
+   "n_median": 43
+  },
+  {
+   "set": "full",
+   "pred": "I1",
+   "condition": "broken lens",
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 1.0,
+   "UNDECIDED": 0.0,
+   "n_median": 51
+  },
+  {
+   "set": "full",
+   "pred": "I1",
+   "condition": "working lens",
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 51
+  },
+  {
+   "set": "half",
+   "pred": "P2",
+   "condition": "similarity only (similar=4)",
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "P3",
+   "condition": "similarity only (similar=4)",
+   "SUPPORTED": 0.041,
+   "CONTRADICTED": 0.015,
+   "UNDECIDED": 0.944,
+   "n_median": 23
+  },
+  {
+   "set": "half",
+   "pred": "I1",
+   "condition": "broken lens",
+   "SUPPORTED": 0.0,
+   "CONTRADICTED": 1.0,
+   "UNDECIDED": 0.0,
+   "n_median": 27
+  },
+  {
+   "set": "half",
+   "pred": "I1",
+   "condition": "working lens",
+   "SUPPORTED": 1.0,
+   "CONTRADICTED": 0.0,
+   "UNDECIDED": 0.0,
+   "n_median": 27
+  }
+ ],
+ "seconds": 393
+}

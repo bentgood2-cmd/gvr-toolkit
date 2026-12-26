@@ -135,5 +135,6 @@ reasoning as text.
 | `CMakeLists.txt` | Builds the engine against a llama.cpp checkout |
 | `tests/` | The tests above |
 
+Paper: [`papers/mindtwin/`](../papers/mindtwin/mindtwin-paper.md) ([PDF](../papers/mindtwin/mindtwin-paper.pdf)).
 Changes: [`CHANGELOG.md`](CHANGELOG.md). Third-party software: [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 Licence: as the rest of the repository ([`LICENSE`](../LICENSE)).
