@@ -2,6 +2,15 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.33.0 — Paper restructured
+- The paper's abstract is cut from about 1,400 to about 450 words. §6 now gives the findings by theme (toy-model translation,
+  released-model translation, what the translations reveal, monitors) with three summary tables (S1–S3) drawn from the results file;
+  the thirty-two round reports move, unchanged, to Appendix D (D.n is round An), and cross-references are updated.
+- Two discussion paragraphs on the later findings (monitors follow how a model writes its thoughts; translation explains failures but
+  does not fix them). One overclaim caught while writing the new abstract (that every planted wrong gloss was rejected on the toy
+  models; one off-by-one gloss was accepted in A26) was corrected before release, and the checker now verifies the corrected claim.
+- Checker: 29 new checks on the synthesis tables and the abstract's ranges.
+
 ## 0.32.0 — Amendment 31: CoLaR on GSM-Plus
 - `colar_gsmplus/`: A28's adapter with A25's GSM-Plus frame; thresholds set from earlier rounds only (development checked the pipeline).
 - Held-out (100 seeds × numerical substitution + critical thinking, run once): accuracy 44% on answerable items; within-stratum AUROC

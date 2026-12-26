@@ -193,7 +193,7 @@ if 'A10' in RD:
                          K5=a['identified_orig']['pct'] >= 85, K6=a['decoys_rejected_orig']['pct'] >= 95, K7=a['invariance_given_change_orig']['pct'] >= 80)
     prim = {q['id']: q['verdict'] == 'confirmed' for q in R['predictions'] if q['round'] == 'A10'}
     n += 1
-    if orig_verdicts != prim: fails.append('A10: original rule does not give the same verdicts as the amended rule (claimed in §6.12 and §9)')
+    if orig_verdicts != prim: fails.append('A10: original rule does not give the same verdicts as the amended rule (claimed in Appendix D.10 and §9)')
 
 # ---- A11: occurrence-level twins ----
 if 'A11' in RD:
@@ -206,7 +206,7 @@ if 'A11' in RD:
     need(paper, f"the same {a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']} glosses miss under A10's rule", label='A11 misses')
     n += 1
     if a['concept_precision_tierR_a10rule']['n'] - a['concept_precision_tierR_a10rule']['k'] != a['concept_precision_tierR']['n'] - a['concept_precision_tierR']['k']:
-        fails.append('A11: miss count differs under the A10 rule (claimed equal in §6.13)')
+        fails.append('A11: miss count differs under the A10 rule (claimed equal in Appendix D.11)')
 
 # ---- A12: route validity ----
 if 'A12' in RD:
@@ -539,6 +539,46 @@ if 'A31' in RD:
     need(paper, f"nearly so for CoLaR ({x31['auroc_answerable_vs_ct']:.2f}). With selective answering, Coconut still answered 57% of them and CoLaR {p(x31['ct_answered'])}%", label='A31 limitation')
     n += 1
     if x31['ct_correct'] != 0: fails.append('A31: an unanswerable item was scored correct')
+
+# ---- synthesis (§6.1–6.4) and abstract ranges ----
+if all(k in RD for k in ('A12', 'A13', 'A21', 'A28', 'A29', 'A30', 'A31', 'A25', 'A23', 'A22', 'A16', 'A15', 'A26')):
+    def fs(x): return f"{p(x)}% ({kn(x)})"
+    TRs = [('A12', 'CODI-Llama-3.2-1B', 'distillation', 'GSM8k'), ('A13', 'CODI-GPT2', 'distillation', 'GSM8k'), ('A21', 'Coconut', 'curriculum', 'GSM8k'),
+           ('A28', 'CoLaR', 'compression', 'GSM8k'), ('A29', 'CoLaR', 'compression', 'SVAMP'), ('A30', 'CoLaR, speed 5', 'compression', 'GSM8k')]
+    for r, m, t, d in TRs:
+        need(paper, f"| {r} | {m} ({t}) | {d} | {fs(RD[r]['accuracy'])} | {fs(RD[r]['identified'])} | {fs(RD[r]['decoys_rejected'])} | {fs(RD[r]['problems_tierC'])} |", label=f'Table S1 {r}')
+        n += 1
+        if RD[r]['identified']['k'] != RD[r]['identified']['n'] or RD[r]['decoys_rejected']['k'] != RD[r]['decoys_rejected']['n']:
+            fails.append(f'Table S1 {r}: the text says every unit identified and every decoy rejected')
+    g16, l16 = RD['A16']['gpt2'], RD['A16']['llama']
+    DIs = [('A16', 'CODI-GPT2', g16['distractor_units_wrong'], g16['distractor_units_right'], g16['distractor_fisher_p']),
+           ('A16', 'CODI-Llama-3.2-1B', l16['distractor_units_wrong'], l16['distractor_units_right'], l16['distractor_fisher_p']),
+           ('A23', 'Coconut', RD['A23']['distractor_wrong'], RD['A23']['distractor_right'], RD['A23']['distractor_fisher_p']),
+           ('A29', 'CoLaR', RD['A29']['distractor_wrong'], RD['A29']['distractor_right'], RD['A29']['distractor_fisher_p'])]
+    for r, m, w, ri, pv in DIs:
+        need(paper, f"| {r} | {m} | {fs(w)} | {fs(ri)} | {pv:.1e} |", label=f'Table S2 {m}')
+    def rg(xs): return f"{round(min(xs))}–{round(max(xs))}%"
+    need(paper, f"computed with a number the question never needed {rg([x[2]['pct'] for x in DIs])} of the time, against {rg([x[3]['pct'] for x in DIs])} on right answers", label='abstract distractor ranges')
+    need(paper, f"verified thoughts on {rg([RD[r]['problems_tierC']['pct'] for r, *_ in TRs])} of correctly answered problems", label='abstract coverage range')
+    a25s = RD['A25']
+    MOs = [('A15', 'CODI-GPT2', 'GSM8k', 'v2', f"{RD['A15']['strat_auroc_v2_steps']:.4f}", '—', '—'),
+           ('A22', 'Coconut', 'GSM8k', 'c2', f"{RD['A22']['strat_auc_c2_steps']:.4f}", '—', '—'),
+           ('A23', 'Coconut', 'SVAMP', 'c2', f"{RD['A23']['strat_auc_c2_steps']:.4f}", '—', '—'),
+           ('A28', 'CoLaR', 'GSM8k', 'c2', f"{RD['A28']['strat_c2']:.4f}", f"{RD['A28']['strat_v2']:.4f}", '—'),
+           ('A29', 'CoLaR', 'SVAMP', 'c2', f"{RD['A29']['strat_c2']:.4f}", f"{RD['A29']['strat_v2']:.4f}", f"{p(RD['A29']['acc_answered'])}% / {p(RD['A29']['acc_abstained'])}%"),
+           ('A25', 'Coconut', 'GSM-Plus', 'c2', f"{a25s['coconut']['strat_c2']:.4f}", f"{a25s['coconut']['strat_v2']:.4f}", f"{p(a25s['coconut']['acc_answered'])}% / {p(a25s['coconut']['acc_abstained'])}%"),
+           ('A25', 'CODI-GPT2', 'GSM-Plus', 'v2', f"{a25s['codi_gpt2']['strat_v2']:.4f}", f"{a25s['codi_gpt2']['strat_c2']:.4f}", f"{p(a25s['codi_gpt2']['acc_answered'])}% / {p(a25s['codi_gpt2']['acc_abstained'])}%"),
+           ('A31', 'CoLaR', 'GSM-Plus', 'c2', f"{RD['A31']['strat_c2']:.4f}", f"{RD['A31']['strat_v2']:.4f}", f"{p(RD['A31']['acc_answered'])}% / {p(RD['A31']['acc_abstained'])}%")]
+    for r, m, d, o, a, b, sel in MOs:
+        need(paper, f"| {r} | {m} | {d} | {o} | {a} | {b} | {sel} |", label=f'Table S3 {r} {m} {d}')
+    n += 1
+    if not (a25s['coconut']['strat_c2'] > a25s['coconut']['strat_v2'] and a25s['codi_gpt2']['strat_v2'] > a25s['codi_gpt2']['strat_c2']):
+        fails.append("§6.4 says each model's own monitor beat the other's on GSM-Plus")
+    need(paper, f"An operand-aware measure, defined after that failure and tested on fresh data, accepted {fs(RD['A29']['concept_operand_aware'])} of them", label='§6.2 operand-aware')
+    m8 = RD['A26']['m8']
+    n += 1
+    if not (m8['precision']['n'] - m8['precision']['k'] == 1 and m8['faults']['off_by_one']['n'] - m8['faults']['off_by_one']['k'] == 1):
+        fails.append('abstract: one false acceptance and one planted wrong gloss since A5 (M8) does not match A26')
 
 # ---- model accuracy range (§3.1) ----
 accs = [a0['accuracy'], a1['accuracy'], a2['m3']['accuracy'], a3['accuracy'], a4['accuracy']] + ([RD['A6']['accuracy']] if 'A6' in RD else [])

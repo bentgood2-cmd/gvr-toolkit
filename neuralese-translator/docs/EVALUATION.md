@@ -66,7 +66,7 @@ With the final verifier, 17,875 of 17,875 accepted glosses on four models were c
 
 ## A7–A8: the released model
 
-See [`../codi/README.md`](../codi/README.md) and §6.9–6.10 of the paper. Both rounds use each problem's reference solution
+See [`../codi/README.md`](../codi/README.md) and Appendix D.7–D.8 of the paper. Both rounds use each problem's reference solution
 as the readout, so they test causal faithfulness of readable values, not translation of unknown content. A7 found that
 latents copied from other problems rarely carry their value; A8 found that latents from a minimally edited twin of the
 same problem do (78% with every carrier thought swapped), so CODI uses its values but stores them redundantly and encodes
