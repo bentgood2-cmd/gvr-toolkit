@@ -1,0 +1,356 @@
+{
+ "dev": {
+  "counts": {
+   "ran": 21,
+   "one_right": 18,
+   "two_right": 12,
+   "copy_right": 21
+  },
+  "positive_control": {
+   "E0": {
+    "k": 3,
+    "n": 18,
+    "lo": 0.0584,
+    "hi": 0.3922,
+    "line": 0.5,
+    "over": true,
+    "verdict": "CONTRADICTED"
+   },
+   "E1": {
+    "k": 14,
+    "n": 18,
+    "lo": 0.5479,
+    "hi": 0.91,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   "E2": {
+    "k": 6,
+    "n": 18,
+    "lo": 0.1628,
+    "hi": 0.5625,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 12,
+    "n": 18,
+    "lo": 0.4375,
+    "hi": 0.8372,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   }
+  },
+  "use": {
+   "E0": {
+    "k": 2,
+    "n": 12,
+    "lo": 0.047,
+    "hi": 0.448,
+    "line": 0.2,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E1": {
+    "k": 9,
+    "n": 12,
+    "lo": 0.4677,
+    "hi": 0.9111,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   "E2": {
+    "k": 5,
+    "n": 12,
+    "lo": 0.1933,
+    "hi": 0.6805,
+    "line": 0.2,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 9,
+    "n": 12,
+    "lo": 0.4677,
+    "hi": 0.9111,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   }
+  },
+  "spec": {
+   "E0": {
+    "k": 4,
+    "n": 12,
+    "lo": 0.1381,
+    "hi": 0.6094,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E1": {
+    "k": 8,
+    "n": 12,
+    "lo": 0.3906,
+    "hi": 0.8619,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E2": {
+    "k": 7,
+    "n": 12,
+    "lo": 0.3195,
+    "hi": 0.8067,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   },
+   "E3": {
+    "k": 8,
+    "n": 12,
+    "lo": 0.3906,
+    "hi": 0.8619,
+    "line": 0.5,
+    "over": true,
+    "verdict": "UNDECIDED"
+   }
+  },
+  "selected": "E1",
+  "medians": {
+   "E0": [
+    0.0,
+    7.62939453125e-05
+   ],
+   "E1": [
+    0.014478683471679688,
+    0.03959083557128906
+   ],
+   "E2": [
+    0.0009765625,
+    0.08372688293457031
+   ],
+   "E3": [
+    0.2963981628417969,
+    0.15371322631835938
+   ]
+  }
+ },
+ "heldout": {
+  "counts": {
+   "ran": 56,
+   "one_right": 53,
+   "two_right": 26,
+   "copy_right": 56
+  },
+  "predictions": [
+   {
+    "id": "R1",
+    "text": "The testbed's edit (E0) fails the positive control",
+    "k": 5,
+    "n": 53,
+    "lo": 0.041,
+    "hi": 0.2025,
+    "line": 0.5,
+    "over": false,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "R2",
+    "text": "The selected edit (E1) passes the positive control",
+    "k": 39,
+    "n": 53,
+    "lo": 0.6042,
+    "hi": 0.8356,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "R3",
+    "text": "The strongest edit (E3) hurts the named bridge's answer more than E0 does",
+    "k": 50,
+    "n": 53,
+    "lo": 0.8463,
+    "hi": 0.9806,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "R4",
+    "text": "Under E1, erasing the bridge hurts the two-hop answer more than every decoy",
+    "k": 25,
+    "n": 26,
+    "lo": 0.8111,
+    "hi": 0.9932,
+    "line": 0.2,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "R5",
+    "text": "Under E1, erasing the bridge hurts the two-hop answer more than copying it",
+    "k": 24,
+    "n": 26,
+    "lo": 0.7586,
+    "hi": 0.9786,
+    "line": 0.5,
+    "over": true,
+    "verdict": "SUPPORTED"
+   },
+   {
+    "id": "R6",
+    "text": "Lens reproduces the output and a sham edit changes nothing",
+    "k": 26,
+    "n": 26,
+    "lo": 0.8713,
+    "hi": 1.0,
+    "line": 0.8,
+    "over": true,
+    "verdict": "SUPPORTED"
+   }
+  ],
+  "all_edits": {
+   "E0": {
+    "positive_control": {
+     "k": 5,
+     "n": 53,
+     "lo": 0.041,
+     "hi": 0.2025,
+     "line": 0.5,
+     "over": true,
+     "verdict": "CONTRADICTED"
+    },
+    "use": {
+     "k": 5,
+     "n": 26,
+     "lo": 0.0851,
+     "hi": 0.3788,
+     "line": 0.2,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "spec": {
+     "k": 13,
+     "n": 26,
+     "lo": 0.3206,
+     "hi": 0.6794,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    }
+   },
+   "E1": {
+    "positive_control": {
+     "k": 39,
+     "n": 53,
+     "lo": 0.6042,
+     "hi": 0.8356,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "use": {
+     "k": 25,
+     "n": 26,
+     "lo": 0.8111,
+     "hi": 0.9932,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 24,
+     "n": 26,
+     "lo": 0.7586,
+     "hi": 0.9786,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    }
+   },
+   "E2": {
+    "positive_control": {
+     "k": 10,
+     "n": 53,
+     "lo": 0.1059,
+     "hi": 0.3136,
+     "line": 0.5,
+     "over": true,
+     "verdict": "CONTRADICTED"
+    },
+    "use": {
+     "k": 8,
+     "n": 26,
+     "lo": 0.165,
+     "hi": 0.4999,
+     "line": 0.2,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "spec": {
+     "k": 15,
+     "n": 26,
+     "lo": 0.3895,
+     "hi": 0.7446,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    }
+   },
+   "E3": {
+    "positive_control": {
+     "k": 33,
+     "n": 53,
+     "lo": 0.4881,
+     "hi": 0.7406,
+     "line": 0.5,
+     "over": true,
+     "verdict": "UNDECIDED"
+    },
+    "use": {
+     "k": 23,
+     "n": 26,
+     "lo": 0.7102,
+     "hi": 0.96,
+     "line": 0.2,
+     "over": true,
+     "verdict": "SUPPORTED"
+    },
+    "spec": {
+     "k": 26,
+     "n": 26,
+     "lo": 0.8713,
+     "hi": 1.0,
+     "line": 0.5,
+     "over": true,
+     "verdict": "SUPPORTED"
+    }
+   }
+  },
+  "medians": {
+   "E0": [
+    3.814697265625e-06,
+    0.000583648681640625
+   ],
+   "E1": [
+    0.07842636108398438,
+    0.0011749267578125
+   ],
+   "E2": [
+    3.814697265625e-06,
+    0.000934600830078125
+   ],
+   "E3": [
+    0.5886325836181641,
+    0.023389816284179688
+   ]
+  },
+  "interpretable": true
+ }
+}

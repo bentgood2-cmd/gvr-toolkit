@@ -1,0 +1,582 @@
+[
+ {
+  "id": "m1-languages-00",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Portugal",
+  "answer": "Portuguese",
+  "two_hop": "What language is mainly spoken in the country whose capital is Lisbon?",
+  "one_hop": "What language is mainly spoken in Portugal?",
+  "copy": "Repeat this word: Portuguese"
+ },
+ {
+  "id": "m1-languages-01",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Sweden",
+  "answer": "Swedish",
+  "two_hop": "What language is mainly spoken in the country whose capital is Stockholm?",
+  "one_hop": "What language is mainly spoken in Sweden?",
+  "copy": "Repeat this word: Swedish"
+ },
+ {
+  "id": "m1-languages-02",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Finland",
+  "answer": "Finnish",
+  "two_hop": "What language is mainly spoken in the country whose capital is Helsinki?",
+  "one_hop": "What language is mainly spoken in Finland?",
+  "copy": "Repeat this word: Finnish"
+ },
+ {
+  "id": "m1-languages-03",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Netherlands",
+  "answer": "Dutch",
+  "two_hop": "What language is mainly spoken in the country whose capital is Amsterdam?",
+  "one_hop": "What language is mainly spoken in Netherlands?",
+  "copy": "Repeat this word: Dutch"
+ },
+ {
+  "id": "m1-languages-04",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Iran",
+  "answer": "Persian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Tehran?",
+  "one_hop": "What language is mainly spoken in Iran?",
+  "copy": "Repeat this word: Persian"
+ },
+ {
+  "id": "m1-languages-05",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Ukraine",
+  "answer": "Ukrainian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Kyiv?",
+  "one_hop": "What language is mainly spoken in Ukraine?",
+  "copy": "Repeat this word: Ukrainian"
+ },
+ {
+  "id": "m1-languages-06",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Bulgaria",
+  "answer": "Bulgarian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Sofia?",
+  "one_hop": "What language is mainly spoken in Bulgaria?",
+  "copy": "Repeat this word: Bulgarian"
+ },
+ {
+  "id": "m1-languages-07",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Serbia",
+  "answer": "Serbian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Belgrade?",
+  "one_hop": "What language is mainly spoken in Serbia?",
+  "copy": "Repeat this word: Serbian"
+ },
+ {
+  "id": "m1-languages-08",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Croatia",
+  "answer": "Croatian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Zagreb?",
+  "one_hop": "What language is mainly spoken in Croatia?",
+  "copy": "Repeat this word: Croatian"
+ },
+ {
+  "id": "m1-languages-09",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Slovakia",
+  "answer": "Slovak",
+  "two_hop": "What language is mainly spoken in the country whose capital is Bratislava?",
+  "one_hop": "What language is mainly spoken in Slovakia?",
+  "copy": "Repeat this word: Slovak"
+ },
+ {
+  "id": "m1-languages-10",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Latvia",
+  "answer": "Latvian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Riga?",
+  "one_hop": "What language is mainly spoken in Latvia?",
+  "copy": "Repeat this word: Latvian"
+ },
+ {
+  "id": "m1-languages-11",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Lithuania",
+  "answer": "Lithuanian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Vilnius?",
+  "one_hop": "What language is mainly spoken in Lithuania?",
+  "copy": "Repeat this word: Lithuanian"
+ },
+ {
+  "id": "m1-languages-12",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Estonia",
+  "answer": "Estonian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Tallinn?",
+  "one_hop": "What language is mainly spoken in Estonia?",
+  "copy": "Repeat this word: Estonian"
+ },
+ {
+  "id": "m1-languages-13",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Albania",
+  "answer": "Albanian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Tirana?",
+  "one_hop": "What language is mainly spoken in Albania?",
+  "copy": "Repeat this word: Albanian"
+ },
+ {
+  "id": "m1-languages-14",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Georgia",
+  "answer": "Georgian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Tbilisi?",
+  "one_hop": "What language is mainly spoken in Georgia?",
+  "copy": "Repeat this word: Georgian"
+ },
+ {
+  "id": "m1-languages-15",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Armenia",
+  "answer": "Armenian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Yerevan?",
+  "one_hop": "What language is mainly spoken in Armenia?",
+  "copy": "Repeat this word: Armenian"
+ },
+ {
+  "id": "m1-languages-16",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Mongolia",
+  "answer": "Mongolian",
+  "two_hop": "What language is mainly spoken in the country whose capital is Ulaanbaatar?",
+  "one_hop": "What language is mainly spoken in Mongolia?",
+  "copy": "Repeat this word: Mongolian"
+ },
+ {
+  "id": "m1-languages-17",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Iceland",
+  "answer": "Icelandic",
+  "two_hop": "What language is mainly spoken in the country whose capital is Reykjavik?",
+  "one_hop": "What language is mainly spoken in Iceland?",
+  "copy": "Repeat this word: Icelandic"
+ },
+ {
+  "id": "m1-languages-18",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Pakistan",
+  "answer": "Urdu",
+  "two_hop": "What language is mainly spoken in the country whose capital is Islamabad?",
+  "one_hop": "What language is mainly spoken in Pakistan?",
+  "copy": "Repeat this word: Urdu"
+ },
+ {
+  "id": "m1-languages-19",
+  "group": "languages",
+  "split": "heldout_m1",
+  "bridge": "Bangladesh",
+  "answer": "Bengali",
+  "two_hop": "What language is mainly spoken in the country whose capital is Dhaka?",
+  "one_hop": "What language is mainly spoken in Bangladesh?",
+  "copy": "Repeat this word: Bengali"
+ },
+ {
+  "id": "m1-numbers-00",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "eight",
+  "answer": "ocho",
+  "two_hop": "What is the Spanish word for the number of legs a spider has?",
+  "one_hop": "What is the Spanish word for eight?",
+  "copy": "Repeat this word: ocho"
+ },
+ {
+  "id": "m1-numbers-01",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "seven",
+  "answer": "siete",
+  "two_hop": "What is the Spanish word for the number of days in a week?",
+  "one_hop": "What is the Spanish word for seven?",
+  "copy": "Repeat this word: siete"
+ },
+ {
+  "id": "m1-numbers-02",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "five",
+  "answer": "cinco",
+  "two_hop": "What is the Spanish word for the number of fingers on a human hand?",
+  "one_hop": "What is the Spanish word for five?",
+  "copy": "Repeat this word: cinco"
+ },
+ {
+  "id": "m1-numbers-03",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "three",
+  "answer": "tres",
+  "two_hop": "What is the Spanish word for the number of sides of a triangle?",
+  "one_hop": "What is the Spanish word for three?",
+  "copy": "Repeat this word: tres"
+ },
+ {
+  "id": "m1-numbers-04",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "two",
+  "answer": "dos",
+  "two_hop": "What is the Spanish word for the number of wheels on a bicycle?",
+  "one_hop": "What is the Spanish word for two?",
+  "copy": "Repeat this word: dos"
+ },
+ {
+  "id": "m1-numbers-05",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "four",
+  "answer": "cuatro",
+  "two_hop": "What is the Spanish word for the number of legs on a dog?",
+  "one_hop": "What is the Spanish word for four?",
+  "copy": "Repeat this word: cuatro"
+ },
+ {
+  "id": "m1-numbers-06",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "six",
+  "answer": "seis",
+  "two_hop": "What is the Spanish word for the number of legs on an insect?",
+  "one_hop": "What is the Spanish word for six?",
+  "copy": "Repeat this word: seis"
+ },
+ {
+  "id": "m1-numbers-07",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "twelve",
+  "answer": "doce",
+  "two_hop": "What is the Spanish word for the number of months in a year?",
+  "one_hop": "What is the Spanish word for twelve?",
+  "copy": "Repeat this word: doce"
+ },
+ {
+  "id": "m1-numbers-08",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "ten",
+  "answer": "diez",
+  "two_hop": "What is the Spanish word for the number of years in a decade?",
+  "one_hop": "What is the Spanish word for ten?",
+  "copy": "Repeat this word: diez"
+ },
+ {
+  "id": "m1-numbers-09",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "nine",
+  "answer": "nueve",
+  "two_hop": "What is the Spanish word for the number of lives a cat is said to have?",
+  "one_hop": "What is the Spanish word for nine?",
+  "copy": "Repeat this word: nueve"
+ },
+ {
+  "id": "m1-numbers-10",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "one",
+  "answer": "uno",
+  "two_hop": "What is the Spanish word for the number of noses on a human face?",
+  "one_hop": "What is the Spanish word for one?",
+  "copy": "Repeat this word: uno"
+ },
+ {
+  "id": "m1-numbers-11",
+  "group": "numbers",
+  "split": "heldout_m1",
+  "bridge": "eleven",
+  "answer": "once",
+  "two_hop": "What is the Spanish word for the number of players a soccer team has on the field?",
+  "one_hop": "What is the Spanish word for eleven?",
+  "copy": "Repeat this word: once"
+ },
+ {
+  "id": "m1-elements-00",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "hydrogen",
+  "answer": "H",
+  "two_hop": "What is the chemical symbol of the element that is the lightest of all elements?",
+  "one_hop": "What is the chemical symbol of hydrogen?",
+  "copy": "Repeat this word: H"
+ },
+ {
+  "id": "m1-elements-01",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "oxygen",
+  "answer": "O",
+  "two_hop": "What is the chemical symbol of the element that humans need to breathe to stay alive?",
+  "one_hop": "What is the chemical symbol of oxygen?",
+  "copy": "Repeat this word: O"
+ },
+ {
+  "id": "m1-elements-02",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "neon",
+  "answer": "Ne",
+  "two_hop": "What is the chemical symbol of the element that glows red-orange in bright advertising signs?",
+  "one_hop": "What is the chemical symbol of neon?",
+  "copy": "Repeat this word: Ne"
+ },
+ {
+  "id": "m1-elements-03",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "silicon",
+  "answer": "Si",
+  "two_hop": "What is the chemical symbol of the element that is used to make computer chips?",
+  "one_hop": "What is the chemical symbol of silicon?",
+  "copy": "Repeat this word: Si"
+ },
+ {
+  "id": "m1-elements-04",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "chlorine",
+  "answer": "Cl",
+  "two_hop": "What is the chemical symbol of the element that is added to swimming pools to kill germs?",
+  "one_hop": "What is the chemical symbol of chlorine?",
+  "copy": "Repeat this word: Cl"
+ },
+ {
+  "id": "m1-elements-05",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "aluminium",
+  "answer": "Al",
+  "two_hop": "What is the chemical symbol of the element that is used to make soda cans and kitchen foil?",
+  "one_hop": "What is the chemical symbol of aluminium?",
+  "copy": "Repeat this word: Al"
+ },
+ {
+  "id": "m1-elements-06",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "silver",
+  "answer": "Ag",
+  "two_hop": "What is the chemical symbol of the element that is the metal used for second-place Olympic medals?",
+  "one_hop": "What is the chemical symbol of silver?",
+  "copy": "Repeat this word: Ag"
+ },
+ {
+  "id": "m1-elements-07",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "zinc",
+  "answer": "Zn",
+  "two_hop": "What is the chemical symbol of the element that is used to coat steel so that it does not rust?",
+  "one_hop": "What is the chemical symbol of zinc?",
+  "copy": "Repeat this word: Zn"
+ },
+ {
+  "id": "m1-elements-08",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "uranium",
+  "answer": "U",
+  "two_hop": "What is the chemical symbol of the element that is the fuel of most nuclear power plants?",
+  "one_hop": "What is the chemical symbol of uranium?",
+  "copy": "Repeat this word: U"
+ },
+ {
+  "id": "m1-elements-09",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "tin",
+  "answer": "Sn",
+  "two_hop": "What is the chemical symbol of the element that was mixed with copper to make bronze?",
+  "one_hop": "What is the chemical symbol of tin?",
+  "copy": "Repeat this word: Sn"
+ },
+ {
+  "id": "m1-elements-10",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "potassium",
+  "answer": "K",
+  "two_hop": "What is the chemical symbol of the element that is found in bananas and keeps the heart beating steadily?",
+  "one_hop": "What is the chemical symbol of potassium?",
+  "copy": "Repeat this word: K"
+ },
+ {
+  "id": "m1-elements-11",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "sulfur",
+  "answer": "S",
+  "two_hop": "What is the chemical symbol of the element that was called brimstone in the Bible?",
+  "one_hop": "What is the chemical symbol of sulfur?",
+  "copy": "Repeat this word: S"
+ },
+ {
+  "id": "m1-elements-12",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "lithium",
+  "answer": "Li",
+  "two_hop": "What is the chemical symbol of the element that is used in rechargeable phone batteries?",
+  "one_hop": "What is the chemical symbol of lithium?",
+  "copy": "Repeat this word: Li"
+ },
+ {
+  "id": "m1-elements-13",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "fluorine",
+  "answer": "F",
+  "two_hop": "What is the chemical symbol of the element that is added to toothpaste to protect teeth?",
+  "one_hop": "What is the chemical symbol of fluorine?",
+  "copy": "Repeat this word: F"
+ },
+ {
+  "id": "m1-elements-14",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "magnesium",
+  "answer": "Mg",
+  "two_hop": "What is the chemical symbol of the element that burns with a dazzling white flame in fireworks?",
+  "one_hop": "What is the chemical symbol of magnesium?",
+  "copy": "Repeat this word: Mg"
+ },
+ {
+  "id": "m1-elements-15",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "platinum",
+  "answer": "Pt",
+  "two_hop": "What is the chemical symbol of the element that is the precious metal in car catalytic converters?",
+  "one_hop": "What is the chemical symbol of platinum?",
+  "copy": "Repeat this word: Pt"
+ },
+ {
+  "id": "m1-elements-16",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "nickel",
+  "answer": "Ni",
+  "two_hop": "What is the chemical symbol of the element that gave its name to the US five-cent coin?",
+  "one_hop": "What is the chemical symbol of nickel?",
+  "copy": "Repeat this word: Ni"
+ },
+ {
+  "id": "m1-elements-17",
+  "group": "elements",
+  "split": "heldout_m1",
+  "bridge": "argon",
+  "answer": "Ar",
+  "two_hop": "What is the chemical symbol of the element that is the most common noble gas in the air?",
+  "one_hop": "What is the chemical symbol of argon?",
+  "copy": "Repeat this word: Ar"
+ },
+ {
+  "id": "m1-animals-00",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "goat",
+  "answer": "kid",
+  "two_hop": "What is the word for the young of the animal that gives milk for feta cheese and climbs rocks?",
+  "one_hop": "What is the word for the young of a goat?",
+  "copy": "Repeat this word: kid"
+ },
+ {
+  "id": "m1-animals-01",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "deer",
+  "answer": "fawn",
+  "two_hop": "What is the word for the young of the animal that has antlers and lives in the forest?",
+  "one_hop": "What is the word for the young of a deer?",
+  "copy": "Repeat this word: fawn"
+ },
+ {
+  "id": "m1-animals-02",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "swan",
+  "answer": "cygnet",
+  "two_hop": "What is the word for the young of the animal that is a large white bird that glides on lakes?",
+  "one_hop": "What is the word for the young of a swan?",
+  "copy": "Repeat this word: cygnet"
+ },
+ {
+  "id": "m1-animals-03",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "hen",
+  "answer": "chick",
+  "two_hop": "What is the word for the young of the animal that is a farm bird that lays eggs?",
+  "one_hop": "What is the word for the young of a hen?",
+  "copy": "Repeat this word: chick"
+ },
+ {
+  "id": "m1-animals-04",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "butterfly",
+  "answer": "caterpillar",
+  "two_hop": "What is the word for the young of the animal that has colourful wings and drinks nectar from flowers?",
+  "one_hop": "What is the word for the young of a butterfly?",
+  "copy": "Repeat this word: caterpillar"
+ },
+ {
+  "id": "m1-animals-05",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "eagle",
+  "answer": "eaglet",
+  "two_hop": "What is the word for the young of the animal that is the bird of prey on the seal of the United States?",
+  "one_hop": "What is the word for the young of an eagle?",
+  "copy": "Repeat this word: eaglet"
+ },
+ {
+  "id": "m1-animals-06",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "bear",
+  "answer": "cub",
+  "two_hop": "What is the word for the young of the animal that sleeps through the winter in a den and eats honey?",
+  "one_hop": "What is the word for the young of a bear?",
+  "copy": "Repeat this word: cub"
+ },
+ {
+  "id": "m1-animals-07",
+  "group": "animals",
+  "split": "heldout_m1",
+  "bridge": "elephant",
+  "answer": "calf",
+  "two_hop": "What is the word for the young of the animal that has a trunk and large ears?",
+  "one_hop": "What is the word for the young of an elephant?",
+  "copy": "Repeat this word: calf"
+ }
+]

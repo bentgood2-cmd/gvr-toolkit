@@ -77,6 +77,25 @@ dev = json.load(open(os.path.join(HERE, 'dev_results.json')))
 for p in dev['predictions']:
     row = next((r for r in paper.splitlines() if r.startswith(f"| {p['id']} | {p['text']}")), '')
     check(f"Table 6 row {p['id']} shows {p['k']}/{p['n']} and {p['verdict']}", f"{p['k']}/{p['n']}" in row and p['verdict'] in row, row)
+# round M1: verdicts and freezes
+M1D = os.path.join(MT, 'studies', 'm1')
+m1 = json.load(open(os.path.join(M1D, 'results_m1.json')))
+for p in m1['heldout']['predictions']:
+    row = next((r for r in paper.splitlines() if r.startswith(f"| {p['id']} | {p['text']}")), '')
+    check(f"Table 7 row {p['id']} shows {p['k']}/{p['n']} and {p['verdict']}", f"{p['k']}/{p['n']}" in row and p['verdict'] in row, row)
+check('M1 selected edit is E1 as the paper says', m1['dev']['selected'] == 'E1' and 'That was E1' in flat)
+for mf in ('MANIFEST_M1_pre.sha256', 'MANIFEST_M1.sha256'):
+    for line in open(os.path.join(M1D, mf)):
+        h, f = line.split()
+        if mf == 'MANIFEST_M1.sha256' and f == 'results_m1.json':     # rewritten by the held-out analysis; see REPORT_M1.md
+            frozen = os.path.join(M1D, 'results_m1_at_dev.json')
+            check('M1 dev-time results copy matches MANIFEST_M1', sha(frozen) == h)
+            check('M1 dev section unchanged since the freeze', json.load(open(frozen))['dev'] == m1['dev'])
+        else:
+            check(f'M1 freeze {mf}: {f} unchanged', sha(os.path.join(M1D, f)) == h)
+qm1 = json.load(open(os.path.join(M1D, 'questions_m1.json')))
+check('M1 held-out shares no bridge with questions.json', not ({q['bridge'].lower() for q in qm1} & {q['bridge'].lower() for q in Q}))
+has(f'tested once on {len(qm1)} new questions')
 check('no unfilled placeholders', '{{' not in paper)
 check('PDF exists and is newer than the Markdown', os.path.getmtime(os.path.join(HERE, 'mindtwin-paper.pdf')) >= os.path.getmtime(os.path.join(HERE, 'mindtwin-paper.md')) - 1)
 print(f'{n} checks, {bad} failures')

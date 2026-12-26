@@ -1,5 +1,15 @@
 # Changelog
 
+## Round M1 (26 December 2026)
+
+- `studies/m1/`: a pre-registered round on Qwen2.5-3B-Instruct asking whether a stronger erasure passes the positive control
+  that the testbed's erasure failed. Four edits were made through the engine's existing erase command; the practice questions
+  selected E1 (the testbed's words, all layers), and 58 new held-out questions were run once. All six predictions were
+  supported: the testbed's edit failed the positive control (5/53), E1 passed it (39/53), and under E1 erasing the unnamed
+  bridge hurt the answer more than every decoy (25/26) and more than copying the answer word (24/26). Most scored two-hop
+  questions (19/26) are one relation type. See `studies/m1/REPORT_M1.md` and the paper's §7.4.
+- No locked file changed; the gpt-oss study's held-back questions and bridges were not used.
+
 ## Paper (26 December 2026)
 
 - `papers/mindtwin/`: *mindtwin: A Live Layer-by-Layer Monitor with a Dormant Twin for Controlled Interventions, and a
