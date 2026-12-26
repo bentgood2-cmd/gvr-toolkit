@@ -1,7 +1,7 @@
 """Build mindtwin-paper.md and its PDF from paper_source.md and the data behind every number.
 
 Placeholders {{name}} in paper_source.md are filled from sim_results.json (simulate.py), dev_results.json (analyse_dev.py),
-../../mindtwin/studies/m1/results_m1.json and results_m1_heldout.jsonl (round M1),
+../../mindtwin/studies/m1/results_m1.json and results_m1_heldout.jsonl (round M1), and the same files of round M2,
 data/qwen2.5-3b-dev-gate.log (the pre-registered practice run that the accuracy gate stopped) and
 data/tests_tiny_model.log. The build stops if any placeholder is left unfilled. Rendering follows the neuralese-translator
 paper's build (Markdown to HTML, then Chrome headless to A4 PDF). Usage: python3 build_paper.py
@@ -140,6 +140,39 @@ for E in ('E0', 'E1', 'E2', 'E3'):
     rows.append(f"| {names[E]} | {d['k']}/{d['n']} | {h['positive_control']['k']}/{h['positive_control']['n']} | {h['use']['k']}/{h['use']['n']} | {h['spec']['k']}/{h['spec']['n']} |")
 V['M1_EDITS'] = ('*Table 8. All four edits. Positive control and use compare the bridge with its four decoys under the same edit (chance 20 %); '
                  'the last column compares the two-hop harm with the harm to copying the answer word.*\n\n' + '\n'.join(rows))
+
+# ------------------------------------------------------------------ round M2
+M2D = HERE.parent.parent / 'mindtwin' / 'studies' / 'm2'
+M2 = json.load(open(M2D / 'results_m2.json'))
+_h2, m2rows = tb.read_rows(str(M2D / 'results_m2_heldout.jsonl'))
+H2 = M2['heldout']
+for p_ in H2['predictions']:
+    V[f"m2_{p_['id']}"] = f"{p_['k']}/{p_['n']}"
+    V[f"m2_{p_['id']}_v"] = p_['verdict']
+two2 = [(i, m) for i, m in m2rows.items() if m['two']['right']]
+V['m2_two_n'] = str(len(two2))
+V['m2_lang_n'] = str(sum(m1q[i]['group'] == 'languages' for i, _ in two2))
+V['m2_by_group'] = ', '.join(f'{g} {n}' for g, n in H2['two_right_by_group'].items())
+V['m2_style'] = M2['dev']['style']
+for E in ('E0', 'E1', 'E4'):
+    V[f'm2_med_bridge_{E}'] = f"{H2['edits'][E]['median_two_bridge']:.2f}"
+    V[f'm2_med_decoy_{E}'] = f"{H2['edits'][E]['median_two_decoy']:.3f}"
+rows = ['| ID | Prediction | Held-out | 95 % Wilson interval | Line | Verdict |', '|---|---|---|---|---|---|']
+for p_ in H2['predictions']:
+    rows.append(f"| {p_['id']} | {p_['text']} | {p_['k']}/{p_['n']} ({100 * p_['k'] / p_['n']:.0f} %) | {100 * p_['lo']:.0f}–{100 * p_['hi']:.0f} % | "
+                f"{'over' if p_['over'] else 'under'} {100 * p_['line']:.0f} % | {p_['verdict']} |")
+V['M2_TABLE'] = (f"*Table 9. Round M2 on Llama-3.1-8B-Instruct, held-out questions (round M1's, run once on this model). "
+                 f"{H2['counts']['ran']} questions had a single-token bridge; {H2['counts']['one_right']} one-hop and {H2['counts']['two_right']} "
+                 f"two-hop answers were right. The tested edit was fixed in advance (E1).*\n\n" + '\n'.join(rows))
+names2 = {'E0': 'E0: forms, layers 0–20', 'E1': 'E1: forms, all layers', 'E2': 'E2: + neighbours, layers 0–20', 'E3': 'E3: + neighbours, all layers',
+          'E4': 'E4: forms, layers 21–31 only'}
+rows = ['| Edit | Positive control, practice | Positive control, held-out | Use, held-out | Two-hop above copy, held-out |', '|---|---|---|---|---|']
+for E in ('E0', 'E1', 'E2', 'E3', 'E4'):
+    d, h = M2['dev']['edits'][E], H2['edits'][E]
+    rows.append(f"| {names2[E]} | {d['positive_control']['k']}/{d['positive_control']['n']} | {h['positive_control']['k']}/{h['positive_control']['n']} | "
+                f"{h['use']['k']}/{h['use']['n']} | {h['spec']['k']}/{h['spec']['n']} |")
+V['M2_EDITS'] = ('*Table 10. Round M2, all five edits on Llama-3.1-8B-Instruct (32 layers). Comparisons as in Table 8. E2 and E3 can also '
+                 'erase the question\'s clue (for example Lisbon is among Portugal\'s neighbours), so they are reported but not tested.*\n\n' + '\n'.join(rows))
 
 # ------------------------------------------------------------------ tests
 blocks = dict(re.findall(r'### (\w+)\n(.*?)(?=\n### |\Z)', TESTS, re.S))

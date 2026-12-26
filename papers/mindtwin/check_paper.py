@@ -96,6 +96,17 @@ for mf in ('MANIFEST_M1_pre.sha256', 'MANIFEST_M1.sha256'):
 qm1 = json.load(open(os.path.join(M1D, 'questions_m1.json')))
 check('M1 held-out shares no bridge with questions.json', not ({q['bridge'].lower() for q in qm1} & {q['bridge'].lower() for q in Q}))
 has(f'tested once on {len(qm1)} new questions')
+# round M2: verdicts and freezes
+M2D = os.path.join(MT, 'studies', 'm2')
+m2 = json.load(open(os.path.join(M2D, 'results_m2.json')))
+for p in m2['heldout']['predictions']:
+    row = next((r for r in paper.splitlines() if r.startswith(f"| {p['id']} | {p['text']}")), '')
+    check(f"Table 9 row {p['id']} shows {p['k']}/{p['n']} and {p['verdict']}", f"{p['k']}/{p['n']}" in row and p['verdict'] in row, row)
+for mf in ('MANIFEST_M2_pre.sha256', 'MANIFEST_M2.sha256'):
+    for line in open(os.path.join(M2D, mf)):
+        h, f = line.split()
+        check(f'M2 freeze {mf}: {f} unchanged', sha(os.path.join(M2D, f)) == h)
+check('M2 tested edit fixed at E1 in the analysis', "FIXED = 'E1'" in open(os.path.join(M2D, 'analyse_m2.py')).read())
 check('no unfilled placeholders', '{{' not in paper)
 check('PDF exists and is newer than the Markdown', os.path.getmtime(os.path.join(HERE, 'mindtwin-paper.pdf')) >= os.path.getmtime(os.path.join(HERE, 'mindtwin-paper.md')) - 1)
 print(f'{n} checks, {bad} failures')

@@ -1,5 +1,15 @@
 # Changelog
 
+## Round M2 (26 December 2026)
+
+- `studies/m2/`: round M1 replicated on Llama-3.1-8B-Instruct, with the tested edit fixed in advance (E1, all layers) and a
+  last-third-only edit (E4) added. Six of seven predictions supported: the testbed's edit failed the positive control
+  (20/55, narrowly) and E1 passed it (40/55); under E1 the answer depended on the unnamed bridge (24/30), also outside the
+  languages group (10/11); E4 alone did nearly as well (23/30). Undecided: the comparison with copying the answer word
+  (19/29). On this model a bridge's readout direction can overlap its answer's (Portugal and Portuguese), so that control
+  cannot separate use from a direct effect there. See `studies/m2/REPORT_M2.md` and the paper's §7.5.
+- No locked file and no file of round M1 changed.
+
 ## Round M1 (26 December 2026)
 
 - `studies/m1/`: a pre-registered round on Qwen2.5-3B-Instruct asking whether a stronger erasure passes the positive control
