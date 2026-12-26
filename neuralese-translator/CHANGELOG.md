@@ -2,6 +2,20 @@
 
 Each version corresponds to one pre-registered round. Every round's held-out set was run once on frozen code.
 
+## 0.34.0 — Reproduction kit
+- New `reproduce/`: rebuilds the `/home/claude` workspace that rounds A7–A31 were frozen in, from the repository, as copies
+  (`setup_workspace.py`), with datasets and checkpoints pinned to Hugging Face revisions and checked by SHA-256
+  (`layout.json`). `verify_freezes.py` checks all 51 round manifests; `verify_analyses.py` re-runs every held-out analysis
+  from the stored per-problem outputs and compares it with the published result; `in_namespace.sh` runs either one without
+  a real `/home/claude`. See `reproduce/REPRODUCE.md`.
+- Tested from a fresh clone in a private mount namespace with the repository read-only: 25 of 25 held-out analyses identical
+  (one development file differs in a known, printed way), 51 of 51 manifests with all 593 entries verified, both CODI merges
+  reproduce the frozen merged weights, and every download matches its frozen hash.
+- Two corrections to the published record, found by the kit; neither affects a result. `svamp_units/MANIFEST_A17.sha256` was a
+  copy taken 50 seconds before the freeze was completed and lacked 7 of its 26 lines; it is replaced by the frozen manifest
+  (`svamp_units/RUNLOG_A17.md`). A draft of `verify_unique.py` frozen by A27's pre-registration had never been published; it is
+  now in `uniqueness/prereg/`. The paper's §7 counts both (thirty-four defects in all).
+
 ## 0.33.0 — Paper restructured
 - The paper's abstract is cut from about 1,400 to about 450 words. §6 now gives the findings by theme (toy-model translation,
   released-model translation, what the translations reveal, monitors) with three summary tables (S1–S3) drawn from the results file;
