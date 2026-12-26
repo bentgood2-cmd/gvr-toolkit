@@ -1,0 +1,14 @@
+Loading the model...
+Finding how to put the questions so this model just answers...
+  [1/3] plain     12/21 right
+        missed: Hg -> 'Cd', He -> 'HeNe', N -> 'Oxygen', Pb -> 'Au', lamb -> 'ewe lamb', duckling -> 'Quackét', gosling -> 'Geese', tadpole -> 'frog', owlet -> 'hootling'
+  [2/3] strict    12/21 right
+        missed: Hg -> 'Cd', He -> 'HeNe', N -> 'O', Pb -> 'Au', lamb -> 'kid', duckling -> 'Quail', gosling -> 'Geese', tadpole -> 'frog', owlet -> 'hoot owl'
+  [3/3] examples  9/21 right
+        missed: Hg -> 'Au', He -> 'HeNe', Ca -> 'Cu', N -> 'O', Pb -> 'Cu', puppy -> 'puppies', piglet -> 'piglets', lamb -> 'kid', duckling -> 'ducklings', gosling -> 'duck', tadpole -> 'frog', owlet -> 'cubs'
+testbed: only 57% right at best, too few to study. Nothing was saved. Send this output back.
+
+real	5m56.790s
+user	0m0.112s
+sys	0m0.037s
+exit 1

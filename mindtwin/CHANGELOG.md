@@ -1,5 +1,12 @@
 # Changelog
 
+## Paper (26 December 2026)
+
+- `papers/mindtwin/`: *mindtwin: A Live Layer-by-Layer Monitor with a Dormant Twin for Controlled Interventions, and a
+  Pre-Registered Test of Hidden Middle Steps*, with the scripts and data behind every number (simulated operating
+  characteristics of the frozen analysis; the practice set on Qwen2.5-3B-Instruct, stopped by the pre-registered accuracy
+  gate and then run as exploration). No file in `mindtwin/` changed; the gpt-oss confirm run is still to come.
+
 ## 0.1.0 (26 December 2026)
 
 First release in this repository.

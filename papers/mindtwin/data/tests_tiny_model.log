@@ -1,0 +1,110 @@
+### test_engine
+PASS last layer always watched
+PASS lens on last layer = the model's own output
+PASS last layer's top word is always the word said
+PASS each token has every layer
+PASS twin sees what the active mind saw
+PASS unpoked twin says the same as the active mind
+PASS removing the word at the last layer lowers it
+PASS pushing a word in raises it
+PASS layers before the poke are untouched, later ones move
+PASS twin can rewind further back
+PASS and forward again
+PASS mirror at last layer reproduces the thought exactly
+PASS without a mirror the blank twin does not know it
+PASS mirror gets closer towards the last layer
+PASS bad poke refused
+PASS malformed command survives
+PASS poking while it talks never changes what the active mind says
+PASS pokes really happened mid-answer
+PASS live mirror at the last layer matches every word
+PASS second question continues the conversation
+PASS stop works
+PASS too long a question is refused
+PASS full context ends cleanly
+PASS exits when the page closes
+ALL PASS
+### test_probe
+PASS words become token ids
+PASS probe answers
+PASS lens agrees with the model
+PASS sham run changes nothing
+PASS erasing touches every question token at every layer in the band
+PASS erasing in a narrower band touches only that band
+PASS erasing really changes the output
+PASS an empty band is a no-op
+PASS only the question is edited, not the preamble
+PASS readings for every layer and word
+PASS mirror at the last layer reproduces it
+PASS same question again gives the same numbers
+PASS other questions in between leave no trace
+PASS a word it did not say is not right
+PASS finds its own word 'wipe' in 1 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS finds its own word 'wipelegged' in 2 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS finds its own word 'wipe' in 1 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS finds its own word 'wipe' in 1 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS finds its own word 'wipe' in 1 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS finds its own word 'wipe' in 1 pieces; no-op edit costs nothing
+PASS   part of a word does not count
+PASS split words were really tested
+PASS examples before the question are never edited
+PASS bad word id refused
+PASS live page still correct after a probe
+ALL PASS
+### test_measure
+
+dev: 11/11 questions run, 11 scored
+  I1  UNDECIDED     11/11   100%  (74%-100%, needs over 80%)  Lens reproduces the model's own output
+  I2  UNDECIDED     11/11   100%  (74%-100%, needs over 80%)  Sham poke changes nothing
+  I3  UNDECIDED      6/11    55%  (28%-79%, needs over 50%)  Named bridge: erasing it hurts more than a decoy
+  P1  UNDECIDED      2/11    18%  (5%-48%, needs over 20%)  Bridge is present in its own question
+  P2  UNDECIDED      3/11    27%  (10%-57%, needs over 20%)  Answer depends on the bridge
+  P3  UNDECIDED      7/11    64%  (35%-85%, needs over 50%)  More than word similarity
+  P4  UNDECIDED      3/22    14%  (5%-33%, needs under 10%)  Live poke raises few false alarms
+  P5  UNDECIDED      0/0       -  (0%-100%, needs over 50%)  A middle-layer state alone carries the answer
+Report: /tmp/tmpdwxz09x4/report-dev.html
+ALL PASS
+### test_testbed
+PASS P1: real effect is found
+PASS P2: real effect is found
+PASS P3: real effect is found
+PASS P4: real effect is found
+PASS P5: real effect is found
+PASS P1: no effect, false claims stay under 5%
+PASS P2: no effect, false claims stay under 5%
+PASS P3: no effect, false claims stay under 5%
+PASS P3: mere word similarity is not mistaken for use
+PASS P4: a noisy instrument is caught
+PASS I1: a broken lens is caught
+PASS Wilson interval matches published value (81/263)
+PASS no data gives no claim
+PASS decoys: four, same group, never the question itself
+PASS tuning picks the style that works
+PASS worked examples give nothing away
+PASS dev stops if the model cannot answer
+PASS confirm refuses before dev
+PASS dev resumes after being killed (14 lines saved) and finishes
+PASS every dev question accounted for once
+PASS confirm refuses a dev run from another version
+PASS dev restarts after an update and keeps the old file
+PASS a broken instrument on dev blocks confirm
+PASS confirm runs after dev
+PASS confirm will not run twice
+PASS report command works
+PASS changed questions are refused
+ALL PASS
+### test_home
+PASS the launcher can say where it will work
+PASS MINDTWIN_HOME wins
+PASS a machine with the big drive keeps using it
+PASS elsewhere it uses the data folder
+PASS XDG_DATA_HOME is respected
+PASS with no --home it starts in the data folder
+PASS and stops cleanly at the missing build tools
+PASS and leaves /mnt/comfystorage alone
+ALL PASS

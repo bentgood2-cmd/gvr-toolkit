@@ -57,3 +57,7 @@ llama.cpp's example programs read as references for that API. None of llama.cpp 
 gpt-oss-20b (OpenAI, Apache License 2.0), is read from Ollama's copy or downloaded from ggml-org/gpt-oss-20b-GGUF on first
 use; no weights are included. Its tests read the tokenizer file `models/ggml-vocab-gpt-2.gguf` and use the gguf Python
 package, both from that llama.cpp checkout.
+
+The mindtwin paper's exploratory run (`papers/mindtwin/`) used Qwen2.5-3B-Instruct (Qwen Team; Qwen Research License, per its
+model card), downloaded as `qwen2.5-3b-instruct-q4_k_m.gguf` from Qwen/Qwen2.5-3B-Instruct-GGUF at a pinned revision. No weights are
+included; `papers/mindtwin/data/qwen2.5-3b-dev.jsonl` holds the testbed's measurements and the model's short answers.
