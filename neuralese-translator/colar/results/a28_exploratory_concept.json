@@ -1,0 +1,261 @@
+{
+ "categories": {
+  "copy of a question number": 40,
+  "digit chunk of a reference result": 1,
+  "other": 1
+ },
+ "examples": [
+  [
+   375,
+   8.0,
+   "8",
+   "copy of a question number"
+  ],
+  [
+   375,
+   8.0,
+   "((8 + 8) - 8)",
+   "copy of a question number"
+  ],
+  [
+   375,
+   8.0,
+   "((8 * 8) / 8)",
+   "copy of a question number"
+  ],
+  [
+   375,
+   8.0,
+   "((8 + 8) / 2\u00b0)",
+   "copy of a question number"
+  ],
+  [
+   375,
+   8.0,
+   "((2\u00b0 * 8) - 8)",
+   "copy of a question number"
+  ],
+  [
+   379,
+   44.0,
+   "44",
+   "copy of a question number"
+  ],
+  [
+   379,
+   44.0,
+   "((44 + 44) - 44)",
+   "copy of a question number"
+  ],
+  [
+   397,
+   10.0,
+   "10",
+   "copy of a question number"
+  ],
+  [
+   397,
+   10.0,
+   "((10 + 10) - 10)",
+   "copy of a question number"
+  ],
+  [
+   397,
+   10.0,
+   "((10 * 10) / 10)",
+   "copy of a question number"
+  ],
+  [
+   490,
+   2.0,
+   "2",
+   "copy of a question number"
+  ],
+  [
+   491,
+   2.0,
+   "2",
+   "copy of a question number"
+  ],
+  [
+   497,
+   8.0,
+   "(2 + 6)",
+   "digit chunk of a reference result"
+  ],
+  [
+   551,
+   2.0,
+   "2",
+   "copy of a question number"
+  ],
+  [
+   604,
+   4.0,
+   "4",
+   "copy of a question number"
+  ],
+  [
+   604,
+   4.0,
+   "((4 + 4) - 4)",
+   "copy of a question number"
+  ],
+  [
+   604,
+   4.0,
+   "((4 * 4) / 4)",
+   "copy of a question number"
+  ],
+  [
+   804,
+   70.0,
+   "70",
+   "copy of a question number"
+  ],
+  [
+   804,
+   70.0,
+   "((70 + 70) - 70)",
+   "copy of a question number"
+  ],
+  [
+   804,
+   70.0,
+   "((70 * 70) / 70)",
+   "copy of a question number"
+  ],
+  [
+   875,
+   28.0,
+   "28",
+   "copy of a question number"
+  ],
+  [
+   875,
+   28.0,
+   "((28 + 28) - 28)",
+   "copy of a question number"
+  ],
+  [
+   896,
+   3.0,
+   "3",
+   "copy of a question number"
+  ],
+  [
+   896,
+   3.0,
+   "((3 + 3) - 3)",
+   "copy of a question number"
+  ],
+  [
+   896,
+   3.0,
+   "((3 * 3) / 3)",
+   "copy of a question number"
+  ],
+  [
+   896,
+   25.0,
+   "25",
+   "copy of a question number"
+  ],
+  [
+   896,
+   25.0,
+   "((25 + 25) - 25)",
+   "copy of a question number"
+  ],
+  [
+   918,
+   22.0,
+   "22",
+   "copy of a question number"
+  ],
+  [
+   918,
+   22.0,
+   "((22 + 22) - 22)",
+   "copy of a question number"
+  ],
+  [
+   970,
+   20.0,
+   "(13 + 7)",
+   "other"
+  ],
+  [
+   1078,
+   12.0,
+   "12",
+   "copy of a question number"
+  ],
+  [
+   1134,
+   8.0,
+   "8",
+   "copy of a question number"
+  ],
+  [
+   1134,
+   8.0,
+   "((8 + 8) - 8)",
+   "copy of a question number"
+  ],
+  [
+   1134,
+   8.0,
+   "((8 * 8) / 8)",
+   "copy of a question number"
+  ],
+  [
+   1135,
+   2.0,
+   "2",
+   "copy of a question number"
+  ],
+  [
+   1135,
+   4.0,
+   "4",
+   "copy of a question number"
+  ],
+  [
+   1219,
+   2.0,
+   "2",
+   "copy of a question number"
+  ],
+  [
+   1219,
+   10.0,
+   "10",
+   "copy of a question number"
+  ],
+  [
+   1267,
+   4.0,
+   "4",
+   "copy of a question number"
+  ],
+  [
+   1315,
+   4.0,
+   "4",
+   "copy of a question number"
+  ],
+  [
+   1315,
+   4.0,
+   "((4 + 4) - 4)",
+   "copy of a question number"
+  ],
+  [
+   1315,
+   4.0,
+   "((4 * 4) / 4)",
+   "copy of a question number"
+  ]
+ ]
+}

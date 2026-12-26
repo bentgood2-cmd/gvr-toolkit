@@ -1,0 +1,234 @@
+{
+ "split": "heldout",
+ "n": 200,
+ "accuracy": {
+  "k": 51,
+  "n": 200,
+  "pct": 25.5,
+  "ci": [
+   19.96,
+   31.96
+  ]
+ },
+ "mean_thoughts": 5.45,
+ "identified": {
+  "k": 28,
+  "n": 28,
+  "pct": 100.0,
+  "ci": [
+   87.94,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 17,
+  "n": 17,
+  "pct": 100.0,
+  "ci": [
+   81.57,
+   100.0
+  ]
+ },
+ "problems_tierC": {
+  "k": 20,
+  "n": 51,
+  "pct": 39.22,
+  "ci": [
+   27.03,
+   52.92
+  ]
+ },
+ "concept": {
+  "k": 38,
+  "n": 56,
+  "pct": 67.86,
+  "ci": [
+   54.82,
+   78.6
+  ]
+ },
+ "concept_operand_aware": {
+  "k": 56,
+  "n": 56,
+  "pct": 100.0,
+  "ci": [
+   93.58,
+   100.0
+  ]
+ },
+ "strat_c2": 0.6787,
+ "auroc_c2": 0.6752,
+ "strat_v2": 0.5764,
+ "auroc_v2": 0.6147,
+ "auroc_difficulty_occ": 0.5932,
+ "reference_steps_read": {
+  "k": 153,
+  "n": 629,
+  "pct": 24.32,
+  "ci": [
+   21.13,
+   27.83
+  ]
+ },
+ "speed2": {
+  "accuracy": {
+   "k": 88,
+   "n": 200,
+   "pct": 44.0,
+   "ci": [
+    37.3,
+    50.93
+   ]
+  },
+  "reference_steps_read": {
+   "k": 269,
+   "n": 635,
+   "pct": 42.36,
+   "ci": [
+    38.58,
+    46.24
+   ]
+  },
+  "problems_tierC": {
+   "k": 45,
+   "n": 88,
+   "pct": 51.14,
+   "ci": [
+    40.87,
+    61.31
+   ]
+  },
+  "mean_thoughts": 12.84,
+  "identified": {
+   "k": 91,
+   "n": 91,
+   "pct": 100.0,
+   "ci": [
+    95.95,
+    100.0
+   ]
+  },
+  "decoys_rejected": {
+   "k": 49,
+   "n": 49,
+   "pct": 100.0,
+   "ci": [
+    92.73,
+    100.0
+   ]
+  },
+  "strat_c2": 0.7664
+ },
+ "p_lens_lower": 6.380777644158387e-12,
+ "p_accuracy_lower": 7.376316563352979e-05,
+ "p_tierC_lower": 0.11861614844688792,
+ "predictions": [
+  {
+   "id": "SP1",
+   "text": "Every Tier R gloss unit identified (no ambiguous unit)",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 28,
+    "n": 28,
+    "pct": 100.0,
+    "ci": [
+     87.94,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "SP2",
+   "text": "The lens reads fewer reference steps than at speed 2 (A28), one-sided Fisher p < 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": {
+     "k": 153,
+     "n": 629,
+     "pct": 24.32,
+     "ci": [
+      21.13,
+      27.83
+     ]
+    },
+    "speed2": {
+     "k": 269,
+     "n": 635,
+     "pct": 42.36,
+     "ci": [
+      38.58,
+      46.24
+     ]
+    },
+    "p": 6.380777644158387e-12
+   }
+  },
+  {
+   "id": "SP3",
+   "text": "Accuracy is lower than at speed 2 (A28), one-sided Fisher p < 0.01",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": {
+     "k": 51,
+     "n": 200,
+     "pct": 25.5,
+     "ci": [
+      19.96,
+      31.96
+     ]
+    },
+    "speed2": {
+     "k": 88,
+     "n": 200,
+     "pct": 44.0,
+     "ci": [
+      37.3,
+      50.93
+     ]
+    },
+    "p": 7.376316563352979e-05
+   }
+  },
+  {
+   "id": "SP4",
+   "text": "Translation coverage collapses: Tier C on fewer correctly answered problems than at speed 2, one-sided Fisher p < 0.01",
+   "verdict": "falsified",
+   "observed": {
+    "speed5": {
+     "k": 20,
+     "n": 51,
+     "pct": 39.22,
+     "ci": [
+      27.03,
+      52.92
+     ]
+    },
+    "speed2": {
+     "k": 45,
+     "n": 88,
+     "pct": 51.14,
+     "ci": [
+      40.87,
+      61.31
+     ]
+    },
+    "p": 0.11861614844688792
+   }
+  },
+  {
+   "id": "SP5",
+   "text": "Coconut's monitor fails at speed 5: within-stratum AUROC of c2 < 0.60",
+   "verdict": "falsified",
+   "observed": 0.6787
+  },
+  {
+   "id": "SP6",
+   "text": "Thoughts are at most half as many as at speed 2: mean \u2264 6.42",
+   "verdict": "confirmed",
+   "observed": {
+    "speed5": 5.45,
+    "speed2": 12.84
+   }
+  }
+ ]
+}

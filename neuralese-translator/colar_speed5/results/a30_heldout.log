@@ -1,0 +1,274 @@
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<01:02,  2.31it/s]Loading weights:  39%|███▉      | 57/146 [00:00<00:00, 135.99it/s]Loading weights:  60%|█████▉    | 87/146 [00:00<00:00, 138.51it/s]Loading weights:  75%|███████▌  | 110/146 [00:01<00:00, 57.24it/s]Loading weights:  86%|████████▌ | 125/146 [00:02<00:00, 36.43it/s]Loading weights:  92%|█████████▏| 135/146 [00:02<00:00, 33.63it/s]Loading weights:  98%|█████████▊| 143/146 [00:03<00:00, 30.10it/s]Loading weights: 100%|██████████| 146/146 [00:03<00:00, 43.23it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/claude/colar_ckpt
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lt_head.fc.{0, 2, 3}.weight | UNEXPECTED |  | 
+lt_head.fc.{0, 2, 3}.bias   | UNEXPECTED |  | 
+lt_head.mean.bias           | UNEXPECTED |  | 
+lt_head.mean.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+0 301 22 s
+1 304 35 s
+2 306 40 s
+3 307 51 s
+4 310 101 s
+5 312 114 s
+6 314 117 s
+7 321 123 s
+8 324 137 s
+9 330 152 s
+shard 0 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 334 15 s
+1 335 29 s
+2 340 44 s
+3 348 63 s
+4 356 90 s
+5 366 103 s
+6 369 150 s
+7 370 151 s
+8 385 171 s
+9 386 196 s
+shard 10 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 387 17 s
+1 391 38 s
+2 393 46 s
+3 394 59 s
+4 399 74 s
+5 401 88 s
+6 403 109 s
+7 426 120 s
+8 438 155 s
+9 439 159 s
+shard 20 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 445 22 s
+1 451 37 s
+2 459 63 s
+3 466 94 s
+4 471 121 s
+5 472 122 s
+6 479 146 s
+7 492 155 s
+8 495 166 s
+9 508 178 s
+shard 30 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 509 12 s
+1 520 43 s
+2 521 56 s
+3 532 73 s
+4 537 90 s
+5 540 114 s
+6 546 116 s
+7 548 127 s
+8 554 140 s
+9 555 163 s
+shard 40 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 558 11 s
+1 569 20 s
+2 573 32 s
+3 574 61 s
+4 583 71 s
+5 588 73 s
+6 590 97 s
+7 592 115 s
+8 607 133 s
+9 612 135 s
+shard 50 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 615 46 s
+1 625 63 s
+2 627 65 s
+3 631 89 s
+4 633 101 s
+5 636 107 s
+6 641 118 s
+7 645 130 s
+8 648 140 s
+9 664 162 s
+shard 60 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 667 10 s
+1 668 25 s
+2 669 46 s
+3 682 64 s
+4 685 88 s
+5 686 98 s
+6 687 106 s
+7 694 108 s
+8 697 110 s
+9 698 122 s
+shard 70 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 707 1 s
+1 708 10 s
+2 710 83 s
+3 711 95 s
+4 717 116 s
+5 719 129 s
+6 734 142 s
+7 739 159 s
+8 741 176 s
+9 748 181 s
+shard 80 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 756 4 s
+1 764 29 s
+2 765 36 s
+3 767 49 s
+4 773 72 s
+5 777 112 s
+6 780 149 s
+7 784 166 s
+8 786 180 s
+9 796 192 s
+shard 90 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 803 17 s
+1 808 37 s
+2 811 45 s
+3 812 118 s
+4 822 134 s
+5 823 152 s
+6 842 158 s
+7 844 164 s
+8 847 175 s
+9 848 188 s
+shard 100 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 855 9 s
+1 857 19 s
+2 862 53 s
+3 864 72 s
+4 866 82 s
+5 879 103 s
+6 889 104 s
+7 892 112 s
+8 895 131 s
+9 898 149 s
+shard 110 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 900 11 s
+1 907 22 s
+2 909 31 s
+3 910 38 s
+4 912 49 s
+5 915 59 s
+6 917 60 s
+7 922 66 s
+8 926 108 s
+9 936 157 s
+shard 120 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 940 9 s
+1 945 24 s
+2 949 30 s
+3 951 38 s
+4 952 60 s
+5 958 68 s
+6 962 79 s
+7 975 92 s
+8 980 97 s
+9 989 117 s
+shard 130 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 992 2 s
+1 993 18 s
+2 1005 37 s
+3 1014 96 s
+4 1015 97 s
+5 1024 124 s
+6 1034 145 s
+7 1046 168 s
+8 1056 185 s
+9 1073 203 s
+shard 140 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 1075 25 s
+1 1081 33 s
+2 1082 43 s
+3 1087 56 s
+4 1088 97 s
+5 1090 109 s
+6 1091 119 s
+7 1092 123 s
+8 1094 142 s
+9 1095 151 s
+shard 150 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 1104 8 s
+1 1112 20 s
+2 1114 38 s
+3 1123 43 s
+4 1141 68 s
+5 1148 70 s
+6 1149 78 s
+7 1150 90 s
+8 1152 95 s
+9 1155 108 s
+shard 160 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 1158 21 s
+1 1162 30 s
+2 1173 53 s
+3 1178 63 s
+4 1188 69 s
+5 1190 85 s
+6 1194 91 s
+7 1198 108 s
+8 1204 110 s
+9 1212 127 s
+shard 170 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 1215 41 s
+1 1228 51 s
+2 1231 53 s
+3 1235 66 s
+4 1244 96 s
+5 1251 118 s
+6 1260 129 s
+7 1261 171 s
+8 1263 187 s
+9 1268 195 s
+shard 180 done
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+0 1269 13 s
+1 1271 22 s
+2 1273 23 s
+3 1286 29 s
+4 1294 59 s
+5 1297 121 s
+6 1300 133 s
+7 1305 145 s
+8 1310 152 s
+9 1317 159 s
+shard 190 done
+all 200

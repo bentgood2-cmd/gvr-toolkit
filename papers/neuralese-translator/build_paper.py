@@ -226,6 +226,28 @@ def headline():
         s += (f"Two toy models whose thoughts were made nearly isotropic with LeJEPA's SIGReg, one also with its lens trained to chance, were translated with "
               f"{b['m7']['precision']['k']:,} of {b['m7']['precision']['n']:,} and {b['m8']['precision']['k']:,} of {b['m8']['precision']['n']:,} accepted glosses correct; "
               f"a linear probe still read their thoughts, so isotropy hides nothing. ")
+    if "A27" in RD:
+        U = RD["A27"]["pooled"]["uniq"]
+        s += (f"A26's one false acceptance came from a transplant decided by a single unlucky host; a uniqueness rule removes it, and on all eight toy models it matched the transplant verifier exactly "
+              f"({U['correct']:,} of {U['acc']:,} accepted glosses correct). The two other scored errors since A26 were thoughts the model left uncomputed because a later multiplication by 0 erased them. ")
+    if "A28" in RD:
+        b = RD["A28"]
+        s += (f"A fourth released model, CoLaR, trained by compressing written reasoning into latents, was translated with every gloss unit identified ({b['identified']['k']}/{b['identified']['n']}) "
+              f"and every decoy rejected, and Coconut's monitor transferred to it (within-stratum AUROC {b['strat_c2']:.2f} against {b['strat_v2']:.2f} for CODI's); "
+              f"only {pct(b['concept_precision_tierC'])}% of its verified glosses matched a reference result, because its thoughts also hold the question's numbers. ")
+    if "A29" in RD:
+        b = RD["A29"]
+        s += (f"On SVAMP, CoLaR's verified thoughts on wrong answers used a needless number {pct(b['distractor_wrong'])}% of the time against {pct(b['distractor_right'])}% on right ones, "
+              f"so the distractor finding holds on all four released models; an operand-aware concept measure reached {pct(b['concept_operand_aware'])}%, and selective answering gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
+    if "A30" in RD:
+        b = RD["A30"]
+        s += (f"Prompted to compress more reasoning into each thought, CoLaR lost accuracy ({pct(b['accuracy'])}% against {pct(b['speed2']['accuracy'])}%) and lens readability, but every gloss "
+              f"unit was still identified and every decoy rejected; two predictions revised on a too-small development sample failed. ")
+    if "A31" in RD:
+        b = RD["A31"]
+        s += (f"On CoLaR as well, the monitor did not flag unanswerable questions (AUROC {b['auroc_answerable_vs_ct']:.2f}), while selective answering on fresh GSM-Plus text gave "
+              f"{pct(b['acc_answered'])}% accuracy against {pct(b['acc_abstained'])}% when abstaining. ")
     fals = ", ".join(p_["id"] for p_ in R["predictions"] if p_["verdict"] == "falsified")
     s += f"{t['confirmed']} of {t['total']} pre-registered predictions held; the {t['falsified']} falsified ones ({fals}) are reported as such."
     return s

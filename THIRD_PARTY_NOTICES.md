@@ -45,3 +45,8 @@ MIT; LatentTTS, arXiv:2510.07745). The weights are not included; a hash is. Its 
 Round A26 (`neuralese-translator/sigreg/`) implements SIGReg from its definition in LeJEPA (Balestriero & LeCun,
 arXiv:2511.08544). The reference implementation (rbalestr-lab/lejepa) is licensed CC BY-NC 4.0; it was read, and none of its code
 is included.
+
+Round A28 (`neuralese-translator/colar/`) runs the released ModalityDance/latent-tts-colar checkpoint (CoLaR; MIT per its model
+card; base model meta-llama/Llama-3.2-1B-Instruct, which Meta distributes under the Llama 3.2 Community License). The weights are not
+included; a hash is. The adapter follows LatentTTS (github.com/ModalityDance/LatentTTS, MIT); no code is copied from it except the
+two-layer latent-head definition and the answer-extraction rule, each a few lines, marked in `colar/colar_runner.py`.

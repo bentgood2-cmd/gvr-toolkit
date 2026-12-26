@@ -424,6 +424,63 @@ if os.path.exists(a26p) and os.path.exists(os.path.join(RES, 'a6_heldout8_m7.jso
     for p in X['predictions']:          # verdicts computed by sigreg/analyze_a26.py
         preds.append(dict(id=p['id'], round='A26', text=p['text'], verdict=p['verdict'], observed=p['observed']))
 
+# ---------------- A27: the uniqueness rule (M1-M8; heldout9) ----------------
+a27p = os.path.join(ND, 'uniqueness', 'results', 'a27_heldout9_results.json')
+if os.path.exists(a27p):
+    X = json.load(open(a27p)); A27 = dict(split='heldout9', models={}, pooled=X['pooled'])
+    for m, o in X['models'].items():
+        A27['models'][m] = dict(accuracy=r(o['accuracy']), **{v: dict(coverage=r(o[v]['coverage']), precision=r(o[v]['precision']), wrong=o[v]['wrong'],
+                                random=r(o[v]['random']), off_by_one=r(o[v]['off_by_one']), clean=r(o[v]['clean'])) for v in ('uniq', 'new', 'old')})
+    A27['dev'] = json.load(open(os.path.join(ND, 'uniqueness', 'results', 'a27_dev_results.json')))['pooled']
+    A27['probes'] = json.load(open(os.path.join(ND, 'uniqueness', 'results', 'probes_200_hosts.json')))
+    R['rounds']['A27'] = A27
+    for p in X['predictions']:          # verdicts computed by uniqueness/analyze_a27.py
+        preds.append(dict(id=p['id'], round='A27', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A28: a fourth released model (CoLaR) ----------------
+a28p = os.path.join(ND, 'colar', 'results', 'a28_heldout_results.json')
+if os.path.exists(a28p):
+    X = json.load(open(a28p))
+    R['rounds']['A28'] = {k: v for k, v in X.items() if k != 'predictions'}
+    R['rounds']['A28']['dev'] = json.load(open(os.path.join(ND, 'colar', 'results', 'a28_dev_results.json')))
+    R['rounds']['A28']['concept_misses'] = json.load(open(os.path.join(ND, 'colar', 'results', 'a28_exploratory_concept.json')))['categories']
+    fd = json.load(open(os.path.join(ND, 'colar', 'results', 'fidelity_dev.json')))
+    R['rounds']['A28']['fidelity'] = dict(n=len(fd), correct=sum(r['correct'] for r in fd), mean_thoughts=round(sum(r['n'] for r in fd) / len(fd), 2),
+                                          readable=sum(any(x is not None for x in r['nums']) for r in fd),
+                                          ref_read=sum(x for r in fd for x in r['ref_read']), ref_n=sum(len(r['ref_read']) for r in fd))
+    for p in X['predictions']:          # verdicts computed by colar/score_a28.py
+        preds.append(dict(id=p['id'], round='A28', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A29: CoLaR on SVAMP ----------------
+a29p = os.path.join(ND, 'colar_svamp', 'results', 'a29_heldout_results.json')
+if os.path.exists(a29p):
+    X = json.load(open(a29p))
+    R['rounds']['A29'] = {k: v for k, v in X.items() if k != 'predictions'}
+    R['rounds']['A29']['a28_dev'] = json.load(open(os.path.join(ND, 'colar_svamp', 'results', 'a29_a28_results.json')))
+    fs = json.load(open(os.path.join(ND, 'colar_svamp', 'results', 'fidelity_svamp_dev.json')))
+    R['rounds']['A29']['fidelity'] = dict(n=len(fs), correct=sum(r['correct'] for r in fs), mean_thoughts=round(sum(r['n'] for r in fs) / len(fs), 2))
+    for p in X['predictions']:          # verdicts computed by colar_svamp/analyze_a29.py
+        preds.append(dict(id=p['id'], round='A29', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A30: CoLaR at thinking speed 5 ----------------
+a30p = os.path.join(ND, 'colar_speed5', 'results', 'a30_heldout_results.json')
+if os.path.exists(a30p):
+    X = json.load(open(a30p))
+    R['rounds']['A30'] = {k: v for k, v in X.items() if k != 'predictions'}
+    f5 = json.load(open(os.path.join(ND, 'colar_speed5', 'results', 'fidelity_speed5_dev.json')))
+    R['rounds']['A30']['fidelity'] = dict(n=len(f5), correct=sum(r['correct'] for r in f5), mean_thoughts=round(sum(r['n'] for r in f5) / len(f5), 2),
+                                          ref_read=sum(x for r in f5 for x in r['ref_read']), ref_n=sum(len(r['ref_read']) for r in f5))
+    for p in X['predictions']:          # verdicts computed by colar_speed5/analyze_a30.py
+        preds.append(dict(id=p['id'], round='A30', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
+# ---------------- A31: CoLaR on GSM-Plus ----------------
+a31p = os.path.join(ND, 'colar_gsmplus', 'results', 'a31_heldout_results.json')
+if os.path.exists(a31p):
+    X = json.load(open(a31p))
+    R['rounds']['A31'] = {k: v for k, v in X.items() if k != 'predictions'}
+    for p in X['predictions']:          # verdicts computed by colar_gsmplus/analyze_a31.py
+        preds.append(dict(id=p['id'], round='A31', text=p['text'], verdict=p['verdict'], observed=p['observed']))
+
 # ---------------- training summary ----------------
 logs = dict(M1='train_log.json', M2='train_obf_log.json', M3='train_tree_log.json', M4='train_table_log.json', M5='train_table2_log.json', M6='train_table3_log.json')
 R['training'] = {}

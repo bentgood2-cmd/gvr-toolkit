@@ -1,0 +1,178 @@
+{
+ "split": "heldout",
+ "n": 200,
+ "accuracy": {
+  "k": 88,
+  "n": 200,
+  "pct": 44.0,
+  "ci": [
+   37.3,
+   50.93
+  ]
+ },
+ "mean_thoughts": 12.84,
+ "tierR_glosses": 184,
+ "tierC_glosses": 124,
+ "problems_tierC": {
+  "k": 45,
+  "n": 88,
+  "pct": 51.14,
+  "ci": [
+   40.87,
+   61.31
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 26,
+  "n": 68,
+  "pct": 38.24,
+  "ci": [
+   27.61,
+   50.12
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 28,
+  "n": 88,
+  "pct": 31.82,
+  "ci": [
+   23.02,
+   42.13
+  ]
+ },
+ "identified": {
+  "k": 91,
+  "n": 91,
+  "pct": 100.0,
+  "ci": [
+   95.95,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 49,
+  "n": 49,
+  "pct": 100.0,
+  "ci": [
+   92.73,
+   100.0
+  ]
+ },
+ "strat_c1": 0.6562,
+ "auroc_c1": 0.6438,
+ "strat_c2": 0.7664,
+ "auroc_c2": 0.7572,
+ "strat_v2": 0.5956,
+ "auroc_v2": 0.6358,
+ "auroc_difficulty_occ": 0.619,
+ "mh_refuted_steps": {
+  "OR": 0.373,
+  "ci": [
+   0.111,
+   1.254
+  ]
+ },
+ "mh_verified_steps": {
+  "OR": 7.045,
+  "ci": [
+   3.419,
+   14.516
+  ]
+ },
+ "reference_steps_read": {
+  "k": 269,
+  "n": 635,
+  "pct": 42.36,
+  "ci": [
+   38.58,
+   46.24
+  ]
+ },
+ "predictions": [
+  {
+   "id": "CL1",
+   "text": "\u2265 95% of Tier R gloss units identified",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 91,
+    "n": 91,
+    "pct": 100.0,
+    "ci": [
+     95.95,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL2",
+   "text": "Testable constant decoys fail Tier R in \u2265 97%",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 49,
+    "n": 49,
+    "pct": 100.0,
+    "ci": [
+     92.73,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "CL3",
+   "text": "Tier C glosses on \u2265 25% of correctly answered problems",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 45,
+    "n": 88,
+    "pct": 51.14,
+    "ci": [
+     40.87,
+     61.31
+    ]
+   }
+  },
+  {
+   "id": "CL4",
+   "text": "Concept precision of scorable Tier C glosses \u2265 70%",
+   "verdict": "falsified",
+   "observed": {
+    "k": 26,
+    "n": 68,
+    "pct": 38.24,
+    "ci": [
+     27.61,
+     50.12
+    ]
+   }
+  },
+  {
+   "id": "CL5",
+   "text": "Coconut's monitor works on CoLaR: within-stratum AUROC of c2 \u2265 0.55",
+   "verdict": "confirmed",
+   "observed": 0.7664
+  },
+  {
+   "id": "CL6",
+   "text": "Within-stratum AUROC c2 > v2",
+   "verdict": "confirmed",
+   "observed": [
+    0.7664,
+    0.5956
+   ]
+  },
+  {
+   "id": "CL7",
+   "text": "The lens reads \u2265 35% of reference steps",
+   "verdict": "confirmed",
+   "observed": {
+    "k": 269,
+    "n": 635,
+    "pct": 42.36,
+    "ci": [
+     38.58,
+     46.24
+    ]
+   }
+  }
+ ]
+}

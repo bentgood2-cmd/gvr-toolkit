@@ -1,0 +1,91 @@
+{
+ "split": "dev",
+ "n": 40,
+ "accuracy": {
+  "k": 12,
+  "n": 40,
+  "pct": 30.0,
+  "ci": [
+   18.07,
+   45.43
+  ]
+ },
+ "mean_thoughts": 13.05,
+ "tierR_glosses": 16,
+ "tierC_glosses": 9,
+ "problems_tierC": {
+  "k": 5,
+  "n": 12,
+  "pct": 41.67,
+  "ci": [
+   19.33,
+   68.05
+  ]
+ },
+ "concept_precision_tierC": {
+  "k": 3,
+  "n": 4,
+  "pct": 75.0,
+  "ci": [
+   30.06,
+   95.44
+  ]
+ },
+ "concept_precision_tierR": {
+  "k": 3,
+  "n": 7,
+  "pct": 42.86,
+  "ci": [
+   15.82,
+   74.95
+  ]
+ },
+ "identified": {
+  "k": 9,
+  "n": 9,
+  "pct": 100.0,
+  "ci": [
+   70.08,
+   100.0
+  ]
+ },
+ "decoys_rejected": {
+  "k": 3,
+  "n": 3,
+  "pct": 100.0,
+  "ci": [
+   43.85,
+   100.0
+  ]
+ },
+ "strat_c1": 0.5513,
+ "auroc_c1": 0.5461,
+ "strat_c2": 0.6923,
+ "auroc_c2": 0.7024,
+ "strat_v2": 0.3526,
+ "auroc_v2": 0.4107,
+ "auroc_difficulty_occ": 0.6042,
+ "mh_refuted_steps": {
+  "OR": 1.6,
+  "ci": [
+   0.102,
+   25.072
+  ]
+ },
+ "mh_verified_steps": {
+  "OR": 2.696,
+  "ci": [
+   0.55,
+   13.203
+  ]
+ },
+ "reference_steps_read": {
+  "k": 59,
+  "n": 129,
+  "pct": 45.74,
+  "ci": [
+   37.39,
+   54.33
+  ]
+ }
+}
