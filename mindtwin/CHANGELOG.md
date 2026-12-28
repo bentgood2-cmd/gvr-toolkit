@@ -1,14 +1,5 @@
 # Changelog
 
-## Model download fix (28 December 2026)
-
-- The launcher's download address for gpt-oss-20b answered 404: the file on Hugging Face is `gpt-oss-20b-MXFP4.gguf`, in
-  capitals. The address is now pinned to revision `41e8a94d` of `ggml-org/gpt-oss-20b-GGUF`, and the download is checked
-  against the SHA-256 Hugging Face publishes for that file before it is used; a mismatch is deleted rather than kept. This
-  only mattered on a machine with neither the downloaded file nor a readable Ollama copy. The testbed loads the launcher to
-  find the model, so it gets the fix too; no locked file changed. `tests/test_download.py` fails on the old launcher and
-  passes on the new one.
-
 ## Round M2 (26 December 2026)
 
 - `studies/m2/`: round M1 replicated on Llama-3.1-8B-Instruct, with the tested edit fixed in advance (E1, all layers) and a
