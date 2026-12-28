@@ -14,7 +14,7 @@ every freeze and every held-out result against what is published.
 | Every number in the paper against the results file | `verify_analyses.py --paper` | nothing more | 399 checks, 0 failures |
 | Downloads match the hashes the rounds were frozen with | `setup_workspace.py` | network | all 35 files |
 | The two CODI merges reproduce the frozen merged weights | `setup_workspace.py --merge` | 9.3 GB of checkpoints | both identical |
-| The test suite passes in the rebuilt workspace | `run_tests.sh` | `--data --models coconut_ckpt colar_ckpt --merge codi_gpt2` (about 6 GB, all public) | 19 of 19 |
+| The test suite passes in the rebuilt workspace | `run_tests.sh` | `--data --models coconut_ckpt colar_ckpt --merge codi_gpt2` (about 6 GB, all public) | 19 of 19 on a CPU with native bfloat16; 16 of 16 elsewhere, 3 skipped by name |
 
 "Identical" means the re-run JSON equals the published JSON exactly, to the last digit of every float. One development
 file differs in a known way: `a29_a28_results.json` was written 18 minutes before A29's freeze by a draft of
@@ -100,6 +100,15 @@ sh gvr-toolkit/neuralese-translator/reproduce/run_tests.sh
 from their own folders), reports all of them, and exits non-zero if any failed. `--merge codi_gpt2` does only that merge
 and downloads only what it needs; plain `--merge` still downloads every checkpoint and does both. The repository's
 continuous integration runs exactly these two commands.
+
+**Three tests depend on the CPU.** `coconut/test_latent_runner.py`, `codi_gpt2/test_a14.py` and `svamp/test_a16.py`
+re-run CODI-GPT2, whose merged weights are bfloat16, and require the frozen rows exactly. On a CPU with native
+bfloat16 (AMX and AVX512-BF16), all three reproduce them. Without it, PyTorch falls back to another code path that
+rounds differently: with PyTorch limited to AVX2 on the same machine (`ONEDNN_MAX_CPU_ISA=AVX2 ATEN_CPU_CAPABILITY=avx2`),
+`test_latent_runner.py` stopped matching at problem 313 and took 303 s instead of 26 s. GitHub's standard runners have no
+native bfloat16 and fail the same way. So `run_tests.sh` skips those three, by name, on such a CPU (`BF16=1` runs them
+anyway). This bears only on re-running CODI-GPT2: the checks above recompute every analysis from the stored outputs and
+do not depend on the CPU.
 
 ## Corrections found while building this
 
