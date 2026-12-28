@@ -67,11 +67,14 @@ Each study follows the same protocol, so a reader can check a result without tru
 4. **Report.** Each prediction is supported or falsified, with its interval. A falsified prediction stays falsified;
    the tempting fix is listed as future work.
 
-[Continuous integration](.github/workflows/tests.yml) runs the gvr-toolkit, lean-humanizer and mindtwin suites on every
-change. lean-humanizer runs against a real Lean 4.36.0, and mindtwin builds its engine at the pinned llama.cpp commit and
-checks the locked and frozen manifests first. The neuralese translator's results are checked with its own
-[reproduction kit](neuralese-translator/reproduce/REPRODUCE.md), which rebuilds the workspace and verifies all 51
-freezes.
+[Continuous integration](.github/workflows/tests.yml) runs every component's tests on every change:
+- **gvr-toolkit:** on Python 3.10 and 3.13.
+- **lean-humanizer:** all 137 tests, against a real Lean 4.36.0 and the independent second kernel.
+- **mindtwin:** builds its engine at the pinned llama.cpp commit and checks the locked and frozen manifests first.
+- **neuralese-translator:** runs in a workspace that its [reproduction kit](neuralese-translator/reproduce/REPRODUCE.md)
+  rebuilds from public, hash-pinned downloads. Three of its 19 tests re-run a bfloat16 model and need a CPU with native
+  bfloat16, which GitHub's runners lack; they are skipped there by name and pass on such a CPU. The kit also verifies all
+  51 freezes.
 
 ## Quick start
 
