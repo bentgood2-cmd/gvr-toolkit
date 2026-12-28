@@ -41,7 +41,7 @@ jobs:
         run: python -m pytest -q gvr-toolkit/tests
 
   lean-humanizer:
-    name: lean-humanizer (against Lean 4.36.0)
+    name: lean-humanizer (against Lean 4.36.0 and a second kernel)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -59,6 +59,19 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the independent second kernel (lean4export for Lean 4.36.0, nanoda_bin)
+        run: |
+          git clone -q https://github.com/leanprover/lean4export "$RUNNER_TEMP/lean4export"
+          git -C "$RUNNER_TEMP/lean4export" checkout -q 26cd00e9c7aee06dffe313226ada0edafb58a717   # last commit before the 4.38 bump
+          echo "leanprover/lean4:v4.36.0" > "$RUNNER_TEMP/lean4export/lean-toolchain"            # must match the Lean that writes the .olean
+          (cd "$RUNNER_TEMP/lean4export" && lake build lean4export)
+          git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
+          git -C "$RUNNER_TEMP/nanoda_lib" checkout -q 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          (cd "$RUNNER_TEMP/nanoda_lib" && cargo build --release --locked)
+          mkdir -p "$HOME/.local/bin"
+          cp "$RUNNER_TEMP/lean4export/.lake/build/bin/lean4export" "$HOME/.local/bin/leanexport"
+          cp "$RUNNER_TEMP/nanoda_lib/target/release/nanoda_bin" "$HOME/.local/bin/nanoda_bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Tests, with the Lean-dependent ones run against the real Lean
         working-directory: lean-humanizer
         run: |
