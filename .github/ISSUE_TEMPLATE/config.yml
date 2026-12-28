@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/bentgood2-cmd/gvr-toolkit/blob/main/SECURITY.md
+    about: Please report privately, not in a public issue.
+  - name: Licensing enquiry
+    url: https://github.com/bentgood2-cmd
+    about: The code is all rights reserved; ask here about permission to use it.

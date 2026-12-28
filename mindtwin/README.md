@@ -114,6 +114,7 @@ python3 tests/test_probe.py   $H/build/engine tiny.gguf    # the testbed's erase
 python3 tests/test_measure.py $H/build/engine tiny.gguf    # one whole measuring step
 python3 tests/test_testbed.py $H/build/engine tiny.gguf    # verdicts on simulated models, resuming, locks
 python3 tests/test_home.py                                  # working-folder default
+python3 tests/test_download.py                              # model download address and checksum
 ```
 
 `test_testbed.py` checks the analysis on simulated models where the truth is known. A real effect is found more than
