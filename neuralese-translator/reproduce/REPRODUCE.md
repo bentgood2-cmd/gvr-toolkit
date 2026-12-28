@@ -14,6 +14,7 @@ every freeze and every held-out result against what is published.
 | Every number in the paper against the results file | `verify_analyses.py --paper` | nothing more | 399 checks, 0 failures |
 | Downloads match the hashes the rounds were frozen with | `setup_workspace.py` | network | all 35 files |
 | The two CODI merges reproduce the frozen merged weights | `setup_workspace.py --merge` | 9.3 GB of checkpoints | both identical |
+| The test suite passes in the rebuilt workspace | `run_tests.sh` | `--data --models coconut_ckpt colar_ckpt --merge codi_gpt2` (about 6 GB, all public) | 19 of 19 |
 
 "Identical" means the re-run JSON equals the published JSON exactly, to the last digit of every float. One development
 file differs in a known way: `a29_a28_results.json` was written 18 minutes before A29's freeze by a draft of
@@ -84,6 +85,21 @@ amendment and run log give the command. The run scripts skip shards that are alr
 scratch, delete its shards in the layout (never in the repository). Model runs take hours
 on a CPU, and the kit does not repeat them. Without that step, the checks above show that the published results follow
 from the published model outputs under the frozen code, not that the outputs themselves would come out the same.
+
+## Running the tests
+
+The tests read the workspace too, so build it first. Three public checkpoints and the CODI-GPT2 merge are enough; the
+gated Llama files are not needed:
+
+```bash
+python3 gvr-toolkit/neuralese-translator/reproduce/setup_workspace.py --data --models coconut_ckpt colar_ckpt --merge codi_gpt2
+sh gvr-toolkit/neuralese-translator/reproduce/run_tests.sh
+```
+
+`run_tests.sh` starts each test in the folder it expects (the `harness/` tests from `neuralese-translator/`, the rest
+from their own folders), reports all of them, and exits non-zero if any failed. `--merge codi_gpt2` does only that merge
+and downloads only what it needs; plain `--merge` still downloads every checkpoint and does both. The repository's
+continuous integration runs exactly these two commands.
 
 ## Corrections found while building this
 
