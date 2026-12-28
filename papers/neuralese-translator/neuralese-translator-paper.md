@@ -119,7 +119,7 @@ Each round followed the same protocol, adapted from pre-registration practice [1
 3. Develop on the shared development set (1,500 problems) only.
 4. Freeze the code, models and development state by SHA-256 in a manifest; re-check the hashes; run the held-out set once.
 
-Twenty-three held-out sets were used, one per round (seven synthetic, fifteen sampled from disjoint parts of the GSM8k test set). Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
+Thirty-two held-out sets were used, one per round: nine synthetic (A0–A6, A26, A27), thirteen from the GSM8k test set, six from SVAMP, three from GSM-Plus, and one (A24) of GSM8k and SVAMP problems unseen by Coconut. Every manifest is published; §9 notes the one file pair whose later edits are visible in an earlier manifest.
 
 ### 5.2 Conditions
 
