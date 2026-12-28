@@ -8,7 +8,8 @@ recreates that layout from the repository, as copies, so that re-running an anal
   setup_workspace.py --data          also download the datasets the analyses read (about 63 MB)
   setup_workspace.py --models        also download the checkpoints needed to re-run the models (about 9.3 GB)
   setup_workspace.py --models coconut_ckpt   only that checkpoint (0.5 GB; the A22 and A23 analyses need it)
-  setup_workspace.py --merge         also merge the two CODI checkpoints (needs --models; checks the merged hashes)
+  setup_workspace.py --merge         also download every checkpoint and merge both CODI models (checks the merged hashes)
+  setup_workspace.py --merge codi_gpt2   only that merge, downloading only what it needs (0.4 GB, all public)
 
 The repository must already be at <root>/gvr-toolkit. Every download is pinned to a Hugging Face revision and checked
 against the SHA-256 in layout.json. Existing files are left alone if identical; a differing file stops the run unless
@@ -99,8 +100,10 @@ def download(L, root, group, overwrite, only=None):
     print(f'{group}: {len(todo)} files present and verified.')
 
 
-def merge(L, root):
+def merge(L, root, only=None):
     for m in L['merges']:
+        if only and m['dir'] not in only:
+            continue
         d = os.path.join(root, m['dir'])
         missing = [x for x in m['needs'] if not os.path.exists(os.path.join(root, x))]
         if missing:
@@ -123,7 +126,7 @@ def main():
     ap.add_argument('--root', help='where the layout goes (default: from layout.json, /home/claude)')
     ap.add_argument('--data', action='store_true')
     ap.add_argument('--models', nargs='*', metavar='FOLDER', help='all checkpoints, or only these folders')
-    ap.add_argument('--merge', action='store_true')
+    ap.add_argument('--merge', nargs='*', metavar='DIR', help='both CODI merges, or only these (codi_real, codi_gpt2)')
     ap.add_argument('--overwrite', action='store_true')
     a = ap.parse_args()
     L = json.load(open(os.path.join(HERE, 'layout.json')))
@@ -137,12 +140,17 @@ def main():
     copy_rounds(L, root, a.overwrite)
     if a.data:
         download(L, root, 'data', a.overwrite)
-    if a.merge:
+    known = [m['dir'] for m in L['merges']]
+    if a.merge and set(a.merge) - set(known):
+        die(f"unknown merge {', '.join(sorted(set(a.merge) - set(known)))}; the merges are {', '.join(known)}")
+    if a.merge == []:                                              # plain --merge: every checkpoint, both merges
         download(L, root, 'models', a.overwrite)
-    elif a.models is not None:
-        download(L, root, 'models', a.overwrite, a.models)
-    if a.merge:
-        merge(L, root)
+    else:
+        need = {x.split('/')[0] for m in L['merges'] if a.merge and m['dir'] in a.merge for x in m['needs']}
+        if a.models is not None or need:
+            download(L, root, 'models', a.overwrite, (a.models or []) + sorted(need) if (a.models or need) else None)
+    if a.merge is not None:
+        merge(L, root, a.merge)
 
 
 if __name__ == '__main__':
