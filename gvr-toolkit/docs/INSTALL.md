@@ -18,7 +18,7 @@ Optional extras:
 
 ```bash
 python -m pip install ".[viz]"   # matplotlib + markdown: charts and doc rendering
-python -m pip install ".[dev]"   # pytest and hypothesis for the test suite
+python -m pip install ".[dev]"   # pytest, hypothesis and mpmath for the test suite
 ```
 
 ## Editable / development install

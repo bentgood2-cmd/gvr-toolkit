@@ -96,3 +96,9 @@ only at the pre-registered setting.
 A second audit, of Study 9, the sensitivity runs and the tests, found three more bugs in the
 confirmation option (fixed in 0.5.2), Study 9's missing pre-registered intervals, and that the tests could
 not see six kinds of bug; the suite now fails on each of 14 planted bugs. No published number changed.
+
+## Packaging fix (28 December 2026)
+The new continuous-integration run, the first in a clean environment, found that one regression test
+(`test_limits.py`, from the 0.5.1 audit) imports `mpmath`, which the `dev` extra did not declare; the suite had
+only passed where `mpmath` was already installed. The `dev` extra now includes it. In a fresh virtual
+environment the suite went from 49 of 50 to 50 of 50. No library code changed.
