@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "GVR: Generate, Verify, Repair"
+type: software
+authors:
+  - family-names: Goodwin
+    given-names: Brett
+abstract: >-
+  GVR is a verification-first architecture for AI output: a language model proposes,
+  and independent oracles decide. It is applied to code repair, to Lean 4 proof
+  explanations, to translating the continuous thoughts of latent reasoning models,
+  and to a live layer-by-layer monitor of a local model. Every study is pre-registered,
+  frozen with SHA-256 manifests and scored once on held-out data.
+repository-code: "https://github.com/bentgood2-cmd/gvr-toolkit"
+url: "https://bentgood2-cmd.github.io/gvr-toolkit/"
+keywords:
+  - verification
+  - program repair
+  - mutation testing
+  - formal verification
+  - Lean 4
+  - interpretability
+  - latent reasoning
+  - pre-registration
+  - reproducibility

@@ -1,64 +1,84 @@
+<div align="center">
+
 # GVR: Generate → Verify → Repair
 
-**Trust AI-written code fixes only when they prove it.**
+**A model proposes. Independent oracles decide.**
 
-An AI model proposes a fix. GVR never takes the model's word for it: every candidate
-has to pass tiered external oracles. A mutation gate then perturbs the accepted fix to
-measure how much those oracles actually pin down, and triage separates harmless
-equivalent rewrites from real gaps in the tests. Where the generator is affine, GVR can
-also prove that no fix exists within its reach.
+[![Tests](https://github.com/bentgood2-cmd/gvr-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/bentgood2-cmd/gvr-toolkit/actions/workflows/tests.yml)
+[![Site](https://img.shields.io/badge/site-interactive%20explainer-0a7ea4)](https://bentgood2-cmd.github.io/gvr-toolkit/)
+[![Papers](https://img.shields.io/badge/papers-6-4c1)](#papers)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](gvr-toolkit/pyproject.toml)
+[![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey)](LICENSE)
 
-> The generator decides which answers are *reachable*; the verifier decides which are
-> *trustworthy*. A weak verifier doesn't just miss errors. It manufactures false confidence.
+[Site](https://bentgood2-cmd.github.io/gvr-toolkit/) · [Components](#components) · [Results](#results) · [Evidence standard](#evidence-standard) · [Quick start](#quick-start) · [Papers](#papers) · [Citing](#citing)
 
-## What's here
+</div>
 
-| Folder | What it is |
-|---|---|
-| [`gvr-toolkit/`](gvr-toolkit/) | The Python package (0.5.2): verifier tiers, repair loop, mutation gate and triage, the four 0.2.0 instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. Docs in [`gvr-toolkit/docs/`](gvr-toolkit/docs/); the fused-oracle studies in [`gvr-toolkit/experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/). |
-| [`lean-humanizer/`](lean-humanizer/) | GVR applied to formal mathematics (0.5.4): turns Lean 4 tactic proofs into step-by-step English and certifies each step against Lean itself — the kernel, Lean's own goal states, in-place formula and hypothesis probes, and an independent second kernel (nanoda). A hash-sealed snapshot lets anyone re-check a certificate without Lean. Documentation: [`docs/`](lean-humanizer/docs/README.md). Evidence: [`stress_test/INDEX.md`](lean-humanizer/stress_test/INDEX.md). |
-| [`neuralese-translator/`](neuralese-translator/) | GVR applied to latent reasoning (0.34.0): translates a latent reasoning model's continuous thoughts into English glosses and accepts a gloss only when the model's own behaviour confirms it — substitution, informative interventions and transplanting the latent into other problems. Discovers the vocabulary when it is not given (grammar search, learned-table primitives, interchange readouts). Documentation: [`docs/`](neuralese-translator/docs/README.md). Evidence: [`docs/EVALUATION.md`](neuralese-translator/docs/EVALUATION.md). Reproduction: [`reproduce/REPRODUCE.md`](neuralese-translator/reproduce/REPRODUCE.md). |
-| [`mindtwin/`](mindtwin/) | A live monitor for a local language model (0.1.0): shows each word being chosen layer by layer, lets you poke a dormant twin of the model while it talks, and counts a poke only when it beats random nudges of the same size. Includes a pre-registered testbed, not yet run on a trained model, that asks whether a hidden middle step exists and whether the answer depends on it. Runs gpt-oss-20b on the CPU through llama.cpp. See [`mindtwin/README.md`](mindtwin/README.md). |
-| [`gvr-live/`](gvr-live/) | Hosted demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. See [`DEPLOY.md`](gvr-live/DEPLOY.md). |
-| [`site/`](site/) | The interactive explainer site (published with GitHub Pages) and the recorded AI repair runs behind its replays. Rerun the recording with `python -I site/record_runs.py`. |
-| [`papers/`](papers/) | *mindtwin: A Live Layer-by-Layer Monitor with a Dormant Twin* ([Markdown](papers/mindtwin/mindtwin-paper.md), [PDF](papers/mindtwin/mindtwin-paper.pdf)), *Checking What a Latent Thought Means* (the neuralese-translator paper; [Markdown](papers/neuralese-translator/neuralese-translator-paper.md), [PDF](papers/neuralese-translator/neuralese-translator-paper.pdf)), *Checking What a Proof Explanation Claims* (the lean-humanizer paper; [Markdown](papers/lean-humanizer/lean-humanizer-paper.md), [PDF](papers/lean-humanizer/lean-humanizer-paper.pdf)), *Fused Oracles: Cross-Checking Code, Mathematics and Physics* ([Markdown](papers/fused-oracle-paper.md), [PDF](papers/fused-oracle-paper.pdf)), *One Quotient, Two Maps* (the oracle-gradient paper) and *Direct Enumeration of the Distinct Partitions of a Multiset*, with sources and PDFs. |
-| [`report/`](report/) | The full project report (PDF) and its build scripts. |
+GVR never takes a model's word for its own output. Every candidate (a code fix, a proof explanation, a reading of a
+hidden thought) must pass tiered external oracles before it is accepted. A mutation gate then perturbs accepted
+answers to measure how much the oracles actually pin down, and triage separates harmless equivalent rewrites from real
+gaps in the checks. Where the generator is affine, GVR can also prove that no fix exists within its reach.
 
-## Results in brief
+> The generator decides which answers are *reachable*; the verifier decides which are *trustworthy*. A weak verifier
+> doesn't just miss errors. It manufactures false confidence.
 
-- **Six real bugs, six AI fixes.** On QuixBugs, every AI fix passed the benchmark
-  tests and 300 comparisons with a correct version. The gate still escalated four of
-  six, because the tests left real behaviour unchecked.
-- **Pre-registered instruments.** Version 0.2.0 tested six claims against rules fixed
-  before any run. One claim was refuted. Four tools were admitted: sampled strength with
-  exact intervals, an invariance probe, impossibility certificates and spec ablation.
-  See [`gvr-toolkit/experiments/vpvnp/REPORT.md`](gvr-toolkit/experiments/vpvnp/REPORT.md).
-- **Fused oracles, ten pre-registered studies.** Checks catch errors only when they draw on different
-  sources of truth: on structured errors, cheap checks caught 11 % and one independent check lifted that to
-  96 %. Real model errors were rare (8 in 1,022 answers and functions). Limits chosen by hand caught 61 % of
-  planted dropped terms; taking every parameter to zero caught 98 %, even with a model rather than a reference
-  supplying the reduced answers. See [`experiments/fused_oracle/`](gvr-toolkit/experiments/fused_oracle/) and
-  the [paper](papers/fused-oracle-paper.md).
-- **Thirty-eight caught verifier errors.** Every one was in this project's own tooling. Most were found by a
-  falsification probe and one was spotted in a model's code; the last fourteen were found by two independent
-  audit agents that saw the code but none of the reasoning. All are documented in
-  [`FINDINGS.md`](gvr-toolkit/docs/FINDINGS.md).
-- **Lean Humanizer: ten pre-registered rounds on real Lean core and Mathlib proofs.** Across the last four
-  held-out tiers of fresh Mathlib theorems (722 theorems), honest deterministic narrations were never rejected,
-  and planted faults were caught at 89–100 % per fault type. The independent kernel agreed with Lean on all 487
-  theorems it checked. Of 57 predictions in Tiers A–H, 48 held, 7 were falsified (each reported as such) and 2
-  could not be run. Tier Q put the deployment model (qwen2.5-coder 7B) through the loop on 60 fresh theorems: no
-  crash, every answer valid. Its own text was certified on 22/60 (the prediction was ≥ 50 %, so it is reported as
-  falsified), and its repairs fixed 1 of 39 flagged answers. The human faithfulness audit is still open. See
-  [`lean-humanizer/stress_test/INDEX.md`](lean-humanizer/stress_test/INDEX.md).
-- **Neuralese translator: thirty-two pre-registered rounds, eight toy latent reasoners and four released models.** The translator never reads what a latent means; the model's behaviour under intervention is the verifier. With the transplant verifier, 17,875 of 17,875 accepted glosses on four models were correct and every planted wrong gloss was rejected; in the final round it read a chain of three arbitrary random tables with 4,488 of 4,488 glosses correct. Discovery recovered every model's hidden algorithm, including concepts no expression describes. On the released CODI-Llama-3.2-1B, latents copied from other problems almost never carried their value (0 of 329 with one thought swapped, 9 % with all), but latents from a minimally edited twin of the same problem moved the answer exactly as predicted 78 % of the time: CODI uses the values its thoughts show, stores them redundantly and encodes them per problem. A gold-free translator built on that, verifying each gloss inside its own problem, accepted 36 glosses on 29 % of problems, 87.5 % of them matching a human solution step; shared twins with invariance tests then raised causally verified coverage to 46.75 %, with all 74 scorable glosses matching; occurrence-level edits identified 64/64 gloss units on a further set, where reference-solution precision fell to 81.4 %; by our post-hoc reading, every miss is a valid route the reference does not take. A replication on a fresh set restored precision to 44/44, and the frozen translator transferred unchanged to CODI-GPT2 (133/133 units identified; 36 of 39 reference misses route-valid against a 31.8 % control rate); run without the gold gate it is a monitor, with answers right 63.28 % of the time when it verifies a thought and 35.66 % when it does not; with negative evidence its AUROC is 0.71, and at equal problem difficulty a verified thought multiplies the odds of a correct answer by 4.8. On SVAMP, 57.25 % of the thoughts verified on CODI-GPT2's wrong answers used a number the question never needed, against 5.49 % on right answers; a gold-free unit check for those numbers did not transfer to fresh problems, and after a parser and a WordNet category lexicon were added it flagged 27.5 % of verified thoughts on wrong answers and none on right ones in a final fresh test. One inserted irrelevant sentence (GSM-Plus) flipped 79.49 % of CODI-GPT2's solved problems to wrong answers, and the monitor separated those only weakly. On a third released model trained by a different method (Coconut), the translator identified every gloss unit and rejected every decoy, but the CODI monitor did not transfer; a monitor built for Coconut from positive evidence did (odds ratio 3.6 at equal difficulty), and it held unchanged on SVAMP, out of distribution (AUROC 0.81 against 0.73 for difficulty). The translator monitors but does not repair: on Coconut's wrong answers the right answer is rarely in a thought (8–14 %), and answering with a verified thought value broke 25 GSM8k answers and fixed none. Used for selective answering on fresh GSM-Plus text, the monitor raised CODI-GPT2's accuracy from 40.75 % to 72.92 % on the quarter of questions it answered, but neither model's monitor flags questions that cannot be answered. Toy models whose thoughts were made isotropic with LeJEPA's SIGReg were translated as well as the rest, and a linear probe still read their values: isotropy hides nothing. The one false acceptance since A5 was a single unlucky transplant host, now removed by a uniqueness rule; the other scored errors were thoughts the model left uncomputed because a later ×0 erased them. A fourth released model, CoLaR (trained by compression), was translated with every gloss unit identified and every decoy rejected, and Coconut's monitor transferred to it; on SVAMP its verified thoughts on wrong answers used needless numbers (34 % vs 4 % on right answers), so that finding holds on all four released models. Compressing more reasoning into each thought costs CoLaR accuracy and readability but not the soundness of translation, and no model's monitor flags unanswerable questions. 183 of 211 predictions held; 28 were falsified and reported as such. Translation results are on toy models (~0.8 M parameters). See [`neuralese-translator/`](neuralese-translator/) and the [paper](papers/neuralese-translator/neuralese-translator-paper.md).
+```mermaid
+flowchart LR
+    G[Generator<br/>a language model] -->|candidate| V{Tiered oracles}
+    V -->|fails: counterexample| R[Repair]
+    R --> G
+    V -->|passes| M[Mutation gate<br/>and triage]
+    M --> D[Accept, escalate to a human,<br/>or certify no fix is in reach]
+```
+
+## Components
+
+| | What it does | Version | Read more |
+|---|---|---|---|
+| [**gvr-toolkit**](gvr-toolkit/) | The core Python package: verifier tiers, repair loop, mutation gate and triage, pre-registered instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. | 0.5.2 | [Docs](gvr-toolkit/docs/README.md) · [Findings](gvr-toolkit/docs/FINDINGS.md) |
+| [**lean-humanizer**](lean-humanizer/) | Turns Lean 4 tactic proofs into step-by-step English and certifies every step against Lean itself and an independent second kernel. Certificates can be re-checked without Lean. | 0.5.4 | [Docs](lean-humanizer/docs/README.md) · [Evidence](lean-humanizer/stress_test/INDEX.md) |
+| [**neuralese-translator**](neuralese-translator/) | Translates a latent reasoning model's continuous thoughts into English and accepts a reading only when the model's own behaviour under intervention confirms it. | 0.34.0 | [Docs](neuralese-translator/docs/README.md) · [Evidence](neuralese-translator/docs/EVALUATION.md) · [Reproduce](neuralese-translator/reproduce/REPRODUCE.md) |
+| [**mindtwin**](mindtwin/) | A live layer-by-layer monitor for a local model, with a dormant twin to poke while it talks. A poke counts only when it beats random nudges of the same size. Runs gpt-oss-20b on the CPU through llama.cpp. | 0.1.0 | [README](mindtwin/README.md) · [Studies](mindtwin/studies/) |
+| [**gvr-live**](gvr-live/) | Self-hostable demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. | | [Deploy](gvr-live/DEPLOY.md) |
+| [**site**](site/) | The [interactive explainer](https://bentgood2-cmd.github.io/gvr-toolkit/), with replays of recorded AI repair runs. | | [Source](site/) |
+
+## Results
+
+Each number links to the document that reports it. Predictions that failed are reported as falsified.
+
+| Component | Result | Evidence |
+|---|---|---|
+| **Code repair** | Six real QuixBugs bugs, six AI fixes. Every fix passed the benchmark tests and 300 comparisons with a correct version, yet the mutation gate escalated four of six: the tests left real behaviour unchecked. | [Site](https://bentgood2-cmd.github.io/gvr-toolkit/) |
+| **Instruments** | Six claims tested against rules fixed before any run. One was refuted; four tools were admitted (sampled strength with exact intervals, an invariance probe, impossibility certificates, spec ablation). | [Report](gvr-toolkit/experiments/vpvnp/REPORT.md) |
+| **Fused oracles** | Ten studies. On structured errors, cheap checks caught 11 %; one independent check lifted that to 96 %. Taking every parameter to zero caught 98 % of planted dropped terms, against 61 % for limits chosen by hand. | [Studies](gvr-toolkit/experiments/fused_oracle/) · [Paper](papers/fused-oracle-paper.md) |
+| **Lean proofs** | Ten rounds on real Lean core and Mathlib proofs. Over 722 fresh Mathlib theorems, honest deterministic narrations were never rejected and planted faults were caught at 89–100 % per fault type. The independent kernel agreed with Lean on 487 of 487 theorems. 48 of 57 predictions held, 7 were falsified, 2 could not be run. | [Index](lean-humanizer/stress_test/INDEX.md) · [Paper](papers/lean-humanizer/lean-humanizer-paper.md) |
+| **Latent reasoning** | Thirty-two rounds on eight toy latent reasoners and four released models (CODI-Llama, CODI-GPT2, Coconut, CoLaR). With the transplant verifier, 17,875 of 17,875 accepted glosses on four toy models were correct and every planted wrong gloss was rejected. On CODI-GPT2 at equal difficulty, a verified thought multiplies the odds of a correct answer by 4.8. 183 of 211 predictions held. | [Evaluation](neuralese-translator/docs/EVALUATION.md) · [Paper](papers/neuralese-translator/neuralese-translator-paper.md) |
+| **Model internals** | On Qwen2.5-3B, all six predictions held: the original erasure failed its positive control (5/53), an all-layer erasure passed it (39/53), and erasing the unnamed middle step then hurt the answer more than every decoy (25/26). On Llama-3.1-8B, six of seven held; the specificity test was undecided. The gpt-oss-20b round is frozen and ready to run. | [M1](mindtwin/studies/m1/REPORT_M1.md) · [M2](mindtwin/studies/m2/REPORT_M2.md) · [Paper](papers/mindtwin/mindtwin-paper.md) |
+| **Self-audit** | Thirty-eight errors caught in this project's own verifiers, most by falsification probes and fourteen by two independent audit agents that saw the code but none of the reasoning. | [Findings](gvr-toolkit/docs/FINDINGS.md) |
+
+## Evidence standard
+
+Each study follows the same protocol, so a reader can check a result without trusting the author:
+
+1. **Pre-register.** Numbered, directional predictions and the rule that decides each one are written down before any
+   measurement.
+2. **Freeze.** The plan, the data and the code are hashed into SHA-256 manifests before the run.
+3. **Split.** Changes are made on development data only. The held-out set is run once, on the frozen version.
+4. **Report.** Each prediction is supported or falsified, with its interval. A falsified prediction stays falsified;
+   the tempting fix is listed as future work.
+
+[Continuous integration](.github/workflows/tests.yml) runs the gvr-toolkit, lean-humanizer and mindtwin suites on every
+change. lean-humanizer runs against a real Lean 4.36.0, and mindtwin builds its engine at the pinned llama.cpp commit and
+checks the locked and frozen manifests first. The neuralese translator's results are checked with its own
+[reproduction kit](neuralese-translator/reproduce/REPRODUCE.md), which rebuilds the workspace and verifies all 51
+freezes.
 
 ## Quick start
 
 ```bash
-pip install "./gvr-toolkit[dev]"               # dev adds pytest and hypothesis
-python -m pytest -q gvr-toolkit/tests          # 50 tests
-gvr-demo all                                   # the four domain studies
+pip install "./gvr-toolkit[dev]"              # dev adds pytest, hypothesis and mpmath
+python -m pytest -q gvr-toolkit/tests         # 50 tests
+gvr-demo all                                  # the four domain studies
 ```
 
 ```python
@@ -75,18 +95,58 @@ xs = range(5)                                        # can this family ever reac
 print(certify_affine([[1] for _ in xs], list(xs), [x + 12 for x in xs], box=10).status)  # IMPOSSIBLE
 ```
 
+Each component has its own setup: [lean-humanizer](lean-humanizer/README.md),
+[neuralese-translator](neuralese-translator/README.md), [mindtwin](mindtwin/README.md).
+
+## Papers
+
+| Paper | Topic | |
+|---|---|---|
+| *Checking What a Latent Thought Means* | Neuralese translation, 32 pre-registered rounds | [Markdown](papers/neuralese-translator/neuralese-translator-paper.md) · [PDF](papers/neuralese-translator/neuralese-translator-paper.pdf) |
+| *Checking What a Proof Explanation Claims* | Lean 4 humanizer, 10 pre-registered rounds | [Markdown](papers/lean-humanizer/lean-humanizer-paper.md) · [PDF](papers/lean-humanizer/lean-humanizer-paper.pdf) |
+| *mindtwin: A Live Layer-by-Layer Monitor with a Dormant Twin* | Model internals and a test of hidden middle steps | [Markdown](papers/mindtwin/mindtwin-paper.md) · [PDF](papers/mindtwin/mindtwin-paper.pdf) |
+| *Fused Oracles: Cross-Checking Code, Mathematics and Physics* | Independent checks, ten studies | [Markdown](papers/fused-oracle-paper.md) · [PDF](papers/fused-oracle-paper.pdf) |
+| *One Quotient, Two Maps* | Generation and verification over an equivalence structure; the oracle gradient | [Markdown](papers/paper.md) · [PDF](papers/oracle-gradient-paper.pdf) |
+| *Enumerating the Distinct Set Partitions of a Multiset* | An output-sensitive generator for `more-itertools` | [Markdown](papers/paper2.md) · [PDF](papers/multiset-partitions-paper.pdf) |
+
+The full project report is in [`report/`](report/generate-verify-repair.pdf).
+
+## Repository layout
+
+```
+gvr-toolkit/           core package, docs, experiments
+lean-humanizer/        Lean 4 proof humanizer, stress-test rounds
+neuralese-translator/  latent-reasoning translator, rounds A0–A31, reproduction kit
+mindtwin/              live monitor, locked testbed, studies M1, M2, MG
+gvr-live/              self-hostable repair demo
+site/                  interactive explainer (GitHub Pages)
+papers/                papers with sources and PDFs
+report/                full project report
+```
+
+## Citing
+
+GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. In BibTeX:
+
+```bibtex
+@software{goodwin_gvr_2026,
+  author = {Goodwin, Brett},
+  title  = {{GVR}: Generate, Verify, Repair},
+  year   = {2026},
+  url    = {https://github.com/bentgood2-cmd/gvr-toolkit}
+}
+```
+
 ## How AI was used
 
-A language model fills GVR's generator slot. Its output is judged only by external
-oracles. The toolkit, experiments and site were developed with an AI assistant working
-under the author's direction, and the same verification discipline was applied to that
-work.
+A language model fills GVR's generator slot, and its output is judged only by external oracles. The toolkit,
+experiments and site were developed with an AI assistant working under the author's direction, and the same
+verification discipline was applied to that work.
 
 ## Licence
 
-Copyright © 2026 Brett Goodwin. **All rights reserved.** The source is visible here for
-review. No use, copying, modification or redistribution is permitted without written
-permission. See [LICENSE](LICENSE). Third-party material keeps its own licence:
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 Brett Goodwin. **All rights reserved.** The source is visible here for review. No use, copying,
+modification or redistribution is permitted without written permission. See [LICENSE](LICENSE). Third-party material
+keeps its own licence: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Licensing enquiries: [github.com/bentgood2-cmd](https://github.com/bentgood2-cmd)

@@ -1,0 +1,109 @@
+# Runs the test suites on every push to main and on every pull request.
+# This repository uses Git's SHA-256 object format, which actions/checkout cannot fetch,
+# so each job fetches the commit with plain git (the repository is public).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gvr-toolkit:
+    name: gvr-toolkit (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: pip install "./gvr-toolkit[dev]"
+      - name: Unit, property and instrument tests
+        run: python -m pytest -q gvr-toolkit/tests
+
+  lean-humanizer:
+    name: lean-humanizer (against Lean 4.36.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean 4.36.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Tests, with the Lean-dependent ones run against the real Lean
+        working-directory: lean-humanizer
+        run: |
+          lean --version
+          export LEAN_BIN="$(command -v lean)"
+          for t in tests/test_*.py; do echo "::group::$t"; python3 "$t"; echo "::endgroup::"; done
+
+  mindtwin:
+    name: mindtwin (engine built at the pinned llama.cpp)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The locked files and the frozen rounds match their manifests
+        run: |
+          (cd mindtwin && sha256sum -c MANIFEST.sha256)
+          (cd mindtwin/studies/m1 && sha256sum -c MANIFEST_M1_pre.sha256)
+          (cd mindtwin/studies/m2 && sha256sum -c MANIFEST_M2_pre.sha256 && sha256sum -c MANIFEST_M2.sha256)
+          (cd mindtwin/studies/mg && sha256sum -c MANIFEST_MG_pre.sha256)
+      - name: Build the engine with the launcher's own build step
+        run: |
+          echo "H=$RUNNER_TEMP/mindtwin-home" >> "$GITHUB_ENV"
+          H="$RUNNER_TEMP/mindtwin-home" python3 - <<'EOF'
+          import importlib.machinery, importlib.util, os
+          l = importlib.machinery.SourceFileLoader('mt', 'mindtwin/mindtwin')
+          mt = importlib.util.module_from_spec(importlib.util.spec_from_loader('mt', l)); l.exec_module(mt)
+          os.makedirs(os.environ['H'], exist_ok=True)
+          print(mt.build(os.environ['H']))
+          EOF
+      - name: Install numpy and gguf from the same llama.cpp checkout
+        run: pip install numpy "$H/llama.cpp/gguf-py"
+      - name: Tests on a tiny generated model
+        working-directory: mindtwin
+        run: |
+          python3 tests/tiny.py "$H/llama.cpp/models/ggml-vocab-gpt-2.gguf" "$RUNNER_TEMP/tiny.gguf"
+          for t in test_engine test_probe test_measure test_testbed; do
+            echo "::group::$t"; python3 "tests/$t.py" "$H/build/engine" "$RUNNER_TEMP/tiny.gguf"; echo "::endgroup::"
+          done
+          python3 tests/test_home.py
+          python3 tests/test_download.py

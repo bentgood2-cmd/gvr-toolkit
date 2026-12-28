@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- The repository's social preview card (Settings -> General -> Social preview).
+         Rendered with the render-visual skill: render.mjs social-preview.html social-preview.png --theme ember --scale 1
+         The theme's tokens are remapped below to the explainer site's palette, so the card matches the site. -->
+    <link rel="stylesheet" href="../themes/ember.css" />
+    <style>
+      :root {
+        --ground-raw: 0.194 0.016 174;  /* site --bg (dark)    #0d1714 */
+        --surface-raw: 0.233 0.021 175; /* site --panel (dark) #13211d */
+        --ink-raw: 0.945 0.011 150;     /* site --ink (dark)   #e8efe9 */
+        --a1-raw: 0.948 0.061 123;      /* site --lime         #e6f5c8: the primary thing */
+        --a2-raw: 0.714 0.180 31;       /* site --coral        #ff6f59: what flows back */
+        --ground: oklch(var(--ground-raw));
+        --ink: oklch(var(--ink-raw));
+        --ink-dim: oklch(0.747 0.024 168);   /* site --mute (dark) #9fb2aa */
+        --ink-faint: oklch(0.64 0.022 168);
+        --line: oklch(var(--ink-raw) / 18%);
+        --a1: oklch(var(--a1-raw));
+        --a2: oklch(var(--a2-raw));
+        --grad: linear-gradient(100deg, oklch(0.948 0.061 123) 6%, oklch(0.86 0.12 80) 50%, oklch(0.714 0.180 31) 96%);
+        --glow1: oklch(0.55 0.09 175);
+        --glow2: oklch(var(--a2-raw));
+        --glow-opacity: 0.16;
+        --dot: oklch(var(--ink-raw) / 8%);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 1280px; height: 640px; overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        position: relative;
+        font-family: var(--font-display);
+      }
+      .glow { position: absolute; border-radius: 999px; filter: blur(120px); opacity: var(--glow-opacity); }
+      .g1 { width: 640px; height: 640px; top: -280px; left: -100px; background: var(--glow1); }
+      .g2 { width: 560px; height: 560px; top: -220px; right: -120px; background: var(--glow2); }
+      .dots {
+        position: absolute; inset: 0;
+        background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+        background-size: 30px 30px;
+        -webkit-mask-image: radial-gradient(ellipse 78% 70% at 46% 40%, #000 40%, transparent 100%);
+      }
+      .wrap { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 92px; }
+      .brandrow { display: flex; align-items: center; gap: 14px; }
+      .mark { width: 40px; height: 40px; border-radius: 11px; border: 2px solid var(--a1); position: relative; }
+      .mark::after { content: ""; position: absolute; inset: 10px; border-radius: 4px; background: var(--a1); }
+      .brandrow span { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+      .brandrow .loop { font-family: var(--font-mono); font-size: 20px; font-weight: 400; color: var(--ink-faint); letter-spacing: 0.02em; margin-left: 10px; }
+      h1 {
+        margin-top: 38px; font-size: 80px; line-height: 1.04; font-weight: 600;
+        letter-spacing: -0.03em; max-width: 1060px;
+      }
+      h1 .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      p { margin-top: 28px; font-size: 27px; line-height: 1.45; color: var(--ink-dim); max-width: 1000px; }
+      .chips { margin-top: 42px; display: flex; gap: 12px; }
+      .chip {
+        font-family: var(--font-mono); font-size: 18px;
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 16px; color: var(--ink-dim);
+      }
+      .chip.on { color: var(--a1); border-color: color-mix(in oklch, var(--a1) 45%, transparent); }
+      .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+        background: linear-gradient(90deg, var(--a1), var(--a2)); }
+    </style>
+  </head>
+  <body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="dots"></div>
+
+    <div class="wrap">
+      <div class="brandrow">
+        <div class="mark"></div>
+        <span>gvr-toolkit</span>
+        <span class="loop">generate → verify → repair</span>
+      </div>
+
+      <h1>A model proposes.<br /><span class="accent">Independent oracles decide.</span></h1>
+
+      <p>
+        For code fixes, Lean 4 proofs, latent reasoning and live model internals.
+        Pre-registered studies, frozen with SHA-256 and scored once on held-out data.
+      </p>
+
+      <div class="chips">
+        <div class="chip on">pre-registered</div>
+        <div class="chip">4 components</div>
+        <div class="chip">6 papers</div>
+        <div class="chip">tested in CI</div>
+      </div>
+    </div>
+    <div class="rule"></div>
+  </body>
+</html>
