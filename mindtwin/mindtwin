@@ -11,7 +11,9 @@ import argparse, collections, glob, http.server, json, os, queue, shutil, struct
 HERE = os.path.dirname(os.path.realpath(__file__))
 COMMIT = '3eb48dc7ea7bfedc76724ce88c37ac02825f268d'
 REPO = 'https://github.com/ggml-org/llama.cpp'
-MODEL_URL = 'https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-mxfp4.gguf'
+# The file is pinned to one revision of ggml-org/gpt-oss-20b-GGUF and checked against the SHA-256 that Hugging Face publishes for it.
+MODEL_URL = 'https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf'
+MODEL_SHA256 = '27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901'
 DRIVE = '/mnt/comfystorage'
 
 
@@ -59,6 +61,15 @@ def build(home):
     return exe
 
 
+def file_sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(16 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
 def hash_text(s):
     import hashlib
     return hashlib.sha256(s.encode()).hexdigest()[:16]
@@ -95,6 +106,10 @@ def find_model(home):
     if not shutil.which('curl'):
         die('install curl first:  sudo apt install curl')
     run('curl', '-fL', '-C', '-', '--retry', '5', '-o', f + '.part', MODEL_URL)
+    print('Checking the download...', flush=True)
+    if file_sha256(f + '.part') != MODEL_SHA256:
+        os.remove(f + '.part')
+        die('the download does not match the published checksum, so it was deleted. Run mindtwin again to download it afresh.')
     os.replace(f + '.part', f)
     return f
 
