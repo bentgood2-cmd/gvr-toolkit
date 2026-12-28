@@ -1,5 +1,14 @@
 # Changelog
 
+## Round MG prepared (26 December 2026)
+
+- `studies/mg/`: rounds M1 and M2 pre-registered on gpt-oss-20b, frozen before anything was run on that model, for the author
+  to run after the locked study's confirm run. One command (`run_mg.py all`) builds the engine, finds the model, computes
+  the neighbourhoods, runs the practice and held-out questions with no human step between them, and prints the verdicts.
+  Tested end to end on a scratch copy with Qwen2.5-3B as a stand-in: it ran through, reproduced M1's neighbourhood file
+  byte for byte, re-scored without re-running, refused a second held-out run, and refused to run with a changed file.
+  Instructions: `studies/mg/RUN_MG.md`.
+
 ## Round M2 (26 December 2026)
 
 - `studies/m2/`: round M1 replicated on Llama-3.1-8B-Instruct, with the tested edit fixed in advance (E1, all layers) and a

@@ -27,6 +27,9 @@ A pre-registered testbed asks one question that can be settled: when a model nee
   and the last third of the layers alone did nearly as well. The copying control was undecided, because on this model
   " Portugal" and " Portuguese" share a readout direction.
 
+- **Round MG** (`studies/mg/`): the same test pre-registered for gpt-oss-20b, ready to run after the locked study
+  (`studies/mg/RUN_MG.md`).
+
 ## What you see
 
 - **Active mind** (green) talks to you. Each column is one word being chosen, from early layers at the bottom to the
