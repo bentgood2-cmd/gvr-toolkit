@@ -73,6 +73,16 @@ itself show that the bridge is unused.
 Nobody looks at the practice results before the held-out run, so no amendment is possible. A stopped run resumes where it
 left off. The held-out run refuses to run a second time, and refuses to continue if the practice results have changed.
 
+## Change before any measurement (28 December 2026)
+
+`neighbours_mg.py` now treats every token as ordinary if the model file has no `tokenizer.ggml.token_type` field, which
+is optional in GGUF, and it records the output tensor's type and whether token types were present. The aim is that the
+run cannot stop on a file without that field. The official gpt-oss-20b GGUF has the field, with its output matrix in Q8_0,
+which `gguf` decodes; Ollama's copy could not be checked from here. Checked on Qwen2.5-3B-Instruct: with token types the
+file's neighbours equal round M1's for all 80 words; on a copy of the file with the field removed, the old script stopped
+(`KeyError`) and the new one ran, with the same first 16 neighbours for all 80 words. Nothing had been run under this
+round. The manifest was re-frozen; the first freeze's manifest hash was fbea2007775641b2.
+
 ## Known limits
 
 - One author.

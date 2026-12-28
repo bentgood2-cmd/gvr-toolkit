@@ -51,7 +51,8 @@ def main():
         return x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-30)
     f = r.fields
     toks = [bytes(f['tokenizer.ggml.tokens'].parts[i]) for i in f['tokenizer.ggml.tokens'].data]
-    types = [int(f['tokenizer.ggml.token_type'].parts[i][0]) for i in f['tokenizer.ggml.token_type'].data]
+    has_types = 'tokenizer.ggml.token_type' in f            # optional in GGUF; without it every token counts as ordinary
+    types = [int(f['tokenizer.ggml.token_type'].parts[i][0]) for i in f['tokenizer.ggml.token_type'].data] if has_types else [1] * len(toks)
     dec = byte_decoder()
     text = [bytes(dec.get(ch, 63) for ch in t.decode('utf-8', 'replace')).decode('utf-8', 'replace') for t in toks]
     ok = np.array([ty == 1 and any(ch.isalnum() for ch in tx) for ty, tx in zip(types, text)])
@@ -74,7 +75,8 @@ def main():
             vals = np.concatenate([best[k][0], c]); idx = np.concatenate([best[k][1], np.arange(a, b)])
             keep = np.lexsort((idx, -vals))[:CANDIDATES]         # highest cosine first, ties to the lower token id
             best[k] = (vals[keep], idx[keep])
-    res = {'model': os.path.basename(model), 'tensor': out_t.name, 'candidates': CANDIDATES, 'words': {}}
+    res = {'model': os.path.basename(model), 'tensor': out_t.name, 'tensor_type': out_t.tensor_type.name, 'token_types_in_file': has_types,
+           'candidates': CANDIDATES, 'words': {}}
     for w in words:
         if not forms[w]:
             res['words'][w] = {'forms': [], 'neighbours': []}
