@@ -159,5 +159,5 @@ jobs:
       - name: Rebuild the workspace (data, three public checkpoints, the CODI-GPT2 merge)
         working-directory: /home/claude
         run: python3 gvr-toolkit/neuralese-translator/reproduce/setup_workspace.py --data --models coconut_ckpt colar_ckpt --merge codi_gpt2
-      - name: All neuralese-translator tests (the three that need native bfloat16 are skipped by name on CPUs without it)
+      - name: All neuralese-translator tests (the three that depend on the CPU's bfloat16 instructions are skipped by name where they cannot reproduce)
         run: sh /home/claude/gvr-toolkit/neuralese-translator/reproduce/run_tests.sh
