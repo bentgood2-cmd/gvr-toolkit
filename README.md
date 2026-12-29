@@ -72,8 +72,9 @@ Each study follows the same protocol, so a reader can check a result without tru
 - **lean-humanizer:** all 137 tests, against a real Lean 4.36.0 and the independent second kernel.
 - **mindtwin:** builds its engine at the pinned llama.cpp commit and checks the locked and frozen manifests first.
 - **neuralese-translator:** runs in a workspace that its [reproduction kit](neuralese-translator/reproduce/REPRODUCE.md)
-  rebuilds from public, hash-pinned downloads. Three of its 19 tests re-run a bfloat16 model and need a CPU with native
-  bfloat16, which GitHub's runners lack; they are skipped there by name and pass on such a CPU. The kit also verifies all
+  rebuilds from public, hash-pinned downloads. Three of its 19 tests re-run a bfloat16 model and reproduce its frozen
+  outputs only with particular CPU instructions (one needs AMX), so on runners without them they are skipped by name.
+  All 19 pass on a CPU with AMX. The kit also verifies all
   51 freezes.
 
 ## Quick start
