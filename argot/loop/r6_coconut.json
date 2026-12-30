@@ -1,0 +1,463 @@
+{
+ "model": "coconut",
+ "B_before": {
+  "room/walk in": 0.55,
+  "room/come in": 0.65,
+  "room/arrive": 0.7,
+  "room/enter": 0.525,
+  "room/show up": 0.4,
+  "room/join": 0.775,
+  "room/sneak in": 0.025,
+  "room/turn up": 0.475,
+  "room/drop in": 0.0,
+  "room/walk out": 0.775,
+  "room/go out": 0.775,
+  "room/leave": 0.7,
+  "room/depart": 0.925,
+  "room/go home": 0.575,
+  "room/slip away": 0.675,
+  "room/head out": 0.65,
+  "cars/pull in": 0.5,
+  "cars/drive in": 0.375,
+  "cars/arrive": 0.475,
+  "cars/park": 0.2,
+  "cars/enter": 0.525,
+  "cars/roll in": 0.175,
+  "cars/pull out": 0.625,
+  "cars/drive off": 0.75,
+  "cars/leave": 0.65,
+  "cars/drive away": 0.7,
+  "cars/exit": 0.75,
+  "cars/drive out": 0.6,
+  "books/are added": 0.8,
+  "books/are returned": 0.825,
+  "books/are put back": 0.85,
+  "books/are placed there": 0.7,
+  "books/are donated": 0.775,
+  "books/are brought back": 0.8,
+  "books/are removed": 0.8,
+  "books/are borrowed": 0.65,
+  "books/are taken": 0.75,
+  "books/are checked out": 0.375,
+  "books/are sold": 0.775,
+  "books/are lost": 0.8,
+  "books/fall off": 0.75,
+  "coins/are dropped in": 0.1,
+  "coins/are put in": 0.55,
+  "coins/are added": 0.775,
+  "coins/are tossed in": 0.025,
+  "coins/are thrown in": 0.3,
+  "coins/are taken out": 0.8,
+  "coins/are removed": 0.825,
+  "coins/are spent": 0.7,
+  "coins/are pulled out": 0.275,
+  "coins/fall out": 0.475
+ },
+ "screen": {
+  "room/walk in": 0.625,
+  "room/come in": 0.75,
+  "room/arrive": 0.6666666666666666,
+  "room/enter": 0.625,
+  "room/show up": 0.3333333333333333,
+  "room/join": 1.0,
+  "room/sneak in": 0.0,
+  "room/turn up": 0.7083333333333334,
+  "room/drop in": 0.0,
+  "room/walk out": 0.9166666666666666,
+  "room/go out": 0.9166666666666666,
+  "room/leave": 0.9583333333333334,
+  "room/depart": 0.9583333333333334,
+  "room/go home": 0.9583333333333334,
+  "room/slip away": 1.0,
+  "room/head out": 0.9166666666666666,
+  "cars/pull in": 0.5833333333333334,
+  "cars/drive in": 0.25,
+  "cars/arrive": 0.625,
+  "cars/park": 0.375,
+  "cars/enter": 0.5,
+  "cars/roll in": 0.4583333333333333,
+  "cars/pull out": 0.75,
+  "cars/drive off": 0.875,
+  "cars/leave": 0.9166666666666666,
+  "cars/drive away": 0.9166666666666666,
+  "cars/exit": 0.8333333333333334,
+  "cars/drive out": 0.7916666666666666,
+  "books/are added": 0.9583333333333334,
+  "books/are returned": 0.9583333333333334,
+  "books/are put back": 0.9583333333333334,
+  "books/are placed there": 0.625,
+  "books/are donated": 1.0,
+  "books/are brought back": 1.0,
+  "books/are removed": 0.9583333333333334,
+  "books/are borrowed": 0.7916666666666666,
+  "books/are taken": 0.75,
+  "books/are checked out": 0.5,
+  "books/are sold": 1.0,
+  "books/are lost": 0.875,
+  "books/fall off": 0.8333333333333334,
+  "coins/are dropped in": 0.0,
+  "coins/are put in": 0.8333333333333334,
+  "coins/are added": 1.0,
+  "coins/are tossed in": 0.08333333333333333,
+  "coins/are thrown in": 0.7083333333333334,
+  "coins/are taken out": 0.8333333333333334,
+  "coins/are removed": 0.875,
+  "coins/are spent": 0.7916666666666666,
+  "coins/are pulled out": 0.625,
+  "coins/fall out": 0.6666666666666666
+ },
+ "jobs": [
+  {
+   "sentence": "room/sneak in",
+   "before": 0.0,
+   "now": 0.0,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.71875,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.53125,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.21875,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "room/join",
+     "fixed": 0.0625,
+     "accepted": false
+    }
+   ],
+   "outcome": "discarded"
+  },
+  {
+   "sentence": "room/drop in",
+   "before": 0.0,
+   "now": 0.0,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.40625,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.46875,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.0,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "room/join",
+     "fixed": 0.0,
+     "accepted": false
+    }
+   ],
+   "outcome": "discarded"
+  },
+  {
+   "sentence": "coins/are dropped in",
+   "before": 0.0,
+   "now": 0.0,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.8125,
+     "lost": {
+      "room/depart": 0.38
+     },
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.0625,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.90625,
+     "lost": {},
+     "changed": 0.0425,
+     "net": 0.0025000000000000022,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.03125,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.90625,
+     "lost": {},
+     "changed": 0.045,
+     "net": 0.0,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.09375,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "coins/are added",
+     "fixed": 0.875,
+     "lost": {
+      "coins/are put in": 0.25
+     },
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "coins/are put in",
+     "fixed": 0.15625,
+     "accepted": false
+    }
+   ],
+   "outcome": "discarded"
+  },
+  {
+   "sentence": "coins/are tossed in",
+   "before": 0.08333333333333333,
+   "now": 0.0,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.5625,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.09375,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.46875,
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.0625,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.53125,
+     "accepted": false
+    },
+    {
+     "layer": 4,
+     "scale": 1.0,
+     "donor": "coins/are put in",
+     "fixed": 0.0625,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "coins/are added",
+     "fixed": 0.90625,
+     "lost": {},
+     "changed": 0.035,
+     "net": 0.0050000000000000044,
+     "accepted": false
+    },
+    {
+     "layer": 3,
+     "scale": 1.4,
+     "donor": "coins/are put in",
+     "fixed": 0.0625,
+     "accepted": false
+    }
+   ],
+   "outcome": "discarded"
+  },
+  {
+   "sentence": "cars/drive in",
+   "before": 0.25,
+   "now": 0.2916666666666667,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "coins/are added",
+     "fixed": 0.875,
+     "lost": {},
+     "changed": 0.0225,
+     "net": 0.0025000000000000022,
+     "accepted": true
+    }
+   ],
+   "outcome": "fixed"
+  },
+  {
+   "sentence": "room/show up",
+   "before": 0.3333333333333333,
+   "now": 0.7083333333333334,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 1.0,
+     "lost": {
+      "coins/are put in": 0.33
+     },
+     "accepted": false
+    },
+    {
+     "layer": 2,
+     "scale": 1.0,
+     "donor": "room/join",
+     "fixed": 0.96875,
+     "lost": {},
+     "changed": 0.0325,
+     "net": 0.0025000000000000022,
+     "accepted": true
+    }
+   ],
+   "outcome": "fixed"
+  },
+  {
+   "sentence": "cars/park",
+   "before": 0.375,
+   "now": 0.4583333333333333,
+   "attempts": [
+    {
+     "layer": 3,
+     "scale": 1.0,
+     "donor": "cars/drive in",
+     "fixed": 0.9375,
+     "lost": {},
+     "changed": 0.045,
+     "net": 0.0,
+     "accepted": true
+    }
+   ],
+   "outcome": "fixed"
+  },
+  {
+   "sentence": "cars/roll in",
+   "before": 0.4583333333333333,
+   "now": 0.9583333333333334,
+   "attempts": [],
+   "outcome": "already fixed by an earlier patch"
+  }
+ ],
+ "accepted": 3,
+ "B_after": {
+  "room/walk in": 0.675,
+  "room/come in": 0.725,
+  "room/arrive": 0.65,
+  "room/enter": 0.475,
+  "room/show up": 0.75,
+  "room/join": 0.75,
+  "room/sneak in": 0.3,
+  "room/turn up": 0.7,
+  "room/drop in": 0.775,
+  "room/walk out": 0.75,
+  "room/go out": 0.775,
+  "room/leave": 0.725,
+  "room/depart": 0.95,
+  "room/go home": 0.6,
+  "room/slip away": 0.675,
+  "room/head out": 0.575,
+  "cars/pull in": 0.675,
+  "cars/drive in": 0.825,
+  "cars/arrive": 0.5,
+  "cars/park": 0.7,
+  "cars/enter": 0.575,
+  "cars/roll in": 0.675,
+  "cars/pull out": 0.625,
+  "cars/drive off": 0.75,
+  "cars/leave": 0.65,
+  "cars/drive away": 0.7,
+  "cars/exit": 0.75,
+  "cars/drive out": 0.525,
+  "books/are added": 0.8,
+  "books/are returned": 0.725,
+  "books/are put back": 0.85,
+  "books/are placed there": 0.7,
+  "books/are donated": 0.775,
+  "books/are brought back": 0.8,
+  "books/are removed": 0.825,
+  "books/are borrowed": 0.525,
+  "books/are taken": 0.75,
+  "books/are checked out": 0.35,
+  "books/are sold": 0.8,
+  "books/are lost": 0.825,
+  "books/fall off": 0.725,
+  "coins/are dropped in": 0.25,
+  "coins/are put in": 0.6,
+  "coins/are added": 0.825,
+  "coins/are tossed in": 0.175,
+  "coins/are thrown in": 0.3,
+  "coins/are taken out": 0.825,
+  "coins/are removed": 0.875,
+  "coins/are spent": 0.7,
+  "coins/are pulled out": 0.325,
+  "coins/fall out": 0.525
+ },
+ "gsm": {
+  "n": 1319,
+  "before": 381,
+  "after": 382,
+  "changed": 86,
+  "fixed": 8,
+  "broken": 7
+ },
+ "size": {
+  "3": 0.22256235778331757,
+  "2": 0.1181459128856659
+ }
+}

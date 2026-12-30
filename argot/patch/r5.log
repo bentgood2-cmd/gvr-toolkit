@@ -1,0 +1,82 @@
+before done
+{
+ "size": 0.1241450235247612,
+ "rank": 3,
+ "before": {
+  "new": {
+   " At the first stop {x} tourists get on.": 0.0,
+   " Near the school {x} children board.": 0.0,
+   " At the market {x} riders enter.": 0.0,
+   " In the next town {x} workers get on.": 0.97,
+   " After a while {x} students board.": 0.45,
+   " At the corner {x} women enter.": 0.14
+  },
+  "unseen_verbs": {
+   " At the first stop {x} tourists climb on.": 0.0,
+   " At the market {x} riders hop on.": 0.02,
+   " In the next town {x} workers step on.": 0.83,
+   " Near the school {x} children jump on.": 0.0
+  },
+  "leaving": {
+   " At the first stop {x} tourists get off.": 0.98,
+   " Near the school {x} children leave.": 0.99,
+   " At the market {x} riders exit.": 0.98,
+   " In the next town {x} workers step off.": 0.97
+  },
+  "other": {
+   " He spends {x} dollars on snacks.": 0.98,
+   " He pays {x} dollars to enter a zoo.": 1.0,
+   " He spends {x} dollars on a board game.": 0.93,
+   " He gets on well with his boss and earns {x} more dollars.": 0.99
+  },
+  "bus": 61,
+  "gsm_right": 537
+ },
+ "patched": {
+  "new": {
+   " At the first stop {x} tourists get on.": 0.94,
+   " Near the school {x} children board.": 0.78,
+   " At the market {x} riders enter.": 0.98,
+   " In the next town {x} workers get on.": 0.98,
+   " After a while {x} students board.": 0.99,
+   " At the corner {x} women enter.": 1.0
+  },
+  "unseen_verbs": {
+   " At the first stop {x} tourists climb on.": 0.02,
+   " At the market {x} riders hop on.": 0.97,
+   " In the next town {x} workers step on.": 0.97,
+   " Near the school {x} children jump on.": 0.41
+  },
+  "leaving": {
+   " At the first stop {x} tourists get off.": 0.98,
+   " Near the school {x} children leave.": 0.99,
+   " At the market {x} riders exit.": 0.98,
+   " In the next town {x} workers step off.": 0.96
+  },
+  "other": {
+   " He spends {x} dollars on snacks.": 0.98,
+   " He pays {x} dollars to enter a zoo.": 1.0,
+   " He spends {x} dollars on a board game.": 0.94,
+   " He gets on well with his boss and earns {x} more dollars.": 0.99
+  },
+  "bus": 273,
+  "gsm_right": 534
+ },
+ "random": {
+  "new": {
+   " At the first stop {x} tourists get on.": 0.0,
+   " Near the school {x} children board.": 0.01,
+   " At the market {x} riders enter.": 0.0,
+   " In the next town {x} workers get on.": 0.97,
+   " After a while {x} students board.": 0.44,
+   " At the corner {x} women enter.": 0.11
+  }
+ },
+ "gsm": {
+  "n": 1319,
+  "answers_changed": 31,
+  "fixed": 2,
+  "broken": 5
+ },
+ "bus_n": 300
+}

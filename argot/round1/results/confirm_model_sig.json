@@ -1,0 +1,33 @@
+{
+ "model": "model_sig",
+ "model_accuracy": {
+  "k": 19913,
+  "n": 20000,
+  "pct": 99.56,
+  "lo": 99.46,
+  "hi": 99.65
+ },
+ "fit_real_codes": {
+  "k": 17476,
+  "n": 20000,
+  "pct": 87.38,
+  "lo": 86.91,
+  "hi": 87.83
+ },
+ "fit_shuffled_codes": {
+  "k": 1213,
+  "n": 20000,
+  "pct": 6.07,
+  "lo": 5.74,
+  "hi": 6.4
+ },
+ "fit_untrained_codes": {
+  "k": 1169,
+  "n": 20000,
+  "pct": 5.85,
+  "lo": 5.53,
+  "hi": 6.18
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: instructions mean different things at different steps (alignment 0.897)"
+}

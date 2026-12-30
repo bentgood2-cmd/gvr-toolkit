@@ -1,0 +1,1 @@
+from sw import *; q=lambda*a:0; w=World(0,(8,5)); MA,MB=Model(w,'models/m0.pt'),Model(w,'models/m0b.pt'); XA=extract(MA,31,say=q); XB=extract(MB,32,say=q); print('tables',truth(w,XA)['cells_right'],truth(w,XB)['cells_right']); print('A->B',handoff(w,MA,XA,MB,XB,33)); print('B->A',handoff(w,MB,XB,MA,XA,34))

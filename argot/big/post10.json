@@ -1,0 +1,90 @@
+{
+ "201a": {
+  "experiment_outcomes": [
+   211,
+   2788,
+   1
+  ],
+  "tolerance": 0.005,
+  "lowest_score_of_an_identity": 0.972,
+  "relabelled": 34,
+  "rules": {
+   "k": 245,
+   "n": 245,
+   "pct": 100.0,
+   "lo": 98.46,
+   "hi": 100.0
+  },
+  "wrong": [],
+  "shorten": {
+   "length": 40,
+   "shortened_length": 11.92,
+   "same_meaning": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.74,
+    "hi": 100.0
+   },
+   "agent_as_written": {
+    "k": 280,
+    "n": 300,
+    "pct": 93.33,
+    "lo": 89.93,
+    "hi": 95.64
+   },
+   "agent_shortened": {
+    "k": 293,
+    "n": 300,
+    "pct": 97.67,
+    "lo": 95.26,
+    "hi": 98.87
+   }
+  }
+ },
+ "201b": {
+  "experiment_outcomes": [
+   2796,
+   202,
+   2,
+   0,
+   0
+  ],
+  "tolerance": 0.005,
+  "lowest_score_of_an_identity": 0.976,
+  "relabelled": 33,
+  "rules": {
+   "k": 245,
+   "n": 245,
+   "pct": 100.0,
+   "lo": 98.46,
+   "hi": 100.0
+  },
+  "wrong": [],
+  "shorten": {
+   "length": 40,
+   "shortened_length": 12.11,
+   "same_meaning": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.74,
+    "hi": 100.0
+   },
+   "agent_as_written": {
+    "k": 290,
+    "n": 300,
+    "pct": 96.67,
+    "lo": 93.97,
+    "hi": 98.18
+   },
+   "agent_shortened": {
+    "k": 294,
+    "n": 300,
+    "pct": 98.0,
+    "lo": 95.71,
+    "hi": 99.08
+   }
+  }
+ }
+}

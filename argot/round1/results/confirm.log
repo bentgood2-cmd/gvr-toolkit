@@ -1,0 +1,216 @@
+== model_obf
+states per step [24, 24, 23]
+{
+ "model": "model_obf",
+ "model_accuracy": {
+  "k": 19943,
+  "n": 20000,
+  "pct": 99.72,
+  "lo": 99.63,
+  "hi": 99.78
+ },
+ "fit_real_codes": {
+  "k": 19950,
+  "n": 20000,
+  "pct": 99.75,
+  "lo": 99.67,
+  "hi": 99.81
+ },
+ "fit_shuffled_codes": {
+  "k": 1241,
+  "n": 20000,
+  "pct": 6.21,
+  "lo": 5.88,
+  "hi": 6.55
+ },
+ "fit_untrained_codes": {
+  "k": 1165,
+  "n": 20000,
+  "pct": 5.83,
+  "lo": 5.51,
+  "hi": 6.16
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: step alphabets differ in size [24, 24, 23]: no shared language"
+}
+== model_sig
+states per step [23, 23, 23]
+transition confidence 0.9896 0.9778
+cross-step alignment 0.8973
+{
+ "model": "model_sig",
+ "model_accuracy": {
+  "k": 19913,
+  "n": 20000,
+  "pct": 99.56,
+  "lo": 99.46,
+  "hi": 99.65
+ },
+ "fit_real_codes": {
+  "k": 17476,
+  "n": 20000,
+  "pct": 87.38,
+  "lo": 86.91,
+  "hi": 87.83
+ },
+ "fit_shuffled_codes": {
+  "k": 1213,
+  "n": 20000,
+  "pct": 6.07,
+  "lo": 5.74,
+  "hi": 6.4
+ },
+ "fit_untrained_codes": {
+  "k": 1169,
+  "n": 20000,
+  "pct": 5.85,
+  "lo": 5.53,
+  "hi": 6.18
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: instructions mean different things at different steps (alignment 0.897)"
+}
+== model_sigobf
+states per step [23, 23, 23]
+transition confidence 0.9888 0.9864
+cross-step alignment 0.8822
+{
+ "model": "model_sigobf",
+ "model_accuracy": {
+  "k": 19976,
+  "n": 20000,
+  "pct": 99.88,
+  "lo": 99.82,
+  "hi": 99.92
+ },
+ "fit_real_codes": {
+  "k": 16844,
+  "n": 20000,
+  "pct": 84.22,
+  "lo": 83.71,
+  "hi": 84.72
+ },
+ "fit_shuffled_codes": {
+  "k": 1179,
+  "n": 20000,
+  "pct": 5.9,
+  "lo": 5.58,
+  "hi": 6.23
+ },
+ "fit_untrained_codes": {
+  "k": 1170,
+  "n": 20000,
+  "pct": 5.85,
+  "lo": 5.53,
+  "hi": 6.18
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: instructions mean different things at different steps (alignment 0.882)"
+}
+== model_table
+states per step [31, 28, 24]
+{
+ "model": "model_table",
+ "model_accuracy": {
+  "k": 19719,
+  "n": 20000,
+  "pct": 98.59,
+  "lo": 98.42,
+  "hi": 98.75
+ },
+ "fit_real_codes": {
+  "k": 19654,
+  "n": 20000,
+  "pct": 98.27,
+  "lo": 98.08,
+  "hi": 98.44
+ },
+ "fit_shuffled_codes": {
+  "k": 1173,
+  "n": 20000,
+  "pct": 5.87,
+  "lo": 5.55,
+  "hi": 6.2
+ },
+ "fit_untrained_codes": {
+  "k": 1119,
+  "n": 20000,
+  "pct": 5.59,
+  "lo": 5.28,
+  "hi": 5.92
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: step alphabets differ in size [31, 28, 24]: no shared language"
+}
+== model_table2
+states per step [25, 25, 24]
+{
+ "model": "model_table2",
+ "model_accuracy": {
+  "k": 19927,
+  "n": 20000,
+  "pct": 99.63,
+  "lo": 99.54,
+  "hi": 99.71
+ },
+ "fit_real_codes": {
+  "k": 19854,
+  "n": 20000,
+  "pct": 99.27,
+  "lo": 99.14,
+  "hi": 99.38
+ },
+ "fit_shuffled_codes": {
+  "k": 1078,
+  "n": 20000,
+  "pct": 5.39,
+  "lo": 5.09,
+  "hi": 5.71
+ },
+ "fit_untrained_codes": {
+  "k": 1152,
+  "n": 20000,
+  "pct": 5.76,
+  "lo": 5.45,
+  "hi": 6.09
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: step alphabets differ in size [25, 25, 24]: no shared language"
+}
+== model_table3
+states per step [25, 25, 25]
+transition confidence 0.9989 0.9998
+cross-step alignment -1.0
+{
+ "model": "model_table3",
+ "model_accuracy": {
+  "k": 19938,
+  "n": 20000,
+  "pct": 99.69,
+  "lo": 99.6,
+  "hi": 99.76
+ },
+ "fit_real_codes": {
+  "k": 19880,
+  "n": 20000,
+  "pct": 99.4,
+  "lo": 99.28,
+  "hi": 99.5
+ },
+ "fit_shuffled_codes": {
+  "k": 1167,
+  "n": 20000,
+  "pct": 5.83,
+  "lo": 5.52,
+  "hi": 6.17
+ },
+ "fit_untrained_codes": {
+  "k": 1166,
+  "n": 20000,
+  "pct": 5.83,
+  "lo": 5.51,
+  "hi": 6.16
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: instructions mean different things at different steps (alignment -1.000)"
+}

@@ -1,0 +1,121 @@
+{
+ "model": "coconut",
+ "mode": "dev",
+ "extraction_seed": 21,
+ "test_seed": 43,
+ "language": {
+  "registers": {
+   "1": [
+    1
+   ],
+   "2": [
+    4
+   ]
+  },
+  "states": 95,
+  "distinct_names": 94,
+  "numbers_1_60": 60,
+  "before": {
+   "right": 2172,
+   "wrong": 346,
+   "missing": 530
+  },
+  "after": {
+   "right": 2651,
+   "wrong": 925,
+   "missing": 82
+  },
+  "entry_right": [
+   60,
+   60
+  ],
+  "seconds": 1317
+ },
+ "calibration": {
+  "agreement": {
+   "1": 0.924,
+   "2": 0.74,
+   "3": 0.456
+  },
+  "compiler_width": 1,
+  "preferred": 1,
+  "chain_width": 1
+ },
+ "write": {
+  "8": {
+   "compiled": {
+    "k": 79,
+    "n": 80,
+    "pct": 98.75,
+    "lo": 93.25,
+    "hi": 99.78
+   },
+   "problems": 3.4,
+   "chain_best": {
+    "k": 72,
+    "n": 80,
+    "pct": 90.0,
+    "lo": 81.49,
+    "hi": 94.85
+   },
+   "chain_problems": 8,
+   "whole": {
+    "k": 2,
+    "n": 80,
+    "pct": 2.5,
+    "lo": 0.69,
+    "hi": 8.66
+   }
+  },
+  "16": {
+   "compiled": {
+    "k": 71,
+    "n": 80,
+    "pct": 88.75,
+    "lo": 79.98,
+    "hi": 93.97
+   },
+   "problems": 5.19,
+   "chain_best": {
+    "k": 69,
+    "n": 80,
+    "pct": 86.25,
+    "lo": 77.03,
+    "hi": 92.15
+   },
+   "chain_problems": 16,
+   "whole": {
+    "k": 3,
+    "n": 80,
+    "pct": 3.75,
+    "lo": 1.28,
+    "hi": 10.45
+   }
+  },
+  "32": {
+   "compiled": {
+    "k": 71,
+    "n": 80,
+    "pct": 88.75,
+    "lo": 79.98,
+    "hi": 93.97
+   },
+   "problems": 10.36,
+   "chain_best": {
+    "k": 50,
+    "n": 80,
+    "pct": 62.5,
+    "lo": 51.55,
+    "hi": 72.31
+   },
+   "chain_problems": 32,
+   "whole": {
+    "k": 1,
+    "n": 80,
+    "pct": 1.25,
+    "lo": 0.22,
+    "hi": 6.75
+   }
+  }
+ }
+}

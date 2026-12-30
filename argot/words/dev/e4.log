@@ -1,0 +1,37 @@
+answers moved by swapping thought 1 0.59
+threshold 0.845 states 72 stray 0.0 agreement with own class 1.0
+/usr/local/lib/python3.13/site-packages/sklearn/covariance/_shrunk_covariance.py:349: UserWarning: Only one sample available. You may want to reshape your data array
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/sklearn/covariance/_empirical_covariance.py:100: UserWarning: Only one sample available. You may want to reshape your data array
+  warnings.warn(
+reader on unseen thoughts 0.996
+thought 2 understood in thought 1's place 1.0
+transitions (72, 17) rechecked 1 changed 0
+entry 1.0
+moved 0.59
+stray 0.0
+reader 0.9955555555555555
+same_state_in_second_thought 1.0
+entry 1.0
+truth {'true_states': 72, 'found': 72, 'distinct': 72, 'real_records': 72, 'cells_right': {'k': 1224, 'n': 1224, 'pct': 100.0, 'lo': 99.69, 'hi': 100.0}}
+read {'model_right': {'k': 3993, 'n': 4000, 'pct': 99.83, 'lo': 99.64, 'hi': 99.92}, 'language_right': {'k': 4000, 'n': 4000, 'pct': 100.0, 'lo': 99.9, 'hi': 100.0}, 'predicts_model': {'k': 3993, 'n': 4000, 'pct': 99.83, 'lo': 99.64, 'hi': 99.92}, 'scrambled': {'k': 1093, 'n': 4000, 'pct': 27.32, 'lo': 25.97, 'hi': 28.73}, 'same_wrong': [0, 7]}
+record {'states': 72, 'field_sizes': [6, 4, 3], 'distinct_records': 72}
+signature_right {'k': 51, 'n': 51, 'pct': 100.0, 'lo': 93.0, 'hi': 100.0}
+   goes north ['maps', 'keeps', 'keeps'] 
+   goes south ['maps', 'keeps', 'keeps'] 
+   goes east ['maps', 'keeps', 'keeps'] 
+   goes west ['maps', 'keeps', 'keeps'] 
+   goes up ['maps', 'keeps', 'keeps'] 
+   goes down ['maps', 'keeps', 'keeps'] 
+   takes the cup ['keeps', 'sets', 'keeps'] 
+   takes the rope ['keeps', 'sets', 'keeps'] 
+   takes the key ['keeps', 'sets', 'keeps'] 
+   drops everything ['keeps', 'sets', 'keeps'] 
+   tries the gate ['depends on the other', 'keeps', 'keeps'] 
+   visits the trader ['keeps', 'maps', 'keeps'] 
+   follows the ghost ['depends on the other', 'keeps', 'keeps'] 
+   hears music ['keeps', 'keeps', 'maps'] 
+   sleeps ['keeps', 'keeps', 'sets'] 
+   meets a rival ['keeps', 'depends on the other', 'maps'] 
+   waits ['keeps', 'keeps', 'keeps'] 
+{20: {'as_written': {'k': 139, 'n': 150, 'pct': 92.67, 'lo': 87.35, 'hi': 95.86}, 'compiled': {'k': 141, 'n': 150, 'pct': 94.0, 'lo': 88.99, 'hi': 96.81}, 'compiled_length': 7.2, 'truly_equivalent': 1.0, 'table_only': {'k': 150, 'n': 150, 'pct': 100.0, 'lo': 97.5, 'hi': 100.0}}}

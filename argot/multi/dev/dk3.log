@@ -1,0 +1,34 @@
+registers {1: [0], 2: [2, 4]} answers moved by a swap {1: 0.9833333333333333, 2: 0.9833333333333333}
+registers kept {1: [0], 2: [2, 4]}
+probe lengths [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+states 77 of 77 stray 0.049 254
+second look: states 97 280
+transitions defined 0.67 656
+repair: suspect 472 changed 313 785
+done 785
+algebra 0 changed 644
+algebra 1 changed 437
+algebra 2 changed 381
+algebra 3 changed 250
+algebra 4 changed 154
+algebra 5 changed 109
+algebra 6 changed 63
+algebra 7 changed 58
+algebra 0 changed 431
+algebra 1 changed 251
+algebra 2 changed 144
+algebra 3 changed 56
+algebra 4 changed 34
+algebra 5 changed 22
+algebra 6 changed 25
+dropped 15 states
+language {"registers": {"1": [0], "2": [2, 4]}, "states": 97, "distinct_names": 96, "numbers_1_60": 60, "dropped": 15, "before": {"right": 2637, "wrong": 230, "missing": 257}, "after": {"right": 2728, "wrong": 438, "missing": 188}, "entry_right": [60, 60], "seconds": 785}
+read {"model_right": {"k": 413, "n": 450, "pct": 91.78, "lo": 88.87, "hi": 93.98}, "language_right": {"k": 447, "n": 450, "pct": 99.33, "lo": 98.06, "hi": 99.77}, "predicts_model": {"k": 412, "n": 450, "pct": 91.56, "lo": 88.62, "hi": 93.79}, "before_repair_right": {"k": 383, "n": 450, "pct": 85.11, "lo": 81.53, "hi": 88.1}, "scrambled_right": {"k": 4, "n": 450, "pct": 0.89, "lo": 0.35, "hi": 2.26}, "covered": {"k": 447, "n": 450, "pct": 99.33, "lo": 98.06, "hi": 99.77}, "same_wrong": {"k": 0, "n": 37, "pct": 0.0, "lo": 0.0, "hi": 9.41}, "model_only": 1, "language_only": 35}
+lexicon {" Then she gets {x} more stickers.": {"model_means": 0, "human": 0, "score": [12.0, 0.0, 0.0, 1.0], "fresh": [20, 20]}, " Her aunt sends her {x} more stickers.": {"model_means": 0, "human": 0, "score": [12.0, 0.0, 0.0, 0.0], "fresh": [20, 20]}, " She uses {x} stickers.": {"model_means": 1, "human": 1, "score": [0.0, 11.0, 0.0, 1.0], "fresh": [19, 20]}, " She trades away {x} stickers.": {"model_means": 1, "human": 1, "score": [0.0, 12.0, 0.0, 1.0], "fresh": [19, 20]}, " Her sister is {x} years old.": {"model_means": null, "human": 3, "score": [5.0, 3.0, 0.0, 0.0], "fresh": [0, 0]}, " She keeps only {x} stickers and throws the rest away.": {"model_means": 1, "human": null, "score": [0.0, 11.0, 0.0, 0.0], "fresh": [19, 20]}, " {x} more birds arrive.": {"model_means": 0, "human": 0, "score": [12.0, 0.0, 0.0, 0.0], "fresh": [20, 20]}, " Another {x} birds land.": {"model_means": 0, "human": 0, "score": [11.0, 0.0, 0.0, 0.0], "fresh": [20, 20]}, " {x} birds fly away.": {"model_means": 1, "human": 1, "score": [0.0, 12.0, 0.0, 0.0], "fresh": [17, 19]}, " Then {x} of the birds leave.": {"model_means": 1, "human": 1, "score": [0.0, 11.0, 0.0, 0.0], "fresh": [19, 20]}, " The park has {x} benches.": {"model_means": null, "human": 3, "score": [0.0, 0.0, 0.0, 0.0], "fresh": [0, 0]}}
+lexicon_summary {"faithful": {"k": 173, "n": 179, "pct": 96.65, "lo": 92.88, "hi": 98.45}, "right": {"k": 8, "n": 11, "pct": 72.73, "lo": 43.43, "hi": 90.25}, "wrong_meaning": 1, "left_unknown": 2}
+new_wordings {"model_right": {"k": 124, "n": 270, "pct": 45.93, "lo": 40.08, "hi": 51.89}, "language_right": {"k": 121, "n": 270, "pct": 44.81, "lo": 39.0, "hi": 50.78}, "covered": {"k": 121, "n": 270, "pct": 44.81, "lo": 39.0, "hi": 50.78}, "predicts_model": {"k": 104, "n": 270, "pct": 38.52, "lo": 32.91, "hi": 44.45}, "model_only": 20, "language_only": 17}
+learn_word_right {"1": {"k": 586, "n": 590, "pct": 99.32, "lo": 98.27, "hi": 99.74}, "3": {"k": 590, "n": 590, "pct": 100.0, "lo": 99.35, "hi": 100.0}, "5": {"k": 590, "n": 590, "pct": 100.0, "lo": 99.35, "hi": 100.0}}
+calibration {"agreement": {"1": 0.968, "2": 0.912, "3": 0.832}, "compiler_width": 1, "preferred": 1, "chain_width": 1}
+write {"8": {"compiled": {"k": 59, "n": 60, "pct": 98.33, "lo": 91.14, "hi": 99.71}, "problems": 1.45, "chain_best": {"k": 55, "n": 60, "pct": 91.67, "lo": 81.93, "hi": 96.39}, "chain_problems": 8, "whole": {"k": 3, "n": 60, "pct": 5.0, "lo": 1.71, "hi": 13.7}}}
+write {"8": {"compiled": {"k": 59, "n": 60, "pct": 98.33, "lo": 91.14, "hi": 99.71}, "problems": 1.45, "chain_best": {"k": 55, "n": 60, "pct": 91.67, "lo": 81.93, "hi": 96.39}, "chain_problems": 8, "whole": {"k": 3, "n": 60, "pct": 5.0, "lo": 1.71, "hi": 13.7}}, "16": {"compiled": {"k": 56, "n": 60, "pct": 93.33, "lo": 84.07, "hi": 97.38}, "problems": 1.7, "chain_best": {"k": 49, "n": 60, "pct": 81.67, "lo": 70.08, "hi": 89.44}, "chain_problems": 16, "whole": {"k": 1, "n": 60, "pct": 1.67, "lo": 0.29, "hi": 8.86}}}
+write {"8": {"compiled": {"k": 59, "n": 60, "pct": 98.33, "lo": 91.14, "hi": 99.71}, "problems": 1.45, "chain_best": {"k": 55, "n": 60, "pct": 91.67, "lo": 81.93, "hi": 96.39}, "chain_problems": 8, "whole": {"k": 3, "n": 60, "pct": 5.0, "lo": 1.71, "hi": 13.7}}, "16": {"compiled": {"k": 56, "n": 60, "pct": 93.33, "lo": 84.07, "hi": 97.38}, "problems": 1.7, "chain_best": {"k": 49, "n": 60, "pct": 81.67, "lo": 70.08, "hi": 89.44}, "chain_problems": 16, "whole": {"k": 1, "n": 60, "pct": 1.67, "lo": 0.29, "hi": 8.86}}, "32": {"compiled": {"k": 57, "n": 60, "pct": 95.0, "lo": 86.3, "hi": 98.29}, "problems": 2.23, "chain_best": {"k": 35, "n": 60, "pct": 58.33, "lo": 45.73, "hi": 69.94}, "chain_problems": 32, "whole": {"k": 1, "n": 60, "pct": 1.67, "lo": 0.29, "hi": 8.86}}}

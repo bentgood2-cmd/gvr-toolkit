@@ -1,0 +1,1 @@
+from big import *; import time; w=Big(0); A=Agent(w,'models/d0.pt'); t=time.time(); X=learn(w,A,1); print(round(time.time()-t),'s',X.size,rules_right(w,X)); show(read_test(w,A,X,np.random.default_rng(5)))

@@ -1,0 +1,6 @@
+codi coconut {'raw': 30.67, 'raw_rescaled': 49.03, 'translated': 56.59, 'translated_wrong_number': 3.24, 'receiver_reads_text': 86.83}
+coconut codi {'raw': 51.14, 'raw_rescaled': 62.99, 'translated': 72.77, 'translated_wrong_number': 1.04, 'receiver_reads_text': 98.75}
+codi spread 0.82 noise {0: 90.2, 0.1: 89.98, 0.2: 89.76, 0.3: 89.98, 0.5: 90.2, 0.75: 89.76, 1.0: 85.84}
+codi blend {0: {'first': 0.909, 'second': 0.0, 'between': 0.057}, 0.25: {'first': 0.865, 'second': 0.003, 'between': 0.086}, 0.4: {'first': 0.578, 'second': 0.016, 'between': 0.279}, 0.5: {'first': 0.198, 'second': 0.19, 'between': 0.443}, 0.6: {'first': 0.021, 'second': 0.63, 'between': 0.234}, 0.75: {'first': 0.005, 'second': 0.885, 'between': 0.068}, 1.0: {'first': 0.005, 'second': 0.909, 'between': 0.044}}
+coconut spread 0.73 noise {0: 57.51, 0.1: 57.72, 0.2: 57.72, 0.3: 56.24, 0.5: 54.76, 0.75: 48.84, 1.0: 39.75}
+coconut blend {0: {'first': 0.594, 'second': 0.011, 'between': 0.17}, 0.25: {'first': 0.549, 'second': 0.013, 'between': 0.199}, 0.4: {'first': 0.308, 'second': 0.05, 'between': 0.347}, 0.5: {'first': 0.141, 'second': 0.18, 'between': 0.377}, 0.6: {'first': 0.037, 'second': 0.401, 'between': 0.31}, 0.75: {'first': 0.008, 'second': 0.544, 'between': 0.207}, 1.0: {'first': 0.008, 'second': 0.621, 'between': 0.154}}

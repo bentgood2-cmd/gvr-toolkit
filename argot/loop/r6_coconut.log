@@ -1,0 +1,32 @@
+sentences 51 misread 8 ['room / sneak in', 'room / drop in', 'coins / are dropped in', 'coins / are tossed in', 'cars / drive in', 'room / show up', 'cars / park', 'cars / roll in']
+maths before 0.4525
+('room', 'sneak in') {'layer': 3, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.71875), 'accepted': False}
+('room', 'sneak in') {'layer': 2, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.53125), 'accepted': False}
+('room', 'sneak in') {'layer': 4, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.21875), 'accepted': False}
+('room', 'sneak in') {'layer': 3, 'scale': 1.4, 'donor': 'room/join', 'fixed': np.float64(0.0625), 'accepted': False}
+('room', 'drop in') {'layer': 3, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.40625), 'accepted': False}
+('room', 'drop in') {'layer': 2, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.46875), 'accepted': False}
+('room', 'drop in') {'layer': 4, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.0), 'accepted': False}
+('room', 'drop in') {'layer': 3, 'scale': 1.4, 'donor': 'room/join', 'fixed': np.float64(0.0), 'accepted': False}
+('coins', 'are dropped in') {'layer': 3, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.8125), 'lost': {'room/depart': np.float64(0.38)}, 'accepted': False}
+('coins', 'are dropped in') {'layer': 3, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.0625), 'accepted': False}
+('coins', 'are dropped in') {'layer': 2, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.90625), 'lost': {}, 'changed': 0.0425, 'net': 0.0025000000000000022, 'accepted': False}
+('coins', 'are dropped in') {'layer': 2, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.03125), 'accepted': False}
+('coins', 'are dropped in') {'layer': 4, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.90625), 'lost': {}, 'changed': 0.045, 'net': 0.0, 'accepted': False}
+('coins', 'are dropped in') {'layer': 4, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.09375), 'accepted': False}
+('coins', 'are dropped in') {'layer': 3, 'scale': 1.4, 'donor': 'coins/are added', 'fixed': np.float64(0.875), 'lost': {'coins/are put in': np.float64(0.25)}, 'accepted': False}
+('coins', 'are dropped in') {'layer': 3, 'scale': 1.4, 'donor': 'coins/are put in', 'fixed': np.float64(0.15625), 'accepted': False}
+('coins', 'are tossed in') {'layer': 3, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.5625), 'accepted': False}
+('coins', 'are tossed in') {'layer': 3, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.09375), 'accepted': False}
+('coins', 'are tossed in') {'layer': 2, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.46875), 'accepted': False}
+('coins', 'are tossed in') {'layer': 2, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.0625), 'accepted': False}
+('coins', 'are tossed in') {'layer': 4, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.53125), 'accepted': False}
+('coins', 'are tossed in') {'layer': 4, 'scale': 1.0, 'donor': 'coins/are put in', 'fixed': np.float64(0.0625), 'accepted': False}
+('coins', 'are tossed in') {'layer': 3, 'scale': 1.4, 'donor': 'coins/are added', 'fixed': np.float64(0.90625), 'lost': {}, 'changed': 0.035, 'net': 0.0050000000000000044, 'accepted': False}
+('coins', 'are tossed in') {'layer': 3, 'scale': 1.4, 'donor': 'coins/are put in', 'fixed': np.float64(0.0625), 'accepted': False}
+('cars', 'drive in') {'layer': 3, 'scale': 1.0, 'donor': 'coins/are added', 'fixed': np.float64(0.875), 'lost': {}, 'changed': 0.0225, 'net': 0.0025000000000000022, 'accepted': True}
+('room', 'show up') {'layer': 3, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(1.0), 'lost': {'coins/are put in': np.float64(0.33)}, 'accepted': False}
+('room', 'show up') {'layer': 2, 'scale': 1.0, 'donor': 'room/join', 'fixed': np.float64(0.96875), 'lost': {}, 'changed': 0.0325, 'net': 0.0025000000000000022, 'accepted': True}
+('cars', 'park') {'layer': 3, 'scale': 1.0, 'donor': 'cars/drive in', 'fixed': np.float64(0.9375), 'lost': {}, 'changed': 0.045, 'net': 0.0, 'accepted': True}
+('cars', 'roll in') already fixed by an earlier patch
+{'n': 1319, 'before': 381, 'after': 382, 'changed': 86, 'fixed': 8, 'broken': 7} {3: 0.22256235778331757, 2: 0.1181459128856659} DONE

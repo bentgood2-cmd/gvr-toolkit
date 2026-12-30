@@ -1,0 +1,147 @@
+step 0 4.5477 5-step acc 0.0005 1
+step 500 0.1464 5-step acc 0.8943 207
+step 1000 0.022 5-step acc 0.9682 399
+step 1500 0.0093 5-step acc 0.9867 632
+step 1999 0.0056 5-step acc 0.9965 860
+step 0 0.0366 5-step acc 0.9957 1
+step 500 0.0183 5-step acc 0.9973 308
+step 1000 0.0076 5-step acc 0.9997 593
+step 1500 0.0007 5-step acc 1.0 932
+step 1699 0.0004 5-step acc 1.0 1071
+== 201a
+ states 48000
+ thoughts 3000
+ slip 0.0
+ parts [10, 6, 5, 4, 4, 5, 2]
+ true_parts [10, 6, 5, 4, 4, 5, 2]
+ experiments [{'do': ['goes home', 'goes west', 'tries the gate'], 'ask': 'room'}]
+ rules
+   right 86.12 (211/245)
+   wrong [('goes north', 6, [6], [6]), ('goes south', 6, [6], [6]), ('goes east', 6, [6], [6]), ('goes west', 6, [6], [6]), ('goes up', 6, [6], [6]), ('goes down', 6, [6], [6]), ('goes home', 6, [6], [6]), ('takes the cup', 6, [6], [6]), ('takes the rope', 6, [6], [6]), ('takes the coin', 6, [6], [6]), ('takes the key', 6, [6], [6]), ('takes the lamp', 6, [6], [6]), ('drops everything', 6, [6], [6]), ('wears the crown', 6, [6], [6]), ('wears the hood', 6, [6], [6]), ('wears the veil', 6, [6], [6]), ('wears the cap', 6, [6], [6]), ('bares her head', 6, [6], [6]), ('hears music', 6, [6], [6]), ('sleeps', 6, [6], [6]), ('waits a day', 6, [6], [6]), ('prays', 6, [6], [6]), ('calls Bob', 6, [6], [6]), ('calls Tom', 6, [6], [6]), ('calls Max', 6, [6], [6]), ('calls Eve', 6, [6], [6]), ('says goodbye', 6, [6], [6]), ('tries the gate', 6, [6], [6]), ('visits the trader', 6, [6], [6]), ('follows the ghost', 6, [6], [6]), ('meets the storm', 6, [6], [6]), ('sings', 6, [6], [6]), ('visits the oracle', 6, [6], [6]), ('waits', 6, [6], [6])]
+ learn_seconds 76
+ read
+   steps 5
+   agent_right 100.0 (23999/24000)
+   language_right 100.0 (24000/24000)
+   predicts_agent 100.0 (23999/24000)
+   agent_all_six 99.98 (3999/4000)
+   language_all_six 100.0 (4000/4000)
+ shorten
+   length 40
+   shortened_length 18.53
+   same_meaning 100.0 (300/300)
+   agent_as_written 92.33 (277/300)
+   agent_shortened 94.67 (284/300)
+ goals
+   goals 200
+   no_plan 0
+   reached 100.0 (200/200)
+   mean_length 5.91
+   random_programs_of_the_same_length 0.0 (0/200)
+ agent_five_steps 0.9998888888888889
+ agent_switch_memory 0.9959514170040485
+step 0 4.5718 5-step acc 0.0067 1
+step 500 0.1589 5-step acc 0.894 184
+step 1000 0.0338 5-step acc 0.9787 423
+step 1500 0.0097 5-step acc 0.9963 594
+step 1999 0.0044 5-step acc 0.9983 744
+step 0 0.0308 5-step acc 0.9977 1
+step 500 0.0231 5-step acc 0.9972 254
+step 1000 0.0081 5-step acc 0.9997 530
+step 1500 0.0004 5-step acc 0.9998 854
+step 1699 0.0003 5-step acc 1.0 955
+== 201b
+ states 48000
+ thoughts 3000
+ slip 0.0
+ parts [10, 6, 5, 4, 4, 5, 2]
+ true_parts [10, 6, 5, 4, 4, 5, 2]
+ experiments [{'do': ['goes home', 'goes west', 'tries the gate'], 'ask': 'room'}]
+ rules
+   right 86.53 (212/245)
+   wrong [('goes north', 6, [6], [6]), ('goes east', 6, [6], [6]), ('goes west', 6, [6], [6]), ('goes up', 6, [6], [6]), ('goes down', 6, [6], [6]), ('goes home', 6, [6], [6]), ('takes the cup', 6, [6], [6]), ('takes the rope', 6, [6], [6]), ('takes the coin', 6, [6], [6]), ('takes the key', 6, [6], [6]), ('takes the lamp', 6, [6], [6]), ('drops everything', 6, [6], [6]), ('wears the crown', 6, [6], [6]), ('wears the hood', 6, [6], [6]), ('wears the veil', 6, [6], [6]), ('wears the cap', 6, [6], [6]), ('bares her head', 6, [6], [6]), ('hears music', 6, [6], [6]), ('sleeps', 6, [6], [6]), ('waits a day', 6, [6], [6]), ('prays', 6, [6], [6]), ('calls Bob', 6, [6], [6]), ('calls Tom', 6, [6], [6]), ('calls Max', 6, [6], [6]), ('calls Eve', 6, [6], [6]), ('says goodbye', 6, [6], [6]), ('tries the gate', 6, [6], [6]), ('visits the trader', 6, [6], [6]), ('follows the ghost', 6, [6], [6]), ('meets the storm', 6, [6], [6]), ('sings', 6, [6], [6]), ('visits the oracle', 6, [6], [6]), ('waits', 6, [6], [6])]
+ learn_seconds 79
+ read
+   steps 5
+   agent_right 100.0 (23999/24000)
+   language_right 100.0 (24000/24000)
+   predicts_agent 100.0 (23999/24000)
+   agent_all_six 99.98 (3999/4000)
+   language_all_six 100.0 (4000/4000)
+ shorten
+   length 40
+   shortened_length 18.63
+   same_meaning 100.0 (300/300)
+   agent_as_written 97.67 (293/300)
+   agent_shortened 96.0 (288/300)
+ goals
+   goals 200
+   no_plan 0
+   reached 100.0 (200/200)
+   mean_length 5.71
+   random_programs_of_the_same_length 0.0 (0/200)
+ agent_five_steps 0.9999444444444444
+ agent_switch_memory 0.9878542510121457
+step 0 4.5381 5-step acc 0.0003 1
+step 500 0.1329 5-step acc 0.8993 222
+step 1000 0.019 5-step acc 0.9788 415
+step 1500 0.0099 5-step acc 0.9928 614
+step 1999 0.0021 5-step acc 0.998 795
+step 0 0.0214 5-step acc 0.997 1
+step 500 0.0183 5-step acc 0.9978 283
+step 1000 0.0159 5-step acc 0.9997 536
+step 1500 0.0041 5-step acc 1.0 793
+step 1699 0.0044 5-step acc 0.9997 885
+== 202
+ states 48000
+ thoughts 3000
+ slip 0.0
+ parts [10, 6, 5, 4, 4, 5, 2]
+ true_parts [10, 6, 5, 4, 4, 5, 2]
+ experiments [{'do': ['takes the key', 'goes west', 'follows the ghost', 'tries the gate'], 'ask': 'room'}]
+ rules
+   right 85.71 (210/245)
+   wrong [('goes north', 6, [0, 6], [6]), ('goes south', 6, [6], [6]), ('goes east', 6, [6], [6]), ('goes west', 6, [0, 6], [6]), ('goes up', 6, [0, 6], [6]), ('goes down', 6, [0, 6], [6]), ('goes home', 6, [0, 6], [6]), ('takes the cup', 6, [0, 6], [6]), ('takes the coin', 6, [0, 6], [6]), ('takes the key', 6, [6], [6]), ('takes the book', 6, [0, 6], [6]), ('takes the lamp', 6, [0, 6], [6]), ('drops everything', 6, [0, 6], [6]), ('wears the hood', 6, [6], [6]), ('wears the veil', 6, [0, 6], [6]), ('wears the helmet', 6, [6], [6]), ('wears the crown', 6, [6], [6]), ('bares her head', 6, [6], [6]), ('hears music', 6, [6], [6]), ('sleeps', 6, [6], [6]), ('waits a day', 6, [4, 6], [6]), ('prays', 6, [0, 6], [6]), ('calls Tom', 6, [0, 6], [6]), ('calls Eve', 6, [6], [6]), ('calls Zoe', 6, [6], [6]), ('calls Max', 6, [6], [6]), ('says goodbye', 6, [6], [6]), ('pulls the lever', 6, [0, 4], [6]), ('tries the gate', 6, [6], [6]), ('visits the trader', 6, [6], [6]), ('follows the ghost', 6, [6], [6]), ('meets the storm', 6, [6], [6]), ('sings', 6, [6], [6]), ('visits the oracle', 6, [0, 6], [6]), ('waits', 6, [6], [6])]
+ learn_seconds 146
+ read
+   steps 5
+   agent_right 99.99 (23997/24000)
+   language_right 99.99 (23998/24000)
+   predicts_agent 99.99 (23997/24000)
+   agent_all_six 99.92 (3997/4000)
+   language_all_six 99.95 (3998/4000)
+ shorten
+   length 40
+   shortened_length 16.64
+   same_meaning 99.33 (298/300)
+   agent_as_written 91.0 (273/300)
+   agent_shortened 95.33 (286/300)
+ goals
+   goals 200
+   no_plan 0
+   reached 99.0 (198/200)
+   mean_length 5.97
+   random_programs_of_the_same_length 0.0 (0/200)
+ agent_five_steps 0.9998888888888889
+ agent_switch_memory 0.7766990291262136
+ ab
+   raw 43.92 (527/1200)
+   translated 100.0 (1200/1200)
+   nothing 45.75 (549/1200)
+   raw_all_six 0.5 (1/200)
+   translated_all_six 100.0 (200/200)
+   nothing_all_six 2.0 (4/200)
+   A_itself_all_six 99.5 (199/200)
+   no_program 0
+   mean_program 6.42
+ ba
+   raw 45.33 (544/1200)
+   translated 100.0 (1200/1200)
+   nothing 43.42 (521/1200)
+   raw_all_six 0.0 (0/200)
+   translated_all_six 100.0 (200/200)
+   nothing_all_six 0.0 (0/200)
+   A_itself_all_six 100.0 (200/200)
+   no_program 0
+   mean_program 6.3
+DONE

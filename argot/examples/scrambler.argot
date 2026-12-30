@@ -1,0 +1,3 @@
+# A million-step scrambler. Compiles to one forward pass.
+def step { *3 +1 }
+repeat 1000000 { step }

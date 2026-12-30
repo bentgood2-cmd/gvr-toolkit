@@ -1,0 +1,385 @@
+# Argot: a programming language learned from a model’s thoughts
+
+Brett Goodwin, Archon Systems Division · December 2026
+
+## Abstract
+
+Some language models now reason in vectors instead of words. This paper presents Argot, a system that learns a small programming language from those vectors by watching what they cause. It is given no correct answers and is not told the subject is arithmetic.
+
+On two released models, the learned language solved more problems than the model it came from: 99.4% against 93.9% on CODI, and 89.2% against 58.1% on Coconut. Programs 32 steps long, compiled to their shortest form, ran correctly 98.3% and 94.2% of the time, although the models can follow only about three steps unaided.
+
+The language also works as a debugger. It showed that CODI read “5 people get on the bus” as subtracting 5. A direct edit to one weight matrix, with no training, raised accuracy on such problems from 20.3% to 91.0%. An automatic version of this loop fixed about half of the misreadings it found, without measurable harm to general maths. Eight compiled programs were also installed in CODI as made-up words, and ran correctly 96.9% of the time on average, at a cost of 1.6 points of general maths.
+
+The method is not limited to numbers. In small agents whose only memory is a vector they invented themselves, Argot found the states, the separate parts of each state, and the conditional rules. It translated thoughts between two unrelated agents without error, where raw thoughts were useless. In worlds of 48,000 states it learned the rules from 3,000 thoughts, found a hidden switch that no question mentioned, and turned goals into programs that worked in 598 of 600 cases. The scope is still narrow: short arithmetic problems on two released models built from GPT-2, and small made-up text worlds. Of 83 predictions locked in advance across the completed tests of rounds 2 to 10, 66 held.
+
+## 1. Introduction
+
+Some language models no longer reason in words. They think in *latent thoughts*: vectors passed from one step to the next, never turned into text. People call this private code *neuralese*. It is compact, but nobody can read it directly.
+
+This paper asks a practical question. Can we learn a programming language from neuralese: one that lets us read what the model is doing as a program, and write programs the model will run?
+
+Argot is a working answer on small models. It watches which thoughts have the same consequences, learns what each instruction does to them, and builds a language from the result. It is never told that the task is arithmetic.
+
+The work makes four contributions:
+
+1. **A language defined by consequences.** Two thoughts mean the same thing if the model then behaves the same way. Grouping thoughts by how similar they look failed; grouping them by what they cause worked.
+2. **Self-repair.** A learned instruction table contains errors. Argot corrects them by checking instructions against each other, using no outside knowledge.
+3. **A compiler that runs on the model.** Long programs become the shortest equivalent instructions the model can execute.
+4. **A debugger.** The language shows when a model has misunderstood a sentence. That misunderstanding can then be fixed directly in the weights, without training.
+
+What is not new: earlier work had already shown that these models store intermediate values in particular thoughts (Section 2). Argot builds on that.
+
+## 2. Background and terms
+
+### The models
+
+Both released models are versions of GPT-2 small, trained to solve grade-school maths problems by producing six latent thoughts and then a short answer.
+
+- **Coconut** feeds its last hidden state back in as the next input ([Hao et al., 2024](https://arxiv.org/abs/2412.06769)). It is trained by gradually replacing written reasoning steps with thoughts. The checkpoint used here is `ModalityDance/latent-tts-coconut`.
+- **CODI** learns its thoughts by copying a version of itself that reasons in words ([Shen et al., 2025](https://arxiv.org/html/2502.21074v3)). The checkpoint used here is `zen-E/CODI-gpt2`.
+
+Earlier rounds also used small models trained from scratch on arithmetic with 23 possible values.
+
+### Earlier work
+
+- [Cywiński and colleagues (2025)](https://www.lesswrong.com/posts/YGAimivLxycZcqRFR/can-we-interpret-latent-reasoning-using-current-mechanistic) studied a Llama-based CODI model. They found the two intermediate values of three-step problems in its third and fifth thoughts, and showed that changing those thoughts changes the answer.
+- [Dilgren and Wiegreffe (2026)](https://arxiv.org/pdf/2604.04902v1) decoded reasoning traces from Coconut and CODI, and concluded that such models are moderately interpretable.
+- [LILO](https://arxiv.org/html/2310.19791v2) builds libraries of reusable functions by compressing programs. Argot uses the same idea to choose its primitives, but on instructions learned from a network rather than on written code.
+- [ROME](https://arxiv.org/abs/2202.05262) edits a fact in a language model by changing one matrix. Argot’s repairs use the same kind of closed-form edit.
+- The post [Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) proposes treating a network’s weights as a program that can be edited directly. It prompted Section 6.
+- [Weight space misfolding](https://arxiv.org/html/2612.17230v1) studies harmful weight edits and documents their side effects. It is why every repair here is checked for damage.
+
+### Terms
+
+| Term | Meaning in this paper |
+| --- | --- |
+| Thought | One of the six vectors a model produces before answering |
+| Register | A thought that holds a running result the model goes on to use |
+| State | A class of thoughts that all lead to the same behaviour; in practice, one number |
+| Instruction | A sentence that changes the state, such as “He buys 5 more marbles” |
+| Table | For every state and instruction, the state that follows |
+| Primitive | One of a few instructions from which the others can be built |
+| Slip | A wrong answer on a problem whose rule the model otherwise follows |
+| Pre-registered | Predictions written down and locked before the test was run |
+
+## 3. How Argot learns a language
+
+Argot sees only the input text, the model’s thoughts, and the model’s own answers. It never sees a correct answer. The true rules of arithmetic are used only afterwards, for scoring.
+
+1. **Find the registers.** Change one sentence of a problem at a time and see which thoughts change. A register for step one changes when sentence one changes, but not when sentence two does. It must also matter: swapping it with a register from another problem must change the answer.
+2. **Find the states.** Take about a thousand real thoughts. Write each one into the same twelve test problems and record the answers. Thoughts that produce the same answers are the same state. The number of states is discovered, not supplied.
+3. **Learn the table.** Write a state into the register, let the model process one instruction, and read the next register. Repeat for every state and instruction.
+4. **Repair the table.** Suppose “buy 9, then give away 4” has behaved like “buy 5” wherever both are known. That route then gets a vote on every unknown or doubtful entry for “buy 5”. Votes are weighted by how reliable each route has been. The original measurement always keeps its own vote, so repairs cannot drift away from the data.
+5. **Invent primitives.** Choose the small set of instructions that gives the shortest total description of the whole table.
+6. **Compile.** A program is a function from states to states. Two programs are equal if their functions agree. The compiler folds a program step by step into the shortest equivalent sentences.
+7. **Learn new sentences.** Show the model an unfamiliar sentence a few times and see what it does to the thought. The known instruction that explains the change is the sentence’s meaning *to the model*.
+
+### When Argot refuses
+
+Argot stops, rather than producing a language, if it finds no registers, if states cannot be recognised when they reappear, or if instructions mostly lead to unknown states. In the arithmetic rounds it refused every control it was given: thoughts shuffled between problems, an untrained network, and GPT-2 before latent training. Section 11 describes a faulty control in round 9.
+
+## 4. How it was tested
+
+Every headline result comes from a test whose predictions, code and data were locked before it ran. Each locked test was scored once. When a prediction failed, it stayed failed. Fixes were tested on new models, new random seeds or new wordings.
+
+| Round | Model | Question |
+| --- | --- | --- |
+| 1 | Six small arithmetic models | Does the first version work? (No) |
+| 2 | Two newly trained small models, one with a secret operator | Does defining states by consequence fix it? |
+| 3 | CODI | Does it work on a released model with open-ended numbers? |
+| 4 and 4b | CODI and Coconut | Does one version work on two differently trained models? |
+| 5 | CODI | Can a misunderstanding found by Argot be fixed in the weights? |
+| 6 | CODI and Coconut | Can finding and fixing be automatic? |
+| 7 | CODI | Can whole programs be installed as new words? |
+| 8 | CODI and Coconut | Can models hand each other thoughts? How robust is a thought? |
+| 9 | Four small agents in text worlds | Does it work when thoughts are not numbers? |
+| 10 | Three small agents in 48,000-state worlds | Does it work when states cannot be listed and one part is hidden? |
+
+The problems on the released models use starting numbers from 1 to 60 and up to three sentences, such as: “Sam has 12 marbles. He finds 9 more marbles. He gives away 4 marbles. How many marbles does Sam have now?” Damage to general ability is measured on all 1,319 test problems of GSM8K, a public set of grade-school maths questions.
+
+## 5. Results: reading and writing
+
+### The language rediscovers arithmetic
+
+On CODI in round 3, Argot found 74 states. Each one stood for a different number, though it was never told that the thoughts were numbers. It compressed 41 instructions into two primitives, “add 3” and “subtract 4”, which spell all 38 additions and subtractions. Adding 5, for example, is three 3s and one minus 4.
+
+On a small model trained with a secret, made-up operator, Argot recovered that operator exactly. It became a primitive with no human name.
+
+### The language is more accurate than the model
+
+In round 4, the extracted language answered problems without using the network at all, on 900 new problems per model.
+
+|  | CODI | Coconut |
+| --- | --- | --- |
+| Model’s own accuracy | 93.9% | 58.1% |
+| Language’s accuracy | 99.4% | 89.2% |
+| Language with a scrambled table | 0.7% | 0.8% |
+| Times it repeated the model’s wrong answer | 0 of 55 | 9 of 377 |
+
+The language does better because it keeps the rule and drops the slips. The model follows the right rule most of the time and trips occasionally. Learning from many thoughts averages the trips away. Self-repair matters a great deal here: before it, the language scored 81.8% on CODI and 51.8% on Coconut.
+
+### Long programs run on the model
+
+Both models can handle only about three steps at a time. Argot compiles a long program into the shortest equivalent sentences, runs those on the model, and reads the answer. The baseline feeds the original program in small chunks and pastes each answer into the next problem. The best chunk size is reported.
+
+| 32-step programs | CODI | Coconut |
+| --- | --- | --- |
+| Compiled by Argot | 98.3% | 94.2% |
+| Best chunked baseline | 88.3% | 71.7% |
+| Whole program in one prompt | 0.8% | 1.7% |
+| Word problems used by Argot, on average | 1.9 | 2.4 |
+
+The gain comes from finding a shorter program, not from making the model better at long ones.
+
+### New instructions are learned quickly
+
+Shown a single use of an instruction outside its training range, such as “add 27”, CODI’s language predicted every other case correctly (590 of 590). Coconut’s needed more: 62.5% after one example and 91.6% after five.
+
+### New wordings are harder
+
+On sentences it had never seen, the language was less accurate than the models: 38.0% against 43.7% on CODI, and 22.4% against 32.4% on Coconut. It leaves some sentences unknown, and when a model misreads a sentence, the language copies the misreading. That second weakness is what makes it a good debugger.
+
+## 6. Finding a misunderstanding and fixing it
+
+### The bug
+
+Argot learned what each sentence means *to the model*, not to a person. For CODI, “At a stop 5 people get on” meant *subtract* 5. The same was true of “board”, “enter”, “climb on” and “hop on”. Yet it understood “join”, and “5 more people get on”.
+
+Swapping internal activity between sentences showed where the mistake sits. In the first layers the wrong meaning is on the verb. By about the seventh of the twelve layers it has moved to the full stop at the end of the sentence.
+
+### The fix
+
+The repair changes one weight matrix so that “get on”, “board” and “enter” produce the internal pattern of “join”. It is calculated directly, with no training.
+
+| Round 5, CODI | Before | After |
+| --- | --- | --- |
+| Bus problems answered correctly | 20.3% (61 of 300) | 91.0% (273 of 300) |
+| New phrasings of the three verbs read as adding | 26% | 94.5% |
+| Verbs not included in the fix | 21% | 59% |
+| GSM8K problems right | 537 of 1,319 | 534 of 1,319 |
+
+A random change of the same size to the same matrix fixed nothing. The repair spread to “hop on” but not to “climb on”.
+
+### Making it automatic
+
+Round 6 turned this into a loop of generate, verify and repair:
+
+1. **Generate.** Find a misread sentence and calculate a fix from a sentence the model understands.
+2. **Verify.** Check that the sentence is fixed, that no understood sentence is lost, and that general maths is unharmed.
+3. **Repair.** If a check fails, try another layer, another source sentence or another strength. If nothing passes, leave the model alone.
+
+A person still supplies one thing: whether each verb should add or subtract. The loop ran on 51 sentences in four scenes neither model had been tested on: a room, a parking lot, a bookshelf and a coin jar.
+
+| Round 6 | CODI | Coconut |
+| --- | --- | --- |
+| Misread sentences found | 18 of 51 | 8 of 51 |
+| Fixed | 8 | 4 |
+| Left alone, because no fix passed | 10 | 4 |
+| Attempts that fixed the sentence but were rejected for damage | 10 | 6 |
+| Fixed sentences, right in new wordings, before and after | 46.2% to 69.4% | 28.8% to 73.8% |
+| Sentences already understood, before and after | 69.9% to 70.5% | 66.7% to 67.9% |
+| GSM8K problems right, before and after | 537 to 536 | 381 to 382 |
+
+The loop is safe but modest. It fixed about half of what it found and did no measurable harm. The coin-jar sentences, such as “5 coins are dropped in”, resisted every attempt. Checking earned its place: sixteen edits fixed their sentence but failed a damage check, and were thrown out.
+
+## 7. Programming skills into a model
+
+Can a whole program become part of the model? In round 7, eight random programs were compiled by Argot and written into one weight matrix of CODI, each under a made-up word.
+
+The method is simple to state. The compiled sentence has an internal pattern inside the network. The edit makes the made-up word produce that same pattern. Each word is built from letter fragments that ordinary problems never use, so that normal text is left alone. If a skill fails its check, it gets a new word and is tried again.
+
+Five of the programs had eight steps and compiled to one sentence. Two had eight steps and needed two sentences. One doubled the number and then added 5.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Right answers when the word comes first, mean of eight skills | 0.2% | 96.9% |
+| Right answers after another step, mean of eight skills | 0.8% | 92.1% |
+| Problems using two of the new words | not tested | 240 of 240 |
+| Ordinary words such as “dance” running a program | not tested | at most 1.3% |
+| GSM8K problems right | 537 of 1,319 | 516 of 1,319 |
+
+The weakest case was the doubling skill used after another step: 46.3%. The model itself managed only 71.3% on that problem when the steps were written out in plain sentences.
+
+### What this does and does not show
+
+This is a macro stored in the weights: a new word that stands for a program. It combines abilities the model already has. It does not give the model an ability it lacks. The word must also be about as long as the compiled sentence it replaces, because the pattern is copied piece by piece.
+
+The cost to general maths was 1.6 percentage points, more than the limit of one point set in advance. That prediction failed.
+
+## 8. Thoughts as values
+
+If thoughts are the data type of a new kind of language, they should survive being passed around. Round 8 tested three properties.
+
+### Handing a thought to another model
+
+One model solved the first step of a problem. Its thought was then written into the other model, which had to finish a different problem from that number.
+
+| How the thought was passed | CODI to Coconut | Coconut to CODI |
+| --- | --- | --- |
+| Raw, unchanged | 30.7% | 51.1% |
+| Raw, rescaled to the receiver’s usual size | 49.0% | 63.0% |
+| Translated by Argot | 56.6% | 72.8% |
+| Translated, but to a wrong number | 3.2% | 1.0% |
+| Receiver given the number as text instead | 86.8% | 98.8% |
+
+Two differently trained models can share raw thoughts to a surprising degree. They were both built from GPT-2, which probably explains it; Section 9 tests that. Argot’s translation helps: it looks up which state the thought is, then hands over the receiver’s own version. Plain text still works best.
+
+### Damage
+
+CODI’s thoughts tolerate noise well. With random noise as large as the thought itself, accuracy fell only from 90.2% to 85.8%. Coconut’s fell from 57.5% to 39.8%. Random noise in 768 dimensions mostly points in directions that do not matter, so this is weaker evidence of robustness than it sounds.
+
+### Blending
+
+Mixing two thoughts mostly gives one value or the other, not a value in between. At a quarter of the way from one number to another, CODI still used the first in 86.5% of cases and the second in 0.3%. Near the halfway point it was unstable: 44.3% of answers fell somewhere between the two. So these thoughts behave more like switches than dials.
+
+### Ideas this work does not yet support
+
+People imagine neuralese languages that connect incompatible software, accept video and sound directly, pursue goals under constraints, or rewrite themselves while running. Nothing here tests those ideas. What the results do support is narrower: thoughts can act as typed values, programs can be compared by what they do rather than how they are written, and thoughts can be translated between related models.
+
+## 9. Thoughts that are not numbers
+
+Everything so far involved arithmetic. Is Argot a language learner, or just a good reader of numbers? Round 9 answers that with text worlds that contain no numbers at all.
+
+### Decorative thoughts
+
+The first two attempts found nothing to read, and that is a result in itself.
+
+- **A released logic model.** A Coconut model trained on ProsQA logic puzzles answered 98% of 300 problems correctly. Replacing all six of its thoughts with another problem’s changed none of its answers. Dilgren and Wiegreffe had already reported that such models rarely need their thoughts.
+- **A small model trained for this study.** It solved every held-out problem, but swapping its first thought moved only 17% of its answers in the first check.
+
+In both cases the whole text stayed in view, so the model had no need to remember anything. Its thoughts were decorative. Argot refused the second model, as it should.
+
+### An agent that must remember
+
+The next agents read one sentence at a time and then lose it. Their only memory is one vector. They were graded on their answers and never told what the vector should hold.
+
+Each agent lives in a random world. For example: “Ann is in the hall and has a lamp. Ann goes north. Ann takes the key. Ann tries the gate.” The questions ask which room she is in, what she has, or, in one world, how she feels. Some rules are conditional: the gate works only if she carries the right thing.
+
+### The language it found
+
+Four agents in three new worlds were tested once, with predictions locked in advance.
+
+| World | True states | States found | Table entries right | Held-out questions the language answered |
+| --- | --- | --- | --- | --- |
+| 8 rooms, 5 things, first agent | 40 | 40 | 100% | 100% |
+| 8 rooms, 5 things, second agent | 40 | 40 | 100% | 100% |
+| 10 rooms, 6 things | 60 | 60 | 99.9% | 99.8% |
+| 6 rooms, 4 things, 3 moods | 72 | 70 | 98.1% | 95.8% |
+
+Argot also discovered that a thought has parts. It reported two parts, of 8 and 5 values, for the first world, and three parts, of 6, 4 and 3 values, for the last. For each sentence it worked out which parts change and what the change depends on:
+
+- “Takes the lamp” overwrites one part and leaves the others alone.
+- “Goes north” changes the room, depending only on the room.
+- “Tries the gate” is conditional: what happens to the room depends on the thing carried.
+
+Of these labels, 140 of 143 were correct. This is the kind of information a programmer gets from a type system, recovered from a private code that nobody designed.
+
+### Programs
+
+Programs of 60 sentences shrank to about five on average, with the same meaning in 98.2% of cases. Three of the four agents, which make small errors when reading 60 sentences in a row, were more accurate on the shortened version. The fourth was already perfect.
+
+### Handing thoughts between strangers
+
+In Section 8, raw thoughts could partly be shared between two models. The likely reason was that both grew from GPT-2. Two agents trained separately in the same world test that explanation, because they share no origin.
+
+| How the thought was passed | First to second | Second to first |
+| --- | --- | --- |
+| Raw | 43.9% | 44.8% |
+| Nothing passed | 45.6% | 46.1% |
+| Translated by Argot | 100% (1,000 of 1,000) | 100% (1,000 of 1,000) |
+
+Between strangers, a raw thought is worth nothing. A translated one is worth everything. The dictionary was built only by comparing what each agent’s states answer, so neither agent was changed.
+
+## 10. Worlds too big to list
+
+Up to this point Argot listed every state. Real models will never allow that. Round 10 used worlds with 48,000 states and let Argot see only 3,000 thoughts from each agent.
+
+Each world tracks six visible things: the room, the thing carried, the hat, the mood, the weather and the friend being called. It also has a lever. Pulling it decides whether the gate works, and **no question ever asks about the lever**.
+
+### Learning the parts instead of the states
+
+Argot now treats each question as one part of the state. For every instruction and every part, it looks for the smallest set of parts that decides the new value. “Goes north” needs only the room. “Visits the trader” needs the thing and the friend.
+
+This turns an impossible table into a few hundred small rules.
+
+### Finding what nobody asks about
+
+The gate then causes trouble. Two thoughts can look identical on every question, yet “tries the gate” moves Ann in one case and not in the other. Argot takes that as a sign of a hidden part.
+
+It then designs an experiment: a short sequence of instructions whose outcome separates the surprising cases from the ordinary ones. In one world it chose “goes home, goes west, tries the gate”, then asked which room Ann was in. The outcome of that experiment becomes a new part of the state. It is the lever.
+
+### Results
+
+Three new agents in two new worlds were tested once. One of them often forgot the lever, so by the rules set in advance its results are reported but not interpreted.
+
+|  | World A, first agent | World A, second agent | World B |
+| --- | --- | --- | --- |
+| Visible parts and sizes right | Yes | Yes | Yes |
+| Hidden lever found | Yes | Yes | Yes |
+| All six answers right after five steps, language alone | 100% | 100% | 99.95% |
+| Goals reached, of 200 | 200 | 200 | 198 |
+| Agent still knows the lever after five sentences | 99.6% | 98.8% | 77.7% |
+
+### From goal to program
+
+The language can also be run backwards. Given only an opening and a goal, such as a particular room, thing, hat, mood, weather and friend, Argot searches its own rules for a program that gets there. It does not consult the agent. The programs were about six steps long, and the agent reached the goal in 598 of 600 cases. Random programs of the same length never did.
+
+### Handing over a life story
+
+One agent lived through an opening and six instructions. Its state then had to continue in the other agent. Argot read the first agent’s state, including the lever, and wrote a program in the second agent’s language that recreated it.
+
+| All six answers right, four steps later | First to second | Second to first |
+| --- | --- | --- |
+| Raw thought | 0.5% | 0% |
+| Nothing passed | 2% | 0% |
+| Recreated by Argot | 100% (200 of 200) | 100% (200 of 200) |
+
+## 11. What failed
+
+Counting the completed locked tests of rounds 2 to 10, 66 of 83 predictions held. That count leaves out round 1 and Coconut’s round 4 run, where the extractor refused and the claims failed outright.
+
+| Round | Predictions held | What failed |
+| --- | --- | --- |
+| 1 | Extraction failed | The extractor refused all four models it should have read, because it grouped thoughts by similarity |
+| 2 | 8 of 11 | One wrong table entry made the language of one model look larger than it was |
+| 3 | 12 of 13 | 32-step programs needed 2.46 word problems on average, not under 2 |
+| 4, CODI | 10 of 11 | Beat the best baseline by 10 points, not the predicted 15 |
+| 4, Coconut | Refused | A cutoff of 60% measured 57% by chance |
+| 4b, Coconut | 8 of 11 | 89.2% accuracy, not 95%; learned meanings less reliable than predicted; worse than the model on new wordings |
+| 5 | 5 of 6 | The model already understood some of the “new” phrasings |
+| 6 | 4 of 6 | On CODI, 44% of misreadings fixed, not 60%; a gain of 23 points, not 25 |
+| 7 | 5 of 6 | General maths fell 1.6 points, not under 1 |
+| 8 | 4 of 4 |  |
+| 9 | 5 of 8 | In the three-part world, 70 of 72 states found and 95.8% of questions answered, not 98%; a shuffled control was accepted |
+| 10 | 5 of 7 | 86.1% of rules scored right, not 97%; 40-step programs shortened to 17 to 19 steps, not under 16 |
+
+Two runs were killed for lack of memory and replayed with smaller batches. In round 3, every number from the first attempt came out identical. In round 5, the first attempt had produced no results.
+
+Two of the round 9 misses were followed up afterwards, so these explanations are not locked results.
+
+- **The missing states.** Each had appeared only twice in the sample, below the minimum of four. With three times as many thoughts, Argot found all 72 states and got every table entry right.
+- **The accepted control.** The control was faulty. By then, states were defined purely by consequences, so shuffling the thoughts only changed the order in which they were examined, and the same language came out. A control that truly scrambles each thought was refused.
+
+Both round 10 misses had one cause, also found afterwards. One or two stray answers in 3,000 stopped Argot from recognising that most instructions leave the lever alone, though it had named the right part each time. With stray answers ignored, both agents in World A scored 245 of 245 rules, and 40-step programs shortened to about 12 steps with the same meaning.
+
+## 12. Limits
+
+- **Small world.** The released-model problems use whole numbers from 1 to 60 and up to three sentences, in patterns written by the author. The text worlds are made up, with clean rules and one question for each visible part. Nothing shows that thoughts about open-ended subjects divide so neatly.
+- **Small, related models.** Both released models are GPT-2 small with different training. Larger models and other families are untested.
+- **Same model in development and testing.** On the released models, locked tests used new data and wordings, not new models.
+- **One author.** The same person, working with an AI assistant, designed the tasks, the method and the scoring. No one has reproduced the work independently.
+- **Correct is not the same as faithful.** The language describes the model’s rule. It cannot predict when the model will slip.
+
+## 13. Conclusion
+
+A model’s private thoughts can be turned into a small programming language, using only what those thoughts cause. On two released models the language was more accurate than the model it came from, ran programs far longer than the model can follow, exposed sentences the model had misunderstood, and guided repairs to the weights. Whole programs could also be installed as new words.
+
+The main lesson is about method. Meaning came from consequences, not from resemblance. And checking mattered at every stage: for the language, for the programs, and for changes to the model itself.
+
+The approach also worked where thoughts were not numbers, but only in small agents trained for the purpose. The next test is a released model that truly needs its thoughts for something other than arithmetic.
+
+## 14. Reproduction
+
+All code, locked predictions, file hashes and raw results are in the `argot` package. Rounds 1 and 2 are in the main folder, round 3 in `codi`, rounds 4 and 4b in `multi`, round 5 in `patch`, round 6 in `loop`, round 9 in the words folder, round 10 in the big folder, and rounds 7 and 8 in `skill`. Everything ran on two CPU cores.
+
+This work was developed with an AI assistant working under the author’s direction. Copyright 2026 Brett Goodwin. All rights reserved.
