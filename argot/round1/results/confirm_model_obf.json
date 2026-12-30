@@ -1,0 +1,33 @@
+{
+ "model": "model_obf",
+ "model_accuracy": {
+  "k": 19943,
+  "n": 20000,
+  "pct": 99.72,
+  "lo": 99.63,
+  "hi": 99.78
+ },
+ "fit_real_codes": {
+  "k": 19950,
+  "n": 20000,
+  "pct": 99.75,
+  "lo": 99.67,
+  "hi": 99.81
+ },
+ "fit_shuffled_codes": {
+  "k": 1241,
+  "n": 20000,
+  "pct": 6.21,
+  "lo": 5.88,
+  "hi": 6.55
+ },
+ "fit_untrained_codes": {
+  "k": 1165,
+  "n": 20000,
+  "pct": 5.83,
+  "lo": 5.51,
+  "hi": 6.16
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: step alphabets differ in size [24, 24, 23]: no shared language"
+}

@@ -1,0 +1,5 @@
+# Branches on what the model is holding.
+repeat 5 {
+  when 4 { +9 }
+  else   { *2 +1 }
+}

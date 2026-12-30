@@ -1,0 +1,51 @@
+{
+ "shuffle_same_table": 1.0,
+ "detached": "refused: no behaviour repeats: thoughts do not fall into states",
+ "rarest": [
+  [
+   2,
+   [
+    "attic",
+    "lamp",
+    "sad"
+   ]
+  ],
+  [
+   2,
+   [
+    "attic",
+    "cup",
+    "sad"
+   ]
+  ],
+  [
+   4,
+   [
+    "garden",
+    "lamp",
+    "sad"
+   ]
+  ],
+  [
+   6,
+   [
+    "stable",
+    "rope",
+    "calm"
+   ]
+  ]
+ ],
+ "more_thoughts": {
+  "true_states": 72,
+  "found": 72,
+  "distinct": 72,
+  "real_records": 72,
+  "cells_right": {
+   "k": 1224,
+   "n": 1224,
+   "pct": 100.0,
+   "lo": 99.69,
+   "hi": 100.0
+  }
+ }
+}

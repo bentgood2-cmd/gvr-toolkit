@@ -1,0 +1,122 @@
+{
+ "model": "codi",
+ "mode": "dev",
+ "extraction_seed": 21,
+ "test_seed": 43,
+ "language": {
+  "registers": {
+   "1": [
+    0
+   ],
+   "2": [
+    2,
+    4
+   ]
+  },
+  "states": 97,
+  "distinct_names": 97,
+  "numbers_1_60": 59,
+  "before": {
+   "right": 2629,
+   "wrong": 271,
+   "missing": 266
+  },
+  "after": {
+   "right": 2841,
+   "wrong": 870,
+   "missing": 47
+  },
+  "entry_right": [
+   59,
+   59
+  ],
+  "seconds": 1299
+ },
+ "calibration": {
+  "agreement": {
+   "1": 0.944,
+   "2": 0.912,
+   "3": 0.796
+  },
+  "compiler_width": 2,
+  "preferred": 1,
+  "chain_width": 2
+ },
+ "write": {
+  "8": {
+   "compiled": {
+    "k": 74,
+    "n": 80,
+    "pct": 92.5,
+    "lo": 84.59,
+    "hi": 96.52
+   },
+   "problems": 2.08,
+   "chain_best": {
+    "k": 80,
+    "n": 80,
+    "pct": 100.0,
+    "lo": 95.42,
+    "hi": 100.0
+   },
+   "chain_problems": 4,
+   "whole": {
+    "k": 4,
+    "n": 80,
+    "pct": 5.0,
+    "lo": 1.96,
+    "hi": 12.16
+   }
+  },
+  "16": {
+   "compiled": {
+    "k": 67,
+    "n": 80,
+    "pct": 83.75,
+    "lo": 74.16,
+    "hi": 90.25
+   },
+   "problems": 3.39,
+   "chain_best": {
+    "k": 75,
+    "n": 80,
+    "pct": 93.75,
+    "lo": 86.19,
+    "hi": 97.3
+   },
+   "chain_problems": 8,
+   "whole": {
+    "k": 1,
+    "n": 80,
+    "pct": 1.25,
+    "lo": 0.22,
+    "hi": 6.75
+   }
+  },
+  "32": {
+   "compiled": {
+    "k": 67,
+    "n": 80,
+    "pct": 83.75,
+    "lo": 74.16,
+    "hi": 90.25
+   },
+   "problems": 6.49,
+   "chain_best": {
+    "k": 74,
+    "n": 80,
+    "pct": 92.5,
+    "lo": 84.59,
+    "hi": 96.52
+   },
+   "chain_problems": 16,
+   "whole": {
+    "k": 2,
+    "n": 80,
+    "pct": 2.5,
+    "lo": 0.69,
+    "hi": 8.66
+   }
+  }
+ }
+}

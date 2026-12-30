@@ -1,0 +1,6 @@
+step 0 0.0128 5-step acc 1.0 1
+step 500 0.0117 5-step acc 0.9993 358
+step 1000 0.002 5-step acc 1.0 665
+step 1500 0.0005 5-step acc 1.0 933
+step 1999 0.0002 5-step acc 1.0 1204
+switch after 5, 10 1.0 0.7885117493472585

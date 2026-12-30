@@ -1,0 +1,1 @@
+from sw import *; w=World(1,(6,4,3)); M=Model(w,'models/m1.pt'); X,J=full(w,M,21,22); [print(k,v) for k,v in J.items() if k!='signature']; [print('  ',k,v[0],'' if v[0]==v[1] else '!= true '+str(v[1])) for k,v in J['signature'].items()]; print(write_test(w,M,X,23,150,(20,)))

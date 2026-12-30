@@ -1,0 +1,296 @@
+{
+ "library": [
+  {
+   "word": "talesosukepaiisk venomudget",
+   "program": [
+    "+6",
+    "+4",
+    "-2",
+    "+5",
+    "-9",
+    "-8",
+    "-9",
+    "-6"
+   ],
+   "compiled": [
+    "-19"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    0.95
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "allembergugenconom skeptenough",
+   "program": [
+    "+5",
+    "-4",
+    "+2",
+    "+2",
+    "+2",
+    "+2",
+    "-6",
+    "+8"
+   ],
+   "compiled": [
+    "+11"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    0.975
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "fraudtallosaureen stoovi",
+   "program": [
+    "+2",
+    "+9",
+    "-8",
+    "-9",
+    "+9",
+    "-5",
+    "+9",
+    "+9"
+   ],
+   "compiled": [
+    "+16"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "bellyfurakinmiddle antidamate",
+   "program": [
+    "-3",
+    "+2",
+    "-7",
+    "+5",
+    "+7",
+    "-3",
+    "+5",
+    "-4"
+   ],
+   "compiled": [
+    "+2"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.05,
+    0.0
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "alasosherpuffcrit foiece",
+   "program": [
+    "-6",
+    "-7",
+    "+7",
+    "-5",
+    "-5",
+    "+4",
+    "-8",
+    "+5"
+   ],
+   "compiled": [
+    "-15"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    0.975,
+    0.975
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "chillgangseqiii moodagersschroo iconsarbabisorc occ",
+   "program": [
+    "+7",
+    "-5",
+    "-3",
+    "+4",
+    "+7",
+    "+7",
+    "-2",
+    "+7"
+   ],
+   "compiled": [
+    "+5",
+    "+17"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    0.925,
+    0.95
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "pompversonlegepriv akinamousuctiveelaide idiotetyulsekov www",
+   "program": [
+    "+5",
+    "-6",
+    "-3",
+    "-9",
+    "+2",
+    "-4",
+    "-6",
+    "-3"
+   ],
+   "compiled": [
+    "-14",
+    "-10"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "challorersliningwark geoamorphoidedescent diagniguousittoenergy witberusoadribune elite",
+   "program": [
+    "*2",
+    "+8"
+   ],
+   "compiled": [
+    "*2",
+    "+8"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    0.925,
+    0.475
+   ],
+   "written_out": [
+    0.975,
+    0.6
+   ]
+  }
+ ],
+ "attempts": [
+  [
+   0.958,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.958,
+   1.0,
+   0.875
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.875,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.875,
+   1.0,
+   0.875
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.917,
+   1.0,
+   0.875
+  ]
+ ],
+ "two_words_in_one_problem": {
+  "k": 119,
+  "n": 120,
+  "pct": 99.17,
+  "lo": 95.43,
+  "hi": 99.85
+ },
+ "ordinary_word_runs_a_program": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "maths": {
+  "n": 400,
+  "before": 250,
+  "after": 252,
+  "changed": 66,
+  "fixed": 15,
+  "broken": 13
+ },
+ "size": 0.7802658081054688
+}

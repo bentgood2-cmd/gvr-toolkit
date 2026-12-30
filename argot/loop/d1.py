@@ -1,0 +1,2 @@
+from loop import *; import scenes; b=Bench('codi',scenes.DEV,11); log={}; W=run_loop(b,log); json.dump(log,open('d1.json','w'),indent=1)
+R=b.right(b.reads(b.keys,'B',30,random.Random(5))); print('held-out wording after',{'/'.join(k):round(v,2) for k,v in R.items()}); [b.add(L,w,-1.) for L,w in W.items()]; R=b.right(b.reads(b.keys,'B',30,random.Random(5))); print('held-out wording before',{'/'.join(k):round(v,2) for k,v in R.items()})

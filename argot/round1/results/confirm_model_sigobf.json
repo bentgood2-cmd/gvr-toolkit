@@ -1,0 +1,33 @@
+{
+ "model": "model_sigobf",
+ "model_accuracy": {
+  "k": 19976,
+  "n": 20000,
+  "pct": 99.88,
+  "lo": 99.82,
+  "hi": 99.92
+ },
+ "fit_real_codes": {
+  "k": 16844,
+  "n": 20000,
+  "pct": 84.22,
+  "lo": 83.71,
+  "hi": 84.72
+ },
+ "fit_shuffled_codes": {
+  "k": 1179,
+  "n": 20000,
+  "pct": 5.9,
+  "lo": 5.58,
+  "hi": 6.23
+ },
+ "fit_untrained_codes": {
+  "k": 1170,
+  "n": 20000,
+  "pct": 5.85,
+  "lo": 5.53,
+  "hi": 6.18
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": "abstained: instructions mean different things at different steps (alignment 0.882)"
+}

@@ -1,0 +1,15 @@
+maths 0.625
+donor two-step tokens 18 donor right 0.95
+host2 tokens 20
+layer 3 +7 contexts 1 before 0.0 | first 0.783 after another step 0.883 | maths 0.5375 changed 0.2975
+layer 3 +7 contexts 3 before 0.0 | first 0.783 after another step 0.967 | maths 0.545 changed 0.2925
+layer 3 double,+3 contexts 1 before 0.0 | first 0.933 after another step 0.767 | maths 0.625 changed 0.0975
+layer 3 double,+3 contexts 3 before 0.0 | first 0.9 after another step 0.867 | maths 0.63 changed 0.1125
+layer 4 +7 contexts 1 before None | first 0.717 after another step 0.883 | maths 0.54 changed 0.3225
+layer 4 +7 contexts 3 before None | first 0.733 after another step 0.967 | maths 0.5325 changed 0.3475
+layer 4 double,+3 contexts 1 before None | first 0.3 after another step 0.817 | maths 0.62 changed 0.08
+layer 4 double,+3 contexts 3 before None | first 0.3 after another step 0.75 | maths 0.6125 changed 0.125
+layer 5 +7 contexts 1 before None | first 0.683 after another step 0.983 | maths 0.585 changed 0.27
+layer 5 +7 contexts 3 before None | first 0.683 after another step 0.917 | maths 0.5675 changed 0.2675
+layer 5 double,+3 contexts 1 before None | first 0.05 after another step 0.433 | maths 0.63 changed 0.1
+layer 5 double,+3 contexts 3 before None | first 0.05 after another step 0.8 | maths 0.62 changed 0.1125

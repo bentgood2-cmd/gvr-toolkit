@@ -1,0 +1,402 @@
+{
+ "model": "coconut",
+ "mode": "dev",
+ "extraction_seed": 21,
+ "test_seed": 42,
+ "language": {
+  "registers": {
+   "1": [
+    1
+   ],
+   "2": [
+    4
+   ]
+  },
+  "states": 95,
+  "distinct_names": 94,
+  "numbers_1_60": 60,
+  "before": {
+   "right": 2172,
+   "wrong": 346,
+   "missing": 530
+  },
+  "after": {
+   "right": 2651,
+   "wrong": 925,
+   "missing": 82
+  },
+  "entry_right": [
+   60,
+   60
+  ],
+  "seconds": 1317
+ },
+ "read": {
+  "model_right": {
+   "k": 275,
+   "n": 450,
+   "pct": 61.11,
+   "lo": 56.53,
+   "hi": 65.5
+  },
+  "language_right": {
+   "k": 438,
+   "n": 450,
+   "pct": 97.33,
+   "lo": 95.4,
+   "hi": 98.47
+  },
+  "predicts_model": {
+   "k": 269,
+   "n": 450,
+   "pct": 59.78,
+   "lo": 55.18,
+   "hi": 64.21
+  },
+  "before_repair_right": {
+   "k": 247,
+   "n": 450,
+   "pct": 54.89,
+   "lo": 50.27,
+   "hi": 59.43
+  },
+  "scrambled_right": {
+   "k": 5,
+   "n": 450,
+   "pct": 1.11,
+   "lo": 0.48,
+   "hi": 2.57
+  },
+  "covered": {
+   "k": 438,
+   "n": 450,
+   "pct": 97.33,
+   "lo": 95.4,
+   "hi": 98.47
+  },
+  "same_wrong": {
+   "k": 0,
+   "n": 175,
+   "pct": 0.0,
+   "lo": 0.0,
+   "hi": 2.15
+  },
+  "model_only": 6,
+  "language_only": 169
+ },
+ "lexicon": {
+  " Then she gets {x} more stickers.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " Her aunt sends her {x} more stickers.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " She uses {x} stickers.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    8.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    12,
+    20
+   ]
+  },
+  " She trades away {x} stickers.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    10.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    19,
+    20
+   ]
+  },
+  " Her sister is {x} years old.": {
+   "model_means": null,
+   "human": 3,
+   "score": [
+    2.0,
+    3.0,
+    0.0,
+    2.0
+   ],
+   "fresh": [
+    0,
+    0
+   ]
+  },
+  " She keeps only {x} stickers and throws the rest away.": {
+   "model_means": 1,
+   "human": null,
+   "score": [
+    0.0,
+    12.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    13,
+    20
+   ]
+  },
+  " {x} more birds arrive.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " Another {x} birds land.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    10.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    18,
+    20
+   ]
+  },
+  " {x} birds fly away.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    8.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    13,
+    20
+   ]
+  },
+  " Then {x} of the birds leave.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    9.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    19,
+    20
+   ]
+  },
+  " The park has {x} benches.": {
+   "model_means": null,
+   "human": 3,
+   "score": [
+    0.0,
+    0.0,
+    1.0,
+    2.0
+   ],
+   "fresh": [
+    0,
+    0
+   ]
+  }
+ },
+ "lexicon_summary": {
+  "faithful": {
+   "k": 154,
+   "n": 180,
+   "pct": 85.56,
+   "lo": 79.68,
+   "hi": 89.95
+  },
+  "right": {
+   "k": 8,
+   "n": 11,
+   "pct": 72.73,
+   "lo": 43.43,
+   "hi": 90.25
+  },
+  "wrong_meaning": 1,
+  "left_unknown": 2
+ },
+ "new_wordings": {
+  "model_right": {
+   "k": 88,
+   "n": 270,
+   "pct": 32.59,
+   "lo": 27.28,
+   "hi": 38.39
+  },
+  "language_right": {
+   "k": 141,
+   "n": 270,
+   "pct": 52.22,
+   "lo": 46.27,
+   "hi": 58.11
+  },
+  "covered": {
+   "k": 141,
+   "n": 270,
+   "pct": 52.22,
+   "lo": 46.27,
+   "hi": 58.11
+  },
+  "predicts_model": {
+   "k": 64,
+   "n": 270,
+   "pct": 23.7,
+   "lo": 19.02,
+   "hi": 29.12
+  },
+  "model_only": 24,
+  "language_only": 77
+ },
+ "learn_word_right": {
+  "1": {
+   "k": 503,
+   "n": 590,
+   "pct": 85.25,
+   "lo": 82.17,
+   "hi": 87.89
+  },
+  "3": {
+   "k": 504,
+   "n": 590,
+   "pct": 85.42,
+   "lo": 82.35,
+   "hi": 88.04
+  },
+  "5": {
+   "k": 531,
+   "n": 590,
+   "pct": 90.0,
+   "lo": 87.31,
+   "hi": 92.17
+  }
+ },
+ "calibration": {
+  "agreement": {
+   "1": 0.8833333333333333,
+   "2": 0.75,
+   "3": 0.45
+  },
+  "compiler_width": 1,
+  "chain_width": 1
+ },
+ "write": {
+  "8": {
+   "compiled": {
+    "k": 57,
+    "n": 60,
+    "pct": 95.0,
+    "lo": 86.3,
+    "hi": 98.29
+   },
+   "problems": 3.4,
+   "chain_best": {
+    "k": 54,
+    "n": 60,
+    "pct": 90.0,
+    "lo": 79.85,
+    "hi": 95.34
+   },
+   "chain_problems": 8,
+   "whole": {
+    "k": 0,
+    "n": 60,
+    "pct": 0.0,
+    "lo": -0.0,
+    "hi": 6.02
+   }
+  },
+  "16": {
+   "compiled": {
+    "k": 58,
+    "n": 60,
+    "pct": 96.67,
+    "lo": 88.64,
+    "hi": 99.08
+   },
+   "problems": 6.0,
+   "chain_best": {
+    "k": 52,
+    "n": 60,
+    "pct": 86.67,
+    "lo": 75.83,
+    "hi": 93.09
+   },
+   "chain_problems": 16,
+   "whole": {
+    "k": 0,
+    "n": 60,
+    "pct": 0.0,
+    "lo": -0.0,
+    "hi": 6.02
+   }
+  },
+  "32": {
+   "compiled": {
+    "k": 47,
+    "n": 60,
+    "pct": 78.33,
+    "lo": 66.38,
+    "hi": 86.88
+   },
+   "problems": 10.1,
+   "chain_best": {
+    "k": 40,
+    "n": 60,
+    "pct": 66.67,
+    "lo": 54.06,
+    "hi": 77.27
+   },
+   "chain_problems": 32,
+   "whole": {
+    "k": 1,
+    "n": 60,
+    "pct": 1.67,
+    "lo": 0.29,
+    "hi": 8.86
+   }
+  }
+ }
+}

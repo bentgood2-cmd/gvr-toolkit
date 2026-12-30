@@ -1,0 +1,218 @@
+== model_sig
+states per step [23, 23, 23] stray [0.0, 0.0, 0.0] fidelity [0.996, 0.996, 0.998]
+transition confidence 0.9996 0.9999
+cross-step alignment 1.0
+entry agreement 1.0 unified-table conflicts 0
+{
+ "model": "model_sig",
+ "model_accuracy": {
+  "k": 19920,
+  "n": 20000,
+  "pct": 99.6,
+  "lo": 99.5,
+  "hi": 99.68
+ },
+ "fit_real_codes": {
+  "k": 17355,
+  "n": 20000,
+  "pct": 86.78,
+  "lo": 86.3,
+  "hi": 87.24
+ },
+ "fit_shuffled_codes": {
+  "k": 1224,
+  "n": 20000,
+  "pct": 6.12,
+  "lo": 5.8,
+  "hi": 6.46
+ },
+ "fit_untrained_codes": {
+  "k": 1173,
+  "n": 20000,
+  "pct": 5.87,
+  "lo": 5.55,
+  "hi": 6.2
+ },
+ "untrained_model": "abstained: only one state: thoughts carry nothing",
+ "round1_extractor": "abstained: instructions mean different things at different steps (alignment 0.866)",
+ "extraction": {
+  "states": 23,
+  "alignment": 1.0,
+  "symbolic_entry": true,
+  "entry_agreement": 1.0,
+  "conflicts": 0
+ },
+ "language_predicts_model": {
+  "k": 19920,
+  "n": 20000,
+  "pct": 99.6,
+  "lo": 99.5,
+  "hi": 99.68
+ },
+ "predicts_model_when_model_wrong": {
+  "k": 0,
+  "n": 80,
+  "pct": 0.0,
+  "lo": -0.0,
+  "hi": 4.58
+ },
+ "language_correct_when_model_wrong": {
+  "k": 80,
+  "n": 80,
+  "pct": 100.0,
+  "lo": 95.42,
+  "hi": 100.0
+ },
+ "bits": [
+  1264,
+  5061
+ ],
+ "closure": 529,
+ "write": {
+  "3": {
+   "compiled": {
+    "k": 999,
+    "n": 1000,
+    "pct": 99.9,
+    "lo": 99.44,
+    "hi": 99.98
+   },
+   "compiled_passes": 0.99,
+   "latent_cpu": {
+    "k": 999,
+    "n": 1000,
+    "pct": 99.9,
+    "lo": 99.44,
+    "hi": 99.98
+   },
+   "latent_cpu_passes": 3,
+   "text_chain": {
+    "k": 995,
+    "n": 1000,
+    "pct": 99.5,
+    "lo": 98.83,
+    "hi": 99.79
+   },
+   "text_chain_passes": 1
+  },
+  "6": {
+   "compiled": {
+    "k": 992,
+    "n": 1000,
+    "pct": 99.2,
+    "lo": 98.43,
+    "hi": 99.59
+   },
+   "compiled_passes": 1.0,
+   "latent_cpu": {
+    "k": 999,
+    "n": 1000,
+    "pct": 99.9,
+    "lo": 99.44,
+    "hi": 99.98
+   },
+   "latent_cpu_passes": 6,
+   "text_chain": {
+    "k": 994,
+    "n": 1000,
+    "pct": 99.4,
+    "lo": 98.7,
+    "hi": 99.72
+   },
+   "text_chain_passes": 2
+  },
+  "12": {
+   "compiled": {
+    "k": 997,
+    "n": 1000,
+    "pct": 99.7,
+    "lo": 99.12,
+    "hi": 99.9
+   },
+   "compiled_passes": 1.0,
+   "latent_cpu": {
+    "k": 997,
+    "n": 1000,
+    "pct": 99.7,
+    "lo": 99.12,
+    "hi": 99.9
+   },
+   "latent_cpu_passes": 12,
+   "text_chain": {
+    "k": 987,
+    "n": 1000,
+    "pct": 98.7,
+    "lo": 97.79,
+    "hi": 99.24
+   },
+   "text_chain_passes": 4
+  },
+  "24": {
+   "compiled": {
+    "k": 998,
+    "n": 1000,
+    "pct": 99.8,
+    "lo": 99.27,
+    "hi": 99.95
+   },
+   "compiled_passes": 1.0,
+   "latent_cpu": {
+    "k": 992,
+    "n": 1000,
+    "pct": 99.2,
+    "lo": 98.43,
+    "hi": 99.59
+   },
+   "latent_cpu_passes": 24,
+   "text_chain": {
+    "k": 965,
+    "n": 1000,
+    "pct": 96.5,
+    "lo": 95.17,
+    "hi": 97.47
+   },
+   "text_chain_passes": 8
+  },
+  "48": {
+   "compiled": {
+    "k": 998,
+    "n": 1000,
+    "pct": 99.8,
+    "lo": 99.27,
+    "hi": 99.95
+   },
+   "compiled_passes": 1.0,
+   "latent_cpu": {
+    "k": 988,
+    "n": 1000,
+    "pct": 98.8,
+    "lo": 97.91,
+    "hi": 99.31
+   },
+   "latent_cpu_passes": 48,
+   "text_chain": {
+    "k": 932,
+    "n": 1000,
+    "pct": 93.2,
+    "lo": 91.47,
+    "hi": 94.6
+   },
+   "text_chain_passes": 16
+  }
+ },
+ "branching": {
+  "k": 4590,
+  "n": 4600,
+  "pct": 99.78,
+  "lo": 99.6,
+  "hi": 99.88
+ },
+ "branching_mean_passes": 2.77,
+ "seconds": 211,
+ "primitives": [
+  "set0",
+  "add3",
+  "mul17",
+  "mul16"
+ ]
+}

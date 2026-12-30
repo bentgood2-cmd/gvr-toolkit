@@ -1,0 +1,276 @@
+{
+ "library": [
+  {
+   "word": "biomforjinuted nondhov",
+   "program": [
+    "-4",
+    "-3",
+    "+7",
+    "+3",
+    "-8",
+    "+2",
+    "+8",
+    "+2"
+   ],
+   "compiled": [
+    "+7"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "mahlatestokoantasy autopanse",
+   "program": [
+    "+2",
+    "+2",
+    "+8",
+    "-7",
+    "+6",
+    "-3",
+    "+5",
+    "-3"
+   ],
+   "compiled": [
+    "+10"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    0.988
+   ],
+   "written_out": [
+    1.0,
+    0.988
+   ]
+  },
+  {
+   "word": "helmurdyillaryclipse incurano",
+   "program": [
+    "+5",
+    "-7",
+    "+6",
+    "-7",
+    "-6",
+    "+7",
+    "-8",
+    "-7"
+   ],
+   "compiled": [
+    "-17"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    0.988
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "crimebasediegbush fontsole",
+   "program": [
+    "-4",
+    "-9",
+    "+2",
+    "-7",
+    "-3",
+    "+8",
+    "-6",
+    "+6"
+   ],
+   "compiled": [
+    "-13"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    0.925
+   ],
+   "written_out": [
+    1.0,
+    0.988
+   ]
+  },
+  {
+   "word": "navalocatedgithubnants denseeffect",
+   "program": [
+    "-3",
+    "+5",
+    "+3",
+    "-6",
+    "+5",
+    "-7",
+    "+9",
+    "-4"
+   ],
+   "compiled": [
+    "+2"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.013,
+    0.062
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "brinkbornelevelsinav augflyingminentitans damvikswageauna laugh",
+   "program": [
+    "-6",
+    "+3",
+    "-5",
+    "-6",
+    "+2",
+    "-4",
+    "-7",
+    "-3"
+   ],
+   "compiled": [
+    "-16",
+    "-10"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    1.0,
+    1.0
+   ],
+   "written_out": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "evilaosaultperate whiminfmightlect firmsbehindcendcos dont",
+   "program": [
+    "-2",
+    "+4",
+    "+6",
+    "+8",
+    "-4",
+    "+6",
+    "+9",
+    "-3"
+   ],
+   "compiled": [
+    "+18",
+    "+6"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    0.875,
+    1.0
+   ],
+   "written_out": [
+    0.925,
+    1.0
+   ]
+  },
+  {
+   "word": "preebardroyingraltar snapsenicassicdding espincarnescalvern shavetcharilyready obser",
+   "program": [
+    "*2",
+    "+5"
+   ],
+   "compiled": [
+    "*2",
+    "+5"
+   ],
+   "compiler_right": 1.0,
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    0.875,
+    0.463
+   ],
+   "written_out": [
+    0.95,
+    0.713
+   ]
+  }
+ ],
+ "attempts": [
+  [
+   1.0,
+   1.0,
+   1.0,
+   0.958,
+   1.0,
+   1.0,
+   0.75,
+   0.917
+  ],
+  [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.958
+  ]
+ ],
+ "two_words_in_one_problem": {
+  "k": 240,
+  "n": 240,
+  "pct": 100.0,
+  "lo": 98.42,
+  "hi": 100.0
+ },
+ "ordinary_word_runs_a_program": [
+  0.013,
+  0.013,
+  0.013
+ ],
+ "maths": {
+  "n": 1319,
+  "before": 537,
+  "after": 516,
+  "changed": 239,
+  "fixed": 17,
+  "broken": 38
+ },
+ "size": 0.7792677879333496
+}

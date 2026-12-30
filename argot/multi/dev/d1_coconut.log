@@ -1,0 +1,15 @@
+registers {1: [0, 1], 2: [4]} answers moved by a swap {1: 0.9833333333333333, 2: 0.9666666666666667}
+registers kept {1: [1], 2: [4]}
+probe lengths [2, 3, 3, 2, 3, 2, 2, 3, 2, 2, 2, 2]
+states 70 of 75 stray 0.088 276
+second look: states 95 314
+transitions defined 0.556 778
+repair: suspect 1243 changed 592 1317
+done 1317
+before {'right': 2172, 'wrong': 346, 'missing': 530}
+algebra 0 changed 131 filled 94
+algebra 1 changed 103 filled 126
+algebra 2 changed 107 filled 145
+algebra 3 changed 54 filled 108
+after {'right': 2441, 'wrong': 258, 'missing': 363} names 94 missing 1-60 [] entry 59 59
+model acc 0.605 covers 0.8916666666666667 predicts 0.545 right 0.8666666666666667 same wrong 1 of 237

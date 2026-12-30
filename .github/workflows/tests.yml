@@ -121,6 +121,34 @@ jobs:
           python3 tests/test_home.py
           python3 tests/test_download.py
 
+  argot:
+    name: argot (tests that need no released checkpoint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Round 10 matches its manifest, with the learner as it was scored
+        run: |
+          cp -r argot "$RUNNER_TEMP/argot" && cp argot/big/r10_frozen/xf.py "$RUNNER_TEMP/argot/big/xf.py"
+          cd "$RUNNER_TEMP/argot/big" && sha256sum -c MANIFEST_R10.sha256
+      - name: Install CPU torch and the test requirements
+        run: |
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy scipy scikit-learn transformers safetensors pytest
+      - name: Tests
+        run: |
+          for t in tests codi/test_xc.py multi/test_xc4.py big/test_xf.py; do
+            (cd "argot/$(dirname $t)" && python -m pytest -q "$(basename $t)") || exit 1
+          done
+
   neuralese-translator:
     name: neuralese-translator (workspace rebuilt by the reproduction kit)
     runs-on: ubuntu-latest

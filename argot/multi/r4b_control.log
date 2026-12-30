@@ -1,0 +1,3 @@
+registers {1: [0, 1], 2: [4]} answers moved by a swap {1: 0.95, 2: 0.975}
+registers kept {1: [1], 2: [4]}
+refused: 73 states, but only 1 can be recognised when they appear

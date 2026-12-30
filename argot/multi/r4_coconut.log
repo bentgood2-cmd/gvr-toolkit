@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/argot/multi/round4.py", line 7, in <module>
+    else: X = extract(M, EX); pickle.dump(X, open(pk, 'wb'))
+              ~~~~~~~^^^^^^^
+  File "/home/claude/argot/multi/xc4.py", line 44, in extract
+    r = random.Random(seed); t0 = time.time(); X = Lang(); X.reg, X.move = registers(M, r, say=say); A, B = X.reg[1], X.reg[2]; a0, b0 = A[0], B[0]
+                                                                           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/claude/argot/multi/xc4.py", line 34, in registers
+    if not out[1] or not out[2]: raise Abstain(f'no registers found {out}')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+xc4.Abstain: no registers found {1: [0, 1], 2: []}

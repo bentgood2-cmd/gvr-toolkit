@@ -1,0 +1,1534 @@
+{
+ "201a": {
+  "states": 48000,
+  "thoughts": 3000,
+  "slip": 0.0,
+  "parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "true_parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "experiments": [
+   {
+    "do": [
+     "goes home",
+     "goes west",
+     "tries the gate"
+    ],
+    "ask": "room"
+   }
+  ],
+  "rules": {
+   "right": {
+    "k": 211,
+    "n": 245,
+    "pct": 86.12,
+    "lo": 81.23,
+    "hi": 89.9
+   },
+   "wrong": [
+    [
+     "goes north",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes south",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes east",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes west",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes up",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes down",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes home",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the cup",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the rope",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the coin",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the key",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the lamp",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "drops everything",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the crown",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the hood",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the veil",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the cap",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "bares her head",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "hears music",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sleeps",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits a day",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "prays",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Bob",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Tom",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Max",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Eve",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "says goodbye",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "tries the gate",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the trader",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "follows the ghost",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "meets the storm",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sings",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the oracle",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ]
+   ]
+  },
+  "learn_seconds": 76,
+  "read": {
+   "steps": 5,
+   "agent_right": {
+    "k": 23999,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "language_right": {
+    "k": 24000,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "predicts_agent": {
+    "k": 23999,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "agent_all_six": {
+    "k": 3999,
+    "n": 4000,
+    "pct": 99.98,
+    "lo": 99.86,
+    "hi": 100.0
+   },
+   "language_all_six": {
+    "k": 4000,
+    "n": 4000,
+    "pct": 100.0,
+    "lo": 99.9,
+    "hi": 100.0
+   }
+  },
+  "shorten": {
+   "length": 40,
+   "shortened_length": 18.53,
+   "same_meaning": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.74,
+    "hi": 100.0
+   },
+   "agent_as_written": {
+    "k": 277,
+    "n": 300,
+    "pct": 92.33,
+    "lo": 88.76,
+    "hi": 94.84
+   },
+   "agent_shortened": {
+    "k": 284,
+    "n": 300,
+    "pct": 94.67,
+    "lo": 91.51,
+    "hi": 96.69
+   }
+  },
+  "goals": {
+   "goals": 200,
+   "no_plan": 0,
+   "reached": {
+    "k": 200,
+    "n": 200,
+    "pct": 100.0,
+    "lo": 98.12,
+    "hi": 100.0
+   },
+   "mean_length": 5.91,
+   "random_programs_of_the_same_length": {
+    "k": 0,
+    "n": 200,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 1.88
+   }
+  },
+  "agent_five_steps": 0.9998888888888889,
+  "agent_switch_memory": 0.9959514170040485
+ },
+ "201b": {
+  "states": 48000,
+  "thoughts": 3000,
+  "slip": 0.0,
+  "parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "true_parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "experiments": [
+   {
+    "do": [
+     "goes home",
+     "goes west",
+     "tries the gate"
+    ],
+    "ask": "room"
+   }
+  ],
+  "rules": {
+   "right": {
+    "k": 212,
+    "n": 245,
+    "pct": 86.53,
+    "lo": 81.69,
+    "hi": 90.25
+   },
+   "wrong": [
+    [
+     "goes north",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes east",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes west",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes up",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes down",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes home",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the cup",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the rope",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the coin",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the key",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the lamp",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "drops everything",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the crown",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the hood",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the veil",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the cap",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "bares her head",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "hears music",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sleeps",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits a day",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "prays",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Bob",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Tom",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Max",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Eve",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "says goodbye",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "tries the gate",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the trader",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "follows the ghost",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "meets the storm",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sings",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the oracle",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ]
+   ]
+  },
+  "learn_seconds": 79,
+  "read": {
+   "steps": 5,
+   "agent_right": {
+    "k": 23999,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "language_right": {
+    "k": 24000,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "predicts_agent": {
+    "k": 23999,
+    "n": 24000,
+    "pct": 100.0,
+    "lo": 99.98,
+    "hi": 100.0
+   },
+   "agent_all_six": {
+    "k": 3999,
+    "n": 4000,
+    "pct": 99.98,
+    "lo": 99.86,
+    "hi": 100.0
+   },
+   "language_all_six": {
+    "k": 4000,
+    "n": 4000,
+    "pct": 100.0,
+    "lo": 99.9,
+    "hi": 100.0
+   }
+  },
+  "shorten": {
+   "length": 40,
+   "shortened_length": 18.63,
+   "same_meaning": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.74,
+    "hi": 100.0
+   },
+   "agent_as_written": {
+    "k": 293,
+    "n": 300,
+    "pct": 97.67,
+    "lo": 95.26,
+    "hi": 98.87
+   },
+   "agent_shortened": {
+    "k": 288,
+    "n": 300,
+    "pct": 96.0,
+    "lo": 93.14,
+    "hi": 97.7
+   }
+  },
+  "goals": {
+   "goals": 200,
+   "no_plan": 0,
+   "reached": {
+    "k": 200,
+    "n": 200,
+    "pct": 100.0,
+    "lo": 98.12,
+    "hi": 100.0
+   },
+   "mean_length": 5.71,
+   "random_programs_of_the_same_length": {
+    "k": 0,
+    "n": 200,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 1.88
+   }
+  },
+  "agent_five_steps": 0.9999444444444444,
+  "agent_switch_memory": 0.9878542510121457
+ },
+ "202": {
+  "states": 48000,
+  "thoughts": 3000,
+  "slip": 0.0,
+  "parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "true_parts": [
+   10,
+   6,
+   5,
+   4,
+   4,
+   5,
+   2
+  ],
+  "experiments": [
+   {
+    "do": [
+     "takes the key",
+     "goes west",
+     "follows the ghost",
+     "tries the gate"
+    ],
+    "ask": "room"
+   }
+  ],
+  "rules": {
+   "right": {
+    "k": 210,
+    "n": 245,
+    "pct": 85.71,
+    "lo": 80.78,
+    "hi": 89.55
+   },
+   "wrong": [
+    [
+     "goes north",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes south",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes east",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes west",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes up",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes down",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "goes home",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the cup",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the coin",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the key",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the book",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "takes the lamp",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "drops everything",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the hood",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the veil",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the helmet",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "wears the crown",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "bares her head",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "hears music",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sleeps",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits a day",
+     6,
+     [
+      4,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "prays",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Tom",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Eve",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Zoe",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "calls Max",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "says goodbye",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "pulls the lever",
+     6,
+     [
+      0,
+      4
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "tries the gate",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the trader",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "follows the ghost",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "meets the storm",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "sings",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "visits the oracle",
+     6,
+     [
+      0,
+      6
+     ],
+     [
+      6
+     ]
+    ],
+    [
+     "waits",
+     6,
+     [
+      6
+     ],
+     [
+      6
+     ]
+    ]
+   ]
+  },
+  "learn_seconds": 146,
+  "read": {
+   "steps": 5,
+   "agent_right": {
+    "k": 23997,
+    "n": 24000,
+    "pct": 99.99,
+    "lo": 99.96,
+    "hi": 100.0
+   },
+   "language_right": {
+    "k": 23998,
+    "n": 24000,
+    "pct": 99.99,
+    "lo": 99.97,
+    "hi": 100.0
+   },
+   "predicts_agent": {
+    "k": 23997,
+    "n": 24000,
+    "pct": 99.99,
+    "lo": 99.96,
+    "hi": 100.0
+   },
+   "agent_all_six": {
+    "k": 3997,
+    "n": 4000,
+    "pct": 99.92,
+    "lo": 99.78,
+    "hi": 99.97
+   },
+   "language_all_six": {
+    "k": 3998,
+    "n": 4000,
+    "pct": 99.95,
+    "lo": 99.82,
+    "hi": 99.99
+   }
+  },
+  "shorten": {
+   "length": 40,
+   "shortened_length": 16.64,
+   "same_meaning": {
+    "k": 298,
+    "n": 300,
+    "pct": 99.33,
+    "lo": 97.6,
+    "hi": 99.82
+   },
+   "agent_as_written": {
+    "k": 273,
+    "n": 300,
+    "pct": 91.0,
+    "lo": 87.22,
+    "hi": 93.74
+   },
+   "agent_shortened": {
+    "k": 286,
+    "n": 300,
+    "pct": 95.33,
+    "lo": 92.32,
+    "hi": 97.2
+   }
+  },
+  "goals": {
+   "goals": 200,
+   "no_plan": 0,
+   "reached": {
+    "k": 198,
+    "n": 200,
+    "pct": 99.0,
+    "lo": 96.43,
+    "hi": 99.73
+   },
+   "mean_length": 5.97,
+   "random_programs_of_the_same_length": {
+    "k": 0,
+    "n": 200,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 1.88
+   }
+  },
+  "agent_five_steps": 0.9998888888888889,
+  "agent_switch_memory": 0.7766990291262136
+ },
+ "handoff": {
+  "ab": {
+   "raw": {
+    "k": 527,
+    "n": 1200,
+    "pct": 43.92,
+    "lo": 41.13,
+    "hi": 46.74
+   },
+   "translated": {
+    "k": 1200,
+    "n": 1200,
+    "pct": 100.0,
+    "lo": 99.68,
+    "hi": 100.0
+   },
+   "nothing": {
+    "k": 549,
+    "n": 1200,
+    "pct": 45.75,
+    "lo": 42.95,
+    "hi": 48.58
+   },
+   "raw_all_six": {
+    "k": 1,
+    "n": 200,
+    "pct": 0.5,
+    "lo": 0.09,
+    "hi": 2.78
+   },
+   "translated_all_six": {
+    "k": 200,
+    "n": 200,
+    "pct": 100.0,
+    "lo": 98.12,
+    "hi": 100.0
+   },
+   "nothing_all_six": {
+    "k": 4,
+    "n": 200,
+    "pct": 2.0,
+    "lo": 0.78,
+    "hi": 5.03
+   },
+   "A_itself_all_six": {
+    "k": 199,
+    "n": 200,
+    "pct": 99.5,
+    "lo": 97.22,
+    "hi": 99.91
+   },
+   "no_program": 0,
+   "mean_program": 6.42
+  },
+  "ba": {
+   "raw": {
+    "k": 544,
+    "n": 1200,
+    "pct": 45.33,
+    "lo": 42.54,
+    "hi": 48.16
+   },
+   "translated": {
+    "k": 1200,
+    "n": 1200,
+    "pct": 100.0,
+    "lo": 99.68,
+    "hi": 100.0
+   },
+   "nothing": {
+    "k": 521,
+    "n": 1200,
+    "pct": 43.42,
+    "lo": 40.64,
+    "hi": 46.24
+   },
+   "raw_all_six": {
+    "k": 0,
+    "n": 200,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 1.88
+   },
+   "translated_all_six": {
+    "k": 200,
+    "n": 200,
+    "pct": 100.0,
+    "lo": 98.12,
+    "hi": 100.0
+   },
+   "nothing_all_six": {
+    "k": 0,
+    "n": 200,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 1.88
+   },
+   "A_itself_all_six": {
+    "k": 200,
+    "n": 200,
+    "pct": 100.0,
+    "lo": 98.12,
+    "hi": 100.0
+   },
+   "no_program": 0,
+   "mean_program": 6.3
+  }
+ }
+}

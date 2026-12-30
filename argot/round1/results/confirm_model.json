@@ -1,0 +1,294 @@
+{
+ "model": "model",
+ "model_accuracy": {
+  "k": 20000,
+  "n": 20000,
+  "pct": 100.0,
+  "lo": 99.98,
+  "hi": 100.0
+ },
+ "fit_real_codes": {
+  "k": 19990,
+  "n": 20000,
+  "pct": 99.95,
+  "lo": 99.91,
+  "hi": 99.97
+ },
+ "fit_shuffled_codes": {
+  "k": 1231,
+  "n": 20000,
+  "pct": 6.16,
+  "lo": 5.83,
+  "hi": 6.5
+ },
+ "fit_untrained_codes": {
+  "k": 1172,
+  "n": 20000,
+  "pct": 5.86,
+  "lo": 5.54,
+  "hi": 6.19
+ },
+ "untrained_model": "abstained: step alphabets differ in size [64, 44, 32]: no shared language",
+ "extraction": {
+  "states": 23,
+  "alignment": 1.0,
+  "symbolic_entry": true,
+  "entry_agreement": 1.0,
+  "conflicts": 0
+ },
+ "language_predicts_model": {
+  "k": 20000,
+  "n": 20000,
+  "pct": 100.0,
+  "lo": 99.98,
+  "hi": 100.0
+ },
+ "primitives": {
+  "set0": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "mul16": [
+   6,
+   17,
+   2,
+   14,
+   11,
+   1,
+   18,
+   21,
+   0,
+   4,
+   5,
+   8,
+   19,
+   16,
+   20,
+   12,
+   10,
+   7,
+   15,
+   22,
+   13,
+   3,
+   9
+  ],
+  "sub3": [
+   5,
+   2,
+   9,
+   10,
+   14,
+   16,
+   17,
+   21,
+   11,
+   8,
+   4,
+   18,
+   22,
+   6,
+   15,
+   20,
+   12,
+   19,
+   13,
+   0,
+   7,
+   1,
+   3
+  ],
+  "mul17": [
+   10,
+   6,
+   2,
+   19,
+   20,
+   0,
+   5,
+   15,
+   16,
+   14,
+   8,
+   13,
+   7,
+   4,
+   22,
+   17,
+   11,
+   18,
+   1,
+   21,
+   9,
+   12,
+   3
+  ]
+ },
+ "bits": [
+  1264,
+  5061
+ ],
+ "closure": 529,
+ "write": {
+  "3": {
+   "compiled": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "compiled_passes": 1,
+   "latent_cpu": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "latent_cpu_passes": 3,
+   "text_chain": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "text_chain_passes": 1
+  },
+  "6": {
+   "compiled": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "compiled_passes": 1,
+   "latent_cpu": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "latent_cpu_passes": 6,
+   "text_chain": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "text_chain_passes": 2
+  },
+  "12": {
+   "compiled": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "compiled_passes": 1,
+   "latent_cpu": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "latent_cpu_passes": 12,
+   "text_chain": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "text_chain_passes": 4
+  },
+  "24": {
+   "compiled": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "compiled_passes": 1,
+   "latent_cpu": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "latent_cpu_passes": 24,
+   "text_chain": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "text_chain_passes": 8
+  },
+  "48": {
+   "compiled": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "compiled_passes": 1,
+   "latent_cpu": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "latent_cpu_passes": 48,
+   "text_chain": {
+    "k": 1000,
+    "n": 1000,
+    "pct": 100.0,
+    "lo": 99.62,
+    "hi": 100.0
+   },
+   "text_chain_passes": 16
+  }
+ },
+ "branching": {
+  "k": 4600,
+  "n": 4600,
+  "pct": 100.0,
+  "lo": 99.92,
+  "hi": 100.0
+ },
+ "branching_mean_passes": 2.77,
+ "seconds": 137
+}

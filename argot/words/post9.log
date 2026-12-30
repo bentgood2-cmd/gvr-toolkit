@@ -1,0 +1,5 @@
+shuffled run: same table as the unshuffled run after renaming: 1.0
+answers moved by swapping thought 1 0.63
+detached control refused: no behaviour repeats: thoughts do not fall into states
+rarest states in the round 9 sample [(2, ('attic', 'cup', 'sad')), (2, ('attic', 'lamp', 'sad')), (4, ('garden', 'lamp', 'sad')), (6, ('garden', 'lamp', 'brave'))]
+three times the thoughts {'true_states': 72, 'found': 72, 'distinct': 72, 'real_records': 72, 'cells_right': {'k': 1224, 'n': 1224, 'pct': 100.0, 'lo': 99.69, 'hi': 100.0}}

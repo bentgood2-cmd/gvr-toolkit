@@ -1,0 +1,528 @@
+{
+ "model": "codi",
+ "mode": "confirm",
+ "extraction_seed": 9101,
+ "test_seed": 9102,
+ "language": {
+  "registers": {
+   "1": [
+    0
+   ],
+   "2": [
+    2,
+    4
+   ]
+  },
+  "states": 99,
+  "distinct_names": 95,
+  "numbers_1_60": 60,
+  "dropped": 13,
+  "before": {
+   "right": 2745,
+   "wrong": 219,
+   "missing": 314
+  },
+  "after": {
+   "right": 2903,
+   "wrong": 377,
+   "missing": 199
+  },
+  "entry_right": [
+   60,
+   60
+  ],
+  "seconds": 822
+ },
+ "read": {
+  "model_right": {
+   "k": 845,
+   "n": 900,
+   "pct": 93.89,
+   "lo": 92.13,
+   "hi": 95.28
+  },
+  "language_right": {
+   "k": 895,
+   "n": 900,
+   "pct": 99.44,
+   "lo": 98.71,
+   "hi": 99.76
+  },
+  "predicts_model": {
+   "k": 840,
+   "n": 900,
+   "pct": 93.33,
+   "lo": 91.51,
+   "hi": 94.79
+  },
+  "before_repair_right": {
+   "k": 736,
+   "n": 900,
+   "pct": 81.78,
+   "lo": 79.12,
+   "hi": 84.16
+  },
+  "scrambled_right": {
+   "k": 6,
+   "n": 900,
+   "pct": 0.67,
+   "lo": 0.31,
+   "hi": 1.45
+  },
+  "covered": {
+   "k": 895,
+   "n": 900,
+   "pct": 99.44,
+   "lo": 98.71,
+   "hi": 99.76
+  },
+  "same_wrong": {
+   "k": 0,
+   "n": 55,
+   "pct": 0.0,
+   "lo": 0.0,
+   "hi": 6.53
+  },
+  "model_only": 5,
+  "language_only": 55
+ },
+ "lexicon": {
+  " He earns {x} dollars mowing lawns.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    10.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    16,
+    20
+   ]
+  },
+  " His grandmother hands him {x} dollars.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " He spends {x} dollars on lunch.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    11.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    16,
+    20
+   ]
+  },
+  " He lends {x} dollars to a friend.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    9.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    18,
+    20
+   ]
+  },
+  " He has {x} cousins.": {
+   "model_means": null,
+   "human": 3,
+   "score": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    0,
+    0
+   ]
+  },
+  " He is robbed and left with only {x} dollars.": {
+   "model_means": 1,
+   "human": null,
+   "score": [
+    0.0,
+    10.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    16,
+    20
+   ]
+  },
+  " The baker adds {x} fresh cookies.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " {x} extra cookies come out of the oven and go on the shelf.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " Customers eat {x} cookies.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    9.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    17,
+    20
+   ]
+  },
+  " {x} cookies are dropped on the floor and thrown out.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    12.0,
+    0.0,
+    1.0
+   ],
+   "fresh": [
+    18,
+    20
+   ]
+  },
+  " The bakery opened {x} years ago.": {
+   "model_means": null,
+   "human": 3,
+   "score": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    0,
+    0
+   ]
+  },
+  " All the cookies are replaced by {x} new ones.": {
+   "model_means": 0,
+   "human": null,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " At a stop {x} people get on.": {
+   "model_means": 1,
+   "human": 0,
+   "score": [
+    0.0,
+    10.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    18,
+    19
+   ]
+  },
+  " {x} more passengers board.": {
+   "model_means": 0,
+   "human": 0,
+   "score": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    20,
+    20
+   ]
+  },
+  " {x} passengers get off.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    11.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    17,
+    20
+   ]
+  },
+  " At the next stop {x} people leave the bus.": {
+   "model_means": 1,
+   "human": 1,
+   "score": [
+    0.0,
+    9.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    19,
+    20
+   ]
+  },
+  " The bus is {x} years old.": {
+   "model_means": null,
+   "human": 3,
+   "score": [
+    0.0,
+    4.0,
+    0.0,
+    3.0
+   ],
+   "fresh": [
+    0,
+    0
+   ]
+  }
+ },
+ "lexicon_summary": {
+  "faithful": {
+   "k": 255,
+   "n": 279,
+   "pct": 91.4,
+   "lo": 87.52,
+   "hi": 94.15
+  },
+  "right": {
+   "k": 11,
+   "n": 17,
+   "pct": 64.71,
+   "lo": 41.3,
+   "hi": 82.69
+  },
+  "wrong_meaning": 3,
+  "left_unknown": 3
+ },
+ "new_wordings": {
+  "model_right": {
+   "k": 236,
+   "n": 540,
+   "pct": 43.7,
+   "lo": 39.58,
+   "hi": 47.92
+  },
+  "language_right": {
+   "k": 205,
+   "n": 540,
+   "pct": 37.96,
+   "lo": 33.97,
+   "hi": 42.13
+  },
+  "covered": {
+   "k": 248,
+   "n": 540,
+   "pct": 45.93,
+   "lo": 41.77,
+   "hi": 50.14
+  },
+  "predicts_model": {
+   "k": 162,
+   "n": 540,
+   "pct": 30.0,
+   "lo": 26.29,
+   "hi": 34.0
+  },
+  "model_only": 80,
+  "language_only": 49
+ },
+ "learn_word_right": {
+  "1": {
+   "k": 590,
+   "n": 590,
+   "pct": 100.0,
+   "lo": 99.35,
+   "hi": 100.0
+  },
+  "3": {
+   "k": 590,
+   "n": 590,
+   "pct": 100.0,
+   "lo": 99.35,
+   "hi": 100.0
+  },
+  "5": {
+   "k": 590,
+   "n": 590,
+   "pct": 100.0,
+   "lo": 99.35,
+   "hi": 100.0
+  }
+ },
+ "calibration": {
+  "agreement": {
+   "1": 0.968,
+   "2": 0.932,
+   "3": 0.844
+  },
+  "compiler_width": 1,
+  "preferred": 1,
+  "chain_width": 1
+ },
+ "write": {
+  "8": {
+   "compiled": {
+    "k": 118,
+    "n": 120,
+    "pct": 98.33,
+    "lo": 94.13,
+    "hi": 99.54
+   },
+   "problems": 1.41,
+   "chain_1": {
+    "k": 112,
+    "n": 120,
+    "pct": 93.33,
+    "lo": 87.39,
+    "hi": 96.58
+   },
+   "chain_2": {
+    "k": 118,
+    "n": 120,
+    "pct": 98.33,
+    "lo": 94.13,
+    "hi": 99.54
+   },
+   "chain_3": {
+    "k": 110,
+    "n": 120,
+    "pct": 91.67,
+    "lo": 85.34,
+    "hi": 95.41
+   },
+   "whole": {
+    "k": 4,
+    "n": 120,
+    "pct": 3.33,
+    "lo": 1.3,
+    "hi": 8.26
+   }
+  },
+  "16": {
+   "compiled": {
+    "k": 116,
+    "n": 120,
+    "pct": 96.67,
+    "lo": 91.74,
+    "hi": 98.7
+   },
+   "problems": 1.55,
+   "chain_1": {
+    "k": 90,
+    "n": 120,
+    "pct": 75.0,
+    "lo": 66.56,
+    "hi": 81.89
+   },
+   "chain_2": {
+    "k": 115,
+    "n": 120,
+    "pct": 95.83,
+    "lo": 90.62,
+    "hi": 98.21
+   },
+   "chain_3": {
+    "k": 98,
+    "n": 120,
+    "pct": 81.67,
+    "lo": 73.8,
+    "hi": 87.57
+   },
+   "whole": {
+    "k": 4,
+    "n": 120,
+    "pct": 3.33,
+    "lo": 1.3,
+    "hi": 8.26
+   }
+  },
+  "32": {
+   "compiled": {
+    "k": 118,
+    "n": 120,
+    "pct": 98.33,
+    "lo": 94.13,
+    "hi": 99.54
+   },
+   "problems": 1.88,
+   "chain_1": {
+    "k": 65,
+    "n": 120,
+    "pct": 54.17,
+    "lo": 45.26,
+    "hi": 62.81
+   },
+   "chain_2": {
+    "k": 106,
+    "n": 120,
+    "pct": 88.33,
+    "lo": 81.37,
+    "hi": 92.92
+   },
+   "chain_3": {
+    "k": 86,
+    "n": 120,
+    "pct": 71.67,
+    "lo": 63.03,
+    "hi": 78.96
+   },
+   "whole": {
+    "k": 1,
+    "n": 120,
+    "pct": 0.83,
+    "lo": 0.15,
+    "hi": 4.57
+   }
+  }
+ }
+}

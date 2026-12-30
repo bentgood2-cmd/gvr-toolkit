@@ -1,0 +1,3 @@
+from pt import *; M=LM('codi'); r=random.Random(1); p=pairs(r,80)
+for s in [' At a stop {x} people get on.',' At a stop {x} people board.',' At a stop {x} people get off.',' At a stop {x} more people get on.',' {x} people get on.',' {x} people board.',' {x} passengers get on.',' {x} more passengers board.',' At the next stop {x} kids get on.',' Then {x} people get on the bus.',' Then {x} people get off the bus.',' At a stop {x} people join.',' At a stop {x} people enter.',' {x} people climb on.',' {x} people hop on.']: print(s,'add/sub',reads(M,s,p),flush=True)
+tk=M.tok(' At a stop 5 people get on.').input_ids; print([M.tok.decode([t]) for t in tk])

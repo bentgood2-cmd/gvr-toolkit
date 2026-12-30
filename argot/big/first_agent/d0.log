@@ -1,0 +1,7 @@
+step 0 4.5436 5-step acc 0.0392 1
+step 1000 0.6088 5-step acc 0.7242 451
+step 2000 0.4515 5-step acc 0.8085 889
+step 3000 0.4296 5-step acc 0.8503 1307
+step 4000 0.392 5-step acc 0.8572 1761
+step 5000 0.2444 5-step acc 0.8865 2159
+step 5999 0.1075 5-step acc 0.9278 2561
