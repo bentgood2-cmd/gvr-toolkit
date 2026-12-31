@@ -1,0 +1,10 @@
+labelled 100 reader 0.7802
+labels only: rules 0.6902 belief 0.8191
+ part 0 2694 rules alone (0.7313, [0.947, 0.856, 0.783, 0.734, 0.668]) belief 0.8281
+   reader 0.7995 belief 0.8286
+ part 1 1962 rules alone (0.7356, [0.946, 0.857, 0.786, 0.74, 0.675]) belief 0.8279
+   reader 0.7989 belief 0.8267
+ part 2 1906 rules alone (0.7366, [0.945, 0.859, 0.788, 0.74, 0.676]) belief 0.8254
+   reader 0.7977 belief 0.8247
+ part 3 1906 rules alone (0.7377, [0.945, 0.858, 0.789, 0.742, 0.678]) belief 0.8239
+   reader 0.7965 belief 0.8232

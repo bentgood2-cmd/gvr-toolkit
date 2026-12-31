@@ -135,12 +135,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Rounds 10 to 12 match their manifests, with the round 10 learner as it was scored
+      - name: Rounds 10 to 13 match their manifests, with the round 10 learner as it was scored
         run: |
           cp -r argot "$RUNNER_TEMP/argot" && cp argot/big/r10_frozen/xf.py "$RUNNER_TEMP/argot/big/xf.py"
           cd "$RUNNER_TEMP/argot/big" && sha256sum -c MANIFEST_R10.sha256
           cd ../othello && sha256sum -c MANIFEST_R11.sha256 MANIFEST_R11B.sha256 && gunzip -k r11_language.pkl.gz
           cd ../blur && gunzip -k own_locked.pkl.gz && sha256sum -c MANIFEST_R12.sha256
+          cd ../alone && sha256sum -c MANIFEST_R13.sha256
       - name: Install CPU torch and the test requirements
         run: |
           pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
