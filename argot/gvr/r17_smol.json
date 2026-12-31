@@ -1,0 +1,178 @@
+{
+ "taught_itself": {
+  "from_unlabelled": 52,
+  "kept": 14,
+  "right": 0.9285714285714286
+ },
+ "taught_examples": [
+  [
+   "Mark texts Lucy a joke.",
+   "nobody moves"
+  ],
+  [
+   "Nina remembers the barn fondly.",
+   "nobody moves"
+  ],
+  [
+   "Mark refuses to set foot in the barn.",
+   "nobody moves"
+  ],
+  [
+   "Nina heads over to the barn.",
+   "Nina -> the barn"
+  ],
+  [
+   "Mark carries a chair to the studio and sits down.",
+   "Mark -> the studio"
+  ],
+  [
+   "Mark argues with Nina over the radio.",
+   "nobody moves"
+  ],
+  [
+   "Mark catches up with Nina and sits beside Nina.",
+   "Mark -> where Nina was; Nina -> where Mark was"
+  ],
+  [
+   "Lucy and Nina trade rooms.",
+   "Lucy -> where Nina was; Nina -> where Lucy was"
+  ],
+  [
+   "Lucy and Mark change places with each other.",
+   "Lucy -> where Mark was; Mark -> where Lucy was"
+  ],
+  [
+   "Lucy and Mark each move to the room the other was in.",
+   "Lucy -> where Mark was; Mark -> where Lucy was"
+  ],
+  [
+   "Mark climbs the steps and enters the hall.",
+   "Mark -> the hall"
+  ],
+  [
+   "Lucy walks over to Nina.",
+   "Lucy -> where Nina was"
+  ],
+  [
+   "Nina moves in next to Mark.",
+   "Nina -> where Mark was"
+  ],
+  [
+   "Lucy has Mark come and sit with Lucy.",
+   "Mark -> where Lucy was"
+  ]
+ ],
+ "sentence_read_right": {
+  "single": 0.6818181818181818,
+  "rename": 0.7373737373737373,
+  "loop": 0.8232323232323232
+ },
+ "loop_gain_ci_over_wordings": [
+  0.05555555555555555,
+  0.23737373737373738
+ ],
+ "by_kind": {
+  "go": {
+   "single": 0.729,
+   "rename": 0.75,
+   "loop": 0.833
+  },
+  "send": {
+   "single": 0.4,
+   "rename": 0.467,
+   "loop": 0.467
+  },
+  "follow": {
+   "single": 0.292,
+   "rename": 0.5,
+   "loop": 0.75
+  },
+  "bring": {
+   "single": 0.417,
+   "rename": 0.5,
+   "loop": 0.792
+  },
+  "swap": {
+   "single": 1.0,
+   "rename": 1.0,
+   "loop": 1.0
+  },
+  "none": {
+   "single": 0.981,
+   "rename": 1.0,
+   "loop": 1.0
+  }
+ },
+ "right_by_agreement": {
+  "90% or more": [
+   1.0,
+   79
+  ],
+  "60 to 90%": [
+   0.8461538461538461,
+   65
+  ],
+  "under 60%": [
+   0.5370370370370371,
+   54
+  ]
+ },
+ "by_wording": {
+  "{A} tiptoes to the {R}.": 0.6666666666666666,
+  "{A} storms off to the {R}.": 1.0,
+  "Late in the afternoon, {A} finds a spot in the {R}.": 0.0,
+  "{A} rushes to the {R} with a bucket.": 1.0,
+  "{A} is called away to the {R} and goes at once.": 1.0,
+  "{A} grabs a coat and heads for the {R}.": 1.0,
+  "{A} ends up in the {R}.": 1.0,
+  "{A} retreats to the {R} for some peace.": 1.0,
+  "{A} drives {B} away to the {R}.": 0.3333333333333333,
+  "{A} convinces {B} to spend the evening in the {R}.": 0.0,
+  "{B} gets sent to the {R} because of {A}.": 1.0,
+  "{A} points to the {R}, and {B} goes there.": 1.0,
+  "{A} drops {B} off in the {R} and returns.": 0.0,
+  "{A} tracks down {B} and stays.": 1.0,
+  "{A} comes to see {B} and does not leave.": 0.0,
+  "{A} squeezes in beside {B}.": 1.0,
+  "{A} hurries to be with {B}.": 1.0,
+  "{B} is summoned by {A} and comes.": 1.0,
+  "{B} answers when {A} calls, and walks over to {A}.": 1.0,
+  "{A} gets {B} to come and help.": 1.0,
+  "{A} drags {B} back to {A}'s side.": 0.16666666666666666,
+  "{A} and {B} trade spots.": 1.0,
+  "{A} goes where {B} was, and {B} goes where {A} was.": 1.0,
+  "{A} switches rooms with {B}.": 1.0,
+  "{A} reads a book about the {R}.": 1.0,
+  "{A} asks whether the {R} is free.": 1.0,
+  "{A} winks at {B}.": 1.0,
+  "{A} nearly walks into the {R} but turns back.": 1.0,
+  "{A} writes to {B}.": 1.0,
+  "{A} says the {R} needs painting.": 1.0,
+  "{A} laughs out loud.": 1.0,
+  "{A} would rather not go to the {R}.": 1.0,
+  "{A} listens to {B} singing far away.": 1.0
+ },
+ "story_5": {
+  "single": 0.6666666666666664,
+  "rename": 0.6944444444444443,
+  "loop": 0.7666666666666665,
+  "model_alone": 0.5111111111111112,
+  "model_alone_voted": 0.4722222222222223
+ },
+ "story_5_loop_gain_ci": [
+  0.022222222222222223,
+  0.18333333333333338
+ ],
+ "story_8": {
+  "single": 0.5777777777777777,
+  "rename": 0.6055555555555556,
+  "loop": 0.6777777777777777,
+  "model_alone": 0.4222222222222222,
+  "model_alone_voted": 0.4666666666666666
+ },
+ "story_8_loop_gain_ci": [
+  0.011111111111111117,
+  0.18888888888888886
+ ],
+ "done": 3155.937685728073
+}
