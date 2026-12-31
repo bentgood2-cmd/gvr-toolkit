@@ -1,0 +1,31 @@
+     0s test_games 300
+    98s belief_ready True
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+    98s colours_scored 35
+    99s discs_right_clean_model (0.9673859461343836, [1.0, 0.997, 0.987, 0.963, 0.923])
+    99s discs_right_reading_alone (0.8066606204704594, [0.929, 0.879, 0.829, 0.776, 0.722])
+    99s discs_right_rules_alone (0.804002472948719, [0.97, 0.904, 0.821, 0.755, 0.704])
+    99s discs_right_belief (0.9102630095350148, [0.985, 0.968, 0.934, 0.894, 0.839])
+    99s calibration_reading (0.023473577480730975, [(0.468, 0.522, 5383), (0.55, 0.553, 41297), (0.651, 0.628, 43438), (0.751, 0.715, 48531), (0.853, 0.813, 62233), (0.968, 0.95, 166291)])
+    99s calibration_belief (0.045084552150874105, [(0.465, 0.483, 240), (0.55, 0.531, 7433), (0.651, 0.609, 8533), (0.754, 0.676, 11285), (0.856, 0.772, 20292), (0.987, 0.945, 319390)])
+   119s discs_right_told_probe 0.8161575061347104
+   131s as_is {'illegal_favourite': 0.05846666666666667, 'count': 877, 'illegal_mass': 0.06489580869674683}
+   138s self_cleaned {'illegal_favourite': 0.051133333333333336, 'count': 767, 'illegal_mass': 0.059254229068756104}
+   138s fixed_broken (241, 131)
+   138s share_removed (np.float64(0.1254275940706956), 0.0830199155706718, 0.1673999190163151)
+   138s same_favourite_when_it_was_legal 0.9135452807477165
+   145s random_same_size {'illegal_favourite': 0.0588, 'count': 882, 'illegal_mass': 0.06617265939712524}
+   152s other_games_belief {'illegal_favourite': 0.06886666666666667, 'count': 1033, 'illegal_mass': 0.0772656798362732}
+   160s own_reading_only {'illegal_favourite': 0.0548, 'count': 822, 'illegal_mass': 0.06351810693740845}
+   167s clean_model_as_teacher {'illegal_favourite': 0.047933333333333335, 'count': 719, 'illegal_mass': 0.05548316240310669}
+   172s second_belief {'illegal_favourite': 0.03793333333333333, 'removed': 0.35119726339794755, 'lo': 0.30943966055663236, 'hi': 0.38791572891359755, 'legal_favourites_kept': 0.9705445018763719, 'fixed': 334, 'broken': 26}
+   176s second_reading_alone {'illegal_favourite': 0.049933333333333337, 'removed': 0.1459521094640821, 'lo': 0.11428333861260694, 'hi': 0.1766682217343578, 'legal_favourites_kept': 0.9668625646109184, 'fixed': 163, 'broken': 35}
+   181s second_rules_alone {'illegal_favourite': 0.0504, 'removed': 0.1379703534777651, 'lo': 0.10672660922965577, 'hi': 0.16983844526986452, 'legal_favourites_kept': 0.9597111095376336, 'fixed': 175, 'broken': 54}
+   181s second_other_game {'illegal_favourite': 0.0606, 'removed': -0.036488027366020415, 'lo': -0.08490108274672778, 'hi': 0.007390077061893422, 'legal_favourites_kept': 0.8739644551440912, 'fixed': 162, 'broken': 194}
+   181s second_clean_model {'illegal_favourite': 0.027266666666666668, 'removed': 0.5336374002280502, 'lo': 0.497003736244026, 'hi': 0.5658194255969862, 'legal_favourites_kept': 0.9769170856050414, 'fixed': 479, 'broken': 11}
+   181s auc_language_on_belief 0.8308626821642175
+   181s auc_models_own_confidence 0.7035464038015573
+   181s done 181.48016333580017
