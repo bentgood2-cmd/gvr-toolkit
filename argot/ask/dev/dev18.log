@@ -1,0 +1,14 @@
+     0s sentences {'different': 259, 'wordings': 33}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7027.52it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+   101s read_q True
+   295s lessons_in_prompt {'lessons': 15, 'without': np.float64(0.8383838383838383), 'with_lessons': np.float64(0.7373737373737373)}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 141/218 [00:00<00:00, 1271.81it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1590.21it/s]
+   423s read_s True
+   426s story_5 {'model_alone': {'right': np.float64(0.5333333333333333), 'questions': 0}, 'never': {'right': np.float64(0.8666666666666667), 'questions': 0, 'of': 33}, 'votes_below_90': {'right': np.float64(0.9833333333333333), 'questions': 14, 'of': 33}, 'models_disagree': {'right': np.float64(0.9388888888888888), 'questions': 12, 'of': 33}, 'careful': {'right': np.float64(0.9833333333333333), 'questions': 17, 'of': 33}, 'every_new_wording': {'right': np.float64(1.0), 'questions': 33, 'of': 33}, 'random_wordings_same_rate': {'right': np.float64(0.9123611111111112), 'questions': np.float64(11.745)}, 'disagree_with_10pct_wrong_answers': {'right': np.float64(0.9090555555555555)}}
+   426s story_5_gains {'disagree_over_never': [0.07222222222222223, 0.03333333333333333, 0.11666666666666667], 'disagree_over_random': [0.026527777777777848, -0.002335416666666611, 0.05761388888888895], 'careful_over_never': [0.11666666666666667, 0.07222222222222223, 0.16666666666666669]}
+   426s story_5_misread_wordings {'count': 5, 'flagged_by_disagreement': 3, 'unflagged': ['{B} answers when {A} calls, and walks over to {A}.', "{A} drags {B} back to {A}'s side."]}
+   428s story_8 {'model_alone': {'right': np.float64(0.4333333333333334), 'questions': 0}, 'never': {'right': np.float64(0.7166666666666666), 'questions': 0, 'of': 33}, 'votes_below_90': {'right': np.float64(0.9416666666666667), 'questions': 14, 'of': 33}, 'models_disagree': {'right': np.float64(0.8833333333333332), 'questions': 13, 'of': 33}, 'careful': {'right': np.float64(0.9416666666666667), 'questions': 17, 'of': 33}, 'every_new_wording': {'right': np.float64(1.0), 'questions': 33, 'of': 33}, 'random_wordings_same_rate': {'right': np.float64(0.8149166666666666), 'questions': np.float64(12.895)}, 'disagree_with_10pct_wrong_answers': {'right': np.float64(0.8482083333333332)}}
+   428s story_8_gains {'disagree_over_never': [0.16666666666666669, 0.1, 0.2416666666666667], 'disagree_over_random': [0.06841666666666679, 0.005412500000000167, 0.13052083333333322], 'careful_over_never': [0.225, 0.14166666666666666, 0.3166666666666667]}
+   428s story_8_misread_wordings {'count': 5, 'flagged_by_disagreement': 3, 'unflagged': ['{B} answers when {A} calls, and walks over to {A}.', "{A} drags {B} back to {A}'s side."]}
+   428s done 427.58590507507324
