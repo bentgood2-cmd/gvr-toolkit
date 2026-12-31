@@ -1,0 +1,42 @@
+     0s test_games 300
+   118s belief_ready True
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+   119s colours_scored 35
+   119s discs_right_clean_model (0.9673859461343836, [1.0, 0.997, 0.987, 0.963, 0.923])
+   119s discs_right_reading_alone (0.8066606204704594, [0.929, 0.879, 0.829, 0.776, 0.722])
+   119s discs_right_rules_alone (0.804002472948719, [0.97, 0.904, 0.821, 0.755, 0.704])
+   119s discs_right_belief (0.9102630095350148, [0.985, 0.968, 0.934, 0.894, 0.839])
+   119s calibration_reading (0.023473577480730975, [(0.468, 0.522, 5383), (0.55, 0.553, 41297), (0.651, 0.628, 43438), (0.751, 0.715, 48531), (0.853, 0.813, 62233), (0.968, 0.95, 166291)])
+   119s calibration_belief (0.045084552150874105, [(0.465, 0.483, 240), (0.55, 0.531, 7433), (0.651, 0.609, 8533), (0.754, 0.676, 11285), (0.856, 0.772, 20292), (0.987, 0.945, 319390)])
+   131s as_is {'illegal_favourite': 0.05846666666666667, 'count': 877, 'illegal_mass': 0.06489580869674683}
+   second opinion, floor 0.02 illegal 0.0364 legal favourites kept 0.965
+   second opinion, floor 0.05 illegal 0.0379 legal favourites kept 0.971
+   second opinion, floor 0.1 illegal 0.0405 legal favourites kept 0.975
+   second opinion, floor 0.2 illegal 0.0435 legal favourites kept 0.979
+   second opinion, floor 0.4 illegal 0.0468 legal favourites kept 0.984
+     from reading alone 0.1 illegal 0.0502 legal favourites kept 0.97
+     other game 0.1 illegal 0.0592 legal favourites kept 0.907
+     from reading alone 0.2 illegal 0.0511 legal favourites kept 0.974
+     other game 0.2 illegal 0.0588 legal favourites kept 0.934
+     from clean model .1 illegal 0.0305 legal favourites kept 0.981
+   clean 0.07 (4,) conf illegal 0.0568 legal favourites kept 0.966
+   clean 0.07 (4,) sure>.9 illegal 0.0571 legal favourites kept 0.967
+   clean 0.07 (4,) conf, colours illegal 0.0552 legal favourites kept 0.968
+   clean 0.07 (4, 5) conf illegal 0.0548 legal favourites kept 0.939
+   clean 0.07 (4, 5) sure>.9 illegal 0.0555 legal favourites kept 0.941
+   clean 0.07 (4, 5) conf, colours illegal 0.0521 legal favourites kept 0.941
+   clean 0.1 (4,) conf illegal 0.0566 legal favourites kept 0.953
+   clean 0.1 (4,) sure>.9 illegal 0.0555 legal favourites kept 0.955
+   clean 0.1 (4,) conf, colours illegal 0.0536 legal favourites kept 0.954
+   clean 0.1 (4, 5) conf illegal 0.0535 legal favourites kept 0.914
+   clean 0.1 (4, 5) sure>.9 illegal 0.054 legal favourites kept 0.917
+   clean 0.1 (4, 5) conf, colours illegal 0.0511 legal favourites kept 0.914
+   clean 0.15 (4,) conf illegal 0.0535 legal favourites kept 0.929
+   clean 0.15 (4,) sure>.9 illegal 0.0549 legal favourites kept 0.932
+   clean 0.15 (4,) conf, colours illegal 0.0525 legal favourites kept 0.931
+   clean 0.15 (4, 5) conf illegal 0.0526 legal favourites kept 0.865
+   clean 0.15 (4, 5) sure>.9 illegal 0.0539 legal favourites kept 0.871
+   clean 0.15 (4, 5) conf, colours illegal 0.0511 legal favourites kept 0.867

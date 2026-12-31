@@ -1,0 +1,13 @@
+   as is 0 () illegal 0.0542 mass 0.06
+   clean 0.15 (4,) illegal 0.0415 mass 0.0521
+   clean 0.3 (4,) illegal 0.0385 mass 0.0507
+   clean 0.15 (4, 5) illegal 0.0375 mass 0.0498
+   clean 0.3 (4, 5) illegal 0.042 mass 0.0558
+   clean 0.15 (3, 4, 5) illegal 0.036 mass 0.0504
+   clean 0.3 (3, 4, 5) illegal 0.0478 mass 0.061
+   clean 0.15 (4, 5, 6) illegal 0.0362 mass 0.0497
+   clean 0.3 (4, 5, 6) illegal 0.049 mass 0.062
+   clean 0.15 (3, 4, 5, 6) illegal 0.0378 mass 0.0515
+   clean 0.3 (3, 4, 5, 6) illegal 0.0495 mass 0.0655
+   clean 0.15 (3, 4, 5, 6, 7) illegal 0.0398 mass 0.0522
+   clean 0.3 (3, 4, 5, 6, 7) illegal 0.0505 mass 0.0681

@@ -1,0 +1,14 @@
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3036: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+clean model (0.971, [1.0, 0.997, 0.989, 0.967, 0.932])
+L 4 reading alone (0.812, [0.935, 0.884, 0.835, 0.78, 0.727])
+rules alone (0.806, [0.971, 0.896, 0.818, 0.757, 0.716]) 13.75481653213501
+  belief, trust 0.3 (0.916, [0.988, 0.972, 0.937, 0.896, 0.854])
+  belief, trust 0.6 (0.905, [0.983, 0.958, 0.928, 0.886, 0.838])
+  belief, trust 1.0 (0.888, [0.975, 0.938, 0.91, 0.87, 0.82])
+L 5 reading alone (0.809, [0.936, 0.883, 0.836, 0.775, 0.719])
+  belief, trust 0.3 (0.917, [0.986, 0.97, 0.937, 0.898, 0.858])
+  belief, trust 0.6 (0.901, [0.982, 0.954, 0.923, 0.882, 0.834])
+  belief, trust 1.0 (0.887, [0.975, 0.939, 0.909, 0.869, 0.817])
