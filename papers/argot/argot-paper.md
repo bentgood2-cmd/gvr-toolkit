@@ -10,7 +10,7 @@ On two released models, the learned language solved more problems than the model
 
 The language also works as a debugger. It showed that CODI read “5 people get on the bus” as subtracting 5. A direct edit to one weight matrix, with no training, raised accuracy on such problems from 20.3% to 91.0%. An automatic version of this loop fixed about half of the misreadings it found, without measurable harm to general maths. Eight compiled programs were also installed in CODI as made-up words, and ran correctly 96.9% of the time on average, at a cost of 1.6 points of general maths.
 
-The method is not limited to numbers. In small agents whose only memory is a vector they invented themselves, Argot found the states, the separate parts of each state, and the conditional rules. It translated thoughts between two unrelated agents without error, where raw thoughts were useless. In worlds of 48,000 states it learned the rules from 3,000 thoughts, found a hidden switch that no question mentioned, and turned goals into programs that worked in 598 of 600 cases. In Othello-GPT, a released model that was never shown a board, it found the colours of 35 of the 36 inner squares, flipped discs in the model’s thoughts with exactly the right effect 95.1% of the time, and learned how captures work. The same method found no colours in a sister model trained on human games. The scope is still narrow: short arithmetic problems on two released models built from GPT-2, one board game model, and small made-up text worlds. Of 94 predictions locked in advance across the completed tests of rounds 2 to 11, 77 held.
+The method is not limited to numbers. In small agents whose only memory is a vector they invented themselves, Argot found the states, the separate parts of each state, and the conditional rules. It translated thoughts between two unrelated agents without error, where raw thoughts were useless. In worlds of 48,000 states it learned the rules from 3,000 thoughts, found a hidden switch that no question mentioned, and turned goals into programs that worked in 598 of 600 cases. In Othello-GPT, a released model that was never shown a board, it found the colours of 35 of the 36 inner squares, flipped discs in the model’s thoughts with exactly the right effect 95.1% of the time, and learned how captures work. The same method found no colours in a sister model trained on human games, which does not hold its board as cleanly. The scope is still narrow: short arithmetic problems on two released models built from GPT-2, one board game model, and small made-up text worlds. Of 97 predictions locked in advance across the completed tests of rounds 2 to 11b, 78 held.
 
 ## 1. Introduction
 
@@ -95,6 +95,7 @@ Every headline result comes from a test whose predictions, code and data were lo
 | 9 | Four small agents in text worlds | Does it work when thoughts are not numbers? |
 | 10 | Three small agents in 48,000-state worlds | Does it work when states cannot be listed and one part is hidden? |
 | 11 | Othello-GPT, on new games | Does it work on a released model that was not built for it? |
+| 11b | A sister Othello model, on its own games | Did it fail there only because the games were unfamiliar? |
 
 The problems on the released models use starting numbers from 1 to 60 and up to three sentences, such as: “Sam has 12 marbles. He finds 9 more marbles. He gives away 4 marbles. How many marbles does Sam have now?” Damage to general ability is measured on all 1,319 test problems of GSM8K, a public set of grade-school maths questions.
 
@@ -387,11 +388,22 @@ A probe told the true board can read the rim colours. In development, though, ch
 
 The same script was also run, with no prediction made, on a second Othello model that had been trained on human games. It found no disc colours, and a reliable filled-or-empty part for only two squares.
 
-That model was tested on random games, which are unlike its training games, and its favourite move is legal only 79% of the time there, against 99.98% for the first model. The test cannot tell whether the unfamiliar games or the model itself caused the failure.
+Random games are unlike the ones that model was trained on, and its favourite move is legal only 79% of the time there. So a second locked test, round 11b, used games drawn from the model’s own play, where that figure is 93% to 99%.
+
+The result was the same: no disc colours. Unfamiliar games were not the reason. Only one of the three predictions held. The model does respond to its board, because flipping a disc made 77% of newly legal moves more likely and 74% of newly illegal ones less likely.
+
+A check afterwards points to the cause. Even a probe told the true board reads this model’s colours poorly, at every depth.
+
+| Best depth, inner squares | Average correlation with the true colour | Colours above 0.8 |
+| --- | --- | --- |
+| First model, random games | 0.97 | 36 of 36 |
+| Sister model, its own games | 0.64 | 0 of 36 |
+
+Argot finds switches when a model has clean ones. This model seems to keep a blurred board instead, and Argot cannot yet read that.
 
 ## 12. What failed
 
-Counting the completed locked tests of rounds 2 to 11, 77 of 94 predictions held. That count leaves out round 1 and Coconut’s round 4 run, where the extractor refused and the claims failed outright.
+Counting the completed locked tests of rounds 2 to 11b, 78 of 97 predictions held. That count leaves out round 1 and Coconut’s round 4 run, where the extractor refused and the claims failed outright.
 
 | Round | Predictions held | What failed |
 | --- | --- | --- |
@@ -407,7 +419,8 @@ Counting the completed locked tests of rounds 2 to 11, 77 of 94 predictions held
 | 8 | 4 of 4 |  |
 | 9 | 5 of 8 | In the three-part world, 70 of 72 states found and 95.8% of questions answered, not 98%; a shuffled control was accepted |
 | 10 | 5 of 7 | 86.1% of rules scored right, not 97%; 40-step programs shortened to 17 to 19 steps, not under 16 |
-| 11 | 11 of 11 | No prediction failed. No rim colours were found, and a second Othello model, run without a prediction, gave no colours at all |
+| 11 | 11 of 11 | No prediction failed, but no rim colours were found |
+| 11b | 1 of 3 | No colours found in the sister model, not 18; a probe told the board read none of them above 0.8, not 30 |
 
 Two runs were killed for lack of memory and replayed with smaller batches. In round 3, every number from the first attempt came out identical. In round 5, the first attempt had produced no results.
 

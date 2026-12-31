@@ -18,8 +18,20 @@ Pre-registration `PREREG_R11.md`, everything relearned and scored once on new ga
 
 After the run (`post11.py`, exploratory): 94.4% of 32,266 captured discs right; 90% of the rules' weight on other squares lies on the line through move and disc (8% by chance).
 
+## Round 11b: the sister model on familiar games
+Pre-registration `PREREG_R11B.md`, `sister.py`, run once. 1 of 3 held.
+
+| | Needed | Got |
+|---|---|---|
+| S1 inner colours found | 18 of 36 if unfamiliar games were to blame | **0, falsified** |
+| S2 a probe told the board, r > 0.8 | 30 of 36 | **0 (mean r 0.64), falsified** |
+| S3 flipping along the told direction: newly legal moves rise / newly illegal fall | 60% / 60% | 76.8% / 74.2% |
+
+Exploratory (`post11b.py`): this model holds no clean board at any depth. Mean r for a told probe peaks at 0.64, against 0.97 in the synthetic model. Random edits of the same size give 46% / 23% on S3, against 73% / 73% for the told ones.
+27 of the 500 scoring games also occur among the 1,500 learning games, because the model repeats itself; that could only have helped it.
+
 ## Limits
-- **It did not transfer.** On the championship checkpoint (human games), run without a prediction, it found no colours and two filled parts. Random games are foreign to that model (favourite move legal 79% of the time), so the cause is not settled.
+- **It did not transfer.** On the championship checkpoint (human games) it found no colours, on random games or on the model's own (round 11b, below).
 - Same checkpoint as in development: the test covers new games and new learning, not a new model.
 - Rim colours can be read by a probe told the board, but in development flipping them gave the right moves at most 35% of the time. Without them the legal-move predictions stay at about 0.83 overlap.
 - One depth (before block 5) and settings chosen in development, where the true board was used for scoring. Flips use discs whose colour was found.
