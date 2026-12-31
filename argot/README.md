@@ -6,7 +6,7 @@ Argot reads a latent reasoning model's thoughts, works out which ones mean the s
 does to them, and compresses that into a small set of invented primitives. The result runs both ways: it decompiles the model's thinking,
 and programs written in it run on the model.
 
-**Released models:** [`multi/README.md`](multi/README.md) (current version, CODI-GPT2 and Coconut-GPT2), [`codi/README.md`](codi/README.md) (round 3), [`patch/README.md`](patch/README.md) (a bug found and fixed in the weights), [`loop/README.md`](loop/README.md) (automatic repair), [`skill/README.md`](skill/README.md) (programs installed as words, thoughts passed between models), [`words/README.md`](words/README.md) (thoughts that are not numbers), [`big/README.md`](big/README.md) (48,000-state worlds, hidden switches, goals to programs).
+**Released models:** [`multi/README.md`](multi/README.md) (current version, CODI-GPT2 and Coconut-GPT2), [`codi/README.md`](codi/README.md) (round 3), [`patch/README.md`](patch/README.md) (a bug found and fixed in the weights), [`loop/README.md`](loop/README.md) (automatic repair), [`skill/README.md`](skill/README.md) (programs installed as words, thoughts passed between models), [`words/README.md`](words/README.md) (thoughts that are not numbers), [`big/README.md`](big/README.md) (48,000-state worlds, hidden switches, goals to programs), [`othello/README.md`](othello/README.md) (a released board-game model).
 
 ## How it works
 1. **States.** Write real thoughts into shared probe problems. Two thoughts are the same state if the model then answers alike. The number of states is not given.

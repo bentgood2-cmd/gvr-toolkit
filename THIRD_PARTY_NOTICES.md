@@ -65,4 +65,6 @@ included; `papers/mindtwin/data/qwen2.5-3b-dev.jsonl` holds the testbed's measur
 argot (`argot/`) runs the released zen-E/CODI-gpt2 and ModalityDance/latent-tts-coconut checkpoints (both MIT). Neither
 checkpoint is included. The compact weight edits in `argot/patch/`, `argot/loop/` and `argot/skill/` were computed from them. It trains and
 checks on GSM8K (openai/gsm8k, MIT); the data files are not included in `argot/`. Its search for primitives follows the objective used by
-Stitch (mlb2251/stitch) and DreamCoder; no code from either is used.
+Stitch (mlb2251/stitch) and DreamCoder; no code from either is used. Round 11 (`argot/othello/`) runs the Othello-GPT checkpoints of
+Li et al. (likenneth/othello_world, MIT), downloaded from NeelNanda/Othello-GPT-Transformer-Lens; the weights are not included, and the
+model and the game are reimplemented there.

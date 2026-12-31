@@ -1,0 +1,7 @@
+learned 305.1687259674072
+answers from the parts: overlap 0.8867431909436749 exact 0.4165333333333333
+1 moves on: parts right 0.9951 signed 0.9929 | unchanged 0.759 0.479 | answers overlap 0.895 exact 0.437 | read directly 0.902 0.449 | stale 0.177
+2 moves on: parts right 0.9937 signed 0.9894 | unchanged 0.93 0.884 | answers overlap 0.884 exact 0.402 | read directly 0.9 0.428 | stale 0.588
+3 moves on: parts right 0.9908 signed 0.9835 | unchanged 0.755 0.507 | answers overlap 0.872 exact 0.395 | read directly 0.893 0.418 | stale 0.186
+5 moves on: parts right 0.9862 signed 0.9732 | unchanged 0.742 0.517 | answers overlap 0.855 exact 0.322 | read directly 0.89 0.365 | stale 0.19
+10 moves on: parts right 0.9758 signed 0.9473 | unchanged 0.747 0.613 | answers overlap 0.808 exact 0.202 | read directly 0.865 0.28 | stale 0.234
