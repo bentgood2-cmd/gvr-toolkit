@@ -1,0 +1,178 @@
+[
+ {
+  "k": "go",
+  "f": "{A} runs to the {R} to look for a pen.",
+  "split": "dev",
+  "a": 0,
+  "b": 1,
+  "r": 0
+ },
+ {
+  "k": "send",
+  "f": "{A} asks {B} to wait in the {R}, and {B} does.",
+  "split": "dev",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "send",
+  "f": "{A} chases {B} into the {R}, then comes straight back.",
+  "split": "dev",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "bring",
+  "f": "{A} calls {B} over, and {B} comes.",
+  "split": "dev",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "bring",
+  "f": "{A} shouts for {B}, who comes running to {A}.",
+  "split": "dev",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "go",
+  "f": "{A} hurries to the {R} without a word.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 2
+ },
+ {
+  "k": "go",
+  "f": "After a short pause, {A} makes for the {R}.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "go",
+  "f": "{A} climbs the steps and enters the {R}.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 2
+ },
+ {
+  "k": "go",
+  "f": "Bored, {A} drifts towards the {R} and settles there.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "follow",
+  "f": "{A} seeks out {B} and keeps {B} company.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "bring",
+  "f": "{A} fetches {B} back to where {A} was.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "bring",
+  "f": "{B} accepts when {A} offers {B} a seat nearby.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "bring",
+  "f": "{A} beckons, and {B} steps in to see {A}.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 0
+ },
+ {
+  "k": "swap",
+  "f": "{A} and {B} change places with each other.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "none",
+  "f": "{A} almost goes to the {R}, then changes her mind.",
+  "split": "test",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ },
+ {
+  "k": "go",
+  "f": "{A} tiptoes to the {R}.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 0
+ },
+ {
+  "k": "go",
+  "f": "Late in the afternoon, {A} finds a spot in the {R}.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 2
+ },
+ {
+  "k": "send",
+  "f": "{A} convinces {B} to spend the evening in the {R}.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "follow",
+  "f": "{A} tracks down {B} and stays.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "follow",
+  "f": "{A} comes to see {B} and does not leave.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 2
+ },
+ {
+  "k": "none",
+  "f": "{A} asks whether the {R} is free.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 3
+ },
+ {
+  "k": "none",
+  "f": "{A} nearly walks into the {R} but turns back.",
+  "split": "test17",
+  "a": 0,
+  "b": 1,
+  "r": 1
+ }
+]
