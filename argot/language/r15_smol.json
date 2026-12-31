@@ -1,0 +1,154 @@
+{
+ "recall_nobody_moves": 1.0,
+ "bug_go": {
+  "moved_right": 0.9833333333333333,
+  "n_moved": 60,
+  "others_right": 1.0,
+  "n_others": 120,
+  "answers_for_moved": {
+   "named room": 0.983,
+   "own room": 0.017
+  }
+ },
+ "bug_not": {
+  "moved_right": null,
+  "n_moved": 0,
+  "others_right": 0.9888888888888889,
+  "n_others": 180,
+  "answers_for_moved": {}
+ },
+ "bug_send": {
+  "moved_right": 1.0,
+  "n_moved": 60,
+  "others_right": 0.9333333333333333,
+  "n_others": 120,
+  "answers_for_moved": {
+   "named room": 1.0
+  }
+ },
+ "bug_follow": {
+  "moved_right": 0.26666666666666666,
+  "n_moved": 60,
+  "others_right": 1.0,
+  "n_others": 120,
+  "answers_for_moved": {
+   "own room": 0.733,
+   "partner's room": 0.267
+  }
+ },
+ "bug_bring": {
+  "moved_right": 0.3,
+  "n_moved": 60,
+  "others_right": 0.9833333333333333,
+  "n_others": 120,
+  "answers_for_moved": {
+   "own room": 0.65,
+   "partner's room": 0.3,
+   "someone else's room": 0.05
+  }
+ },
+ "bug_swap": {
+  "moved_right": 0.4083333333333333,
+  "n_moved": 120,
+  "others_right": 0.36666666666666664,
+  "n_others": 60,
+  "answers_for_moved": {
+   "own room": 0.158,
+   "partner's room": 0.408,
+   "someone else's room": 0.433
+  }
+ },
+ "bug_stay": {
+  "moved_right": null,
+  "n_moved": 0,
+  "others_right": 1.0,
+  "n_others": 180,
+  "answers_for_moved": {}
+ },
+ "bug_away": {
+  "moved_right": null,
+  "n_moved": 0,
+  "others_right": 0.9833333333333333,
+  "n_others": 180,
+  "answers_for_moved": {}
+ },
+ "reworded_go": {
+  "moved_right": 1.0,
+  "n_moved": 60,
+  "others_right": 0.9916666666666667
+ },
+ "reworded_send": {
+  "moved_right": 1.0,
+  "n_moved": 60,
+  "others_right": 1.0
+ },
+ "indirect_moved_right": 0.3458333333333333,
+ "swap_last_sentence": {
+  "follows_donor": 0.0,
+  "keeps_own": 0.98
+ },
+ "swap_opening": {
+  "follows_donor": 0.9,
+  "keeps_own": 0.05
+ },
+ "swap_last_word_of_question": {
+  "follows_donor": 0.9,
+  "keeps_own": 0.05
+ },
+ "swap_last_word_of_question_layer_10": {
+  "follows_donor": 0.0,
+  "keeps_own": 0.98
+ },
+ "swap_last_word_of_question_layer_21": {
+  "follows_donor": 0.88,
+  "keeps_own": 0.08
+ },
+ "rules": {
+  "go C": "own",
+  "go A": "named",
+  "not C": "own",
+  "not A": "own",
+  "send B": "named",
+  "send A": "own",
+  "send C": "own",
+  "follow A": "partner",
+  "follow C": "own",
+  "follow B": "own",
+  "bring C": "own",
+  "bring A": "own",
+  "bring B": "partner",
+  "swap C": "own",
+  "swap A": "partner",
+  "swap B": "partner",
+  "stay A": "own",
+  "stay C": "own",
+  "away C": "own",
+  "away B": "own",
+  "away A": "own"
+ },
+ "story_1": {
+  "plain": 0.8166666666666667,
+  "reworded": 0.7888888888888889,
+  "compiled": 0.8444444444444444,
+  "compiled_wrong_state": 0.8111111111111111,
+  "note_at_end": 0.85,
+  "note_wrong_state": 0.4666666666666667
+ },
+ "story_3": {
+  "plain": 0.6,
+  "reworded": 0.6111111111111112,
+  "compiled": 0.6777777777777778,
+  "compiled_wrong_state": 0.5611111111111111,
+  "note_at_end": 0.7,
+  "note_wrong_state": 0.4111111111111111
+ },
+ "story_5": {
+  "plain": 0.46111111111111114,
+  "reworded": 0.4722222222222222,
+  "compiled": 0.5777777777777777,
+  "compiled_wrong_state": 0.4722222222222222,
+  "note_at_end": 0.6611111111111111,
+  "note_wrong_state": 0.46111111111111114
+ },
+ "done": 1135.6459231376648
+}

@@ -1,0 +1,1 @@
+1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0  /home/claude/smol/model.safetensors
