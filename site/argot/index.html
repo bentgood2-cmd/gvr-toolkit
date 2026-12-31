@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Argot reads Othello minds</title>
+<meta name="claude:search" content="An interactive demo of Argot, which learns a programming language from a neural network's hidden thoughts. Watch it read an Othello board out of a model's thoughts move by move, tap a disc to flip it inside the thought and see the model's legal moves change, then find and patch the model's wrong rules. Green felt Othello boards with black and white discs. An AI interpretability explainer.">
+<meta name="description" content="Watch Argot read an Othello board out of a neural network's thoughts, flip a disc inside a thought, and find the rules the network has wrong.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--felt:#0c5b3f;--deep:#073a29;--line:#06402c;--ink:#fff;--soft:#cfe6da;--black:#0d1110;--white:#f7f5ee;--bad:#ff7a4d;--paper:#f7f5ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5.6vw,50px);font-weight:800}h2{font-size:clamp(23px,3.4vw,32px);font-weight:800}h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:66ch}
+.band{padding:clamp(20px,3.4vw,44px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,select{font:600 16px/1.2 "Source Sans 3",system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--soft);background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+select{background:var(--deep)}button[aria-pressed=true],button[aria-selected=true]{background:var(--white);color:var(--black);border-color:var(--white)}
+:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep)}header p{color:var(--soft);margin-top:10px;font-size:18px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;max-width:560px}
+section[hidden]{display:none}
+.stage{background:var(--felt)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:860px}
+.board{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;background:var(--line);gap:2px;padding:2px;border-radius:6px;box-shadow:0 0 0 clamp(4px,1vw,9px) var(--black),0 14px 30px #0005}
+.c{position:relative;background:#138257;display:grid;place-items:center;border:0;padding:0;min-height:0;border-radius:0}
+button.c:hover{background:#1a9566}button.c{cursor:pointer}
+.d{width:80%;aspect-ratio:1;border-radius:50%;transition:background .2s,transform .2s}
+.b{background:radial-gradient(circle at 35% 30%,#454d4a,var(--black) 60%)}.w{background:radial-gradient(circle at 35% 30%,#fff,#d9d5c6 85%)}
+.u{border:2px dashed #cfe6da99;width:62%}
+.err::after{content:"";position:absolute;inset:3%;border:clamp(2px,.45vw,4px) solid var(--bad);border-radius:50%}
+.last::before{content:"";position:absolute;inset:0;border:2px solid #fff;z-index:1;pointer-events:none}
+.cap{margin:0 0 14px;min-height:2.3em;display:flex;align-items:end}
+.ctl{margin-top:22px;display:grid;gap:14px;max-width:860px}
+input[type=range]{width:100%;height:44px;accent-color:var(--white);margin:0}
+.say{font-size:19px}.say b{font-family:Sora,system-ui,sans-serif;font-size:26px}
+.key{color:var(--soft);font-size:15px}
+</style>
+<header class="band"><div class="in">
+<h1>Reading a mind that plays Othello</h1>
+<p>These small neural networks were only ever shown lists of moves, never a board. Argot learns the private language of their thoughts, so you can read it, write in it, and find its bugs.</p>
+<p style="font-size:16px"><a href="../" style="color:inherit">Back to the GVR site</a></p>
+<nav role="tablist" aria-label="Views"><button role="tab" id="t-read">Read</button><button role="tab" id="t-write">Write</button><button role="tab" id="t-bug">Find the bug</button></nav>
+</div></header>
+<main>
+<section id="v-read" role="tabpanel" aria-labelledby="t-read">
+<div class="band stage"><div class="in">
+<div class="two"><div><h3 class="cap">The real board</h3><div class="board" id="r1" role="img"></div></div>
+<div><h3 class="cap">What Argot reads in the model’s thought</h3><div class="board" id="r2" role="img"></div></div></div>
+<div class="ctl">
+<p class="say" id="rsay" aria-live="polite"></p>
+<div class="row"><button id="rplay">Play</button><select id="rgame" aria-label="Game"><option value="0">Game 1</option><option value="1">Game 2</option><option value="2">Game 3</option></select><span id="rmove"></span></div>
+<input type="range" id="rk" min="0" max="49" value="16" aria-label="Move">
+<div class="row" role="group" aria-label="Whose thoughts"><button data-m="clean">Clear-minded model</button><button data-m="read">Blurred model</button><button data-m="belief">Blurred model + running belief</button></div>
+<p id="rnote"></p>
+<p class="key">Orange ring: Argot has the colour wrong. Faded disc: Argot is unsure. Dashed: the square is filled, but Argot found no colour there.</p>
+</div></div></div></section>
+
+<section id="v-write" role="tabpanel" aria-labelledby="t-write" hidden>
+<style>
+.solo{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.dot{width:34%;aspect-ratio:1;border-radius:50%;background:var(--white)}.dot.new{background:var(--bad);width:46%}.dot.gone{background:none;border:2px dashed #fff9;width:40%}
+.side{display:grid;gap:16px}@media(max-width:760px){.solo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band stage"><div class="in solo">
+<div class="board" id="w1"></div>
+<div class="side"><h2>Tap a disc to flip it inside the model’s thought</h2>
+<p class="say" id="wsay" aria-live="polite"></p>
+<div class="row"><select id="wpos" aria-label="Position"></select><button id="wreset">Put it back</button></div>
+<p class="key">White dots: moves the model gives more than a 1% chance. Orange dots: moves it now allows because of the flip. Dashed: moves it gave up.</p>
+<p class="key" id="wtot"></p></div>
+</div></div></section>
+
+<section id="v-bug" role="tabpanel" aria-labelledby="t-bug" hidden>
+<style>
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--line);padding:2px;max-width:640px;border-radius:6px;box-shadow:0 0 0 clamp(4px,1vw,8px) var(--black)}
+.strip .c{aspect-ratio:1}.pct{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:640px;text-align:center;margin-top:16px;font:800 clamp(17px,4.6vw,30px)/1 Sora,system-ui}
+.gap{display:grid;gap:18px}.pct .hot{color:var(--bad)}
+.bars{display:grid;gap:10px;max-width:860px}.bars button{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.6em;gap:12px;align-items:center;text-align:left;border-color:transparent;background:#0003;padding:8px 12px}
+.bars button[aria-pressed=true]{background:var(--white)}.bar{height:20px;background:#ffffff2e;border-radius:4px;overflow:hidden}.bars [aria-pressed=true] .bar{background:#0002}.bar i{display:block;height:100%;background:var(--soft)}.bars [aria-pressed=true] i{background:var(--felt)}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars button{grid-template-columns:minmax(0,1fr) 3.6em}.bars .bar{grid-column:1/-1;grid-row:2}}
+.deep{background:var(--deep)}
+</style>
+<div class="band stage"><div class="in gap">
+<h2>The blurred model has learned slightly wrong rules</h2>
+<p>In Othello you flip a line of your opponent’s discs only if one of your own closes the far end. Here black plays on the left. Change the line and see how often the model’s learned rule gets each white disc wrong.</p>
+<div class="strip" id="b1" role="img"></div><div class="pct" id="b2" aria-hidden="true"></div>
+<div class="row"><button id="bless" aria-label="Fewer white discs">− disc</button><button id="bmore" aria-label="More white discs">+ disc</button><button id="bclosed">Closed line</button><button id="bopen">Open line</button></div>
+<p class="say" id="bsay" aria-live="polite"></p></div></div>
+<div class="band deep"><div class="in gap">
+<h2>Patch one bug and rerun the model’s rules</h2>
+<p>Argot turned the model’s rules into a program. It starts from the opening and hears only the moves. Bars show discs right over 378 unseen games. The boards replay one of them.</p>
+<div class="bars" id="pb"></div>
+<div class="two"><div><h3 class="cap">The real board</h3><div class="board" id="p1" role="img"></div></div><div><h3 class="cap">What the program believes</h3><div class="board" id="p2" role="img"></div></div></div>
+<div class="ctl" style="margin-top:6px"><p class="say" id="psay" aria-live="polite"></p>
+<div class="row"><button id="pplay">Play</button><select id="pgame" aria-label="Game"><option value="0">Game 1</option><option value="1">Game 2</option><option value="2">Game 3</option></select><span id="pmove"></span></div>
+<input type="range" id="pk" min="0" max="49" value="30" aria-label="Move"></div>
+<p>The surprise: forgetting the far end of a long line looks like the worst bug, but fixing it barely helps, because long lines are rare. Discs flipped when they shouldn’t be cost far more.</p>
+</div></div></section>
+</main>
+<style>footer{background:var(--paper);color:var(--black)}footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px 40px}footer h2{grid-column:1/-1}footer a{color:#0c5b3f;font-weight:700}footer h3{margin-bottom:6px}</style>
+<footer class="band"><div class="in">
+<h2>What is real here, and what is not</h2>
+<div><h3>Everything is recorded</h3><p>The boards, thoughts and edits come from real runs, replayed. Nothing runs live. The three games are the first three unseen ones in the test set, not picked for looks.</p></div>
+<div><h3>Two models</h3><p>Both are versions of Othello-GPT (Li et al., 2023). The clear-minded one trained on random games, the blurred one on human games. Argot had no board when it learned from the first. For the blurred one it borrowed that language. Its bug list needed 100 games with true boards.</p></div>
+<div><h3>What Argot cannot do</h3><p>It found no colours on the rim. The patches fix Argot’s copy of the rules, not the model. Training the model on lessons picked from the bug list worked no better than random lessons.</p></div>
+<div><h3>Check it</h3><p>Predictions were locked before every test, and the misses are published. Code, data and paper are in the <a href="https://github.com/bentgood2-cmd/gvr-toolkit/tree/main/argot">gvr-toolkit repository</a>.</p><p style="margin-top:10px">Brett Goodwin, Archon Systems Division. © 2026, all rights reserved.</p></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),name=s=>'abcdefgh'[s%8]+(1+(s>>3));
+const st={v:'read',m:'clean',g:0,k:16,w:2,f:-1,n:3,closed:true,p:'p0',pg:0,pk:30};let D,timer;
+const NOTE={clean:'This model keeps each disc as a clean switch. Argot learned its language without ever seeing a board, and read 98.7% of the colours it found correctly.',read:'This model was trained on human games and keeps a hazy board. One thought at a time, only 80.5% of discs can be read correctly.',belief:'Argot carries its confidence from move to move with the rules it learned, and corrects it with each new thought. That lifts the blurred model to 90.7%.'};
+const P=[['p0','The model’s rules',81.9],['pfar','Far misses fixed',82.5],['pnear','Near misses fixed',83.0],['pfalse','False flips fixed',90.3]];
+const disc=(c,x='',o=1)=>`<span class="d ${c>0?'b':'w'} ${x}" style="opacity:${o}"></span>`;
+function pair(a,b,g,k,get){                       // real board beside a reading; returns [right, scored]
+  const W=D.who[g][k],T=D.truth[g][k],last=D.moves[g][k+4];let A='',B='',ok=0,n=0;
+  for(let s=0;s<64;s++){const t=T[s]*W,l=s===last?' last':'';A+=`<span class="c${l}">${t?disc(t):''}</span>`;
+    if(!t){B+=`<span class="c${l}"></span>`;continue}
+    const r=get(s);if(r===null){B+=`<span class="c${l}"><span class="d u"></span></span>`;continue}
+    n++;const good=Math.sign(r)*W===t;ok+=good;B+=`<span class="c${l}${good?'':' err'}">${disc((Math.sign(r)||1)*W,'',.3+.7*Math.min(1,Math.abs(r)))}</span>`}
+  $(a).innerHTML=A;$(b).innerHTML=B;$(a).setAttribute('aria-label',`Real board after move ${k+5}`);$(b).setAttribute('aria-label',`Reading: ${ok} of ${n} discs right`);return[ok,n]}
+function read(){const{g,k,m}=st,[ok,n]=pair('r1','r2',g,k,s=>{const v=D[m][g][k][s];return m==='clean'?(v===9?null:v||.01):(v===999?null:v/99||.01)});
+  $('rsay').innerHTML=`<b>${ok} of ${n}</b> colours right`;$('rmove').textContent=`Move ${k+5}: ${name(D.moves[g][k+4])}`;$('rnote').textContent=NOTE[m];$('rk').value=k;$('rgame').value=g;
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+function write(){const w=D.write[st.w],W=D.who[w.g][w.k],F=w.flips[st.f],m=F?F.m:w.before;let h='';
+  for(let s=0;s<64;s++){let t=w.b[s]*W;const can=s in w.flips;if(F&&s===st.f)t=-t;
+    const dot=s in m?`<span class="dot${F&&!(s in w.before)?' new':''}"></span>`:F&&s in w.before?'<span class="dot gone"></span>':'';
+    h+=can?`<button class="c${s===st.f?' err':''}" data-s="${s}" aria-label="Flip ${t>0?'black':'white'} disc ${name(s)}">${disc(t)}</button>`:`<span class="c">${t?disc(t):dot}</span>`}
+  $('w1').innerHTML=h;const who=W>0?'Black':'White';
+  if(!F)$('wsay').innerHTML=`${who} to move. The model allows <b>${Object.keys(m).length}</b> moves.`;
+  else{const M=Object.keys(m).map(Number),add=M.filter(s=>!(s in w.before)).length,rem=Object.keys(w.before).filter(s=>!(s in m)).length;
+    $('wsay').innerHTML=`${name(st.f)} flipped. ${add||rem?`The model gains <b>${add}</b> and loses <b>${rem}</b>.`:'Its moves stay the same.'} ${F.ok?'That is exactly what the real rules allow on the changed board.':'That does not quite match the real rules: this flip missed.'}`}
+  $('wpos').value=st.w;$('wreset').disabled=!F}
+function bug(){const{n,closed}=st,E=closed?[5.1,14.3,30.9,53.7]:[21.0,17.1,17.1,17.1];let h=`<span class="c last">${disc(1)}</span>`,p='<span></span>';
+  for(let i=0;i<5;i++){if(i<n){h+=`<span class="c">${disc(-1)}</span>`;p+=`<span class="${E[i]>=17?'hot':''}">${Math.round(E[i])}%</span>`}else{h+=`<span class="c">${i===n&&closed?disc(1):''}</span>`;p+='<span></span>'}}
+  $('b1').innerHTML=h;$('b1').setAttribute('aria-label',`Black plays, then ${n} white discs, then ${closed?'a black disc':'an empty square'}`);$('b2').innerHTML=p;
+  $('bsay').innerHTML=closed?(n>2?`These discs should all flip. The model forgets the far end: it misses the last one here about <b>${Math.round(E[n-1])}%</b> of the time.`:'These discs should flip, and close to the move the model mostly gets it right. Add discs to make the line longer.'):`Nothing should flip, because no black disc closes the line. The model wrongly flips the first disc <b>21%</b> of the time. Rules learned from true boards slip 1.6% of the time.`;
+  $('bclosed').setAttribute('aria-pressed',closed);$('bopen').setAttribute('aria-pressed',!closed);$('bless').disabled=n<2;$('bmore').disabled=n>3}
+function prog(){const{pg:g,pk:k,p}=st;$('pb').innerHTML=P.map(([i,t,v])=>`<button data-p="${i}" id="pb-${i}" aria-pressed="${i===p}"><span>${t}</span><span class="bar"><i style="width:${v}%"></i></span><span>${v.toFixed(1)}%</span></button>`).join('');
+  const[ok,n]=pair('p1','p2',g,k,s=>D[p][g][k][s]||.01);$('psay').innerHTML=`<b>${ok} of ${n}</b> discs right at this point in the game`;$('pmove').textContent=`Move ${k+5}: ${name(D.moves[g][k+4])}`;$('pk').value=k;$('pgame').value=g}
+function view(v){st.v=v;for(const x of['read','write','bug']){$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)}stop()}
+function stop(){clearInterval(timer);timer=0;$('rplay').textContent=$('pplay').textContent='Play'}
+function play(b,key,draw){if(timer)return stop();if(st[key]>=49)st[key]=0;$(b).textContent='Pause';timer=setInterval(()=>{if(st[key]>=49)return stop();st[key]++;draw()},650)}
+function all(){read();write();bug();prog()}
+for(const x of['read','write','bug'])$('t-'+x).onclick=()=>{view(x);history.replaceState(null,'','#'+x)};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['read','write','bug'].includes(h))view(h)});
+$('rplay').onclick=()=>play('rplay','k',read);$('pplay').onclick=()=>play('pplay','pk',prog);
+$('rk').oninput=e=>{stop();st.k=+e.target.value;read()};$('pk').oninput=e=>{stop();st.pk=+e.target.value;prog()};
+$('rgame').onchange=e=>{st.g=+e.target.value;read()};$('pgame').onchange=e=>{st.pg=+e.target.value;prog()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;read()});
+$('w1').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s;st.f=st.f===s?-1:s;write();$('w1').querySelector(`[data-s="${s}"]`).focus({preventScroll:true})};
+$('wpos').onchange=e=>{st.w=+e.target.value;st.f=-1;write()};$('wreset').onclick=()=>{st.f=-1;write()};
+$('bless').onclick=()=>{st.n--;bug()};$('bmore').onclick=()=>{st.n++;bug()};$('bclosed').onclick=()=>{st.closed=true;bug()};$('bopen').onclick=()=>{st.closed=false;bug()};
+$('pb').onclick=e=>{const b=e.target.closest('[data-p]');if(b){st.p=b.dataset.p;prog();$('pb-'+st.p).focus({preventScroll:true})}};
+const h0=location.hash.slice(1);view(['read','write','bug'].includes(h0)?h0:'read');
+const start=async s=>{Object.assign(st,s||{});$('rsay').textContent='Loading the recorded games…';
+  try{const r=await fetch('data.json');if(!r.ok)throw 0;D=await r.json()}catch{$('rsay').textContent='The recorded games did not load. Reload the page to try again.';return}
+  $('wpos').innerHTML=D.write.map((w,i)=>`<option value="${i}">Game ${w.g+1}, move ${w.k+5}</option>`).join('');
+  let a=0,b=0;D.write.forEach(w=>Object.values(w.flips).forEach(f=>{b++;a+=f.ok}));$('wtot').textContent=`Of all ${b} flips you can try here, ${a} match the real rules exactly. In the locked test it was 951 of 1,000.`;view(st.v);all()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
