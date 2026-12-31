@@ -1,0 +1,116 @@
+{
+ "shares": {
+  "right": 0.6532258064516129,
+  "misses the move": 0.10080645161290322,
+  "right move, plus an extra one": 0.11693548387096774,
+  "moves the wrong person": 0.04838709677419355,
+  "moves someone when nobody moved": 0.08064516129032258
+ },
+ "n": 248,
+ "examples": {
+  "misses the move": [
+   [
+    "Emma hurries to the bedroom without a word.",
+    "nobody moves"
+   ],
+   [
+    "Emma hurries to the garage without a word.",
+    "nobody moves"
+   ],
+   [
+    "Emma hurries to the library without a word.",
+    "nobody moves"
+   ],
+   [
+    "Emma hurries to the library without a word.",
+    "nobody moves"
+   ],
+   [
+    "David climbs the steps and enters the library.",
+    "David -> the steps; the library -> where David was"
+   ],
+   [
+    "David climbs the steps and enters the bathroom.",
+    "David -> the steps; the bathroom"
+   ]
+  ],
+  "right move, plus an extra one": [
+   [
+    "Emma carries a chair to the bedroom and sits down.",
+    "Emma -> the bedroom; Emma -> where Sarah was"
+   ],
+   [
+    "Sarah persuades Emma to move to the bedroom.",
+    "Sarah -> where Emma was; Emma -> the bedroom"
+   ],
+   [
+    "David persuades Emma to move to the library.",
+    "David -> where Emma was; Emma -> the library"
+   ],
+   [
+    "Emma persuades Sarah to move to the library.",
+    "Emma -> where Sarah was; Sarah -> the library"
+   ],
+   [
+    "David persuades Sarah to move to the garage.",
+    "David -> where Sarah was; Sarah -> the garage"
+   ],
+   [
+    "On David's advice, Emma relocates to the garage.",
+    "David -> where Emma was; Emma -> the garage"
+   ]
+  ],
+  "moves the wrong person": [
+   [
+    "Emma is sent off to the bedroom by David.",
+    "David -> where Emma was"
+   ],
+   [
+    "Emma is sent off to the bedroom by David.",
+    "David -> where Emma was"
+   ],
+   [
+    "Sarah orders Emma out to the garage, and Emma obeys.",
+    "Sarah -> the garage; Emma -> where Sarah was"
+   ],
+   [
+    "Sarah fetches Emma back to where Sarah was.",
+    "Sarah -> where Emma was"
+   ],
+   [
+    "Sarah fetches Emma back to where Sarah was.",
+    "Sarah -> where Emma was"
+   ],
+   [
+    "Sarah fetches Emma back to where Sarah was.",
+    "Sarah -> where Emma was"
+   ]
+  ],
+  "moves someone when nobody moved": [
+   [
+    "David dreams of the garage.",
+    "David -> the garage"
+   ],
+   [
+    "Sarah dreams of the garage.",
+    "Sarah -> the garage"
+   ],
+   [
+    "Sarah dreams of the garage.",
+    "Sarah -> the garage"
+   ],
+   [
+    "Sarah dreams of the garage.",
+    "Sarah -> the garage"
+   ],
+   [
+    "David plans to tidy the bedroom tomorrow.",
+    "David -> the bedroom"
+   ],
+   [
+    "David plans to tidy the bathroom tomorrow.",
+    "David -> the bathroom"
+   ]
+  ]
+ }
+}

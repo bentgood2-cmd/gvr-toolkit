@@ -4,13 +4,13 @@ Brett Goodwin, Archon Systems Division · December 2026
 
 ## Abstract
 
-Some language models now reason in vectors instead of words. This paper presents Argot, a system that learns a small programming language from those vectors by watching what they cause. In its basic form it is given no correct answers and is not told what the subject is. The last three rounds, on models with a blurred picture of their world or none at all, needed a small amount of true data.
+Some language models now reason in vectors instead of words. This paper presents Argot, a system that learns a small programming language from those vectors by watching what they cause. In its basic form it is given no correct answers and is not told what the subject is. The last four rounds, on models with a blurred picture of their world or none at all, needed a small amount of true data.
 
 On two released models, the learned language solved more problems than the model it came from: 99.4% against 93.9% on CODI, and 89.2% against 58.1% on Coconut. Programs 32 steps long, compiled to their shortest form, ran correctly 98.3% and 94.2% of the time, although the models can follow only about three steps unaided.
 
 The language also works as a debugger. It showed that CODI read “5 people get on the bus” as subtracting 5. A direct edit to one weight matrix, with no training, raised accuracy on such problems from 20.3% to 91.0%. An automatic version of this loop fixed about half of the misreadings it found, without measurable harm to general maths. Eight compiled programs were also installed in CODI as made-up words, and ran correctly 96.9% of the time on average, at a cost of 1.6 points of general maths.
 
-The method is not limited to numbers. In small agents whose only memory is a vector they invented themselves, Argot found the states, the separate parts of each state, and the conditional rules. It translated thoughts between two unrelated agents without error, where raw thoughts were useless. In worlds of 48,000 states it learned the rules from 3,000 thoughts, found a hidden switch that no question mentioned, and turned goals into programs that worked in 598 of 600 cases. In Othello-GPT, a released model that was never shown a board, it found the colours of 35 of the 36 inner squares, flipped discs in the model’s thoughts with exactly the right effect 95.1% of the time, and learned how captures work. The same method found no colours in a sister model trained on human games, which does not hold its board as cleanly. With the first model’s language on loan, and a confidence on every part, Argot read 90.7% of that model’s discs correctly and removed 30.6% of its illegal favourite moves. Left to teach itself from that model, Argot learned the model’s own mistaken rules, so a language learned from a model describes what it believes, not what is true. Compared with true boards, that language became a readable bug report: the model often flips discs without checking that the line is closed, and forgets the far end of long lines. In an ordinary language model, Qwen2.5-1.5B, there was no running state to read. Argot kept the state for it instead, and raised correct answers on five-sentence stories from 56% to 99%. A second model gained much less. The scope is still narrow: short arithmetic problems on two released models built from GPT-2, two small models of one board game, small made-up text worlds, and short stories in two ordinary language models. Of 125 predictions locked in advance across the completed tests of rounds 2 to 15, 105 held.
+The method is not limited to numbers. In small agents whose only memory is a vector they invented themselves, Argot found the states, the separate parts of each state, and the conditional rules. It translated thoughts between two unrelated agents without error, where raw thoughts were useless. In worlds of 48,000 states it learned the rules from 3,000 thoughts, found a hidden switch that no question mentioned, and turned goals into programs that worked in 598 of 600 cases. In Othello-GPT, a released model that was never shown a board, it found the colours of 35 of the 36 inner squares, flipped discs in the model’s thoughts with exactly the right effect 95.1% of the time, and learned how captures work. The same method found no colours in a sister model trained on human games, which does not hold its board as cleanly. With the first model’s language on loan, and a confidence on every part, Argot read 90.7% of that model’s discs correctly and removed 30.6% of its illegal favourite moves. Left to teach itself from that model, Argot learned the model’s own mistaken rules, so a language learned from a model describes what it believes, not what is true. Compared with true boards, that language became a readable bug report: the model often flips discs without checking that the line is closed, and forgets the far end of long lines. In an ordinary language model, Qwen2.5-1.5B, there was no running state to read. Argot kept the state for it instead, and raised correct answers on five-sentence stories from 56% to 99%. A second model gained much less. When the model itself translated ordinary sentences into Argot, 72% of people were placed correctly after five sentences, against 42% for the model alone. The scope is still narrow: short arithmetic problems on two released models built from GPT-2, two small models of one board game, small made-up text worlds, and short stories in two ordinary language models. Of 132 predictions locked in advance across the completed tests of rounds 2 to 16, 111 held.
 
 ## 1. Introduction
 
@@ -76,7 +76,7 @@ Argot sees only the input text, the model’s thoughts, and the model’s own an
 
 ### When Argot refuses
 
-Argot stops, rather than producing a language, if it finds no registers, if states cannot be recognised when they reappear, or if instructions mostly lead to unknown states. In the arithmetic rounds it refused every control it was given: thoughts shuffled between problems, an untrained network, and GPT-2 before latent training. Section 16 describes a faulty control in round 9.
+Argot stops, rather than producing a language, if it finds no registers, if states cannot be recognised when they reappear, or if instructions mostly lead to unknown states. In the arithmetic rounds it refused every control it was given: thoughts shuffled between problems, an untrained network, and GPT-2 before latent training. Section 17 describes a faulty control in round 9.
 
 ## 4. How it was tested
 
@@ -100,6 +100,7 @@ Every headline result comes from a test whose predictions, code and data were lo
 | 13 | The sister Othello model, without the clean one | Can its language clean itself up, and what does it learn if not? |
 | 14 | The sister Othello model’s own rules | Which rules does it have wrong, and what is each worth? |
 | 15 | Qwen2.5-1.5B, an ordinary language model | Is there a state to read, and can Argot supply one if not? |
+| 16 | Qwen2.5-1.5B, reading ordinary sentences | Can the model translate free text into Argot, and does that beat its own notes? |
 
 The problems on the released models use starting numbers from 1 to 60 and up to three sentences, such as: “Sam has 12 marbles. He finds 9 more marbles. He gives away 4 marbles. How many marbles does Sam have now?” Damage to general ability is measured on all 1,319 test problems of GSM8K, a public set of grade-school maths questions.
 
@@ -597,9 +598,55 @@ The same script was run on SmolLM2-1.7B, with no predictions. It also showed no 
 
 The runtime helped it much less: from 46% to 58% with compiled sentences, and to 66% with the note. The note gives this model two statements about each person, and it often keeps the older one. A bug report, and a repair, belong to one model at a time.
 
-## 16. What failed
+## 16. Ordinary sentences
 
-Counting the completed locked tests of rounds 2 to 15, 105 of 125 predictions held. That count leaves out round 1 and Coconut’s round 4 run, where the extractor refused and the claims failed outright.
+In round 15 Argot was told what type each sentence was. Round 16 removed that help. Qwen2.5-1.5B read each sentence itself and wrote it in Argot’s small language:
+
+- “Emma strolls to the library” becomes `Emma -> the library`.
+- “David seeks out Sarah” becomes `David -> where Sarah was`.
+- “Emma hums a song” becomes `nobody moves`.
+
+Argot then ran the program and kept the state. The model does the reading and Argot does the remembering. The only teaching was twelve worked examples in the prompt.
+
+The rivals were the same model answering directly, the same model shown the twelve examples as rooms before and after, and that model keeping its own notes after every sentence.
+
+### Results
+
+The test used 31 wordings, three names and four rooms that this setup had not been tried on.
+
+| People placed correctly | Three sentences | Five | Eight |
+| --- | --- | --- | --- |
+| Model alone | 62% | 42% | 46% |
+| Model with examples, whole story at once | 52% | 33% | 28% |
+| Model keeping its own notes | 51% | 33% | 25% |
+| Model reads, Argot remembers | 72% | 72% | 66% |
+| Argot running another story’s readings | 31% | 26% | 28% |
+
+At five sentences the gain over the best rival was 30 points (95% interval 22 to 38). Six of the seven locked predictions held. The thresholds had been lowered after a rehearsal on easier wordings and before the test, and one result cleared its bar by only 0.2 points.
+
+Keeping its own notes did not help the model. It could often say what a sentence means, but could not reliably apply that meaning to a list of rooms. That second step is what a program does well.
+
+### How it misreads
+
+The prediction that failed was that 70% of single sentences would be read exactly right. The result was 67.7%. A second look, after the test, sorted the errors.
+
+| Reading | Share |
+| --- | --- |
+| Exactly right | 65% |
+| Right move, plus an extra one | 12% |
+| Misses the move | 10% |
+| Moves someone when nobody moved | 8% |
+| Moves the wrong person | 5% |
+
+Some slips are easy to understand. “David climbs the steps and enters the library” became `David -> the steps`. “Sarah dreams of the garage” sent Sarah to the garage.
+
+### The second model
+
+SmolLM2-1.7B, run without predictions, also gained: from 41% to 56% at five sentences, and from 42% to 54% at eight. That is the state Argot kept. When the model was asked to answer from Argot’s note, it lost most of the gain, as in round 15. For that model it is better to read the answer from Argot directly.
+
+## 17. What failed
+
+Counting the completed locked tests of rounds 2 to 16, 111 of 132 predictions held. That count leaves out round 1 and Coconut’s round 4 run, where the extractor refused and the claims failed outright.
 
 | Round | Predictions held | What failed |
 | --- | --- | --- |
@@ -621,6 +668,7 @@ Counting the completed locked tests of rounds 2 to 15, 105 of 125 predictions he
 | 13 | 5 of 5 | No prediction failed, but the goal did: the language could not clean itself up |
 | 14 | 6 of 6 | No prediction failed, but the bug report did not make better lessons than chance, as predicted |
 | 15 | 8 of 8 | No prediction failed, but there was no running state to read, and the runtime helped a second model far less |
+| 16 | 6 of 7 | 67.7% of single sentences read exactly right, not 70% |
 
 Two runs were killed for lack of memory and replayed with smaller batches. In round 3, every number from the first attempt came out identical. In round 5, the first attempt had produced no results.
 
@@ -631,24 +679,24 @@ Two of the round 9 misses were followed up afterwards, so these explanations are
 
 Both round 10 misses had one cause, also found afterwards. One or two stray answers in 3,000 stopped Argot from recognising that most instructions leave the lever alone, though it had named the right part each time. With stray answers ignored, both agents in World A scored 245 of 245 rules, and 40-step programs shortened to about 12 steps with the same meaning.
 
-## 17. Limits
+## 18. Limits
 
-- **Small world.** The released-model problems use whole numbers from 1 to 60 and up to three sentences, in patterns written by the author. The text worlds are made up, with clean rules and one question for each visible part. Othello is also a closed world with exact rules. Nothing shows that thoughts about open-ended subjects divide so neatly.
+- **Small world.** The released-model problems use whole numbers from 1 to 60 and up to three sentences, in patterns written by the author. The text worlds and stories are made up, with clean rules and one question for each visible part, and all their wordings were written for this work, not collected. Othello is also a closed world with exact rules. Nothing shows that thoughts about open-ended subjects divide so neatly.
 - **Small, related models.** The two models that reason in vectors are both GPT-2 small with different training, and the two Othello models share one small design. The ordinary language models have 1.5 and 1.7 billion parameters. Larger ones are untested.
 - **Same model in development and testing.** On the released models, locked tests used new data and wordings, not new models.
 - **One author.** The same person, working with an AI assistant, designed the tasks, the method and the scoring. No one has reproduced the work independently.
 - **Correct is not the same as faithful.** The language describes the model’s rule. On the arithmetic models it could not predict when the model would slip. On the blurred Othello model it could, to a degree, because many of that model’s mistakes follow rules of their own (Sections 12 to 14).
 
-## 18. Conclusion
+## 19. Conclusion
 
 A model’s private thoughts can be turned into a small programming language, using only what those thoughts cause. On two released models the language was more accurate than the model it came from, ran programs far longer than the model can follow, exposed sentences the model had misunderstood, and guided repairs to the weights. Whole programs could also be installed as new words.
 
 The main lesson is about method. Meaning came from consequences, not from resemblance. And checking mattered at every stage: for the language, for the programs, and for changes to the model itself.
 
-The approach also worked where thoughts were not numbers, including on a released board game model that nobody had built for it. It failed on a sister model with a blurred picture of the board, and the reasons were instructive. That model could be read only with help from outside, and its mistakes were not random. They followed slightly wrong rules, which Argot could learn, list and test. Repairing them in the model itself remains largely unsolved. Two ordinary language models went further still. In the tests used here they kept no running state at all. Argot could still learn which sentences they misread, and could keep the state on their behalf. That helped one of them greatly and the other only a little. The open question is what a state kept outside a model can do on real tasks, where the rules are not known in advance.
+The approach also worked where thoughts were not numbers, including on a released board game model that nobody had built for it. It failed on a sister model with a blurred picture of the board, and the reasons were instructive. That model could be read only with help from outside, and its mistakes were not random. They followed slightly wrong rules, which Argot could learn, list and test. Repairing them in the model itself remains largely unsolved. Two ordinary language models went further still. In the tests used here they kept no running state at all. Argot could still learn which sentences they misread, and could keep the state on their behalf. That helped one of them greatly and the other only a little. It also worked, less accurately, when the model translated ordinary sentences into Argot by itself: the model read, and the program remembered. The open question is whether that division of labour survives real tasks, where the parts of the state are not known in advance.
 
-## 19. Reproduction
+## 20. Reproduction
 
-All code, locked predictions, file hashes and raw results are in the `argot` package. Rounds 1 and 2 are in the main folder, round 3 in `codi`, rounds 4 and 4b in `multi`, round 5 in `patch`, round 6 in `loop`, round 9 in the words folder, round 10 in the big folder, round 11 in the othello folder, round 12 in the blur folder, round 13 in the alone folder, round 14 in the bugs folder, round 15 in the language folder, and rounds 7 and 8 in `skill`. Everything ran on two CPU cores.
+All code, locked predictions, file hashes and raw results are in the `argot` package. Rounds 1 and 2 are in the main folder, round 3 in `codi`, rounds 4 and 4b in `multi`, round 5 in `patch`, round 6 in `loop`, round 9 in the words folder, round 10 in the big folder, round 11 in the othello folder, round 12 in the blur folder, round 13 in the alone folder, round 14 in the bugs folder, round 15 in the language folder, round 16 in the reader folder, and rounds 7 and 8 in `skill`. Everything ran on two CPU cores.
 
 This work was developed with an AI assistant working under the author’s direction. Copyright 2026 Brett Goodwin. All rights reserved.
