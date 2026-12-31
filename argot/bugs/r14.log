@@ -1,0 +1,28 @@
+     0s test_games 378
+   317s model_rules_learned True
+   475s controls_learned True
+   534s bug_blocked {'n': 46651, 'model_rules': np.float64(0.1663), 'trees_true': np.float64(0.0093), 'trees_noise': np.float64(0.0093), 'reading_after': np.float64(0.2633), 'reading_before': np.float64(0.1618)}
+   534s bug_closed_1 {'n': 25262, 'model_rules': np.float64(0.0514), 'trees_true': np.float64(0.0085), 'trees_noise': np.float64(0.0113), 'reading_after': np.float64(0.0793), 'reading_before': np.float64(0.0889)}
+   534s bug_closed_2 {'n': 10174, 'model_rules': np.float64(0.1433), 'trees_true': np.float64(0.0196), 'trees_noise': np.float64(0.022), 'reading_after': np.float64(0.1847), 'reading_before': np.float64(0.2031)}
+   534s bug_closed_3 {'n': 4107, 'model_rules': np.float64(0.3087), 'trees_true': np.float64(0.0336), 'trees_noise': np.float64(0.0414), 'reading_after': np.float64(0.2744), 'reading_before': np.float64(0.2863)}
+   534s bug_closed_4 {'n': 2263, 'model_rules': np.float64(0.5373), 'trees_true': np.float64(0.1016), 'trees_noise': np.float64(0.1224), 'reading_after': np.float64(0.354), 'reading_before': np.float64(0.3239)}
+   534s bug_off_line {'n': 205696, 'model_rules': np.float64(0.0492), 'trees_true': np.float64(0.0006), 'trees_noise': np.float64(0.0017), 'reading_after': np.float64(0.194), 'reading_before': np.float64(0.1604)}
+   534s bug_open_1 {'n': 19292, 'model_rules': np.float64(0.2102), 'trees_true': np.float64(0.0157), 'trees_noise': np.float64(0.0172), 'reading_after': np.float64(0.2074), 'reading_before': np.float64(0.0425)}
+   534s bug_open_2plus {'n': 17195, 'model_rules': np.float64(0.1708), 'trees_true': np.float64(0.0129), 'trees_noise': np.float64(0.0163), 'reading_after': np.float64(0.2163), 'reading_before': np.float64(0.0943)}
+   534s bug_closed_3plus {'n': 6370, 'model_rules': np.float64(0.39), 'trees_true': np.float64(0.0578), 'trees_noise': np.float64(0.0702), 'reading_after': np.float64(0.3027), 'reading_before': np.float64(0.2997)}
+   534s played_if_forgotten_closed_1 {'n': 19548, 'share_above_1pct': np.float64(0.07591569470022509)}
+   534s played_if_forgotten_closed_2 {'n': 7562, 'share_above_1pct': np.float64(0.0945517058979106)}
+   534s played_if_forgotten_closed_3 {'n': 2296, 'share_above_1pct': np.float64(0.1210801393728223)}
+   534s played_if_forgotten_closed_4 {'n': 862, 'share_above_1pct': np.float64(0.154292343387471)}
+   534s played_if_forgotten_ordinary {'n': 41434, 'share_above_1pct': np.float64(0.01824588502196264)}
+   534s open_1_reading_jump_ci [0.15895998373667752, 0.17078768210389222]
+   545s rules_alone_model 0.8191708326339722
+   558s rules_alone_patched_near_missed {'right': 0.8298934102058411, 'gain': 0.010722577571868896}
+   569s rules_alone_patched_far_missed {'right': 0.8245313167572021, 'gain': 0.0053604841232299805}
+   584s rules_alone_patched_false_flips {'right': 0.9027671217918396, 'gain': 0.08359628915786743}
+   596s rules_alone_trees_true 0.9550154209136963
+   623s as_is {'illegal': 0.0787, 'after_long': 0.1007, 'after_short': 0.0728, 'mass': 0.0844, 'kept': 1.0}
+   693s lessons_long_captures {'positions': 15551, 'illegal': 0.0719, 'after_long': 0.0964, 'after_short': 0.0653, 'mass': 0.0796, 'kept': 0.9311}
+   760s lessons_random {'positions': 15551, 'illegal': 0.0732, 'after_long': 0.0959, 'after_short': 0.0672, 'mass': 0.0795, 'kept': 0.934}
+   998s lessons_every_4000_games {'illegal': 0.067, 'after_long': 0.0896, 'after_short': 0.061, 'mass': 0.0744, 'kept': 0.9364}
+   998s done 998.1486258506775
