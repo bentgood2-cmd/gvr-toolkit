@@ -1,0 +1,33 @@
+{
+ "test_games": 400,
+ "reader_100": 0.8056686520576477,
+ "label_rules": 0.7658552527427673,
+ "label_belief": 0.8524014949798584,
+ "self_rules_1": 0.8100477457046509,
+ "self_belief_1": 0.829283595085144,
+ "self_rules_2": 0.820979118347168,
+ "self_belief_2": 0.8313656449317932,
+ "second_reading": 0.8204178810119629,
+ "self_agrees_with_model": 0.8150985240936279,
+ "self_same_mistake": 0.48362699151039124,
+ "self_wrong_where_model_right": 0.11234533786773682,
+ "label_agrees_with_model": 0.7261373400688171,
+ "label_same_mistake": 0.34664228558540344,
+ "label_wrong_where_model_right": 0.19079464673995972,
+ "same_mistake_gap_ci": [
+  0.12836177858788114,
+  0.1454259630013977
+ ],
+ "told_every_board_rules": 0.9602850675582886,
+ "curve_300": {
+  "reader": 0.8238358497619629,
+  "rules": 0.8542835712432861,
+  "belief": 0.8953059911727905
+ },
+ "curve_1000": {
+  "reader": 0.8336447477340698,
+  "rules": 0.922382116317749,
+  "belief": 0.9294388294219971
+ },
+ "done": 502.83743381500244
+}
