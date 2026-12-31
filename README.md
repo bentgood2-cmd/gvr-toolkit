@@ -41,7 +41,7 @@ flowchart LR
 | [**argot**](argot/) | Learns a programming language from a model's continuous thoughts. Programs run on the model, faulty instructions can be found and repaired in its weights, and states can be passed between models. | | [README](argot/README.md) · [Latest round](argot/bugs/README.md) |
 | [**mindtwin**](mindtwin/) | A live layer-by-layer monitor for a local model, with a dormant twin to poke while it talks. A poke counts only when it beats random nudges of the same size. Runs gpt-oss-20b on the CPU through llama.cpp. | 0.1.0 | [README](mindtwin/README.md) · [Studies](mindtwin/studies/) |
 | [**gvr-live**](gvr-live/) | Self-hostable demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. | | [Deploy](gvr-live/DEPLOY.md) |
-| [**site**](site/) | The [interactive explainer](https://bentgood2-cmd.github.io/gvr-toolkit/), with replays of recorded AI repair runs. | | [Source](site/) |
+| [**site**](site/) | The [interactive explainer](https://bentgood2-cmd.github.io/gvr-toolkit/), with replays of recorded AI repair runs, and the [Argot demo](https://bentgood2-cmd.github.io/gvr-toolkit/argot/). | | [Source](site/) |
 
 ## Results
 

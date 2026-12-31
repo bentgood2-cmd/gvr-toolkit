@@ -63,7 +63,7 @@ input[type=range]{accent-color:var(--coral);width:160px;height:44px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.field{min-height:360px}}
 @media(max-width:600px){.field{min-height:520px}}
 </style>
-<nav><div class="wrap"><b>GVR</b><a href="#loop">The loop</a><a href="#replays">AI replays</a><a href="#tools">Instruments</a><a href="#evidence">Evidence</a><a href="#ledger">Ledger</a><a href="#ai">How AI was used</a></div></nav>
+<nav><div class="wrap"><b>GVR</b><a href="#loop">The loop</a><a href="#replays">AI replays</a><a href="#tools">Instruments</a><a href="#evidence">Evidence</a><a href="#ledger">Ledger</a><a href="argot/">Argot</a><a href="#ai">How AI was used</a></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div>
@@ -222,6 +222,12 @@ footer{background:var(--green);color:#cfe6d6}
 footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
 footer b{color:#fff}
 </style>
+<section class="band" id="argot"><div class="wrap">
+  <h2>Argot: read a model’s thoughts, write in them, find its bugs</h2>
+  <p>The same check-everything method, turned on a neural network’s private language. Two small networks were only ever shown lists of Othello moves. Argot reads the board out of their thoughts, flips discs inside them, and lists the rules one of them has wrong.</p>
+  <p><a href="argot/"><b>Open the Argot demo</b></a>, a replay of recorded runs, or read the <a href="https://github.com/bentgood2-cmd/gvr-toolkit/tree/main/argot">rounds and results</a>.</p>
+</div></section>
+
 <section class="band" id="ai"><div class="wrap">
   <h2>How AI was used, and what is checked by code</h2>
   <div class="cols">
