@@ -1,0 +1,82 @@
+{
+ "sentence_read_right": 0.6774193548387096,
+ "by_kind": {
+  "go": 0.797,
+  "send": 0.75,
+  "follow": 0.469,
+  "bring": 0.406,
+  "swap": 0.875,
+  "none": 0.688
+ },
+ "by_wording": {
+  "{A} strolls to the {R}.": 1.0,
+  "{A} hurries to the {R} without a word.": 0.625,
+  "After a short pause, {A} makes for the {R}.": 1.0,
+  "{A} slips away to the {R}.": 1.0,
+  "{A} returns to work in the {R}.": 1.0,
+  "{A} climbs the steps and enters the {R}.": 0.0,
+  "Bored, {A} drifts towards the {R} and settles there.": 1.0,
+  "{A} carries a chair to the {R} and sits down.": 0.75,
+  "{B} is sent off to the {R} by {A}.": 0.875,
+  "{A} persuades {B} to move to the {R}.": 0.375,
+  "On {A}'s advice, {B} relocates to the {R}.": 1.0,
+  "{A} orders {B} out to the {R}, and {B} obeys.": 0.75,
+  "{A} seeks out {B} and keeps {B} company.": 0.375,
+  "{A} catches up with {B} and sits beside {B}.": 0.0,
+  "{A} pays {B} a visit and decides to remain.": 0.5,
+  "{A} moves in next to {B}.": 1.0,
+  "{A} fetches {B} back to where {A} was.": 0.25,
+  "{A} has {B} come and sit with {A}.": 0.625,
+  "{B} accepts when {A} offers {B} a seat nearby.": 0.5,
+  "{A} beckons, and {B} steps in to see {A}.": 0.25,
+  "{A} and {B} change places with each other.": 0.625,
+  "{A} and {B} each move to the room the other was in.": 1.0,
+  "{B} and {A} exchange rooms.": 1.0,
+  "{A} dreams of the {R}.": 0.5,
+  "{A} plans to tidy the {R} tomorrow.": 0.625,
+  "{A} texts {B} a joke.": 0.875,
+  "{A} almost goes to the {R}, then changes her mind.": 0.0,
+  "{A} hears a noise from the {R} and ignores it.": 1.0,
+  "{A} argues with {B} over the radio.": 0.5,
+  "{A} hums a song.": 1.0,
+  "{A} refuses to set foot in the {R}.": 1.0
+ },
+ "one_sentence_whole_state_right": {
+  "argot": 0.74,
+  "own_notes": 0.5
+ },
+ "story_3": {
+  "model_alone": 0.6166666666666667,
+  "examples_whole_story": 0.5222222222222223,
+  "own_notes_each_sentence": 0.5055555555555556,
+  "argot": 0.7166666666666666,
+  "model_with_argots_note": 0.7166666666666666,
+  "argot_with_another_storys_reading": 0.3055555555555555,
+  "nobody_moves": 0.5
+ },
+ "story_5": {
+  "model_alone": 0.4222222222222222,
+  "examples_whole_story": 0.3277777777777777,
+  "own_notes_each_sentence": 0.3333333333333333,
+  "argot": 0.7222222222222222,
+  "model_with_argots_note": 0.711111111111111,
+  "argot_with_another_storys_reading": 0.2611111111111111,
+  "nobody_moves": 0.31666666666666665
+ },
+ "gain_over_best_rival_5": [
+  "model_alone",
+  0.3,
+  0.2166666666666667,
+  0.38333333333333336
+ ],
+ "story_8": {
+  "model_alone": 0.46111111111111114,
+  "examples_whole_story": 0.27777777777777773,
+  "own_notes_each_sentence": 0.25,
+  "argot": 0.6611111111111112,
+  "model_with_argots_note": 0.6611111111111112,
+  "argot_with_another_storys_reading": 0.28333333333333327,
+  "nobody_moves": 0.2722222222222222
+ },
+ "done": 832.139199256897
+}
