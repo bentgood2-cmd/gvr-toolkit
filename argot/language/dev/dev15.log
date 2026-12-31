@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 276/338 [00:00<00:00, 2745.76it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2841.53it/s]
+    32s recall_nobody_moves 1.0
+    51s bug_go {'moved_right': np.float64(0.7166666666666667), 'n_moved': 60, 'others_right': np.float64(0.9916666666666667), 'n_others': 120, 'answers_for_moved': {'own room': 0.283, 'named room': 0.717}}
+    66s bug_not {'moved_right': None, 'n_moved': 0, 'others_right': np.float64(1.0), 'n_others': 180, 'answers_for_moved': {}}
+    80s bug_send {'moved_right': np.float64(0.4), 'n_moved': 60, 'others_right': np.float64(1.0), 'n_others': 120, 'answers_for_moved': {'own room': 0.6, 'named room': 0.4}}
+    95s bug_follow {'moved_right': np.float64(0.75), 'n_moved': 60, 'others_right': np.float64(0.9916666666666667), 'n_others': 120, 'answers_for_moved': {'own room': 0.233, "partner's room": 0.75, "someone else's room": 0.017}}
+   110s bug_bring {'moved_right': np.float64(0.3), 'n_moved': 60, 'others_right': np.float64(0.9416666666666667), 'n_others': 120, 'answers_for_moved': {"partner's room": 0.3, 'own room': 0.65, "someone else's room": 0.05}}
+   125s bug_swap {'moved_right': np.float64(0.4666666666666667), 'n_moved': 120, 'others_right': np.float64(0.45), 'n_others': 60, 'answers_for_moved': {"someone else's room": 0.325, "partner's room": 0.467, 'own room': 0.208}}
+   139s bug_stay {'moved_right': None, 'n_moved': 0, 'others_right': np.float64(0.9833333333333333), 'n_others': 180, 'answers_for_moved': {}}
+   154s bug_away {'moved_right': None, 'n_moved': 0, 'others_right': np.float64(0.9722222222222222), 'n_others': 180, 'answers_for_moved': {}}
+   169s reworded_go {'moved_right': np.float64(1.0), 'n_moved': 60, 'others_right': np.float64(1.0)}
+   183s reworded_send {'moved_right': np.float64(1.0), 'n_moved': 60, 'others_right': np.float64(0.9916666666666667)}
+   183s indirect_moved_right 0.49583333333333335
+   246s swap_last_sentence {'follows_donor': np.float64(0.0), 'keeps_own': np.float64(0.99)}
+   307s swap_opening {'follows_donor': np.float64(1.0), 'keeps_own': np.float64(0.0)}
+   369s swap_last_word_of_question {'follows_donor': np.float64(1.0), 'keeps_own': np.float64(0.0)}
+   431s swap_last_word_of_question_layer_12 {'follows_donor': np.float64(0.01), 'keeps_own': np.float64(0.96)}
+   494s swap_last_word_of_question_layer_24 {'follows_donor': np.float64(0.98), 'keeps_own': np.float64(0.02)}
+   494s rules {'go A': 'named', 'go C': 'own', 'not C': 'own', 'not A': 'own', 'send A': 'own', 'send B': 'named', 'send C': 'own', 'follow C': 'own', 'follow B': 'own', 'follow A': 'partner', 'bring B': 'partner', 'bring C': 'own', 'bring A': 'own', 'swap C': 'own', 'swap B': 'partner', 'swap A': 'partner', 'stay A': 'own', 'stay C': 'own', 'away B': 'own', 'away A': 'own', 'away C': 'own'}
+   601s story_1 {'plain': np.float64(0.8611111111111112), 'reworded': np.float64(0.8722222222222222), 'compiled': np.float64(0.9722222222222222), 'compiled_wrong_state': np.float64(0.8888888888888888), 'note_at_end': np.float64(0.9944444444444445), 'note_wrong_state': np.float64(0.38333333333333336)}
+   745s story_3 {'plain': np.float64(0.6333333333333333), 'reworded': np.float64(0.6944444444444444), 'compiled': np.float64(0.9277777777777778), 'compiled_wrong_state': np.float64(0.7222222222222222), 'note_at_end': np.float64(1.0), 'note_wrong_state': np.float64(0.42777777777777776)}
+   928s story_5 {'plain': np.float64(0.4722222222222222), 'reworded': np.float64(0.5444444444444444), 'compiled': np.float64(0.8555555555555555), 'compiled_wrong_state': np.float64(0.5666666666666667), 'note_at_end': np.float64(0.9888888888888889), 'note_wrong_state': np.float64(0.4722222222222222)}
+   928s done 927.7366843223572

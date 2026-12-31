@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8599.00it/s]
+' {} is in the' 0 right 0.439 9 
+' {} is in the' 1 right 0.678 21 {'bring bystander': (0.3, 10), 'bring mover': (0.7, 10), 'bring other': (0.7, 10), 'follow bystander': (0.83, 6), 'follow mover': (1.0, 6), 'follow other': (0.67, 6), 'go bystander': (0.59, 66), 'go mover': (1.0, 33), 'stay bystander': (0.5, 4), 'stay mover': (1.0, 2), 'swap bystander': (0.0, 9), 'swap mover': (0.89, 9), 'swap other': (0.67, 9)}
+' {} is in the' 3 right 0.522 37 
+' Now {} is in the' 0 right 0.283 47 
+' Now {} is in the' 1 right 0.511 59 {'bring bystander': (0.14, 14), 'bring mover': (0.21, 14), 'bring other': (0.5, 14), 'follow bystander': (0.44, 18), 'follow mover': (0.83, 18), 'follow other': (0.22, 18), 'go bystander': (0.43, 42), 'go mover': (1.0, 21), 'stay bystander': (0.25, 4), 'stay mover': (1.0, 2), 'swap bystander': (0.2, 5), 'swap mover': (1.0, 5), 'swap other': (1.0, 5)}
+' Now {} is in the' 3 right 0.461 76 
+' Question: where is {} now? Answer: in the' 0 right 0.967 87 
+' Question: where is {} now? Answer: in the' 1 right 0.75 101 {'bring bystander': (0.82, 11), 'bring mover': (0.82, 11), 'bring other': (0.64, 11), 'follow bystander': (0.83, 18), 'follow mover': (0.72, 18), 'follow other': (0.67, 18), 'go bystander': (0.86, 42), 'go mover': (0.76, 21), 'stay bystander': (0.8, 10), 'stay mover': (0.8, 5), 'swap bystander': (0.2, 5), 'swap mover': (0.2, 5), 'swap other': (0.8, 5)}
+' Question: where is {} now? Answer: in the' 3 right 0.578 122 
