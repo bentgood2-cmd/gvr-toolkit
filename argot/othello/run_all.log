@@ -1,0 +1,7 @@
+PREREG_R11.md: OK
+board.py: OK
+ogpt.py: OK
+cons.py: OK
+parts.py: OK
+rules.py: OK
+r11.py: OK

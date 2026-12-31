@@ -38,7 +38,7 @@ flowchart LR
 | [**gvr-toolkit**](gvr-toolkit/) | The core Python package: verifier tiers, repair loop, mutation gate and triage, pre-registered instruments, `LLMGenerator`, cost-ordered check cascades and mechanical limit checks. | 0.5.2 | [Docs](gvr-toolkit/docs/README.md) · [Findings](gvr-toolkit/docs/FINDINGS.md) |
 | [**lean-humanizer**](lean-humanizer/) | Turns Lean 4 tactic proofs into step-by-step English and certifies every step against Lean itself and an independent second kernel. Certificates can be re-checked without Lean. | 0.5.4 | [Docs](lean-humanizer/docs/README.md) · [Evidence](lean-humanizer/stress_test/INDEX.md) |
 | [**neuralese-translator**](neuralese-translator/) | Translates a latent reasoning model's continuous thoughts into English and accepts a reading only when the model's own behaviour under intervention confirms it. | 0.34.0 | [Docs](neuralese-translator/docs/README.md) · [Evidence](neuralese-translator/docs/EVALUATION.md) · [Reproduce](neuralese-translator/reproduce/REPRODUCE.md) |
-| [**argot**](argot/) | Learns a programming language from a model's continuous thoughts. Programs run on the model, faulty instructions can be found and repaired in its weights, and states can be passed between models. | | [README](argot/README.md) · [Latest round](argot/big/README.md) |
+| [**argot**](argot/) | Learns a programming language from a model's continuous thoughts. Programs run on the model, faulty instructions can be found and repaired in its weights, and states can be passed between models. | | [README](argot/README.md) · [Latest round](argot/othello/README.md) |
 | [**mindtwin**](mindtwin/) | A live layer-by-layer monitor for a local model, with a dormant twin to poke while it talks. A poke counts only when it beats random nudges of the same size. Runs gpt-oss-20b on the CPU through llama.cpp. | 0.1.0 | [README](mindtwin/README.md) · [Studies](mindtwin/studies/) |
 | [**gvr-live**](gvr-live/) | Self-hostable demo: a model repairs real QuixBugs bugs while GVR verifies, gates and triages each fix in a sandbox, streaming every step. | | [Deploy](gvr-live/DEPLOY.md) |
 | [**site**](site/) | The [interactive explainer](https://bentgood2-cmd.github.io/gvr-toolkit/), with replays of recorded AI repair runs. | | [Source](site/) |
@@ -54,7 +54,7 @@ Each number links to the document that reports it. Predictions that failed are r
 | **Fused oracles** | Ten studies. On structured errors, cheap checks caught 11 %; one independent check lifted that to 96 %. Taking every parameter to zero caught 98 % of planted dropped terms, against 61 % for limits chosen by hand. | [Studies](gvr-toolkit/experiments/fused_oracle/) · [Paper](papers/fused-oracle-paper.md) |
 | **Lean proofs** | Ten rounds on real Lean core and Mathlib proofs. Over 722 fresh Mathlib theorems, honest deterministic narrations were never rejected and planted faults were caught at 89–100 % per fault type. The independent kernel agreed with Lean on 487 of 487 theorems. 48 of 57 predictions held, 7 were falsified, 2 could not be run. | [Index](lean-humanizer/stress_test/INDEX.md) · [Paper](papers/lean-humanizer/lean-humanizer-paper.md) |
 | **Latent reasoning** | Thirty-two rounds on eight toy latent reasoners and four released models (CODI-Llama, CODI-GPT2, Coconut, CoLaR). With the transplant verifier, 17,875 of 17,875 accepted glosses on four toy models were correct and every planted wrong gloss was rejected. On CODI-GPT2 at equal difficulty, a verified thought multiplies the odds of a correct answer by 4.8. 183 of 211 predictions held. | [Evaluation](neuralese-translator/docs/EVALUATION.md) · [Paper](papers/neuralese-translator/neuralese-translator-paper.md) |
-| **A language from thoughts** | Ten rounds on toy models, two released models (CODI-GPT2, Coconut) and small text agents. In made-up worlds of 48,000 states, the language learned from 3,000 thoughts found a hidden switch no question mentions, and wrote programs from a goal alone that worked in 598 of 600 cases. 66 of 83 predictions held in the completed locked tests of rounds 2 to 10; round 1 failed, and Coconut was refused at its first attempt. | [Rounds](argot/README.md) · [Paper](papers/argot/argot-paper.md) |
+| **A language from thoughts** | Eleven rounds on toy models, small text agents and three released models (CODI-GPT2, Coconut, Othello-GPT). In Othello-GPT, with no board given, it found the colours of 35 of the 36 inner squares, and flipping a disc in the model's thought gave exactly the right legal moves 95.1% of the time. The same method found no colours in a sister model trained on human games. In made-up worlds of 48,000 states, the language learned from 3,000 thoughts found a hidden switch no question mentions, and wrote programs from a goal alone that worked in 598 of 600 cases. 77 of 94 predictions held in the completed locked tests of rounds 2 to 11; round 1 failed, and Coconut was refused at its first attempt. | [Rounds](argot/README.md) · [Paper](papers/argot/argot-paper.md) |
 | **Model internals** | On Qwen2.5-3B, all six predictions held: the original erasure failed its positive control (5/53), an all-layer erasure passed it (39/53), and erasing the unnamed middle step then hurt the answer more than every decoy (25/26). On Llama-3.1-8B, six of seven held; the specificity test was undecided. The gpt-oss-20b round is frozen and ready to run. | [M1](mindtwin/studies/m1/REPORT_M1.md) · [M2](mindtwin/studies/m2/REPORT_M2.md) · [Paper](papers/mindtwin/mindtwin-paper.md) |
 | **Self-audit** | Thirty-eight errors caught in this project's own verifiers, most by falsification probes and fourteen by two independent audit agents that saw the code but none of the reasoning. | [Findings](gvr-toolkit/docs/FINDINGS.md) |
 
@@ -73,7 +73,7 @@ Each study follows the same protocol, so a reader can check a result without tru
 - **gvr-toolkit:** on Python 3.10 and 3.13.
 - **lean-humanizer:** all 137 tests, against a real Lean 4.36.0 and the independent second kernel.
 - **mindtwin:** builds its engine at the pinned llama.cpp commit and checks the locked and frozen manifests first.
-- **argot:** the 26 tests that need no released checkpoint, and the hashes of the latest frozen round.
+- **argot:** the 26 tests that need no released checkpoint, and the hashes of the frozen rounds 10 and 11.
 - **neuralese-translator:** runs in a workspace that its [reproduction kit](neuralese-translator/reproduce/REPRODUCE.md)
   rebuilds from public, hash-pinned downloads. Three of its 19 tests re-run a bfloat16 model and reproduce its frozen
   outputs only with particular CPU instructions (one needs AMX), so on runners without them they are skipped by name.
@@ -111,7 +111,7 @@ Each component has its own setup: [lean-humanizer](lean-humanizer/README.md),
 |---|---|---|
 | *Checking What a Latent Thought Means* | Neuralese translation, 32 pre-registered rounds | [Markdown](papers/neuralese-translator/neuralese-translator-paper.md) · [PDF](papers/neuralese-translator/neuralese-translator-paper.pdf) |
 | *Checking What a Proof Explanation Claims* | Lean 4 humanizer, 10 pre-registered rounds | [Markdown](papers/lean-humanizer/lean-humanizer-paper.md) · [PDF](papers/lean-humanizer/lean-humanizer-paper.pdf) |
-| *Argot: A Programming Language Learned From a Model's Thoughts* | Reading, writing and repairing latent reasoning, 10 pre-registered rounds | [Markdown](papers/argot/argot-paper.md) · [PDF](papers/argot/argot-paper.pdf) |
+| *Argot: A Programming Language Learned From a Model's Thoughts* | Reading, writing and repairing latent reasoning, 11 pre-registered rounds | [Markdown](papers/argot/argot-paper.md) · [PDF](papers/argot/argot-paper.pdf) |
 | *mindtwin: A Live Layer-by-Layer Monitor with a Dormant Twin* | Model internals and a test of hidden middle steps | [Markdown](papers/mindtwin/mindtwin-paper.md) · [PDF](papers/mindtwin/mindtwin-paper.pdf) |
 | *Fused Oracles: Cross-Checking Code, Mathematics and Physics* | Independent checks, ten studies | [Markdown](papers/fused-oracle-paper.md) · [PDF](papers/fused-oracle-paper.pdf) |
 | *One Quotient, Two Maps* | Generation and verification over an equivalence structure; the oracle gradient | [Markdown](papers/paper.md) · [PDF](papers/oracle-gradient-paper.pdf) |
@@ -125,7 +125,7 @@ The full project report is in [`report/`](report/generate-verify-repair.pdf).
 gvr-toolkit/           core package, docs, experiments
 lean-humanizer/        Lean 4 proof humanizer, stress-test rounds
 neuralese-translator/  latent-reasoning translator, rounds A0–A31, reproduction kit
-argot/                 language learned from latent thoughts, rounds 1–10
+argot/                 language learned from latent thoughts, rounds 1–11
 mindtwin/              live monitor, locked testbed, studies M1, M2, MG
 gvr-live/              self-hostable repair demo
 site/                  interactive explainer (GitHub Pages)
